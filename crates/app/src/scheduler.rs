@@ -174,12 +174,12 @@ pub struct Scheduler {
     deleting: Option<(usize, crate::dialogs::Confirm)>,
 }
 
-/// How much lower everything under "Start download at" sits than in IDM's window: the room for
-/// "Wake the computer to run this queue" and its note (#142).
 /// On a phone (phone.rs), how far the queue's page moves from its desktop place: left to the
 /// page's edge, and down under the queues' box.
 const PHONE_SHIFT: egui::Vec2 = egui::vec2(205.0, 140.0);
 
+/// How much lower everything under "Start download at" sits than in IDM's window: the room for
+/// "Wake the computer to run this queue" and its note (#142).
 const DY: f32 = 40.0;
 
 // i18n: checkbox in the Scheduler, under the start time: wake the computer from sleep shortly before the queue starts, and keep it awake while the queue runs

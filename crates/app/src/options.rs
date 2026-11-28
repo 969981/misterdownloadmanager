@@ -641,7 +641,8 @@ impl OptionsDialog {
         let listing = phone && !self.phone_section;
         let client = if listing {
             // The sections, and Helpers after them.
-            let rows = PHONE_SECTIONS.len() as f32 + 1.0;
+            let rows =
+                PHONE_SECTIONS.len() as f32 + f32::from(u8::from(crate::edition::VIDEO_PAGES));
             [
                 crate::app::phone::sheet_width(ctx),
                 rows * PHONE_ROW + 16.0 + 60.0,
@@ -6379,7 +6380,6 @@ fn tab_row(
         .collect()
 }
 
-/// The two-row tab strip and the page frame; returns the page clicked.
 /// The sections a phone lists (page, tab title), in the tabs' order. Not on Android: Sounds (no
 /// sound player there yet) and Remote (no desktop browser add-on to pair with a phone's MDM).
 const PHONE_SECTIONS: [(usize, &str); 10] = [
@@ -6417,7 +6417,8 @@ impl OptionsDialog {
         let rows = PHONE_SECTIONS
             .iter()
             .map(|(p, l)| (Some(*p), *l))
-            .chain([(None, "Helpers")]);
+            // Helpers only where there are video pages to download (edition.rs).
+            .chain(crate::edition::VIDEO_PAGES.then_some((None, "Helpers")));
         for (page, label) in rows {
             let row = r(o, 0.0, y, width, PHONE_ROW);
             let resp = ui.interact(
@@ -6490,6 +6491,7 @@ impl OptionsDialog {
     }
 }
 
+/// The two-row tab strip and the page frame; returns the page clicked.
 fn tabs(ui: &mut Ui, o: Pos2, page: usize) -> Option<usize> {
     // (page, label, x0, x1, label x): the rows never move sideways, only swap front and back.
     // Remote (#141, ours) joins the first row, which is sized by its labels since.

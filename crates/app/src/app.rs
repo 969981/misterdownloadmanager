@@ -2747,7 +2747,7 @@ impl App {
     }
 
     /// "2 downloading, 1.25 MB/sec" while downloads run (the status strip, the tray's tip).
-    pub(crate) fn activity(&self) -> Option<String> {
+    fn activity(&self) -> Option<String> {
         let running: Vec<&Item> = self.items.iter().filter(|i| i.live.is_some()).collect();
         if running.is_empty() {
             return None;
@@ -4146,6 +4146,17 @@ impl App {
             self.run(Cmd::Exit, None, ctx);
             return;
         }
+        // A site this edition doesn't download from (edition.rs: Google Play's, YouTube),
+        // shared, opened with MDM or sent by a browser: said calmly, nothing opened.
+        if let Some(why) = [cmd.url.as_deref(), cmd.video_page.as_deref()]
+            .into_iter()
+            .flatten()
+            .find_map(crate::edition::refused)
+        {
+            tracing::info!("an address this edition doesn't download from, not added");
+            crate::dialogs::tell("Mister Download Manager", why);
+            return;
+        }
         // Without a window (#157): an address, magnet or .torrent is added as a paired device's
         // is (no Download File Info, no Add torrent); nothing else opens anything.
         if self.headless {
@@ -4736,6 +4747,14 @@ impl App {
         }
         // Its files are being moved (#1739): it starts once they are at their place.
         if item.move_from.is_some() {
+            return;
+        }
+        // From a site this edition doesn't download from (edition.rs), however it was added (a
+        // list, Link grabber, a batch): it doesn't start, and says why.
+        if let Some(why) = crate::edition::refused(item.url.as_str()) {
+            item.status = Status::Error;
+            item.error = Some(why);
+            self.dirty = true;
             return;
         }
         // The download limit is reached: it starts when the window has room again (a video or a
@@ -5388,7 +5407,7 @@ impl App {
         if !self
             .items
             .iter()
-            .any(|i| matches!(i.live.as_ref().map(|l| &l.dl), Some(model::Job::File(_))))
+            .any(|i| matches!(i.live.as_ref().map(|l| &*l.dl), Some(model::Job::File(_))))
         {
             speed = 0.0;
         }
@@ -5404,7 +5423,7 @@ impl App {
         let mut seen = HashMap::new();
         let mut new = 0u64;
         for i in &self.items {
-            let Some(model::Job::Torrent(run)) = i.live.as_ref().map(|l| &l.dl) else {
+            let Some(model::Job::Torrent(run)) = i.live.as_ref().map(|l| &*l.dl) else {
                 continue;
             };
             let Some(fetched) = run.fetched() else {
@@ -5933,6 +5952,10 @@ impl App {
         let Some((text, url)) = copied_address(text) else {
             return;
         };
+        // Not offered when this edition doesn't download from its site (edition.rs).
+        if crate::edition::refused(url.as_str()).is_some() {
+            return;
+        }
         let name = mdm_engine::naming::file_name(None, &url);
         if mdm_engine::supported(&url) && self.settings.clipboard_type(&name) {
             // Where a Download File Info came from, without the address (#1157).
@@ -7777,7 +7800,7 @@ impl App {
             spec.ends_first = !spec.ends_first;
         }
         let order = spec.order();
-        if let Some(model::Job::Torrent(run)) = item.live.as_ref().map(|l| &l.dl) {
+        if let Some(model::Job::Torrent(run)) = item.live.as_ref().map(|l| &*l.dl) {
             run.set_order(order);
         }
         self.dirty = true;
@@ -10140,6 +10163,10 @@ impl App {
     /// any other. Returns whether it waits.
     fn heal_if_outdated(&mut self, id: u64, ctx: &egui::Context) -> bool {
         use mdm_tools::autoupdate::{self as au, Tool};
+        // Not where helpers may not update from outside the store (edition.rs).
+        if !crate::edition::SELF_UPDATE {
+            return false;
+        }
         if self.heal_retry.remove(&id) || self.healing.contains_key(&id) {
             return false;
         }
@@ -11220,10 +11247,11 @@ impl App {
             I("Open &torrent file...", Cmd::OpenTorrentFile, true, false),
             I("Add &magnet link...", Cmd::AddMagnet, true, false),
             I("Add &batch download", Cmd::Batch, true, false),
+            // Greyed in an edition without video pages (edition.rs).
             I(
                 "Download &video from a page...",
                 Cmd::VideoPage,
-                true,
+                crate::edition::VIDEO_PAGES,
                 false,
             ),
             I("&Link grabber...", Cmd::LinkGrabber, true, false),
@@ -13878,6 +13906,8 @@ impl App {
             .is_some_and(|t| now - t >= crate::help::CHECK_EVERY);
         if self.auto_update.is_none()
             && self.settings.update_check
+            // Not where this edition doesn't update itself from outside its store (edition.rs).
+            && crate::edition::UPDATE_CHECK
             // Off-screen test runs check only when told where (MDM_UPDATE_FEED: their own feed).
             && (!crate::offscreen() || std::env::var_os("MDM_UPDATE_FEED").is_some())
             && (first || again)
@@ -15149,7 +15179,7 @@ impl App {
                         // Kept with the torrent; a Run sets it now, a torrent sharing without
                         // one gets it at the next torrent_tick (torrent_accounts).
                         spec.upload_limit = limit;
-                        if let Some(model::Job::Torrent(run)) = item.live.as_ref().map(|l| &l.dl) {
+                        if let Some(model::Job::Torrent(run)) = item.live.as_ref().map(|l| &*l.dl) {
                             run.set_upload_limit(limit);
                         }
                         self.dirty = true;
@@ -15817,10 +15847,6 @@ impl App {
         }
     }
 
-    /// The end ([`App::finish`]): the file downloads that run are stopped as Stop stops them,
-    /// which flushes what they received and saves their resume state; their ids. Torrents keep
-    /// their own resume data as they go, and a video's or a gallery's helpers end with MDM
-    /// (`mdm_tools::proc::end_all`).
     /// Android: the downloads that were running when the app last ended (android.rs
     /// `take_interrupted`) start again (a start reads its own resume state, as Resume's does).
     #[cfg(target_os = "android")]
@@ -15833,10 +15859,14 @@ impl App {
         }
     }
 
+    /// The end ([`App::finish`]): the file downloads that run are stopped as Stop stops them,
+    /// which flushes what they received and saves their resume state; their ids. Torrents keep
+    /// their own resume data as they go, and a video's or a gallery's helpers end with MDM
+    /// (`mdm_tools::proc::end_all`).
     fn stop_for_the_end(&self) -> Vec<u64> {
         self.items
             .iter()
-            .filter_map(|i| match i.live.as_ref().map(|l| &l.dl) {
+            .filter_map(|i| match i.live.as_ref().map(|l| &*l.dl) {
                 Some(model::Job::File(d)) => {
                     d.cancel();
                     Some(i.id)

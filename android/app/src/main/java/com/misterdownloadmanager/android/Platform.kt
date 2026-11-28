@@ -51,7 +51,7 @@ object Platform {
     fun init(activity: Activity) {
         app = activity.applicationContext
         this.activity = WeakReference(activity)
-        DownloadService.channels(app)
+        Transfers.channels(app)
         if (!listening) {
             app.getSystemService(ClipboardManager::class.java)
                 ?.addPrimaryClipChangedListener { clips.incrementAndGet() }
@@ -84,19 +84,19 @@ object Platform {
                 "ok:"
             }
             "keepAwake" -> if (Locks.hold(app, a)) {
-                if (a != null) DownloadService.start(app, a) else DownloadService.stop(app)
+                if (a != null) Transfers.start(app, a) else Transfers.stop(app)
                 "ok:"
             } else {
                 "err:the locks were refused"
             }
             "clipboard" -> clipboard(a.orEmpty(), b)
             "downloads" -> {
-                Downloads.update(app, a.orEmpty())
+                Notices.update(app, a.orEmpty())
                 "ok:"
             }
             "pick" -> activity.get()?.let { Picker.pick(it, a.orEmpty()) }?.let { "ok:$it" } ?: "none"
             "status" -> {
-                DownloadService.status(app, a.orEmpty(), b.orEmpty())
+                Transfers.status(app, a.orEmpty(), b.orEmpty())
                 "ok:"
             }
             "open" -> {
@@ -271,7 +271,10 @@ object Opener {
 
     fun open(context: Context, kind: String, target: String) {
         val intent = when (kind) {
-            "url" -> Intent(Intent.ACTION_VIEW, Uri.parse(target))
+            // A web page only: never another app's address (an intent: one, a file:) handed on.
+            "url" -> Uri.parse(target).takeIf { it.scheme == "http" || it.scheme == "https" }
+                ?.let { Intent(Intent.ACTION_VIEW, it).addCategory(Intent.CATEGORY_BROWSABLE) }
+                ?: throw IllegalArgumentException("not a web page")
             "folder" -> Intent(DownloadManager.ACTION_VIEW_DOWNLOADS)
             "view", "chooser" -> {
                 val view = viewIntent(context, target)

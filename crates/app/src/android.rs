@@ -11,6 +11,8 @@
 
 use std::sync::{Arc, OnceLock};
 
+pub mod notices;
+
 /// What only the Android side can do, called from the core's threads.
 pub trait Host: Send + Sync + 'static {
     /// Sign-ins (debrid accounts, site logins, the proxy's password) in the Android keystore:
@@ -47,8 +49,8 @@ pub trait Host: Send + Sync + 'static {
     /// cancelled, or a place MDM can't use.
     fn pick(&self, kind: &str, dir: Option<&str>) -> Option<String>;
     /// The downloads' own notifications: `json` holds each running one (its name, how far, its
-    /// figures) and those just completed, with the words their notifications need (phone.rs
-    /// `Notice`, [`Notices`]).
+    /// figures) and those just completed, with the words their notifications need
+    /// ([`notices::notices_json`]).
     fn downloads(&self, json: &str);
 }
 
@@ -166,6 +168,9 @@ pub fn run(
     // Links other apps hand over (Share, a link opened with MDM) reach the app from here on,
     // those that came before it started first.
     links_channel(Some((tx.clone(), wake.clone())));
+    // The notifications, told from a thread of their own: the window draws no frames while the
+    // app is in the background (`notices`).
+    notices::start(Arc::new(HostTeller));
     let _ = mdm_ipc::serve(tx, move || wake());
     let rt = tokio::runtime::Runtime::new().map_err(|e| no_start(&e.to_string()))?;
     let handle = rt.handle().clone();
@@ -213,9 +218,8 @@ pub fn run(
                 ),
                 typed: String::new(),
                 typing: false,
-                told: Told::default(),
                 interrupted: take_interrupted(),
-                notices: Notices::default(),
+                watched: Vec::new(),
             }))
         }),
     );
@@ -276,116 +280,13 @@ fn take_interrupted() -> Vec<u64> {
     ids
 }
 
-/// The notification's Stop All was tapped (`DownloadService`); the next frame stops them.
-#[cfg(target_os = "android")]
-static STOP_ALL: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
-
-/// `DownloadService.nativeStopAll()`: the notification's Stop All ([`STOP_ALL`]).
-#[cfg(target_os = "android")]
-pub fn stop_all_asked() {
-    STOP_ALL.store(true, std::sync::atomic::Ordering::Relaxed);
-    if let Some(ctx) = CONTEXT.get() {
-        ctx.request_repaint();
-    }
-}
-
-/// The downloads whose own notification's Stop was tapped (`DownloadService`), for the next frame.
-#[cfg(target_os = "android")]
-static STOP_ONE: std::sync::Mutex<Vec<u64>> = std::sync::Mutex::new(Vec::new());
-
-/// `DownloadService.nativeStop(id)`: a download's notification's Stop ([`STOP_ONE`]).
-#[cfg(target_os = "android")]
-pub fn stop_asked(id: u64) {
-    STOP_ONE.lock().unwrap_or_else(|e| e.into_inner()).push(id);
-    if let Some(ctx) = CONTEXT.get() {
-        ctx.request_repaint();
-    }
-}
-
-/// The downloads' notification, kept up to date ([`Host::status`]): what it last said, and when.
-#[cfg(target_os = "android")]
-#[derive(Default)]
-struct Told {
-    line: Option<String>,
-    at: Option<std::time::Instant>,
-}
-
-#[cfg(target_os = "android")]
-impl Told {
-    /// `line` (the app's activity) to the notification when it changed, at most once a second.
-    fn tell(&mut self, line: Option<String>) {
-        let Some(line) = line else {
-            self.line = None;
-            return;
-        };
-        let due = self
-            .at
-            .is_none_or(|t| t.elapsed() >= std::time::Duration::from_secs(1));
-        if self.line.as_ref() == Some(&line) || !due {
-            return;
-        }
-        if let Some(h) = host() {
-            // The toolbar's Stop All, translated as it is there.
-            h.status(&line, crate::i18n::tc("toolbar", "Stop All"));
-        }
-        self.line = Some(line);
-        self.at = Some(std::time::Instant::now());
-    }
-}
-
-/// The downloads' own notifications ([`Host::downloads`]), kept up to date: a notification
-/// for each running download, and a "Download complete" one with Open for each that completes
-/// while the app runs. Told at most once a second, and only when something changed.
-#[cfg(target_os = "android")]
-#[derive(Default)]
-struct Notices {
-    /// The running downloads last told.
-    running: Vec<crate::app::phone::Notice>,
-    at: Option<std::time::Instant>,
-}
-
-#[cfg(target_os = "android")]
-impl Notices {
-    fn tell(&mut self, app: &crate::app::App) {
-        if self
-            .at
-            .is_some_and(|t| t.elapsed() < std::time::Duration::from_secs(1))
-        {
-            return;
-        }
-        let running = app.running_notices();
-        // Those running last time and not now that have completed.
-        let done: Vec<_> = self
-            .running
-            .iter()
-            .filter(|n| !running.iter().any(|r| r.id == n.id))
-            .filter_map(|n| app.completed_notice(n.id))
-            .collect();
-        if running == self.running && done.is_empty() {
-            return;
-        }
-        let words = serde_json::json!({
-            "running": running,
-            "done": done,
-            "complete": crate::i18n::t("Download complete"),
-            "open": crate::i18n::t("Open"),
-            "stop": crate::i18n::tc("toolbar", "Stop"),
-        });
-        if let Some(h) = host() {
-            h.downloads(&words.to_string());
-        }
-        self.running = running;
-        self.at = Some(std::time::Instant::now());
-    }
-}
-
 /// Where links other apps hand over go ([`links_given`]): the app's command channel and what
 /// wakes it, while the app runs; the links that came while it didn't.
 type LinkChannel = (
     std::sync::mpsc::Sender<mdm_ipc::Incoming>,
     Arc<dyn Fn() + Send + Sync>,
 );
-static LINKS: std::sync::Mutex<(Vec<String>, Option<LinkChannel>)> =
+static LINKS: std::sync::Mutex<(Vec<mdm_ipc::Command>, Option<LinkChannel>)> =
     std::sync::Mutex::new((Vec::new(), None));
 
 /// The app's command channel for handed-over links (None when the app ends); the links that
@@ -396,8 +297,8 @@ fn links_channel(channel: Option<LinkChannel>) {
     links.1 = channel;
     let waiting = std::mem::take(&mut links.0);
     drop(links);
-    for url in waiting {
-        hand_link(url);
+    for cmd in waiting {
+        hand(cmd);
     }
 }
 
@@ -416,21 +317,38 @@ pub fn file_given(path: &str) {
     hand_link(path.to_owned());
 }
 
-fn hand_link(url: String) {
-    let mut links = LINKS.lock().unwrap_or_else(|e| e.into_inner());
-    let sent = links.1.as_ref().is_some_and(|(tx, wake)| {
-        let cmd = mdm_ipc::Command {
-            url: Some(url.clone()),
-            ..Default::default()
-        };
-        let sent = tx.send(mdm_ipc::Incoming { cmd, reply: None }).is_ok();
-        if sent {
-            wake();
-        }
-        sent
+/// The emulator's smoke test (android/README.md): `url` downloaded at once, with no Download File
+/// Info, as the desktop's `/n` does. `MainActivity` takes it only in a debug build.
+pub fn test_download(url: &str) {
+    hand(mdm_ipc::Command {
+        url: Some(url.to_owned()),
+        silent: true,
+        ..Default::default()
     });
-    if !sent {
-        links.0.push(url);
+}
+
+fn hand_link(url: String) {
+    hand(mdm_ipc::Command {
+        url: Some(url),
+        ..Default::default()
+    });
+}
+
+/// `cmd` to the app, or kept for it until it runs.
+fn hand(cmd: mdm_ipc::Command) {
+    let mut links = LINKS.lock().unwrap_or_else(|e| e.into_inner());
+    let unsent = match links.1.as_ref() {
+        Some((tx, wake)) => match tx.send(mdm_ipc::Incoming { cmd, reply: None }) {
+            Ok(()) => {
+                wake();
+                None
+            }
+            Err(std::sync::mpsc::SendError(back)) => Some(back.cmd),
+        },
+        None => Some(cmd),
+    };
+    if let Some(cmd) = unsent {
+        links.0.push(cmd);
     }
 }
 
@@ -509,12 +427,11 @@ struct OnAndroid {
     typed: String,
     /// Whether a text box had the keys at the last frame (the keyboard shown for it).
     typing: bool,
-    /// What the downloads' notification says.
-    told: Told,
     /// The downloads running when the app last ended, to resume ([`take_interrupted`]).
     interrupted: Vec<u64>,
-    /// The downloads' own notifications.
-    notices: Notices,
+    /// The running downloads last listed for the notifications ([`notices::publish`]): each
+    /// one's id and job.
+    watched: Vec<(u64, usize)>,
 }
 
 /// The activity, for its soft keyboard's text (GameActivity's text input state).
@@ -525,26 +442,29 @@ static ACTIVITY: OnceLock<egui_winit::winit::platform::android::activity::Androi
 #[cfg(target_os = "android")]
 impl eframe::App for OnAndroid {
     fn logic(&mut self, ctx: &egui::Context, frame: &mut eframe::Frame) {
+        // The notifications' Stop and Stop All (their downloads stopped already, perhaps in the
+        // background): the user's own stops, so no queue starts them again.
+        let (all, ids) = notices::take_stops();
+        if all {
+            tracing::info!("the notification's Stop All");
+            self.app.stop_all();
+        }
+        for id in ids {
+            tracing::info!("the notification's Stop for download {id}");
+            self.app.stop_by_hand(id);
+        }
         eframe::App::logic(&mut self.app, ctx, frame);
         // What was downloading when the app last ended goes on.
         if !self.interrupted.is_empty() {
             let ids = std::mem::take(&mut self.interrupted);
             self.app.resume_interrupted(&ids);
         }
-        // The notification's Stop All, and what the notification says.
-        if STOP_ALL.swap(false, std::sync::atomic::Ordering::Relaxed) {
-            tracing::info!("the notification's Stop All");
-            self.app.stop_all();
-        }
-        let stops = std::mem::take(&mut *STOP_ONE.lock().unwrap_or_else(|e| e.into_inner()));
-        for id in stops {
-            tracing::info!("the notification's Stop for download {id}");
-            self.app.stop_by_hand(id);
-        }
-        self.told.tell(self.app.activity());
-        self.notices.tell(&self.app);
-        if self.told.line.is_some() {
-            ctx.request_repaint_after(std::time::Duration::from_secs(1));
+        // The downloads running now, for the notifications' own thread, which reads them
+        // while no frame is drawn (the app in the background): listed when they change.
+        let running = self.app.running_jobs();
+        if running != self.watched {
+            notices::publish(self.app.watch_list());
+            self.watched = running;
         }
         // The activity's window is gone and no frame is drawn: eframe's logic-only pass gets
         // here, and the closed window ends `run`.
@@ -787,9 +707,33 @@ pub fn wake_support() -> crate::wake::Support {
     }
 }
 
-/// A wake lock and a Wi-Fi lock while downloads run (the host's).
+/// A wake lock and a Wi-Fi lock while downloads run (the host's), and with them the service
+/// that keeps the app running in the background.
 pub fn keep_awake(reason: Option<&str>) -> bool {
+    notices::note_reason(reason);
     host().is_some_and(|h| h.keep_awake(reason))
+}
+
+/// The notifications' thread tells the [`Host`] ([`notices::Teller`]).
+#[cfg_attr(not(target_os = "android"), allow(dead_code))]
+struct HostTeller;
+
+impl notices::Teller for HostTeller {
+    fn status(&self, line: &str, stop: &str) {
+        if let Some(h) = host() {
+            h.status(line, stop);
+        }
+    }
+    fn downloads(&self, json: &str) {
+        if let Some(h) = host() {
+            h.downloads(json);
+        }
+    }
+    fn awake(&self, reason: Option<&str>) {
+        if let Some(h) = host() {
+            h.keep_awake(reason);
+        }
+    }
 }
 
 fn keychain(

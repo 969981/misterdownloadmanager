@@ -22,6 +22,7 @@ mod derive;
 mod dialogs;
 mod diskwatch;
 mod droptarget;
+mod edition;
 mod errors;
 mod extension;
 mod extractq;

@@ -1280,7 +1280,7 @@
 #. window title in gallerydlg.rs
 #. window title: download an image gallery's files (gallery-dl)
 	Download a gallery	Download a gallery
-#. text in android.rs; window title in a dialog box; text in a dialog box; text in the Options window
+#. window title in a dialog box; text in a dialog box; text in the Options window
 	Download complete	Download complete
 #. text in the Options window
 #. Options, Downloads, under "Show download complete dialog": snoozed with "Until MDM restarts"
@@ -3144,7 +3144,7 @@
 #. message or event log entry in the main window
 #. event log entry: the download is files picked inside a ZIP in Zip preview (#1775); {files} how many ("3 files")
 	Only {files} picked inside the ZIP	Only {files} picked inside the ZIP
-#. text in android.rs; button in a dialog box; text in a dialog box; button in a download's Properties window; button in torrentfiles.rs
+#. button in a dialog box; text in a dialog box; button in a download's Properties window; button in torrentfiles.rs
 #. verb: opens the downloaded file
 #. title of the message when a downloaded file can't be opened
 #. verb: opens the file
@@ -4772,6 +4772,10 @@
 #. message or event log entry in the main window; text in the download list (sizes, speeds, status)
 #. shown when Move or Rename is refused: a torrent saved straight in Save to shares that folder with other files
 	This torrent shares its destination folder	This torrent shares its destination folder
+#. text in edition.rs
+#. why the Google Play version of MDM doesn't download an address; {site} = the site ("youtube.com")
+#. {site} = a web site's name such as "example.com" (keep the braces as they are)
+	This version of Mister Download Manager, from Google Play, doesn't download from {site}.	This version of Mister Download Manager, from Google Play, doesn't download from {site}.
 #. text in the Download video window
 #. the Download video window: the page's video is copy-protected
 	This video is protected (DRM): no tool can save it.	This video is protected (DRM): no tool can save it.
@@ -7167,10 +7171,10 @@ toolbar	Resume	Resume
 toolbar	Scheduler	Scheduler
 #. toolbar button in the main window
 toolbar	Start Queue	Start Queue
-#. toolbar button in android.rs; toolbar button in the main window; toolbar button in phone.rs
+#. toolbar button in the main window; toolbar button in phone.rs
 #. verb: stop the selected downloads
 toolbar	Stop	Stop
-#. toolbar button in android.rs; toolbar button in the main window; toolbar button in phone.rs
+#. toolbar button in the main window; toolbar button in phone.rs
 toolbar	Stop All	Stop All
 #. toolbar button in the main window
 toolbar	Stop Queue	Stop Queue

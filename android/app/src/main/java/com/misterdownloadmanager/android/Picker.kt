@@ -2,6 +2,7 @@ package com.misterdownloadmanager.android
 
 import android.app.Activity
 import android.content.ActivityNotFoundException
+import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Environment
@@ -74,17 +75,45 @@ object Picker {
 
     /** A file picked to open, copied into the cache under its own name (16 MB at most). */
     private fun copied(activity: Activity, uri: Uri): String? = try {
+        // The provider's name for it as a plain file name: never a path, nor . or ..
         val name = activity.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
             ?.use { if (it.moveToFirst()) it.getString(0) else null }
-            ?.replace('/', '_') ?: "picked"
+            ?.map { if (it == '/' || it == '\\' || it == '\u0000') '_' else it }?.joinToString("")
+            ?.takeUnless { it.isBlank() || it == "." || it == ".." } ?: "picked"
         val dir = File(activity.cacheDir, "picked").apply { mkdirs() }
         val file = File(dir, name)
-        activity.contentResolver.openInputStream(uri)?.use { input ->
-            file.outputStream().use { output -> input.copyTo(output) }
-        }
-        if (file.length() in 1..(16L shl 20)) file.path else null
+        if (copyAtMost(activity, uri, file, MAX_COPY)) file.path else null
     } catch (e: Exception) {
         Log.w("mdm", "picked file", e)
         null
+    }
+
+    /** At most this much of another app's file is copied for MDM to read (a .torrent, a list). */
+    const val MAX_COPY = 16L shl 20
+
+    /**
+     * [uri]'s content into [file] when it holds 1 byte to [limit]: a bigger one is stopped at the
+     * limit and deleted, never copied whole first. Whether it was copied.
+     */
+    fun copyAtMost(context: Context, uri: Uri, file: File, limit: Long): Boolean {
+        var total = 0L
+        val fits = context.contentResolver.openInputStream(uri)?.use { input ->
+            file.outputStream().use { output ->
+                val buf = ByteArray(64 * 1024)
+                var within = true
+                while (within) {
+                    val n = input.read(buf)
+                    if (n < 0) break
+                    total += n
+                    if (total > limit) within = false else output.write(buf, 0, n)
+                }
+                within
+            }
+        } ?: false
+        if (!fits || total == 0L) {
+            file.delete()
+            return false
+        }
+        return true
     }
 }

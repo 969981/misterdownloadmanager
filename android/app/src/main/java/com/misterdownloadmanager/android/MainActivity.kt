@@ -85,8 +85,17 @@ class MainActivity : GameActivity() {
      * torrent.
      */
     private fun links(intent: Intent?) {
+        // The emulator's smoke test (android/README.md): a debug build downloads the address it
+        // is given at once. Never in a release build.
+        if (BuildConfig.DEBUG) {
+            intent?.getStringExtra(TEST_DOWNLOAD)?.let {
+                nativeTestDownload(it)
+                return
+            }
+        }
         val file = when (intent?.action) {
-            Intent.ACTION_VIEW -> intent.data?.takeIf { it.scheme == "content" || it.scheme == "file" }
+            // A content: address only (the manifest takes no file: one, another app's path).
+            Intent.ACTION_VIEW -> intent.data?.takeIf { it.scheme == "content" }
             Intent.ACTION_SEND -> IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java)
             else -> null
         }
@@ -102,15 +111,12 @@ class MainActivity : GameActivity() {
         if (!text.isNullOrBlank()) nativeLinks(text)
     }
 
-    /** A shared `.torrent` (16 MB at most) copied into the cache, its path to the app. */
+    /** A shared `.torrent` (16 MB at most, [Picker.copyAtMost]) copied into the cache, its path to the app. */
     private fun torrent(uri: Uri) {
         try {
             val dir = File(cacheDir, "shared").apply { mkdirs() }
             val file = File(dir, "shared-${System.currentTimeMillis()}.torrent")
-            contentResolver.openInputStream(uri)?.use { input ->
-                file.outputStream().use { output -> input.copyTo(output) }
-            }
-            if (file.length() in 1..(16L shl 20)) nativeFile(file.absolutePath) else file.delete()
+            if (Picker.copyAtMost(this, uri, file, Picker.MAX_COPY)) nativeFile(file.absolutePath)
         } catch (e: Exception) {
             Log.w("mdm", "shared torrent", e)
         }
@@ -134,4 +140,11 @@ class MainActivity : GameActivity() {
     private external fun nativeLinks(text: String)
 
     private external fun nativeFile(path: String)
+
+    private external fun nativeTestDownload(url: String)
+
+    private companion object {
+        /** A debug build's test extra: the address to download at once. */
+        const val TEST_DOWNLOAD = "com.misterdownloadmanager.android.TEST_DOWNLOAD"
+    }
 }

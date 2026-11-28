@@ -3,9 +3,10 @@
 .kotlin/
 build/
 local.properties
-# Gradle's wrapper, fetched and checked by gradlew (gradlew.bat): no binaries in the tree
-gradle/wrapper/gradle-wrapper.jar
+# A Gradle wrapper made locally (`gradle wrapper`, android/README.md): no wrapper, and no
+# binaries, in the tree; Gradle 8.14.3 itself builds the project.
+gradlew
+gradlew.bat
+gradle/wrapper/
 .idea/
 *.iml
-# libmdm.so, built from crates/android by the build (cargoBuild)
-app/src/main/jniLibs/

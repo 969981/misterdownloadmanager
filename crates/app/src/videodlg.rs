@@ -2066,6 +2066,10 @@ pub(crate) fn look_up(
     browser: &mdm_tools::proc::FromBrowser,
     rt: &tokio::runtime::Handle,
 ) -> Result<(Looked, Option<Declared>), String> {
+    // A site this edition doesn't download from (edition.rs): not asked at all.
+    if let Some(why) = crate::edition::refused(page) {
+        return Err(why);
+    }
     let reader = mdm_tools::streams::Engine {
         handle: rt.clone(),
         opts: crate::settings::own_net(),

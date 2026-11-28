@@ -2057,11 +2057,8 @@ impl Progress {
     /// A torrent's details: a tab strip where the connections caption is, the piece map in
     /// the segment bar, and the tab's table below.
     fn torrent_details(&mut self, ui: &mut Ui, p: &egui::Painter, o: Pos2, item: &Item) {
-        let d = match &item.live {
-            Some(crate::model::Live {
-                dl: crate::model::Job::Torrent(run),
-                ..
-            }) => Some(run.details()),
+        let d = match item.live.as_ref().map(|l| &*l.dl) {
+            Some(crate::model::Job::Torrent(run)) => Some(run.details()),
             // Finished and still shared (no Run): the session has it all the same, so the
             // tabs stay, the General tab's share ratio included.
             _ => self

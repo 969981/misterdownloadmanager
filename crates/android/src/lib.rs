@@ -326,23 +326,27 @@ pub extern "system" fn Java_com_misterdownloadmanager_android_MainActivity_nativ
     .resolve::<jni::errors::ThrowRuntimeExAndDefault>()
 }
 
-/// `DownloadService.nativeStopAll()`: the downloads' notification's Stop All.
+/// `StopReceiver.nativeStopAll()`: the service's notification's Stop All. The downloads stop at
+/// once, the app in front or not (`mdm_app::android::notices`).
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_misterdownloadmanager_android_DownloadService_nativeStopAll(
+pub extern "system" fn Java_com_misterdownloadmanager_android_StopReceiver_nativeStopAll(
     _env: *mut jni::sys::JNIEnv,
     _this: jni::sys::jobject,
 ) {
-    mdm_app::android::stop_all_asked();
+    mdm_app::android::notices::stop_all();
 }
 
-/// `DownloadService.nativeStop(id)`: a download's own notification's Stop.
+/// `StopReceiver.nativeStop(id)`: a download's own notification's Stop.
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_com_misterdownloadmanager_android_DownloadService_nativeStop(
+pub extern "system" fn Java_com_misterdownloadmanager_android_StopReceiver_nativeStop(
     _env: *mut jni::sys::JNIEnv,
     _this: jni::sys::jobject,
     id: jni::sys::jlong,
 ) {
-    mdm_app::android::stop_asked(id as u64);
+    // A notification's id is a download's; a negative one is none of them.
+    if let Ok(id) = u64::try_from(id) {
+        mdm_app::android::notices::stop(id);
+    }
 }
 
 /// `MainActivity.nativeFile(path)`: a `.torrent` another app handed MDM, copied into the app's
@@ -356,6 +360,24 @@ pub extern "system" fn Java_com_misterdownloadmanager_android_MainActivity_nativ
     env.with_env(|env| -> jni::errors::Result<()> {
         let path = path.try_to_string(env)?;
         mdm_app::android::file_given(&path);
+        Ok(())
+    })
+    .resolve::<jni::errors::ThrowRuntimeExAndDefault>()
+}
+
+/// `MainActivity.nativeTestDownload(url)`: the emulator's smoke test, in a debug build only
+/// (`MainActivity` checks): `url` downloaded at once ([`mdm_app::android::test_download`]).
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_com_misterdownloadmanager_android_MainActivity_nativeTestDownload<
+    'local,
+>(
+    mut env: jni::EnvUnowned<'local>,
+    _this: JObject<'local>,
+    url: JString<'local>,
+) {
+    env.with_env(|env| -> jni::errors::Result<()> {
+        let url = url.try_to_string(env)?;
+        mdm_app::android::test_download(&url);
         Ok(())
     })
     .resolve::<jni::errors::ThrowRuntimeExAndDefault>()

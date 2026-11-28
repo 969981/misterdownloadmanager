@@ -28,6 +28,21 @@ val verifierVersion: String = repoRoot.resolve("Cargo.lock").readLines().let { l
     lines.drop(at + 1).first { it.trim().startsWith("version = ") }.substringAfter('"').substringBefore('"')
 }
 
+/**
+ * The app's two editions, and the one place they differ here (the Rust side's is
+ * crates/app/src/edition.rs):
+ * - `full`, for GitHub and F-Droid: everything, the helper programs for video pages included;
+ * - `play`, for Google Play: libmdm.so built with the `play` feature (no YouTube, no yt-dlp, no
+ *   updating itself or its helpers from outside Play), and no helper programs in the APK.
+ * Part 3's self-updater goes in `full` only, as one more field here.
+ */
+data class Edition(val cargoFeatures: List<String>, val videoHelpers: Boolean)
+
+val editions = mapOf(
+    "full" to Edition(cargoFeatures = emptyList(), videoHelpers = true),
+    "play" to Edition(cargoFeatures = listOf("play"), videoHelpers = false),
+)
+
 android {
     namespace = "com.misterdownloadmanager.android"
     compileSdk = 36
@@ -41,7 +56,13 @@ android {
         versionCode = mdmVersionCode
         versionName = mdmVersion
         ndk { abiFilters += abis }
-        testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    flavorDimensions += "edition"
+    productFlavors {
+        editions.keys.forEach { name ->
+            create(name) { dimension = "edition" }
+        }
     }
 
     buildTypes {
@@ -49,7 +70,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            // Release signing is the build workflow's (the maintainer's keys); here the debug key.
+            // Release signing is part 3's (the maintainer's keys); here the debug key.
             signingConfig = signingConfigs.getByName("debug")
         }
         debug {
@@ -74,22 +95,33 @@ android {
     buildFeatures {
         // GameActivity's own glue is android-activity's (crates/android): no prefab C++ layer.
         prefab = false
+        // BuildConfig.DEBUG: MainActivity's smoke-test extra, in debug builds only.
+        buildConfig = true
     }
 
     sourceSets {
         getByName("main") {
-            // yt-dlp's Python, ffmpeg and QuickJS (unpackHelpers, below).
-            jniLibs.srcDir(layout.buildDirectory.dir("generated/helperJniLibs"))
+            // 7-Zip, built from its source (build7zip, below), in both editions.
             jniLibs.srcDir(layout.buildDirectory.dir("generated/sevenZipJniLibs"))
+            // The launcher icon, MDM's own (launcherIcons, below).
+            res.srcDir(layout.buildDirectory.dir("generated/launcherRes"))
             // The licences the app shows (noticeAssets and build7zip, below).
             assets.srcDir(layout.buildDirectory.dir("generated/noticeAssets"))
             assets.srcDir(layout.buildDirectory.dir("generated/sevenZipAssets"))
         }
+        editions.forEach { (name, edition) ->
+            getByName(name) {
+                // libmdm.so as this edition builds it (cargoBuild<Edition>, below).
+                jniLibs.srcDir(layout.buildDirectory.dir("generated/rust/$name"))
+                // yt-dlp's Python, ffmpeg and QuickJS (unpackHelpers, below).
+                if (edition.videoHelpers) jniLibs.srcDir(layout.buildDirectory.dir("generated/helperJniLibs"))
+            }
+        }
     }
 
     packaging {
-        // The helper programs (python, ffmpeg) are executables packed as lib*.so: they must be
-        // extracted to nativeLibraryDir to run (Android 10+ runs no file the app writes itself).
+        // The helper programs (python, ffmpeg, 7zz) are executables packed as lib*.so: they must
+        // be extracted to nativeLibraryDir to run (Android 10+ runs no file the app writes itself).
         jniLibs {
             useLegacyPackaging = true
             // Zips under a library's name (the helpers' files), not programs: nothing to strip.
@@ -111,30 +143,41 @@ dependencies {
     implementation("org.rustls:rustls-platform-verifier:$verifierVersion")
 }
 
-// libmdm.so from crates/android, built with cargo-ndk into src/main/jniLibs before the native
-// libraries are merged. `-Pmdm.skipCargo=true` uses what is there (CI builds it in its own step).
+/** `full` → `Full`, as AGP names a flavor's tasks. */
+fun String.cap() = replaceFirstChar(Char::uppercase)
+
+// libmdm.so from crates/android, built with cargo-ndk for each edition with its features, before
+// its native libraries are merged. `-Pmdm.cargoProfile=dev` builds a quicker, larger one;
+// `-Pmdm.skipCargo=true` uses what an earlier build left in build/generated/rust/<edition>.
 val cargoProfile: String = findProperty("mdm.cargoProfile") as String? ?: "release"
-val cargoBuild by tasks.registering(Exec::class) {
-    group = "build"
-    description = "Builds libmdm.so (crates/android) for ${abis.joinToString()} with cargo-ndk"
-    workingDir = repoRoot
-    // libmdm.so needs libc++_shared.so (BoringSSL is C++): copied beside it.
-    val args = mutableListOf("cargo", "ndk", "--platform", "26", "--link-libcxx-shared")
-    abis.forEach { args += listOf("-t", it) }
-    args += listOf("-o", projectDir.resolve("src/main/jniLibs").path, "build", "-p", "mdm-android")
-    if (cargoProfile == "release") args += "--release" else args += listOf("--profile", cargoProfile)
-    commandLine(args)
-    onlyIf { (findProperty("mdm.skipCargo") as String?) != "true" }
-}
-tasks.matching { it.name.startsWith("merge") && it.name.endsWith("JniLibFolders") }.configureEach {
-    dependsOn(cargoBuild)
+editions.forEach { (name, edition) ->
+    val cargo = tasks.register<Exec>("cargoBuild${name.cap()}") {
+        group = "build"
+        description = "Builds libmdm.so (crates/android, the $name edition) for ${abis.joinToString()} with cargo-ndk"
+        workingDir = repoRoot
+        val out = layout.buildDirectory.dir("generated/rust/$name").get().asFile
+        // libmdm.so needs libc++_shared.so (BoringSSL is C++): copied beside it.
+        val args = mutableListOf("cargo", "ndk", "--platform", "26", "--link-libcxx-shared")
+        abis.forEach { args += listOf("-t", it) }
+        args += listOf("-o", out.path, "build", "-p", "mdm-android")
+        if (edition.cargoFeatures.isNotEmpty()) args += listOf("--features", edition.cargoFeatures.joinToString(","))
+        if (cargoProfile == "release") args += "--release" else args += listOf("--profile", cargoProfile)
+        // Each edition in its own target folder: their features differ, and one build mustn't
+        // leave its libmdm.so for the other.
+        environment("CARGO_TARGET_DIR", repoRoot.resolve("target/android-$name").path)
+        commandLine(args)
+        onlyIf { (findProperty("mdm.skipCargo") as String?) != "true" }
+    }
+    tasks.matching {
+        it.name.startsWith("merge${name.cap()}") && it.name.endsWith("JniLibFolders")
+    }.configureEach { dependsOn(cargo) }
 }
 
 // The helper programs video downloads need, as youtubedl-android (GPL-3.0) builds them for
 // Android: Python 3.12 (libpython.so, its standard library in libpython.zip.so), QuickJS
 // (libqjs.so), ffmpeg and ffprobe (libffmpeg.so, libffprobe.so, their libraries in
 // libffmpeg.zip.so). Only their native files are taken, not the libraries' Java code: the core
-// runs them itself (crates/tools/src/android.rs).
+// runs them itself (crates/tools/src/android.rs). The full edition's only.
 val helpers: Configuration by configurations.creating { isTransitive = false }
 dependencies {
     helpers("io.github.junkfood02.youtubedl-android:library:0.18.1@aar")
@@ -150,15 +193,17 @@ val unpackHelpers by tasks.registering(Sync::class) {
     includeEmptyDirs = false
     into(layout.buildDirectory.dir("generated/helperJniLibs"))
 }
-tasks.matching { it.name.startsWith("merge") && it.name.endsWith("JniLibFolders") }.configureEach {
-    dependsOn(unpackHelpers, build7zip)
+editions.filterValues { it.videoHelpers }.keys.forEach { name ->
+    tasks.matching {
+        it.name.startsWith("merge${name.cap()}") && it.name.endsWith("JniLibFolders")
+    }.configureEach { dependsOn(unpackHelpers) }
 }
 
 // 7-Zip for 7z and RAR archives (crates/extract runs it as its own program, as on the desktop:
 // UnRAR's licence keeps it out of a GPL program's code). Built here from 7-Zip's own source with
 // the NDK, against Android's libc: its official Linux builds are linked with glibc, whose system
-// calls Android's app sandbox (seccomp) kills with SIGSYS. The source is checked against its
-// pinned SHA-256 (the same Termux pins for its 7zip package).
+// calls Android's app sandbox (seccomp) kills with SIGSYS. The source is 7-Zip's release on its
+// author's GitHub, checked against its pinned SHA-256 (the digest GitHub publishes for it).
 val sevenZipVersion = "26.06"
 val sevenZipSource = "7z${sevenZipVersion.replace(".", "")}-src.tar.xz" to
     "a4e374c8f864f51df48c2cfd0e1413ec3b2ea030deae852d6a655402ebb61ac4"
@@ -227,6 +272,39 @@ val build7zip by tasks.registering {
         src.resolve("DOC/License.txt").copyTo(licence.get().asFile, overwrite = true)
     }
 }
+tasks.matching { it.name.startsWith("merge") && it.name.endsWith("JniLibFolders") }.configureEach {
+    dependsOn(build7zip)
+}
+
+// The launcher icon at each density, scaled from MDM's own 256 px icon (crates/app's): no
+// pictures kept twice in the tree.
+val launcherIcons by tasks.registering {
+    description = "Scales MDM's icon to the launcher's sizes"
+    val source = repoRoot.resolve("crates/app/assets/icons/app/mdm-256.png")
+    val out = layout.buildDirectory.dir("generated/launcherRes")
+    val sizes = mapOf("mdpi" to 48, "hdpi" to 72, "xhdpi" to 96, "xxhdpi" to 144, "xxxhdpi" to 192)
+    inputs.file(source)
+    outputs.dir(out)
+    doLast {
+        System.setProperty("java.awt.headless", "true")
+        val icon = javax.imageio.ImageIO.read(source)
+        sizes.forEach { (density, px) ->
+            val scaled = java.awt.image.BufferedImage(px, px, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+            scaled.createGraphics().apply {
+                setRenderingHint(java.awt.RenderingHints.KEY_INTERPOLATION, java.awt.RenderingHints.VALUE_INTERPOLATION_BICUBIC)
+                setRenderingHint(java.awt.RenderingHints.KEY_RENDERING, java.awt.RenderingHints.VALUE_RENDER_QUALITY)
+                drawImage(icon, 0, 0, px, px, null)
+                dispose()
+            }
+            val dir = out.get().dir("mipmap-$density").asFile.apply { mkdirs() }
+            javax.imageio.ImageIO.write(scaled, "png", File(dir, "ic_launcher.png"))
+        }
+    }
+}
+// Every task that reads the resource folders (merging, packaging, the source-set paths' map).
+tasks.matching {
+    it.name != "launcherIcons" && (it.name.contains("Resources") || it.name.contains("SourceSetPaths"))
+}.configureEach { dependsOn(launcherIcons) }
 
 // The licences the APK carries: MDM's own; 7-Zip's comes from its source (build7zip).
 val noticeAssets by tasks.registering(Copy::class) {
@@ -236,8 +314,7 @@ val noticeAssets by tasks.registering(Copy::class) {
 tasks.matching { it.name.startsWith("merge") && it.name.endsWith("Assets") }.configureEach {
     dependsOn(noticeAssets, build7zip)
 }
-// Lint reads every source folder too, generated ones included (a release build's
-// generateReleaseLintVitalReportModel and lintVitalAnalyzeRelease, ./gradlew lint's tasks).
+// Lint reads every source folder too, generated ones included.
 tasks.matching { it.name.contains("Lint") || it.name.startsWith("lint") }.configureEach {
-    dependsOn(noticeAssets, build7zip, unpackHelpers)
+    dependsOn(noticeAssets, build7zip, unpackHelpers, launcherIcons)
 }

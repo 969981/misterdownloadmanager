@@ -279,8 +279,14 @@ pub(crate) fn sheet_back(ctx: &egui::Context) {
 
 /// Whether the main window takes the phone's layout now.
 pub fn active(ctx: &egui::Context) -> bool {
-    (cfg!(target_os = "android") && ctx.content_rect().width() < PHONE_WIDTH)
-        || std::env::var_os("MDM_PHONE").is_some()
+    (cfg!(target_os = "android") && ctx.content_rect().width() < PHONE_WIDTH) || preview()
+}
+
+/// `MDM_PHONE` is set (the phone's layout looked at on a desktop): read once, as it is asked
+/// by every window on every frame.
+fn preview() -> bool {
+    static PREVIEW: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
+    *PREVIEW.get_or_init(|| std::env::var_os("MDM_PHONE").is_some())
 }
 
 fn colors() -> &'static crate::palette::Palette {
@@ -584,6 +590,11 @@ impl App {
                 ),
             ]
         };
+        // No video pages in this edition (edition.rs: Google Play's has no yt-dlp).
+        let buttons: Vec<_> = buttons
+            .into_iter()
+            .filter(|b| crate::edition::VIDEO_PAGES || !matches!(b.3, Cmd::VideoPage))
+            .collect();
         let p = ui.painter();
         p.rect_filled(winui::rect(bottom), 0.0, colors().menubar);
         p.hline(
@@ -1845,64 +1856,36 @@ fn menu_row(
     }
 }
 
-/// A download as a phone's notification shows it (android.rs `Notices`): running, with how far
-/// it is and its figures, or just completed.
-#[derive(Clone, Debug, PartialEq, serde::Serialize)]
-pub struct Notice {
-    pub id: u64,
-    pub name: String,
-    /// How far it is (0 to 100), when its size is known.
-    pub percent: Option<u8>,
-    /// Its figures as the list says them: "45% · 1.25 MB/sec · 2 min".
-    pub line: String,
-    /// The file, for a completed one's Open.
-    pub path: String,
-}
-
 impl App {
-    /// The downloads running now, for their notifications (android.rs).
+    /// The downloads running now, each by its id and its job: what the notifications watch
+    /// changes when this does (android.rs).
     #[cfg_attr(not(target_os = "android"), allow(dead_code))]
-    pub(crate) fn running_notices(&self) -> Vec<Notice> {
+    pub(crate) fn running_jobs(&self) -> Vec<(u64, usize)> {
         self.items
             .iter()
-            .filter(|i| i.live.is_some())
-            .map(|i| {
-                let frac = i.fraction();
-                let mut parts = Vec::new();
-                if let Some(f) = frac {
-                    parts.push(crate::i18n::percent(f, 0));
-                }
-                let rate = i.rate();
-                if rate > 0.0 {
-                    parts.push(model::rate(rate));
-                }
-                let left = i.time_left();
-                if !left.is_empty() {
-                    parts.push(left);
-                }
-                Notice {
-                    id: i.id,
-                    name: i.file_name.clone(),
-                    percent: frac.map(|f| (f * 100.0).clamp(0.0, 100.0) as u8),
-                    line: parts.join("  ·  "),
-                    path: i.dest.display().to_string(),
-                }
+            .filter_map(|i| {
+                let l = i.live.as_ref()?;
+                Some((i.id, std::sync::Arc::as_ptr(&l.dl) as usize))
             })
             .collect()
     }
 
-    /// Download `id`, when it has completed: for its "Download complete" notification.
+    /// The downloads running now, for the notifications' thread (android.rs `notices`), which
+    /// reads their jobs while the window draws nothing.
+    #[cfg(any(target_os = "android", feature = "android-core"))]
     #[cfg_attr(not(target_os = "android"), allow(dead_code))]
-    pub(crate) fn completed_notice(&self, id: u64) -> Option<Notice> {
+    pub(crate) fn watch_list(&self) -> Vec<crate::android::notices::Watch> {
         self.items
             .iter()
-            .find(|i| i.id == id && i.status == Status::Complete)
-            .map(|i| Notice {
-                id: i.id,
-                name: i.file_name.clone(),
-                percent: Some(100),
-                line: model::size3(i.size.unwrap_or(i.downloaded)),
-                path: i.dest.display().to_string(),
+            .filter_map(|i| {
+                let l = i.live.as_ref()?;
+                Some(crate::android::notices::Watch {
+                    id: i.id,
+                    name: i.file_name.clone(),
+                    dest: i.dest.clone(),
+                    job: l.dl.clone(),
+                })
             })
+            .collect()
     }
 }

@@ -1273,6 +1273,10 @@ impl AddUrl {
                 }
                 if ok || (enter && !list_was_open) {
                     match crate::model::parse_address(&self.address) {
+                        // A site this edition doesn't download from (edition.rs): why, here.
+                        Ok(url) if crate::edition::refused(url.as_str()).is_some() => {
+                            self.error = crate::edition::refused(url.as_str());
+                        }
                         Ok(url) if mdm_engine::supported(&url) || url.scheme() == "magnet" => {
                             return Outcome::Done(NewUrl {
                                 url,
