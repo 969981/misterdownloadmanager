@@ -153,6 +153,11 @@
 #. {n} = a number (keep the braces as they are)
 @plural	{n} tracker added|{n} trackers added	{n} متتبع تمت إضافته|{n} متتبع تمت إضافته|{n} متتبعان تمت إضافتهما|{n} متتبعات تمت إضافتها|{n} متتبعا تمت إضافته|{n} متتبع تمت إضافته
 #. count in the main window
+#. event log entry: user's own trackers (Torrent settings) were added to a new torrent
+#. {n} = a number (keep the braces as they are)
+#, machine
+@plural	{n} tracker added from Torrent settings|{n} trackers added from Torrent settings	أضيف {n} متتبع من إعدادات التورنت|أضيف {n} متتبع من إعدادات التورنت|أضيف {n} متتبعين من إعدادات التورنت|أضيفت {n} متتبعات من إعدادات التورنت|أضيف {n} متتبعا من إعدادات التورنت|أضيف {n} متتبع من إعدادات التورنت
+#. count in the main window
 #. event log entry: trackers from the public tracker list (Torrent settings) were added to a torrent
 #. {n} = a number (keep the braces as they are)
 #, machine
@@ -304,6 +309,9 @@
 #. message or event log entry in the main window
 #, machine
 	A private torrent: the public tracker list isn't added	تورنت خاص: لم تضف قائمة المتتبعات العامة
+#. message or event log entry in the main window
+#, machine
+	A private torrent: your own trackers aren't added	تورنت خاص: لم تضف متتبعاتك الخاصة
 #. text in the Options window
 #. Options → Sites Logins → Cookies for video sites: the tooltip of the profile box
 	A profile's name or its folder. Empty: the profile used last. For a browser built on Chromium that isn't listed (Helium, Thorium...), choose Chromium and its profile's folder.	اسم ملف تعريف أو مجلده. اتركه فارغا لاستخدام آخر ملف تعريف. إذا كان المستعرض مبنيا على Chromium وغير مدرج (Helium، Thorium...)، فاختر Chromium ثم مجلد ملف التعريف الخاص به.
@@ -349,6 +357,10 @@
 #. why a split archive (in several files, its volumes) isn't tested yet, in "{name} isn't complete ({why})": one of its files isn't downloaded yet
 #, machine
 	a volume of it isn't there yet	أحد أجزائه غير موجود بعد
+#. text in the Download video window
+#. why the thumbnail-as-cover checkbox is greyed in Download video: the choice is the site's sound in a WebM file, which can't hold a picture
+#, machine
+	A WebM file can't hold a cover: choose M4A, MP3, Opus or FLAC	لا يمكن لملف WebM أن يحتوي على غلاف: اختر M4A أو MP3 أو Opus أو FLAC
 #. window title in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 	About Mister Download Manager	حول Mister Download Manager
 #. text in whereis.rs
@@ -1586,6 +1598,10 @@
 #. text in the Batch download window; text in the Link grabber window
 #. Link grabber, in the empty "Save to" box: each file goes to its category's folder (Options → Save to)
 	Each file's category folder	مجلد فئة كل ملف
+#. text in the Options window
+#. Options → Regional → Videos' sound: the first choice, each video's own sound (the language it was made in), the default
+#, machine
+	Each video's original	مقطع الفيديو الأصلي
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Ecuador	الإكوادور
@@ -1916,6 +1932,10 @@
 #. text in the Batch download window
 #. {address} = an example web address with a * in the file name
 	For example:  {address}	على سبيل المثال: {address}
+#. text in the Options window
+#. Options → Regional → Videos' sound: a note under the language list
+#, machine
+	For videos whose sound comes in several languages (dubbed ones), and playlists. A video without it keeps its original sound.	لمقاطع الفيديو ذات الصوت بلغات متعددة (المدبلجة)، وقوائم التشغيل. أما الفيديو الذي لا يحتوي على ذلك فيبقى بصوته الأصلي.
 #. text in the Add torrent window
 #. Torrent settings, under the switch that makes MDM open magnet links and .torrent files (macOS, Linux)
 	For your account only. Another app set as the default stays first.	لحسابك فقط. يبقى تطبيق آخر تم تعيينه كافتراضي أولا.
@@ -3039,6 +3059,10 @@
 	Network adapter:	محول الشبكة:
 #. text in errors.rs
 	network error	خطأ في الشبكة
+#. text in the Add torrent window
+#. Own trackers: under the box
+#, machine
+	Never added to private torrents. Existing torrents stay as they are.	لا تضاف أبدا إلى التورنتات الخاصة. تبقى التورنتات الموجودة كما هي.
 #. text in the Options window
 	Never show it on these sites:	عدم إظهاره مطلقا في هذه المواقع:
 #. button in the Options window
@@ -3412,6 +3436,10 @@
 #. text in the Scheduler window
 #. the Scheduler, under "Wake the computer to run this queue" (Linux): the computer's wake alarm can be set by an administrator only
 	Only an administrator can allow this	يمكن للمسؤول فقط السماح بذلك
+#. text in the Download video window
+#. why the thumbnail-as-cover checkbox is greyed in Download video: the choice is a video, which is saved as it is
+#, machine
+	Only an audio file gets a cover: a video is saved as it is	ملف الصوت فقط هو الذي يحصل على غلاف: يتم حفظ الفيديو كما هو
 #. tooltip (why a control is greyed) in the Download video window
 #. why "Put them into the video" is greyed: the chosen file type can't hold subtitles
 	Only MP4 and MKV videos can hold subtitles	يمكن لفيديوهات MP4 وMKV فقط أن تحتوي على ترجمات
@@ -3497,6 +3525,15 @@
 #. text in the Options window
 #, machine
 	Other	أخرى
+#. text in the Add torrent window
+#. Own trackers window title
+#, machine
+	Own trackers	المتتبعات الخاصة
+#. button in the Add torrent window
+#. Torrent settings: button opening the Own trackers window
+#. the trailing ... means it opens a window: keep it
+#, machine
+	Own trackers...	المتتبعات الخاصة...
 #. text in the Link grabber window
 #. Link grabber: the box that edits the selected package
 	Package	الحزمة
@@ -3696,6 +3733,10 @@
 #. text in the Batch download window
 #. why Batch download's OK is greyed
 	Put a * in the address where the numbers or letters go	ضع نجمة (*) في العنوان حيث توجد الأرقام أو الأحرف.
+#. text in the Download video window
+#. checkbox in Download video: the picture the site shows for the video (its thumbnail) goes into an audio-only download (MP3, M4A, Opus, FLAC) as its cover, which music players show
+#, machine
+	Put the video's thumbnail in the audio file as its cover	وضع الصورة المصغرة للفيديو في ملف الصوت كغلاف له
 #. checkbox in the Download video window
 #. checkbox in Download video: subtitles go inside the video file instead of a separate .srt file beside it
 	Put them into the video	ضعها في الفيديو
@@ -4305,8 +4346,16 @@
 	some of its volumes are still downloading	بعض أجزائه لا تزال قيد التنزيل
 #. text in a dialog box
 	Some of the torrent's files are already in this folder:	بعض ملفات التورنت موجودة بالفعل في هذا المجلد:
+#. text in the Download video window
+#. label in Download video before the list of the languages a video's sound comes in (its original and the dubbed ones)
+#, machine
+	Sound	الصوت
 #. text in the Options window
 	Sound file	ملف الصوت
+#. text in the Options window
+#. Options → Regional → Videos' sound: label before the list of languages
+#, machine
+	Sound language:	لغة الصوت:
 #. page title in the Options window
 	Sound settings	إعدادات الصوت
 #. text in the Options window
@@ -5687,6 +5736,10 @@
 #. text in playlistdlg.rs
 #. what a screen reader calls the list of a playlist's videos
 	Videos	مقاطع الفيديو
+#. group box title in the Options window
+#. Options → Regional: group box title: the language of a video's sound, for videos that come with several (dubbed ones)
+#, machine
+	Videos' sound	صوت مقاطع الفيديو
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Vietnam	فيتنام
@@ -5880,6 +5933,10 @@
 #. Video helpers: {path} = the program the person chose, {version} = its version
 #. {version} = a version number (keep the braces as they are)
 	Your own program: {path} ({version})	البرنامج الخاص بك: {path} ({version})
+#. text in the Add torrent window
+#. Own trackers: above the multi-line box
+#, machine
+	Your own trackers for new public torrents, one address a line:	متتبعاتك الخاصة للتورنتات العامة الجديدة، عنوان واحد لكل سطر:
 #. text in helpers.rs
 #. Video helpers: {path} = the system's yt-dlp, ffmpeg or gallery-dl
 	Your system's: {path}	نسخة نظامك: {path}
@@ -6093,8 +6150,16 @@
 #. an error: the server's address is IPv6 (or IPv4) and the chosen network adapter has none of that kind; {ip} the address, {adapter} the adapter's name
 	{ip} can't be reached through {adapter}: it has no address of that kind (IPv4 or IPv6)	لا يمكن الوصول إلى {ip} عبر {adapter}: ليس لديه عنوان من هذا النوع (IPv4 أو IPv6)
 #. text in the Download video window
+#. in Download video's Sound list: a language's sound track that describes the picture for people who can't see it; {language} is the language's name
+#, machine
+	{language}, audio description	{language}، وصف صوتي
+#. text in the Download video window
 #. in the Subtitles list of Download video: {language} = a language's name; the site made these subtitles automatically (speech recognition)
 	{language}, automatic	{language}، تلقائي
+#. text in the Download video window
+#. in Download video's Sound list and the browser's video menu: the video's own sound, the language it was made in (the others are dubbed); {language} is the language's name
+#, machine
+	{language}, original	{language}، أصلي
 #. text in a download's progress window
 #. {live} = peers connected now; {known} = peers heard of
 	{live} connected, {known} known	{live} متصل، {known} معروف

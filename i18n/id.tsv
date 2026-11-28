@@ -147,6 +147,11 @@
 #. {n} = a number (keep the braces as they are)
 @plural	{n} tracker added|{n} trackers added	{n} pelacak ditambahkan
 #. count in the main window
+#. event log entry: user's own trackers (Torrent settings) were added to a new torrent
+#. {n} = a number (keep the braces as they are)
+#, machine
+@plural	{n} tracker added from Torrent settings|{n} trackers added from Torrent settings	{n} pelacak ditambahkan dari pengaturan Torrent
+#. count in the main window
 #. event log entry: trackers from the public tracker list (Torrent settings) were added to a torrent
 #. {n} = a number (keep the braces as they are)
 #, machine
@@ -294,6 +299,9 @@
 #. message or event log entry in the main window
 #, machine
 	A private torrent: the public tracker list isn't added	Torrent privat: daftar pelacak publik tidak ditambahkan
+#. message or event log entry in the main window
+#, machine
+	A private torrent: your own trackers aren't added	Torrent pribadi: pelacak Anda sendiri tidak ditambahkan
 #. text in the Options window
 #. Options → Sites Logins → Cookies for video sites: the tooltip of the profile box
 	A profile's name or its folder. Empty: the profile used last. For a browser built on Chromium that isn't listed (Helium, Thorium...), choose Chromium and its profile's folder.	Nama profil atau foldernya. Kosong: profil yang terakhir digunakan. Untuk browser berbasis Chromium yang tidak terdaftar (Helium, Thorium...), pilih Chromium dan folder profilnya.
@@ -338,6 +346,10 @@
 #. why a split archive (in several files, its volumes) isn't tested yet, in "{name} isn't complete ({why})": one of its files isn't downloaded yet
 #, machine
 	a volume of it isn't there yet	salah satu volumenya belum ada
+#. text in the Download video window
+#. why the thumbnail-as-cover checkbox is greyed in Download video: the choice is the site's sound in a WebM file, which can't hold a picture
+#, machine
+	A WebM file can't hold a cover: choose M4A, MP3, Opus or FLAC	File WebM tidak dapat menampung sampul: pilih M4A, MP3, Opus, atau FLAC
 #. window title in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 	About Mister Download Manager	Tentang Mister Download Manager
 #. text in whereis.rs
@@ -1551,6 +1563,10 @@
 #. text in the Batch download window; text in the Link grabber window
 #. Link grabber, in the empty "Save to" box: each file goes to its category's folder (Options → Save to)
 	Each file's category folder	Folder kategori setiap file
+#. text in the Options window
+#. Options → Regional → Videos' sound: the first choice, each video's own sound (the language it was made in), the default
+#, machine
+	Each video's original	Asli setiap video
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Ecuador	Ekuador
@@ -1870,6 +1886,10 @@
 #. text in the Batch download window
 #. {address} = an example web address with a * in the file name
 	For example:  {address}	Contoh: {address}
+#. text in the Options window
+#. Options → Regional → Videos' sound: a note under the language list
+#, machine
+	For videos whose sound comes in several languages (dubbed ones), and playlists. A video without it keeps its original sound.	Untuk video yang audionya tersedia dalam beberapa bahasa (video sulih suara) dan daftar putar. Video tanpa audio multibahasa akan tetap menggunakan audio aslinya.
 #. text in the Add torrent window
 #. Torrent settings, under the switch that makes MDM open magnet links and .torrent files (macOS, Linux)
 	For your account only. Another app set as the default stays first.	Hanya untuk akun Anda. Aplikasi lain yang ditetapkan sebagai default tetap yang pertama.
@@ -2959,6 +2979,10 @@
 	Network adapter:	Adaptor jaringan:
 #. text in errors.rs
 	network error	kesalahan jaringan
+#. text in the Add torrent window
+#. Own trackers: under the box
+#, machine
+	Never added to private torrents. Existing torrents stay as they are.	Tidak pernah ditambahkan ke torrent pribadi. Torrent yang sudah ada tetap seperti semula.
 #. text in the Options window
 	Never show it on these sites:	Jangan pernah tampilkan di situs ini:
 #. button in the Options window
@@ -3323,6 +3347,10 @@
 #. text in the Scheduler window
 #. the Scheduler, under "Wake the computer to run this queue" (Linux): the computer's wake alarm can be set by an administrator only
 	Only an administrator can allow this	Hanya administrator yang dapat mengizinkan ini
+#. text in the Download video window
+#. why the thumbnail-as-cover checkbox is greyed in Download video: the choice is a video, which is saved as it is
+#, machine
+	Only an audio file gets a cover: a video is saved as it is	Hanya file audio yang mendapatkan sampul: video disimpan apa adanya
 #. tooltip (why a control is greyed) in the Download video window
 #. why "Put them into the video" is greyed: the chosen file type can't hold subtitles
 	Only MP4 and MKV videos can hold subtitles	Hanya video MP4 dan MKV yang dapat menampung subtitel
@@ -3404,6 +3432,15 @@
 #. text in the Options window
 #, machine
 	Other	Lainnya
+#. text in the Add torrent window
+#. Own trackers window title
+#, machine
+	Own trackers	Pelacak sendiri
+#. button in the Add torrent window
+#. Torrent settings: button opening the Own trackers window
+#. the trailing ... means it opens a window: keep it
+#, machine
+	Own trackers...	Pelacak sendiri...
 #. text in the Link grabber window
 #. Link grabber: the box that edits the selected package
 	Package	Paket
@@ -3597,6 +3634,10 @@
 #. text in the Batch download window
 #. why Batch download's OK is greyed
 	Put a * in the address where the numbers or letters go	Letakkan * di alamat tempat angka atau huruf berada
+#. text in the Download video window
+#. checkbox in Download video: the picture the site shows for the video (its thumbnail) goes into an audio-only download (MP3, M4A, Opus, FLAC) as its cover, which music players show
+#, machine
+	Put the video's thumbnail in the audio file as its cover	Masukkan gambar mini video ke dalam file audio sebagai sampulnya
 #. checkbox in the Download video window
 #. checkbox in Download video: subtitles go inside the video file instead of a separate .srt file beside it
 	Put them into the video	Masukkan ke dalam video
@@ -4194,8 +4235,16 @@
 	some of its volumes are still downloading	beberapa volumenya masih diunduh
 #. text in a dialog box
 	Some of the torrent's files are already in this folder:	Beberapa file torrent sudah ada di folder ini:
+#. text in the Download video window
+#. label in Download video before the list of the languages a video's sound comes in (its original and the dubbed ones)
+#, machine
+	Sound	Suara
 #. text in the Options window
 	Sound file	File suara
+#. text in the Options window
+#. Options → Regional → Videos' sound: label before the list of languages
+#, machine
+	Sound language:	Bahasa audio:
 #. page title in the Options window
 	Sound settings	Pengaturan suara
 #. text in the Options window
@@ -5541,6 +5590,10 @@
 #. text in playlistdlg.rs
 #. what a screen reader calls the list of a playlist's videos
 	Videos	Video
+#. group box title in the Options window
+#. Options → Regional: group box title: the language of a video's sound, for videos that come with several (dubbed ones)
+#, machine
+	Videos' sound	Suara video
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Vietnam	Vietnam
@@ -5724,6 +5777,10 @@
 #. Video helpers: {path} = the program the person chose, {version} = its version
 #. {version} = a version number (keep the braces as they are)
 	Your own program: {path} ({version})	Program Anda sendiri: {path} ({version})
+#. text in the Add torrent window
+#. Own trackers: above the multi-line box
+#, machine
+	Your own trackers for new public torrents, one address a line:	Pelacak Anda sendiri untuk torrent publik baru, satu alamat per baris:
 #. text in helpers.rs
 #. Video helpers: {path} = the system's yt-dlp, ffmpeg or gallery-dl
 	Your system's: {path}	Sistem Anda: {path}
@@ -5921,8 +5978,16 @@
 #. an error: the server's address is IPv6 (or IPv4) and the chosen network adapter has none of that kind; {ip} the address, {adapter} the adapter's name
 	{ip} can't be reached through {adapter}: it has no address of that kind (IPv4 or IPv6)	{ip} tidak dapat dijangkau melalui {adapter}: tidak memiliki alamat jenis tersebut (IPv4 atau IPv6)
 #. text in the Download video window
+#. in Download video's Sound list: a language's sound track that describes the picture for people who can't see it; {language} is the language's name
+#, machine
+	{language}, audio description	{language}, deskripsi audio
+#. text in the Download video window
 #. in the Subtitles list of Download video: {language} = a language's name; the site made these subtitles automatically (speech recognition)
 	{language}, automatic	{language}, otomatis
+#. text in the Download video window
+#. in Download video's Sound list and the browser's video menu: the video's own sound, the language it was made in (the others are dubbed); {language} is the language's name
+#, machine
+	{language}, original	{language}, audio asli
 #. text in a download's progress window
 #. {live} = peers connected now; {known} = peers heard of
 	{live} connected, {known} known	{live} terhubung, {known} diketahui
