@@ -573,6 +573,9 @@ Everything below ships together, in version 0.6.0, the next release.
   disk: MDM keeps the piece map when a finished torrent leaves the session (when sharing is off or
   a seeding limit is reached) and removes it on delete, Recheck, or file replacement
   ([#2079](https://github.com/anefzaoui/misterdownloadmanager/issues/2079))
+- ✅ The browser add-on's Download video button over TikTok's videos in Chromium browsers (a player
+  that paints its picture on a canvas over a transparent video), checked logged out on a video's own
+  page and its feed at Facebook, X, LinkedIn, Reddit, TikTok and Dailymotion
 - ✅ Torrents: names a disk can't hold as they are (a `/` or `\` inside a name, control characters,
   Windows' reserved characters and device names) are downloaded under plain names instead of
   refusing the torrent ([#2077](https://github.com/anefzaoui/misterdownloadmanager/issues/2077))
