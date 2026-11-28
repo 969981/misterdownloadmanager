@@ -573,6 +573,11 @@ Everything below ships together, in version 0.6.0, the next release.
   disk: MDM keeps the piece map when a finished torrent leaves the session (when sharing is off or
   a seeding limit is reached) and removes it on delete, Recheck, or file replacement
   ([#2079](https://github.com/anefzaoui/misterdownloadmanager/issues/2079))
+- ✅ Torrents: names a disk can't hold as they are (a `/` or `\` inside a name, control characters,
+  Windows' reserved characters and device names) are downloaded under plain names instead of
+  refusing the torrent ([#2077](https://github.com/anefzaoui/misterdownloadmanager/issues/2077))
+- ✅ Torrents: with files unticked, the list counts the ticked files only (downloaded and size),
+  as Properties does ([#2080](https://github.com/anefzaoui/misterdownloadmanager/issues/2080))
 - ✅ Torrents: a torrent of many files stays within its budget of open files when a file is
   opened again and at a pause (a follow-up to #2060)
 - ✅ The browser add-on's Download video button checked on about 30 video sites and player types in
@@ -2398,6 +2403,9 @@ Everything below ships together, in version 0.6.0, the next release.
 - ✅ All of MDM's Trendshift placements, not just the first: #1 Rust repository of the day and
   of the week, #3 repository of the week and #4 of the day among all languages; four badges in the
   README, and on the website's proof of delivery and press page, with the site's own stamp
+- ✅ Tests: the check that a restart at the same place waits for its old files no longer fails
+  now and then on a busy computer: it took a resume state gone for its download's files all
+  gone, and looked before the part file after it was; it now waits for the deletes to finish
 
 ## Being worked on
 

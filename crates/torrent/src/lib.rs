@@ -1875,6 +1875,43 @@ fn check_halted(checks: &Checks, hash: &str, checked: u64) -> bool {
     now.duration_since(seen.1) >= CHECK_HALTED_AFTER
 }
 
+/// The bytes there and the size of the files chosen (#2080), what the list and Properties count:
+/// librqbit counts whole pieces, so an unticked file inside a piece it shares with a ticked one
+/// counts as chosen, and a torrent whose unticked files are small reads as its whole size. None
+/// when every file is chosen. Padding files left out; one pass over the files, whatever their
+/// number. While it is checked there are no per-file numbers yet (`file_done` empty): the check's
+/// count (`checked` of `checking`, every piece of the torrent) is given in the same proportion of
+/// the chosen size, so its progress still shows and the size stays the chosen one.
+fn chosen_counts(
+    h: &librqbit::ManagedTorrent,
+    file_done: &[u64],
+    checked: u64,
+    checking: u64,
+) -> Option<(u64, u64)> {
+    let chosen = h.only_files()?;
+    h.with_metadata(|m| {
+        let mut ticked = vec![false; m.file_infos.len()];
+        for i in &chosen {
+            if let Some(t) = ticked.get_mut(*i) {
+                *t = true;
+            }
+        }
+        let (mut done, mut total) = (0u64, 0u64);
+        for (i, f) in m.file_infos.iter().enumerate() {
+            if ticked[i] && !f.attrs.padding {
+                total += f.len;
+                done += file_done.get(i).copied().unwrap_or(0).min(f.len);
+            }
+        }
+        if file_done.is_empty() && checking > 0 {
+            let part = u128::from(checked.min(checking)) * u128::from(total) / u128::from(checking);
+            done = u64::try_from(part).unwrap_or(total);
+        }
+        (done, total)
+    })
+    .ok()
+}
+
 /// A torrent's numbers now: waits while librqbit holds its state (#693).
 fn stats_of(h: &librqbit::ManagedTorrent, hash: &str, checks: &Checks) -> Stats {
     let s = h.stats();
@@ -1897,11 +1934,13 @@ fn stats_of(h: &librqbit::ManagedTorrent, hash: &str, checks: &Checks) -> Stats 
     if !matches!(s.state, TorrentStatsState::Initializing { .. }) {
         checks.lock().unwrap().remove(hash);
     }
+    let (done, total) = chosen_counts(h, &s.file_progress, s.progress_bytes, s.total_bytes)
+        .unwrap_or((s.progress_bytes, s.total_bytes));
     Stats {
         phase,
-        checked: (phase == Phase::Checking).then_some(s.progress_bytes),
-        done: s.progress_bytes,
-        total: s.total_bytes,
+        checked: (phase == Phase::Checking).then_some(done),
+        done,
+        total,
         uploaded: s.uploaded_bytes,
         fetched: live.map_or(0, |l| l.snapshot.fetched_bytes),
         down_speed: live.map_or(0.0, |l| mib(l.download_speed.mbps)),
@@ -2945,47 +2984,177 @@ mod tests {
         t
     }
 
-    /// #40: a name the system can't write safely refuses the torrent, listed or added, and
-    /// nothing is written.
+    /// #2077 (and #40): a name a disk can't hold as it is no longer refuses the torrent: it is
+    /// listed, and added, under a plain name for this system. Two names that become one are
+    /// still refused, and nothing is written for them.
     #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-    async fn unsafe_names_refuse_the_torrent() {
+    async fn names_a_disk_cant_hold_are_made_plain() {
         let tmp = tempfile::tempdir().unwrap();
         let t = Torrents::start(offline(&tmp.path().join("state")))
             .await
             .unwrap();
-        let out = tmp.path().join("out");
-        let bad = if cfg!(windows) {
-            ["Q:mdm-test.bin", "x.bin:hidden", "NUL.txt"].as_slice()
+        let mut cases = vec![
+            ("a\\b.bin", "a_b.bin"),
+            ("x/y.bin", "x_y.bin"),
+            ("tab\there.bin", "tab_here.bin"),
+        ];
+        if cfg!(windows) {
+            cases.extend([
+                ("Q:mdm-test.bin", "Q_mdm-test.bin"),
+                ("x.bin:hidden", "x.bin_hidden"),
+                ("NUL.txt", "_NUL.txt"),
+                ("trailing. ", "trailing"),
+            ]);
         } else {
-            ["tab\there.bin"].as_slice()
-        };
-        for name in bad {
-            let bytes = torrent_naming(name);
+            cases.extend([("Movie: Part 2?.mkv", "Movie: Part 2?.mkv")]);
+        }
+        for (raw, plain) in cases {
+            let bytes = torrent_naming(raw);
             let listed = t
                 .metadata(&Source::File(bytes.clone()), Duration::from_secs(5), None)
-                .await;
-            assert!(
-                matches!(listed, Err(TorrentError::UnsafeName(ref u)) if u.path == format!("folder/{name}")),
-                "{name}: {listed:?}"
+                .await
+                .unwrap_or_else(|e| panic!("{raw:?}: {e:?}"));
+            assert_eq!(
+                listed.files[0].path,
+                Path::new("folder").join(plain),
+                "{raw:?}"
             );
-            let added = t.add(&bytes, &out, None, Vec::new(), false).await;
-            assert!(
-                matches!(added, Err(TorrentError::UnsafeName(_))),
-                "{name}: {added:?}"
+            assert_eq!(
+                files_from_bytes(&bytes).unwrap()[0].path,
+                Path::new("folder").join(plain)
             );
         }
+        // `a/b.bin` and `a_b.bin` would be one file: refused, listed or added.
+        let mut twins = b"d4:infod5:filesl".to_vec();
+        for name in ["a/b.bin", "a_b.bin"] {
+            twins.extend(format!("d6:lengthi5e4:pathl{}:{name}ee", name.len()).bytes());
+        }
+        twins.extend(b"e4:name4:test12:piece lengthi16384e6:pieces20:");
+        twins.extend([0u8; 20]);
+        twins.extend(b"ee");
+        let out = tmp.path().join("out");
+        assert!(
+            t.metadata(&Source::File(twins.clone()), Duration::from_secs(5), None)
+                .await
+                .is_err()
+        );
+        assert!(t.add(&twins, &out, None, Vec::new(), false).await.is_err());
         assert!(!out.exists(), "nothing was written");
-        // A plain name still lists.
-        let fine = t
-            .metadata(
-                &Source::File(torrent_naming("fine.bin")),
+        // A `..` is still refused: never a path out of the folder.
+        assert!(
+            t.metadata(
+                &Source::File(torrent_naming("..")),
                 Duration::from_secs(5),
+                None
+            )
+            .await
+            .is_err()
+        );
+        t.stop().await;
+    }
+
+    /// #2077: a torrent whose names hold a separator inside one name (`a\b.mkv`, a folder `x/y`),
+    /// a control character and, on Windows, a reserved character is downloaded whole from a
+    /// seeder, under plain names, all inside its folder.
+    #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+    async fn a_torrent_with_separators_in_its_names_downloads_under_plain_names() {
+        let tmp = tempfile::tempdir().unwrap();
+        // The seeder's files are where it looks for them: at the plain names.
+        let src = tmp.path().join("seed").join("set");
+        let mut files: Vec<(PathBuf, Vec<u8>)> = vec![
+            (
+                PathBuf::from("a_b.mkv"),
+                (0..40_000u32).map(|i| (i % 251) as u8).collect(),
+            ),
+            (
+                ["dir", "x_y", "f.bin"].iter().collect(),
+                (0..30_001u32).map(|i| (i % 13) as u8).collect(),
+            ),
+            (PathBuf::from("tab_x.txt"), b"a tab in its name".to_vec()),
+        ];
+        if cfg!(windows) {
+            files.push((PathBuf::from("What_ Why_.txt"), b"two questions".to_vec()));
+        }
+        for (path, bytes) in &files {
+            let path = src.join(path);
+            std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+            std::fs::write(path, bytes).unwrap();
+        }
+        // The names as a tool may write them: the same lengths, so only the names change.
+        let mut torrent = make_torrent(&src).await;
+        let mut rename = |from: &[u8], to: &[u8]| {
+            assert_eq!(from.len(), to.len());
+            let at = torrent
+                .windows(from.len())
+                .position(|w| w == from)
+                .expect("name in the torrent");
+            torrent[at..at + from.len()].copy_from_slice(to);
+        };
+        rename(b"7:a_b.mkv", b"7:a\\b.mkv");
+        rename(b"3:x_y", b"3:x/y");
+        rename(b"9:tab_x.txt", b"9:tab\tx.txt");
+        if cfg!(windows) {
+            rename(b"14:What_ Why_.txt", b"14:What? Why:.txt");
+        }
+
+        let seeder = Torrents::start(offline(&tmp.path().join("s1")))
+            .await
+            .unwrap();
+        let hash = seeder
+            .add(&torrent, &src, None, Vec::new(), false)
+            .await
+            .unwrap();
+        wait_for(&seeder, &hash, "seeder checked", 20, |s| {
+            s.phase == Phase::Finished
+        })
+        .await;
+        let addr = seeder.listen_addr().expect("seeder listens");
+
+        let leecher = Torrents::start(offline(&tmp.path().join("s2")))
+            .await
+            .unwrap();
+        let meta = leecher
+            .metadata(
+                &Source::File(torrent.clone()),
+                Duration::from_secs(10),
                 None,
             )
             .await
             .unwrap();
-        assert_eq!(fine.files.len(), 1);
-        t.stop().await;
+        let got = tmp.path().join("got");
+        let out = meta.folder_in(&got);
+        let h2 = leecher
+            .add(&torrent, &out, None, vec![addr], false)
+            .await
+            .unwrap();
+        wait_for(&leecher, &h2, "downloaded", 30, |s| {
+            s.phase == Phase::Finished
+        })
+        .await;
+        for (path, bytes) in &files {
+            assert_eq!(&std::fs::read(out.join(path)).unwrap(), bytes, "{path:?}");
+        }
+        // Nothing beside the torrent's own folder, and in it only its files.
+        let beside: Vec<_> = std::fs::read_dir(&got).unwrap().collect();
+        assert_eq!(beside.len(), 1, "{beside:?}");
+        let mut written = Vec::new();
+        let mut dirs = vec![out.clone()];
+        while let Some(d) = dirs.pop() {
+            for e in std::fs::read_dir(&d).unwrap() {
+                let p = e.unwrap().path();
+                if p.is_dir() {
+                    dirs.push(p);
+                } else {
+                    written.push(p.strip_prefix(&out).unwrap().to_owned());
+                }
+            }
+        }
+        written.sort();
+        let mut want: Vec<PathBuf> = files.iter().map(|(p, _)| p.clone()).collect();
+        want.sort();
+        assert_eq!(written, want);
+        leecher.stop().await;
+        seeder.stop().await;
     }
 
     /// A single-file .torrent of `length` bytes in pieces of `piece` bytes, with `hashes` bytes
@@ -3226,12 +3395,14 @@ mod tests {
         let saved = doc["torrents"].as_object_mut().unwrap();
         let entry = saved.values().next().unwrap().clone();
         assert_eq!(entry["info_hash"], good.as_str(), "librqbit's format");
-        // Names librqbit itself would write (inside `out`), so the check is what refuses them.
-        let bad = torrent_naming(if cfg!(windows) {
-            "x.bin:hidden"
-        } else {
-            "tab\there.bin"
-        });
+        // Names librqbit itself would write (inside `out`), so the check is what refuses them: a
+        // file `a` and a folder `a` (for `a/b`), which no disk holds. (A name a disk can't hold
+        // as it is is made plain by the engine since #2077, not refused.)
+        let mut bad = b"d4:infod5:filesl".to_vec();
+        bad.extend(b"d6:lengthi5e4:pathl1:aeed6:lengthi5e4:pathl1:a1:beee");
+        bad.extend(b"4:name4:test12:piece lengthi16384e6:pieces20:");
+        bad.extend([0u8; 20]);
+        bad.extend(b"ee");
         let bad_hash = librqbit::torrent_from_bytes(&bad)
             .unwrap()
             .info_hash
@@ -4733,6 +4904,98 @@ mod tests {
             restored.stop().await;
         }
         seed.stop().await;
+    }
+
+    /// #2080: with some files unticked (`only_files`), `done` and `total` count only the chosen
+    /// files (so finishing a subset reports `chosen / chosen`, never the full torrent size).
+    #[tokio::test(flavor = "multi_thread", worker_threads = 4)]
+    async fn stats_exclude_unticked_files() {
+        let tmp = tempfile::tempdir().unwrap();
+        let src = tmp.path().join("seed");
+        std::fs::create_dir_all(&src).unwrap();
+        let a = vec![3u8; 100_000];
+        let b = vec![9u8; 50_000];
+        std::fs::write(src.join("a.bin"), &a).unwrap();
+        std::fs::write(src.join("b.bin"), &b).unwrap();
+        let torrent = make_torrent(&src).await;
+        let seed = Torrents::start(offline(&tmp.path().join("seed-state")))
+            .await
+            .unwrap();
+        let meta = seed
+            .metadata(
+                &Source::File(torrent.clone()),
+                Duration::from_secs(10),
+                None,
+            )
+            .await
+            .unwrap();
+        assert_eq!(meta.total(), (a.len() + b.len()) as u64);
+        seed.add(&torrent, &src, None, Vec::new(), false)
+            .await
+            .unwrap();
+        let ia = meta
+            .files
+            .iter()
+            .position(|f| f.path == Path::new("a.bin"))
+            .unwrap();
+        let ib = meta
+            .files
+            .iter()
+            .position(|f| f.path == Path::new("b.bin"))
+            .unwrap();
+
+        let out = meta.folder_in(&tmp.path().join("got"));
+        std::fs::create_dir_all(&out).unwrap();
+        let leecher = Torrents::start(offline(&tmp.path().join("dl-state")))
+            .await
+            .unwrap();
+        let hash = leecher
+            .add(
+                &torrent,
+                &out,
+                Some(vec![ib]),
+                vec![seed.listen_addr().unwrap()],
+                false,
+            )
+            .await
+            .unwrap();
+
+        let deadline = std::time::Instant::now() + Duration::from_secs(30);
+        let b_size = b.len() as u64;
+        loop {
+            let st = leecher.stats(&hash).unwrap();
+            assert_eq!(
+                st.total, b_size,
+                "only chosen file counts toward total: {st:?}"
+            );
+            assert!(
+                st.done <= b_size,
+                "unticked file bytes leaked into done: {st:?}"
+            );
+            if st.phase == Phase::Finished {
+                assert_eq!(st.done, b_size, "finished chosen file: {st:?}");
+                break;
+            }
+            assert!(std::time::Instant::now() < deadline, "transfer timed out");
+            tokio::time::sleep(Duration::from_millis(50)).await;
+        }
+        leecher.refresh(&hash);
+        let seen = leecher.seen(&hash).unwrap();
+        assert_eq!((seen.done, seen.total), (b_size, b_size));
+
+        // Stop the seeder before ticking `a.bin` so it cannot download; `total` rises to full
+        // size while `done` matches the checked file bytes (only `b.bin` plus any boundary piece).
+        seed.stop().await;
+        leecher
+            .choose(&hash, &HashSet::from([ia, ib]))
+            .await
+            .unwrap();
+        let both = leecher.stats(&hash).unwrap();
+        assert_eq!(both.total, (a.len() + b.len()) as u64);
+        assert!(both.done >= b_size && both.done < both.total);
+        assert_eq!(both.done, both.file_done.iter().sum::<u64>());
+
+        leecher.stop().await;
     }
 
     /// The app's Recheck of a finished torrent that left the session: added again paused, it
