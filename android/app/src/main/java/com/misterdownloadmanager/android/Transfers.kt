@@ -37,12 +37,12 @@ import org.json.JSONObject
  * app draws or not (crates/app/src/android/notices.rs).
  */
 object Transfers {
-    const CHANNEL = "downloads"
+    const val CHANNEL = "downloads"
 
     /** The ongoing notification's id; the downloads' own are above it ([Notices]). */
-    const ONGOING_ID = 1
+    const val ONGOING_ID = 1
 
-    private const JOB_ID = 1
+    private const val JOB_ID = 1
 
     /** Whether the app wants it running (between its keepAwake(why) and keepAwake(null)). */
     @Volatile
