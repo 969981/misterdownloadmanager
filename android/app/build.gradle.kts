@@ -1,6 +1,9 @@
+import java.awt.RenderingHints
+import java.awt.image.BufferedImage
 import java.io.File
 import java.net.URI
 import java.security.MessageDigest
+import javax.imageio.ImageIO
 
 plugins {
     id("com.android.application")
@@ -287,17 +290,17 @@ val launcherIcons by tasks.registering {
     outputs.dir(out)
     doLast {
         System.setProperty("java.awt.headless", "true")
-        val icon = javax.imageio.ImageIO.read(source)
+        val icon = ImageIO.read(source)
         sizes.forEach { (density, px) ->
-            val scaled = java.awt.image.BufferedImage(px, px, java.awt.image.BufferedImage.TYPE_INT_ARGB)
+            val scaled = BufferedImage(px, px, BufferedImage.TYPE_INT_ARGB)
             scaled.createGraphics().apply {
-                setRenderingHint(java.awt.RenderingHints.KEY_INTERPOLATION, java.awt.RenderingHints.VALUE_INTERPOLATION_BICUBIC)
-                setRenderingHint(java.awt.RenderingHints.KEY_RENDERING, java.awt.RenderingHints.VALUE_RENDER_QUALITY)
+                setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC)
+                setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY)
                 drawImage(icon, 0, 0, px, px, null)
                 dispose()
             }
             val dir = out.get().dir("mipmap-$density").asFile.apply { mkdirs() }
-            javax.imageio.ImageIO.write(scaled, "png", File(dir, "ic_launcher.png"))
+            ImageIO.write(scaled, "png", File(dir, "ic_launcher.png"))
         }
     }
 }
