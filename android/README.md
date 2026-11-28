@@ -2,34 +2,64 @@
 
 The Android app: MDM's own engine and interface (crates/app) in a GameActivity, laid out for a
 phone. `crates/android` is the native library the activity loads (`libmdm.so`); this folder is
-the Gradle project around it: the activity, the downloads' foreground service, Android's
-keystore, alarms, clipboard and intents for the app (`Platform.kt`), and the helper programs the
-APK carries.
+the Gradle project around it: the activity, what keeps downloads going in the background and
+their notifications (`Transfers.kt`), Android's keystore, alarms, clipboard, pickers and intents
+for the app (`Platform.kt`, `Picker.kt`), and the helper programs the APK carries.
+
+The app isn't in the releases yet: this is a preview built from source. Its release build and
+signing come next (part 3).
+
+## Two editions
+
+The Gradle build has two flavors, and they differ in one place each: `editions` in
+`app/build.gradle.kts`, and `crates/app/src/edition.rs` for the app's code.
+
+| | `full` (GitHub, F-Droid) | `play` (Google Play) |
+|---|---|---|
+| Downloads from YouTube (youtube.com, youtu.be, music.youtube.com, m.youtube.com, youtube-nocookie.com, googlevideo.com) | yes | no: a shared, opened, copied or typed address there is refused with a short message, and a download from there in a list never starts |
+| Video pages (yt-dlp, its Python, ffmpeg and QuickJS in the APK) | yes | no: not in the APK, and **Download video from a page** isn't offered |
+| Updating itself or its helpers from outside its store | not yet (part 3 adds the full edition's updater) | never |
+
+Everything else is the same: files, torrents, queues, the Scheduler, the phone layout.
 
 ## What you need
 
 - Rust with the Android targets: `rustup target add aarch64-linux-android` (and
   `armv7-linux-androideabi`, `x86_64-linux-android` for those ABIs), and
-  `cargo install cargo-ndk`
+  `cargo install cargo-ndk --version 4.1.2 --locked`
 - JDK 21, and the Android SDK with NDK 28.2.13676358 (`sdkmanager "ndk;28.2.13676358"`);
   `ANDROID_HOME` (or `local.properties`' `sdk.dir`) set
-- Nothing else: 7-Zip is built from its source with the NDK, and Python, ffmpeg and QuickJS come
-  from Maven Central at build time
+- [Gradle 8.14.3](https://gradle.org/releases/) (its SHA-256,
+  `bd71102213493060956ec229d946beee57158dbd89d0e62b91bca0fa2c5f3531`, is published at
+  services.gradle.org beside it). The tree keeps no Gradle wrapper (no binaries in it); to make
+  one for yourself: `gradle wrapper --gradle-version 8.14.3 --gradle-distribution-sha256-sum bd71102213493060956ec229d946beee57158dbd89d0e62b91bca0fa2c5f3531`
+  (git ignores it)
+- Nothing else: 7-Zip is built from its source with the NDK, and the full edition's Python,
+  ffmpeg and QuickJS come from Maven Central at build time (see
+  [third_party/README.md](third_party/README.md))
 
 ## Build
 
 ```sh
 cd android
-./gradlew assembleDebug                              # arm64-v8a, the phones most people have
-./gradlew assembleDebug -Pmdm.abis=x86_64            # the emulator
-./gradlew assembleDebug -Pmdm.abis=arm64-v8a,armeabi-v7a,x86_64
+gradle assembleFullDebug                               # arm64-v8a, the phones most people have
+gradle assemblePlayDebug -Pmdm.abis=x86_64             # the Play edition, for the emulator
+gradle assembleFullDebug -Pmdm.abis=arm64-v8a,armeabi-v7a,x86_64
 ```
 
-The APK is `app/build/outputs/apk/debug/app-debug.apk`; install it with
-`adb install -r app/build/outputs/apk/debug/app-debug.apk`. Other properties:
-`-Pmdm.cargoProfile=dev` (a quicker, larger `libmdm.so`), `-Pmdm.skipCargo=true` (use the
-`libmdm.so` already in `src/main/jniLibs`), `-Pmdm.sevenZipRar=false` (7-Zip without its RAR
-code). A release build and its signing are the maintainer's.
+The APKs are `app/build/outputs/apk/<edition>/debug/app-<edition>-debug.apk`; install one with
+`adb install -r`. Other properties: `-Pmdm.cargoProfile=dev` (a quicker, larger `libmdm.so`;
+CI uses `android-ci`, the release's optimisation without its whole-program pass),
+`-Pmdm.skipCargo=true` (use the `libmdm.so` an earlier build left), `-Pmdm.sevenZipRar=false`
+(7-Zip without its RAR code). Each edition's Rust build has its own target folder
+(`target/android-<edition>`).
+
+CI builds both editions' debug APKs and runs them in an Android 14 emulator
+(`.github/workflows/android.yml`, `tools/android/smoke.sh`): the app starts, downloads a file from
+the lab server while it is in the background and its notification moves, and the Play edition
+refuses a YouTube address. Its screenshots, notifications and logs are the run's artifacts. A
+debug build takes one test extra for this, `com.misterdownloadmanager.android.TEST_DOWNLOAD` (an
+address downloaded at once); a release build ignores it.
 
 ## What the app does
 
@@ -39,9 +69,10 @@ code). A release build and its signing are the maintainer's.
   status in its colour and the figures, each with its own Pause or Resume and ⋮ menu; a tap
   opens a download (its page, or a finished one's file); a long press starts selection mode
   (check circles, "N selected", Select all, the picked downloads' menu, Resume / Stop / Delete
-  at the bottom); out of it the bottom bar has Add URL, Video, Stop All and the Scheduler; the
-  drawer has the categories and queues, then the rest of the commands; the top bar searches
-  the list (by file name) and sorts it (the desktop's Arrange files); all in MDM's theme colours
+  at the bottom); out of it the bottom bar has Add URL, Video (full edition), Stop All and the
+  Scheduler; the drawer has the categories and queues, then the rest of the commands; the top
+  bar searches the list (by file name) and sorts it (the desktop's Arrange files); all in MDM's
+  theme colours
 - A download's page: its figures, the whole progress bar and under it each connection's part
   (the desktop's split view), Pause / Cancel, Properties / Open folder, its connections
 - Every window (Add URL, Download File Info, the progress window, Options, Add torrent...) as a
@@ -49,25 +80,35 @@ code). A release build and its signing are the maintainer's.
   with big buttons at the bottom (a few rarely used ones, such as Torrent settings, are drawn a
   little smaller to fit); pages slide in, menus rise from the bottom; **Back** closes the page,
   menu or selection in front, and on the list sends the app to the background
-- Downloads in `Download/MisterDownloadManager`, kept going by a foreground service whose
-  notification says how they go and has **Stop All**; each download has its own notification
-  (a progress bar, its figures, **Stop**), and one that completes says so, with **Open** (no
-  Download complete page over the app)
-- Links in: Share (text with links), a file's link or a magnet opened with MDM, a `.torrent`
-  opened or shared; files out: **Open**, **Open with...** and **Open folder** through Android's
-  apps
+- Downloads in `Download/MisterDownloadManager`, kept going in the background: on Android 14 and
+  later by a user-initiated data transfer job (what Android gives a download the user started,
+  with no time limit), on older ones by a data sync foreground service. Its notification says
+  how they go ("2 downloading, 1.25 MB/sec") and has **Stop All**; each download has its own
+  (a progress bar, its figures, **Stop**), and one that completes says so, with **Open**. The
+  notifications are told once a second by a thread of their own in `libmdm.so`
+  (`crates/app/src/android/notices.rs`), which reads the downloads themselves: they keep moving
+  with the app in the background, when the interface draws nothing. **Stop** and **Stop All**
+  stop the downloads at once there too
+- Links in: Share (text with links), a file's link opened with MDM (also a browser's "open the
+  download with another app", such as Firefox for Android's), a magnet, a `.torrent` opened or
+  shared; files out: **Open**, **Open with...**, **Share...** and **Open folder** through
+  Android's apps
 - Sign-ins in Android's keystore, the Scheduler's exact alarms, the clipboard
 - The **...** buttons through Android's pickers: a folder on the phone's storage (or a card), a
-  file to open copied into the app's cache, a file to save in a folder picked there
-- Video downloads with the APK's Python, ffmpeg and QuickJS; 7z and RAR with its 7-Zip
+  file to open copied into the app's cache (16 MB at most), a file to save in a folder picked
+  there
+- Video downloads with the APK's Python, ffmpeg and QuickJS (full edition); 7z and RAR with its
+  7-Zip
 
 ## Not yet
 
 - Controls inside the pages keep the desktop's size (21 point fields and check boxes; a touch
   near one reaches it); only the pages' main buttons are a finger's size
-- Downloads go on while the app runs in the background; if Android closes the app, they stop
-  where they were and go on at its next start
-- Resuming after the phone restarts (Android doesn't let an app open its screen by itself then)
-
-See [third_party/README.md](third_party/README.md) for where the files the build fetches come
-from.
+- With the app in the background, the downloads already running go on and their notifications
+  move, but what the window itself does waits until the app is in front again: a queue's next
+  download, a finished download's last steps (moving it to its category's folder, extracting it)
+- A torrent shared after it completes isn't kept running in the background (no download
+  runs then, so nothing keeps the app awake; Android would end it)
+- If Android ends the app, its downloads stop where they were and go on at its next start;
+  resuming after the phone restarts isn't there (Android doesn't let an app open its screen by
+  itself then)
