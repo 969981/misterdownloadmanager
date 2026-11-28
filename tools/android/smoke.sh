@@ -88,6 +88,29 @@ grep -qi "user-initiated\|USER_INITIATED\|ui=true\|isUserInitiated" "$OUT/jobs.t
 adb shell am start -n "$PKG/$ACTIVITY"
 sleep 5
 shot 04-back-in-front
+
+echo "== turned, and on a tablet's screen: the same app goes on (no restart, no crash)"
+pid=$(adb shell pidof "$PKG" | tr -d '\r')
+adb shell settings put system accelerometer_rotation 0
+adb shell settings put system user_rotation 1
+sleep 5
+shot 05-landscape
+adb shell settings put system user_rotation 0
+# A 10-inch tablet's screen (800 x 1280 dp), as a large screen or an unfolded phone gives it.
+adb shell wm size 1600x2560
+adb shell wm density 320
+sleep 6
+shot 06-tablet
+adb shell settings put system user_rotation 1
+sleep 5
+shot 07-tablet-landscape
+adb shell settings put system user_rotation 0
+adb shell wm size reset
+adb shell wm density reset
+sleep 4
+now=$(adb shell pidof "$PKG" | tr -d '\r')
+[ -n "$now" ] || fail "the app ended when the screen turned or grew"
+[ "$now" = "$pid" ] || fail "the app was started again when the screen turned or grew ($pid -> $now)"
 app_log > "$OUT/full-app.log"
 adb logcat -d > "$OUT/full-logcat.txt" || true
 adb uninstall "$PKG"
@@ -100,7 +123,7 @@ wait_for 60 sh -c "adb shell pidof $PKG >/dev/null" || fail "the Play edition di
 sleep 15
 adb shell am start -n "$PKG/$ACTIVITY" --es "$TEST" "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
 sleep 6
-shot 05-play-refuses-youtube
+shot 08-play-refuses-youtube
 app_log > "$OUT/play-app.log"
 adb logcat -d > "$OUT/play-logcat.txt" || true
 grep -q "doesn't download from" "$OUT/play-app.log" || fail "the Play edition didn't refuse the YouTube address"

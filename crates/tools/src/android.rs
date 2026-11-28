@@ -166,6 +166,11 @@ fn unpack(lib: &Path, root: &Path) -> Result<(), String> {
             archive
                 .extract(root.join(into))
                 .map_err(|e| format!("{zip}: {e}"))?;
+            // Read-only once unpacked: Python loads its extension modules (.so) from here, and
+            // Android wants every native library an app loads from its own files read-only
+            // (its dynamic code loading rule). Nothing writes them again but a new unpack,
+            // which removes the folder first (a read-only file in a writable folder goes).
+            read_only(&root.join(into)).map_err(|e| format!("{zip}: {e}"))?;
         }
         std::fs::write(&stamp_file, &want).map_err(|e| e.to_string())?;
     }
@@ -185,6 +190,21 @@ fn unpack(lib: &Path, root: &Path) -> Result<(), String> {
         let _ = std::fs::remove_file(&link);
         if lib.join(target).is_file() {
             std::os::unix::fs::symlink(lib.join(target), &link).map_err(|e| e.to_string())?;
+        }
+    }
+    Ok(())
+}
+
+/// Every file under `dir` made read-only (r--r--r--); the folders stay as they are.
+fn read_only(dir: &Path) -> std::io::Result<()> {
+    use std::os::unix::fs::PermissionsExt as _;
+    for entry in std::fs::read_dir(dir)? {
+        let entry = entry?;
+        let kind = entry.file_type()?;
+        if kind.is_dir() {
+            read_only(&entry.path())?;
+        } else if kind.is_file() {
+            std::fs::set_permissions(entry.path(), std::fs::Permissions::from_mode(0o444))?;
         }
     }
     Ok(())

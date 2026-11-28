@@ -61,6 +61,48 @@ refuses a YouTube address. Its screenshots, notifications and logs are the run's
 debug build takes one test extra for this, `com.misterdownloadmanager.android.TEST_DOWNLOAD` (an
 address downloaded at once); a release build ignores it.
 
+## Before a store submission
+
+A checklist for part 3, from Google Play's rules and the rejection patterns collected by
+[app-store-compliance](https://github.com/mjmirza/app-store-compliance) (its own licence, not
+GPL-compatible: linked, never copied). CI runs its release audit over this folder and the merged
+release manifests (`.github/workflows/android.yml`, the `android-store-compliance` artifact;
+advisory for now).
+
+- [ ] **Target API**: 36 (`targetSdk`), what Play asks of new apps and updates.
+- [ ] **No YouTube in `play`**: youtube.com, youtu.be, music.youtube.com, m.youtube.com,
+      youtube-nocookie.com and googlevideo.com refused everywhere an address comes in
+      (`crates/app/src/edition.rs`), and the listing says so plainly; no yt-dlp in the APK.
+- [ ] **No self-updating in `play`**: no updater, no `REQUEST_INSTALL_PACKAGES`, no executable
+      code downloaded from outside Play (no yt-dlp or helper updates).
+- [ ] **Background work**: Android 14 and later keep downloads going with a user-initiated data
+      transfer job (`RUN_USER_INITIATED_JOBS`); Android 13 and older with a `dataSync`
+      foreground service, declared in the Play Console with a short video if asked.
+- [ ] **A `specialUse` foreground service**, if torrents get one to keep sharing after they
+      complete: there is none yet. When there is, its `<service>` declares the
+      `android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE` property, and the Play Console declaration
+      says: *"Mister Download Manager shares the BitTorrent downloads the user chose to keep
+      sharing after they complete (seeding), as BitTorrent asks of every peer. The service runs
+      only while such a torrent is being shared, shows an ongoing notification naming it with a
+      Stop button, and ends when the user stops sharing or the share ratio or time limit the
+      user set is reached. No other foreground service type fits: it is not a data sync, a media
+      playback or a user-initiated transfer, and it lasts as long as the user keeps sharing."*
+- [ ] **Native libraries read-only** (Android 17, API 37, for what an app loads itself):
+      `libmdm.so` and the helpers' programs are installed by the system from the APK
+      (`nativeLibraryDir`, read-only); what MDM unpacks itself (Python's standard library and
+      its extension modules, ffmpeg's libraries, the full edition's) is made read-only once
+      unpacked (`crates/tools/src/android.rs`). The APK keeps `extractNativeLibs`
+      (`useLegacyPackaging`): the helper programs must be files to run.
+- [ ] **Large screens** (Play, from April 2027): no `screenOrientation` lock and no
+      `resizeableActivity="false"` in the merged release manifests (CI checks both editions');
+      the activity takes rotation, folding and multi-window as configuration changes, and the
+      emulator test turns it and gives it a tablet's screen without a restart.
+- [ ] **Data safety**: MDM collects and shares no data; the form must say what the app really
+      does over the network (the downloads the user asks for, the debrid services the user
+      signs in to, a crash report only when the user sends it).
+- [ ] **Listing**: no site names, no "download any video", the FDM-style line that YouTube isn't
+      supported and that the user answers for what they download.
+
 ## What the app does
 
 - The download list in a phone layout (`crates/app/src/phone.rs`): under the top bar a card of
