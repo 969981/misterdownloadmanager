@@ -1844,6 +1844,23 @@ fn public_list_note(added: Option<usize>) -> Option<String> {
     }
 }
 
+/// Event log line for user's own trackers from Torrent settings (#1959) on a new torrent.
+fn extra_trackers_note(added: Option<usize>) -> Option<String> {
+    match added {
+        Some(0) => None,
+        Some(n) => Some(crate::i18n::tn(
+            n as u64,
+            // i18n: event log entry: user's own trackers (Torrent settings) were added to a new torrent
+            "{n} tracker added from Torrent settings",
+            "{n} trackers added from Torrent settings",
+        )),
+        // i18n: event log entry: the torrent is private (only its own trackers may be asked), so user's own trackers weren't added
+        None => {
+            Some(crate::i18n::t("A private torrent: your own trackers aren't added").to_owned())
+        }
+    }
+}
+
 /// The Referer a browser would send for `url` from page `referrer` (its default policy,
 /// strict-origin-when-cross-origin): the whole address on the same site, only the site's origin
 /// to another, nothing from https to http.
@@ -3751,7 +3768,14 @@ impl App {
                 self.summaries
                     .push(dialogs::GroupDone::new(0, &finished, &failed, &self.items));
             }
-            "torrent-settings" => self.run(Cmd::TorrentSettings, None, ctx),
+            "torrent-settings" => {
+                self.run(Cmd::TorrentSettings, None, ctx);
+                if tab == "trackers"
+                    && let Some(t) = &mut self.torrent_settings
+                {
+                    t.open_own_trackers();
+                }
+            }
             // The first download's: Add trackers (a torrent), its right-click menu.
             "add-trackers" if first.is_some() => self.run(Cmd::TorrentAddTrackers, first, ctx),
             // The first download's Torrent → Files... (a torrent).
@@ -5414,6 +5438,18 @@ impl App {
         (total > 0).then(|| done as f64 / total as f64)
     }
 
+    /// Close every open menu (the bar's or a context menu) and hide its windows: the main
+    /// window is going where no pass will draw them again (hidden to the tray, minimized), and
+    /// their windows are the app's, always on top: they would stay on the screen.
+    fn close_menus(&mut self, ctx: &egui::Context) {
+        if self.open_menu.is_none() && self.popup.is_none() {
+            return;
+        }
+        self.open_menu = None;
+        self.popup = None;
+        crate::chrome::hide_menu_windows(ctx);
+    }
+
     /// The main window into the tray: downloads, queues and schedules go on. Wayland can't hide a
     /// window, so there it goes to the dock / task list instead.
     fn hide_to_tray(&mut self, ctx: &egui::Context) {
@@ -5422,6 +5458,8 @@ impl App {
         #[cfg(not(target_os = "linux"))]
         let wayland = false;
         if wayland {
+            // No window state says "minimized" on Wayland, so the menus close here.
+            self.close_menus(ctx);
             ctx.send_viewport_cmd(egui::ViewportCommand::Minimized(true));
             return;
         }
@@ -7613,9 +7651,20 @@ impl App {
             );
             return None;
         }
-        // The public tracker list's trackers (#1776), as last fetched (it isn't waited for), in
-        // the .torrent kept for it: never in a private torrent's (BEP 27). With no list yet, it
-        // gets the list once one comes (`public_list_to_torrents`).
+        // User's own trackers from Torrent settings (#1959), then the public tracker list (#1776),
+        // both only for public torrents (never private, BEP 27): tracker order is torrent's own ->
+        // user's own -> public list, with duplicates skipped.
+        let (after_extra, extra_added) = if self.settings.torrent_extra_trackers.is_empty() {
+            (meta.torrent.clone(), Some(0))
+        } else {
+            match crate::torrents::with_extra_trackers(
+                &meta.torrent,
+                &self.settings.torrent_extra_trackers,
+            ) {
+                Some((with, added)) => (with, Some(added)),
+                None => (meta.torrent.clone(), None),
+            }
+        };
         let (kept, public, public_list) = match self
             .settings
             .torrent_public_trackers
@@ -7625,11 +7674,11 @@ impl App {
             })
             .flatten()
         {
-            Some((stamp, list)) => match crate::torrents::with_public_list(&meta.torrent, &list) {
+            Some((stamp, list)) => match crate::torrents::with_public_list(&after_extra, &list) {
                 Some((with, added)) => (with, Some(added), stamp),
-                None => (meta.torrent.clone(), None, stamp),
+                None => (after_extra, None, stamp),
             },
-            None => (meta.torrent.clone(), Some(0), 0),
+            None => (after_extra, Some(0), 0),
         };
         if after {
             let (hash, bytes, wake) = (meta.info_hash.clone(), kept, self.ui_ctx.clone());
@@ -7698,6 +7747,9 @@ impl App {
         );
         if let Some(item) = self.item(id) {
             item.preexisting_folder = preexisting;
+            if let Some(note) = extra_trackers_note(extra_added) {
+                item.note(note);
+            }
             if let Some(note) = public_list_note(public) {
                 item.note(note);
             }
@@ -15217,6 +15269,17 @@ impl App {
         // The freeze watchdog times this as it times `ui` (crash.rs): a command or the clock
         // that hangs is reported too, minimized or not (#202).
         crate::crash::logic_begin();
+        // A menu open while the main window hides (to the tray) or minimizes would stay on the
+        // screen: its windows are the app's, not the window's (chrome::popup), and no pass
+        // draws or closes them once the window is hidden. Closed here, as Windows' menus close
+        // with their window. `ui` doesn't run minimized, and a hidden window runs no pass that
+        // draws; tick does, so the menus close at once whichever way the window went. Asked
+        // only with a menu open (macOS asks AppKit whether the window is minimized).
+        if (self.open_menu.is_some() || self.popup.is_some())
+            && (self.hidden || main_minimized(ctx))
+        {
+            self.close_menus(ctx);
+        }
         // Whether a stall now could be seen: every window of MDM's out of sight (the main window
         // in the notification area or minimized to the taskbar, no other window open) is felt by
         // nobody (#1126, #1481).
