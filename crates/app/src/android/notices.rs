@@ -105,88 +105,118 @@ struct Shared {
     idled: bool,
 }
 
-fn shared() -> &'static (Mutex<Shared>, Condvar) {
-    static SHARED: OnceLock<(Mutex<Shared>, Condvar)> = OnceLock::new();
-    SHARED.get_or_init(Default::default)
+/// The watched downloads and what the window and the notifications tell each other: one per
+/// process ([`hub`]), a test's own in the tests.
+#[derive(Default)]
+struct Hub {
+    shared: Mutex<Shared>,
+    wake: Condvar,
 }
 
-fn lock() -> std::sync::MutexGuard<'static, Shared> {
-    shared()
-        .0
-        .lock()
-        .unwrap_or_else(std::sync::PoisonError::into_inner)
+/// The process's [`Hub`].
+fn hub() -> &'static Hub {
+    static HUB: OnceLock<Hub> = OnceLock::new();
+    HUB.get_or_init(Hub::default)
 }
 
 fn same(a: &Arc<dyn Probe>, b: &Arc<dyn Probe>) -> bool {
     std::ptr::eq(Arc::as_ptr(a).cast::<()>(), Arc::as_ptr(b).cast::<()>())
 }
 
+impl Hub {
+    fn lock(&self) -> std::sync::MutexGuard<'_, Shared> {
+        self.shared
+            .lock()
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
+    }
+
+    fn publish(&self, list: Vec<Watch>) {
+        let now = Instant::now();
+        let mut s = self.lock();
+        for e in &mut s.entries {
+            if !list.iter().any(|w| same(&w.job, &e.watch.job)) {
+                e.unlisted.get_or_insert(now);
+            }
+        }
+        for w in list {
+            if let Some(e) = s.entries.iter_mut().find(|e| same(&e.watch.job, &w.job)) {
+                e.watch.name = w.name;
+                e.watch.dest = w.dest;
+                e.unlisted = None;
+            } else {
+                s.entries.push(Entry {
+                    watch: w,
+                    unlisted: None,
+                    speed: 0.0,
+                    read: None,
+                    grew: now,
+                });
+            }
+        }
+        let any = !s.entries.is_empty();
+        drop(s);
+        if any {
+            self.wake.notify_all();
+        }
+    }
+
+    fn note_reason(&self, reason: Option<&str>) {
+        let mut s = self.lock();
+        s.reason = reason.map(str::to_owned);
+        s.idled = false;
+    }
+
+    fn stop(&self, id: u64) {
+        let mut s = self.lock();
+        for e in s.entries.iter().filter(|e| e.watch.id == id) {
+            e.watch.job.stop();
+        }
+        s.stops.push(id);
+    }
+
+    fn stop_all(&self) {
+        let mut s = self.lock();
+        for e in &s.entries {
+            e.watch.job.stop();
+        }
+        s.stop_all = true;
+    }
+
+    fn take_stops(&self) -> (bool, Vec<u64>) {
+        let mut s = self.lock();
+        (
+            std::mem::take(&mut s.stop_all),
+            std::mem::take(&mut s.stops),
+        )
+    }
+}
+
 /// The downloads running now, as the window sees them (called from its `logic`, while it is in
 /// front). New ones are watched from now on; one no longer listed is watched until it ends.
 pub fn publish(list: Vec<Watch>) {
-    let now = Instant::now();
-    let mut s = lock();
-    for e in &mut s.entries {
-        if !list.iter().any(|w| same(&w.job, &e.watch.job)) {
-            e.unlisted.get_or_insert(now);
-        }
-    }
-    for w in list {
-        if let Some(e) = s.entries.iter_mut().find(|e| same(&e.watch.job, &w.job)) {
-            e.watch.name = w.name;
-            e.watch.dest = w.dest;
-            e.unlisted = None;
-        } else {
-            s.entries.push(Entry {
-                watch: w,
-                unlisted: None,
-                speed: 0.0,
-                read: None,
-                grew: now,
-            });
-        }
-    }
-    let any = !s.entries.is_empty();
-    drop(s);
-    if any {
-        shared().1.notify_all();
-    }
+    hub().publish(list);
 }
 
 /// Why the window keeps the phone awake now (`super::keep_awake`): this thread gives it back
 /// when something runs again after it let the service go.
 pub fn note_reason(reason: Option<&str>) {
-    let mut s = lock();
-    s.reason = reason.map(str::to_owned);
-    s.idled = false;
+    hub().note_reason(reason);
 }
 
 /// A download's notification's Stop: it stops now, and the window takes it as the user's.
 pub fn stop(id: u64) {
-    let mut s = lock();
-    for e in s.entries.iter().filter(|e| e.watch.id == id) {
-        e.watch.job.stop();
-    }
-    s.stops.push(id);
+    hub().stop(id);
 }
 
 /// The service's notification's Stop All: every download stops now, and the window stops the
 /// queues too when it runs again.
 pub fn stop_all() {
-    let mut s = lock();
-    for e in &s.entries {
-        e.watch.job.stop();
-    }
-    s.stop_all = true;
+    hub().stop_all();
 }
 
 /// The notifications' stops since the last call: Stop All, and each download's Stop.
 pub fn take_stops() -> (bool, Vec<u64>) {
-    let mut s = lock();
-    (
-        std::mem::take(&mut s.stop_all),
-        std::mem::take(&mut s.stops),
-    )
+    hub().take_stops()
 }
 
 /// Start the thread (once): it tells `teller` until the process ends, asleep while nothing
@@ -202,16 +232,17 @@ pub fn start(teller: Arc<dyn Teller>) {
             let mut ticker = Ticker::default();
             loop {
                 {
-                    let (m, cv) = shared();
-                    let mut s = m.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
+                    let hub = hub();
+                    let mut s = hub.lock();
                     // Nothing to watch, and the notifications already say so: asleep.
                     while s.entries.is_empty() && ticker.quiet {
-                        s = cv
+                        s = hub
+                            .wake
                             .wait(s)
                             .unwrap_or_else(std::sync::PoisonError::into_inner);
                     }
                 }
-                ticker.tick(teller.as_ref(), Instant::now());
+                ticker.tick(hub(), teller.as_ref(), Instant::now());
                 std::thread::sleep(EVERY);
             }
         });
@@ -254,15 +285,16 @@ fn ended(state: State) -> bool {
 
 impl Ticker {
     /// Read every download, and tell what changed.
-    fn tick(&mut self, teller: &dyn Teller, now: Instant) {
+    fn tick(&mut self, hub: &Hub, teller: &dyn Teller, now: Instant) {
         // Read outside the lock: a job's look takes its own.
-        let jobs: Vec<(Arc<dyn Probe>, Option<Instant>)> = lock()
+        let jobs: Vec<(Arc<dyn Probe>, Option<Instant>)> = hub
+            .lock()
             .entries
             .iter()
             .map(|e| (e.watch.job.clone(), e.unlisted))
             .collect();
         let seen: Vec<Seen> = jobs.iter().map(|(j, _)| j.look()).collect();
-        let mut s = lock();
+        let mut s = hub.lock();
         let mut running = Vec::new();
         let mut done = Vec::new();
         let mut total = 0.0;
@@ -500,59 +532,59 @@ mod tests {
 
     /// The whole life of two downloads with no window drawing (the app in the background):
     /// told each second from the jobs alone, one stopped from its notification, the other
-    /// completed with its Open, then the service let go and asleep. One test, as the state is
-    /// the process's.
+    /// completed with its Open, then the service let go and asleep.
     #[test]
     fn notifications_follow_the_jobs_without_frames() {
+        let hub = Hub::default();
         let told = Told::default();
         let mut t = Ticker::default();
         let a = Fake::new(Some(1000));
         let b = Fake::new(None);
-        note_reason(Some("downloading"));
-        publish(vec![watch(1, &a), watch(2, &b)]);
+        hub.note_reason(Some("downloading"));
+        hub.publish(vec![watch(1, &a), watch(2, &b)]);
         let t0 = Instant::now();
-        t.tick(&told, t0);
+        t.tick(&hub, &told, t0);
         a.bytes.store(500, Ordering::SeqCst);
         b.bytes.store(100, Ordering::SeqCst);
-        t.tick(&told, t0 + Duration::from_secs(1));
+        t.tick(&hub, &told, t0 + Duration::from_secs(1));
         let said = told.0.lock().unwrap().join("\n");
         assert!(said.contains("status 2 downloading"), "{said}");
         assert!(said.contains("\"percent\":50"), "{said}");
         assert!(said.contains("\"percent\":null"), "{said}");
 
         // Stop from download 2's notification: its job stops at once, the window is told.
-        stop(2);
+        hub.stop(2);
         assert!(b.stopped.load(Ordering::SeqCst));
-        assert_eq!(take_stops(), (false, vec![2]));
+        assert_eq!(hub.take_stops(), (false, vec![2]));
         a.bytes.store(1000, Ordering::SeqCst);
         a.done.store(true, Ordering::SeqCst);
         told.0.lock().unwrap().clear();
-        t.tick(&told, t0 + Duration::from_secs(2));
+        t.tick(&hub, &told, t0 + Duration::from_secs(2));
         let said = told.0.lock().unwrap().join("\n");
         assert!(said.contains("\"done\":[{\"id\":1"), "{said}");
         assert!(said.contains("file1.bin"), "{said}");
-        assert!(lock().entries.is_empty());
+        assert!(hub.lock().entries.is_empty());
 
         // Nothing runs: after a while the service goes, and the thread goes quiet.
         told.0.lock().unwrap().clear();
-        t.tick(&told, t0 + Duration::from_secs(3));
-        t.tick(&told, t0 + Duration::from_secs(9));
+        t.tick(&hub, &told, t0 + Duration::from_secs(3));
+        t.tick(&hub, &told, t0 + Duration::from_secs(9));
         let said = told.0.lock().unwrap().join("\n");
         assert!(said.contains("awake None"), "{said}");
         assert!(t.quiet);
 
         // Something runs again: the service comes back with the window's reason.
         let c = Fake::new(Some(10));
-        publish(vec![watch(3, &c)]);
+        hub.publish(vec![watch(3, &c)]);
         told.0.lock().unwrap().clear();
-        t.tick(&told, t0 + Duration::from_secs(10));
+        t.tick(&hub, &told, t0 + Duration::from_secs(10));
         let said = told.0.lock().unwrap().join("\n");
         assert!(said.contains("awake Some(\"downloading\")"), "{said}");
-        stop_all();
+        hub.stop_all();
         assert!(c.stopped.load(Ordering::SeqCst));
-        assert_eq!(take_stops(), (true, vec![]));
-        t.tick(&told, t0 + Duration::from_secs(11));
-        assert!(lock().entries.is_empty());
+        assert_eq!(hub.take_stops(), (true, vec![]));
+        t.tick(&hub, &told, t0 + Duration::from_secs(11));
+        assert!(hub.lock().entries.is_empty());
     }
 
     #[test]
