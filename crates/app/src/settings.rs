@@ -551,6 +551,9 @@ pub struct Settings {
     pub torrent_public_trackers: bool,
     /// That list's address (empty: `mdm_torrent::public_trackers::DEFAULT_LIST`).
     pub torrent_public_trackers_url: String,
+    /// Torrent settings → user's own trackers (#1959): empty by default, added to every new
+    /// public torrent (never to private torrents).
+    pub torrent_extra_trackers: Vec<String>,
     /// Stop the torrent engine when no torrent runs (it stops listening; new settings apply).
     pub torrent_stop_idle: bool,
     /// Torrent settings → "Limit uploading to [n] KBytes/sec" for all torrents together (#39;
@@ -586,6 +589,13 @@ pub struct Settings {
     /// Download video from a page → Split into chapters: split video into multiple files based on
     /// chapters (with ffmpeg). Off; a settings file from before has none: off.
     pub video_split_chapters: bool,
+    /// Download video from a page → the video's thumbnail as an audio file's cover (#1962, with
+    /// ffmpeg). On; a settings file from before has none: on.
+    pub video_cover: bool,
+    /// Options → Regional → the sound language videos come in when they have several (#1961:
+    /// dubbed ones), for every video and playlist: a language's code (`de`, `pt-BR`); empty, the
+    /// default, for each video's original.
+    pub video_sound_language: String,
     /// Options → Sites Logins → Cookies for video sites (#229): the browser whose cookies
     /// yt-dlp reads on this computer when the extension passed none (yt-dlp's name: `firefox`,
     /// `chrome`...; empty: off, the default), and its profile (a name or a folder; empty: the
@@ -797,6 +807,7 @@ impl Default for Settings {
             torrent_blocklist: String::new(),
             torrent_public_trackers: false,
             torrent_public_trackers_url: String::new(),
+            torrent_extra_trackers: Vec::new(),
             torrent_stop_idle: true,
             torrent_upload_on: false,
             torrent_upload_kb: 100,
@@ -813,6 +824,8 @@ impl Default for Settings {
             video_subs: Default::default(),
             video_chapters: true,
             video_split_chapters: false,
+            video_cover: true,
+            video_sound_language: String::new(),
             video_cookies: String::new(),
             video_cookies_profile: String::new(),
             ytdlp_config: false,
@@ -1561,12 +1574,28 @@ impl Settings {
 }
 
 /// Keep every yt-dlp run on Options' cookies for video sites (cheap when they didn't change)
-/// and on Use my yt-dlp config file, and every video started on Embed chapters (#827).
+/// and on Use my yt-dlp config file, every video started on Embed chapters (#827) and every
+/// sound on its cover (#1962), and the sound language chosen in Options (#1961).
 pub fn share_video_settings(s: &Settings) {
     mdm_tools::proc::set_browser_cookies(s.video_cookies());
     mdm_tools::proc::set_user_config(s.ytdlp_config);
     mdm_tools::video::set_chapters(s.video_chapters);
     mdm_tools::video::set_split_chapters(s.video_split_chapters);
+    mdm_tools::video::set_cover(s.video_cover);
+    // Shared at every frame: written only when it changed.
+    if *SOUND_LANGUAGE.read().unwrap_or_else(|e| e.into_inner()) != s.video_sound_language {
+        *SOUND_LANGUAGE.write().unwrap_or_else(|e| e.into_inner()) = s.video_sound_language.clone();
+    }
+}
+
+/// Options' sound language for videos (#1961), as `share_video_settings` last shared it.
+static SOUND_LANGUAGE: std::sync::RwLock<String> = std::sync::RwLock::new(String::new());
+
+/// The sound language videos come in when they have several (#1961, Options → Regional): a
+/// language's code, or none for each video's original.
+pub fn sound_language() -> Option<String> {
+    let l = SOUND_LANGUAGE.read().unwrap_or_else(|e| e.into_inner());
+    mdm_tools::resolve::language_code(&l)
 }
 
 /// The network adapter MDM's connections go through now (#35).
@@ -1623,6 +1652,8 @@ impl Settings {
                     url: self.public_trackers_list().to_owned(),
                     dir,
                 }),
+            // User's own trackers for new public torrents (#1959).
+            extra_trackers: self.torrent_extra_trackers.clone(),
             // Site rules and exceptions (#1778): the command line asks a site as the app does.
             sites: mdm_cli::SiteRules {
                 rules: self.site_rules.clone(),
@@ -1716,6 +1747,29 @@ mod tests {
         net.public_list = "  ".into();
         net.apply(&mut s);
         assert_eq!(s.public_trackers_list(), DEFAULT_LIST);
+    }
+
+    /// #1959: user's own trackers are empty by default and round-trip through Net and JSON.
+    #[test]
+    fn own_trackers_are_empty_by_default_and_round_trip() {
+        use super::Settings;
+        use crate::torrentdlg::Net;
+        let old: Settings = serde_json::from_value(serde_json::json!({})).unwrap();
+        let mut s = Settings::default();
+        assert!(old.torrent_extra_trackers.is_empty());
+        assert!(s.torrent_extra_trackers.is_empty());
+        let mut net = Net::of(&s);
+        assert!(net.extra_trackers.is_empty());
+        let want = vec![
+            "http://t.example/announce".to_owned(),
+            "udp://t.example:1337/announce".to_owned(),
+        ];
+        net.extra_trackers = want.clone();
+        net.apply(&mut s);
+        assert_eq!(s.torrent_extra_trackers, want);
+        let again: Settings = serde_json::from_value(serde_json::to_value(&s).unwrap()).unwrap();
+        assert_eq!(again.torrent_extra_trackers, want);
+        assert_eq!(again.cli_net().extra_trackers, want);
     }
 
     /// #1966: a settings file from before has only the bool (shown normally, never minimized);
