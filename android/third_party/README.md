@@ -17,5 +17,6 @@ official source and is checked against the checksum its source publishes.
   `gradle/verification-metadata.xml`. The Play edition carries none of them.
 - **7-Zip** 26.06: built from its source, the release on its author's GitHub (`ip7z/7zip`),
   pinned by the SHA-256 GitHub publishes for it (`app/build.gradle.kts`).
-- **The launcher icon**: MDM's own (`crates/app/assets/icons/app/mdm-256.png`), scaled to each
-  density at build time.
+- **The launcher icon** (`app/src/main/res/mipmap-*`): MDM's own
+  (`crates/app/assets/icons/app/mdm-256.png`), scaled to each density by
+  `tools/android/icons.py`.

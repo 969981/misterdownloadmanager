@@ -1,9 +1,6 @@
-import java.awt.RenderingHints
-import java.awt.image.BufferedImage
 import java.io.File
 import java.net.URI
 import java.security.MessageDigest
-import javax.imageio.ImageIO
 
 plugins {
     id("com.android.application")
@@ -106,8 +103,6 @@ android {
         getByName("main") {
             // 7-Zip, built from its source (build7zip, below), in both editions.
             jniLibs.srcDir(layout.buildDirectory.dir("generated/sevenZipJniLibs"))
-            // The launcher icon, MDM's own (launcherIcons, below).
-            res.srcDir(layout.buildDirectory.dir("generated/launcherRes"))
             // The licences the app shows (noticeAssets and build7zip, below).
             assets.srcDir(layout.buildDirectory.dir("generated/noticeAssets"))
             assets.srcDir(layout.buildDirectory.dir("generated/sevenZipAssets"))
@@ -279,36 +274,6 @@ tasks.matching { it.name.startsWith("merge") && it.name.endsWith("JniLibFolders"
     dependsOn(build7zip)
 }
 
-// The launcher icon at each density, scaled from MDM's own 256 px icon (crates/app's): no
-// pictures kept twice in the tree.
-val launcherIcons by tasks.registering {
-    description = "Scales MDM's icon to the launcher's sizes"
-    val source = repoRoot.resolve("crates/app/assets/icons/app/mdm-256.png")
-    val out = layout.buildDirectory.dir("generated/launcherRes")
-    val sizes = mapOf("mdpi" to 48, "hdpi" to 72, "xhdpi" to 96, "xxhdpi" to 144, "xxxhdpi" to 192)
-    inputs.file(source)
-    outputs.dir(out)
-    doLast {
-        System.setProperty("java.awt.headless", "true")
-        val icon = ImageIO.read(source)
-        sizes.forEach { (density, px) ->
-            val scaled = BufferedImage(px, px, BufferedImage.TYPE_INT_ARGB)
-            scaled.createGraphics().apply {
-                setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC)
-                setRenderingHint(RenderingHints.KEY_RENDERING, RenderingHints.VALUE_RENDER_QUALITY)
-                drawImage(icon, 0, 0, px, px, null)
-                dispose()
-            }
-            val dir = out.get().dir("mipmap-$density").asFile.apply { mkdirs() }
-            ImageIO.write(scaled, "png", File(dir, "ic_launcher.png"))
-        }
-    }
-}
-// Every task that reads the resource folders (merging, packaging, the source-set paths' map).
-tasks.matching {
-    it.name != "launcherIcons" && (it.name.contains("Resources") || it.name.contains("SourceSetPaths"))
-}.configureEach { dependsOn(launcherIcons) }
-
 // The licences the APK carries: MDM's own; 7-Zip's comes from its source (build7zip).
 val noticeAssets by tasks.registering(Copy::class) {
     from(repoRoot.resolve("LICENSE")) { rename { "GPL-3.0.txt" } }
@@ -319,5 +284,5 @@ tasks.matching { it.name.startsWith("merge") && it.name.endsWith("Assets") }.con
 }
 // Lint reads every source folder too, generated ones included.
 tasks.matching { it.name.contains("Lint") || it.name.startsWith("lint") }.configureEach {
-    dependsOn(noticeAssets, build7zip, unpackHelpers, launcherIcons)
+    dependsOn(noticeAssets, build7zip, unpackHelpers)
 }
