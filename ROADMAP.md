@@ -569,6 +569,12 @@ Bug fixes from the first days of 0.5.0, a Safari extension, and more file types.
 
 Everything below ships together, in version 0.6.0, the next release.
 
+- ✅ **Tasks → Torrent settings... → Own trackers...** opens a window for your own trackers (one address a line, `http`,
+  `https`, or `udp`), added after a new public torrent's own trackers (never to private torrents,
+  and local-network trackers are refused). Existing torrents keep their trackers, it works beside
+  the public tracker list without duplicates, and `misterdownloadmanager-cli torrent-get` follows it
+  ([#1959](https://github.com/anefzaoui/misterdownloadmanager/issues/1959), from
+  [#1507](https://github.com/anefzaoui/misterdownloadmanager/discussions/1507))
 - ✅ Torrents: ticking another file on a finished torrent no longer re-checks every piece already on
   disk: MDM keeps the piece map when a finished torrent leaves the session (when sharing is off or
   a seeding limit is reached) and removes it on delete, Recheck, or file replacement
@@ -705,6 +711,10 @@ Everything below ships together, in version 0.6.0, the next release.
   MDM's); drawn check and cross marks in Test browser integration and beside "Installed" and
   "Connected", with the browser's logo on its line; file-type icons in the tray panel; the
   helpers' role icons in the Helpers window, a new one for gallery-dl
+- ✅ A menu left open no longer stays on the screen when the main window hides or minimizes:
+  the menu bar's menus and their submenus close with the window, hidden to the notification area
+  or minimized, instead of staying over other programs (from
+  [#2016](https://github.com/anefzaoui/misterdownloadmanager/pull/2016))
 - 📋 Icons where they help recognition, the rest of
   [#2008](https://github.com/anefzaoui/misterdownloadmanager/issues/2008): icons in combo boxes
   (categories, queues, the cookies' browser), message lines, empty lists and the smaller touches
