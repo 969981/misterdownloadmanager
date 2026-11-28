@@ -351,6 +351,14 @@ pub fn inspect_cert(der: &[u8]) -> CertDetails {
                 let units: Vec<u16> = chunks.iter().map(|c| u16::from_be_bytes(*c)).collect();
                 String::from_utf16(&units).ok()
             }
+            // UniversalString (UTF-32BE)
+            0x1c if val.len().is_multiple_of(4) => {
+                let (chunks, _) = val.as_chunks::<4>();
+                chunks
+                    .iter()
+                    .map(|c| char::from_u32(u32::from_be_bytes(*c)))
+                    .collect()
+            }
             // UTF8String, TeletexString, PrintableString, IA5String, VisibleString
             0x0c | 0x13 | 0x14 | 0x16 | 0x1a => std::str::from_utf8(val).ok().map(str::to_owned),
             _ => std::str::from_utf8(val).ok().map(str::to_owned),

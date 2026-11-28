@@ -4641,6 +4641,7 @@ dependencies = [
  "percent-encoding",
  "qrcodegen",
  "raw-window-handle",
+ "rcgen",
  "regex",
  "reqwest 0.13.5",
  "roxmltree 0.20.0",
