@@ -25,12 +25,13 @@ import {
   ABIS,
   ANDROID,
   ROOT,
+  apksignerCommand,
   buildEnv,
   buildTools,
   gitHead,
   gitVersionCode,
+  gradleCommand,
   run,
-  spawnArgs,
   workspaceVersion,
 } from "./toolchain.mjs";
 
@@ -38,9 +39,9 @@ const WIN = process.platform === "win32";
 
 function gradle(tools, args) {
   const env = buildEnv(tools);
-  console.log(`gradle ${args.join(" ")}\n  (JDK ${tools.jdk.major}, SDK ${env.ANDROID_HOME})`);
-  const [cmd, a, o] = spawnArgs(tools.gradle.bin, args, { cwd: ANDROID, stdio: "inherit", env });
-  const r = spawnSync(cmd, a, o);
+  console.log(`gradle ${args.join(" ")}\n  (JDK ${tools.jdk.major}, SDK ${tools.sdk.dir})`);
+  const [cmd, a] = gradleCommand(tools.gradle, tools.jdk, args);
+  const r = spawnSync(cmd, a, { cwd: ANDROID, stdio: "inherit", env });
   if (r.error) throw r.error;
   return r.status ?? 1;
 }
@@ -50,8 +51,8 @@ function sha256(file) {
 }
 
 /** The certificate's SHA-256 apksigner reads from a signed APK (null if it isn't signed). */
-function apkCert(apksigner, apk) {
-  const r = run(apksigner, ["verify", "--print-certs", "-v", apk]);
+function apkCert([java, pre], apk) {
+  const r = run(java, [...pre, "verify", "--print-certs", "-v", apk]);
   if (!r.ok) return { ok: false, out: r.out };
   const m = r.out.match(/certificate SHA-256 digest: ([0-9a-f]+)/);
   return { ok: true, cert: m?.[1], out: r.out };
@@ -135,8 +136,8 @@ async function release(argv) {
 
   if (!unsigned) {
     const bt = buildTools(tools.sdk.dir);
-    const apksigner = bt && path.join(bt, WIN ? "apksigner.bat" : "apksigner");
-    if (!apksigner || !fs.existsSync(apksigner)) throw new Error("no apksigner (build-tools) to check the signatures");
+    const apksigner = bt && apksignerCommand(bt, tools.jdk);
+    if (!apksigner) throw new Error("no apksigner (build-tools) to check the signatures");
     const certs = new Set();
     for (const f of picked) {
       const c = f.endsWith(".aab") ? aabCert(tools.jdk, f) : apkCert(apksigner, f);

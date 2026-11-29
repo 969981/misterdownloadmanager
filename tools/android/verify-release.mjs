@@ -15,7 +15,7 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import { ABIS, buildTools, resolveBundletool, resolveJdk, resolveSdk, run } from "./toolchain.mjs";
+import { ABIS, apksignerCommand, buildTools, resolveBundletool, resolveJdk, resolveSdk, run } from "./toolchain.mjs";
 
 const WIN = process.platform === "win32";
 const argv = process.argv.slice(2);
@@ -44,7 +44,7 @@ if (!jdk || !sdk) {
 }
 const jdkBin = (t) => path.join(jdk.home, "bin", `${t}${WIN ? ".exe" : ""}`);
 const bt = buildTools(sdk.dir);
-const apksigner = path.join(bt, WIN ? "apksigner.bat" : "apksigner");
+const apksigner = apksignerCommand(bt, jdk);
 const aapt2 = path.join(bt, `aapt2${WIN ? ".exe" : ""}`);
 const bundletool = await resolveBundletool();
 const java = jdkBin("java");
@@ -125,7 +125,7 @@ for (const name of apks) {
   const vname = badging.match(/versionName='([^']+)'/)?.[1];
   check(!version || (code === version.code && vname === version.name), `version ${vname} (${code})`);
   if (!unsigned) {
-    const s = run(apksigner, ["verify", "--print-certs", "-v", apk], { maxBuffer: 1 << 26 });
+    const s = run(apksigner[0], [...apksigner[1], "verify", "--print-certs", "-v", apk], { maxBuffer: 1 << 26 });
     const cert = s.out.match(/certificate SHA-256 digest: ([0-9a-f]+)/)?.[1];
     const schemes = ["v2", "v3"].filter((v) => new RegExp(`Verified using ${v} scheme \\(APK Signature Scheme ${v}\\): true`).test(s.out));
     check(s.ok && cert && schemes.length === 2, `apksigner: verified (${schemes.join(", ")}), certificate SHA-256 ${cert}`);

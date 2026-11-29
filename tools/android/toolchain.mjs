@@ -37,13 +37,17 @@ export const ABIS = {
 export const CARGO_NDK_MAJOR = 4;
 
 /**
- * spawn's arguments for a program: a Windows batch file (gradle.bat, sdkmanager.bat) through
- * cmd.exe, each argument quoted where cmd would split it (a space in C:\Users\First Last, a
- * comma in -Pmdm.abis=a,b), since Node runs no .bat by itself.
+ * spawn's arguments for a program. Gradle and apksigner run through Java directly (gradleCommand,
+ * apksignerCommand), never a shell; the one batch file left, sdkmanager.bat (preflight --fix,
+ * Windows), goes through cmd.exe since Node runs no .bat by itself, and only with arguments cmd
+ * can't read as anything but text: each quoted, none with a quote, %, !, &, |, <, > or ^.
  */
 export function spawnArgs(cmd, args, opts = {}) {
   if (!(WIN && /\.(bat|cmd)$/i.test(cmd))) return [cmd, args, opts];
-  const line = [cmd, ...args].map((a) => (/[\s,;=&|<>^()"]/.test(a) ? `"${a.replaceAll('"', '""')}"` : a)).join(" ");
+  for (const a of [cmd, ...args]) {
+    if (/["%!&|<>^\r\n]/.test(a)) throw new Error(`refusing to pass ${JSON.stringify(a)} through cmd.exe`);
+  }
+  const line = [cmd, ...args].map((a) => `"${a}"`).join(" ");
   return ["cmd.exe", ["/d", "/s", "/c", `"${line}"`], { ...opts, windowsVerbatimArguments: true }];
 }
 
@@ -196,10 +200,16 @@ export function posixBin() {
   return cands.find((d) => fs.existsSync(path.join(d, "sh.exe"))) || null;
 }
 
-function gradleOk(bin) {
-  // `gradle` on PATH is gradle.bat on Windows.
-  const r = run(WIN && bin === "gradle" ? "gradle.bat" : bin, ["--version"]);
-  return r.ok && r.out.includes(`Gradle ${GRADLE.version}`);
+/** Gradle's own launcher jar in a Gradle installation (what bin/gradle runs). */
+function gradleJar(home) {
+  return path.join(home, "lib", `gradle-gradle-cli-main-${GRADLE.version}.jar`);
+}
+
+/** A Gradle installation's folder from its bin/gradle(.bat), if it is GRADLE.version. */
+function gradleHome(bin) {
+  if (!bin || !fs.existsSync(bin)) return null;
+  const home = path.resolve(path.dirname(fs.realpathSync(bin)), "..");
+  return fs.existsSync(gradleJar(home)) ? home : null;
 }
 
 /** Where a Gradle this script downloads is kept: beside Gradle's own downloads. */
@@ -207,14 +217,41 @@ function gradleCache() {
   return path.join(process.env.GRADLE_USER_HOME || path.join(os.homedir(), ".gradle"), "mdm", `gradle-${GRADLE.version}`);
 }
 
-/** { bin, source } of Gradle GRADLE.version: MDM_GRADLE, PATH, or one downloaded before. */
+/** The gradle (gradle.bat) PATH finds, without a shell. */
+function gradleOnPath() {
+  const name = WIN ? "gradle.bat" : "gradle";
+  for (const dir of (process.env.PATH || process.env.Path || "").split(path.delimiter)) {
+    if (dir && fs.existsSync(path.join(dir, name))) return path.join(dir, name);
+  }
+  return null;
+}
+
+/** { home, source } of Gradle GRADLE.version: MDM_GRADLE, PATH, or one downloaded before. */
 export function resolveGradle() {
   const name = WIN ? "gradle.bat" : "gradle";
-  if (process.env.MDM_GRADLE && gradleOk(process.env.MDM_GRADLE)) return { bin: process.env.MDM_GRADLE, source: "MDM_GRADLE" };
-  if (gradleOk("gradle")) return { bin: WIN ? "gradle.bat" : "gradle", source: "PATH" };
-  const cached = path.join(gradleCache(), `gradle-${GRADLE.version}`, "bin", name);
-  if (fs.existsSync(cached) && gradleOk(cached)) return { bin: cached, source: gradleCache() };
+  for (const [bin, source] of [
+    [process.env.MDM_GRADLE, "MDM_GRADLE"],
+    [gradleOnPath(), "PATH"],
+    [path.join(gradleCache(), `gradle-${GRADLE.version}`, "bin", name), gradleCache()],
+  ]) {
+    const home = gradleHome(bin);
+    if (home) return { home, source };
+  }
   return null;
+}
+
+/** [program, args] that run Gradle with this JDK: its launcher jar, as bin/gradle does, no shell. */
+export function gradleCommand(gradle, jdk, args) {
+  const java = path.join(jdk.home, "bin", `java${EXE}`);
+  const agent = path.join(gradle.home, "lib", "agents", `gradle-instrumentation-agent-${GRADLE.version}.jar`);
+  return [java, ["-Xmx64m", "-Xms64m", `-javaagent:${agent}`, "-Dorg.gradle.appname=gradle", "-jar", gradleJar(gradle.home), ...args]];
+}
+
+/** [program, args] that run the build-tools' apksigner with this JDK (its jar, no shell). */
+export function apksignerCommand(tools, jdk) {
+  const jar = path.join(tools, "lib", "apksigner.jar");
+  if (!fs.existsSync(jar)) return null;
+  return [path.join(jdk.home, "bin", `java${EXE}`), ["-jar", jar]];
 }
 
 /** Downloads Gradle GRADLE.version from services.gradle.org, checked against its pinned SHA-256. */
