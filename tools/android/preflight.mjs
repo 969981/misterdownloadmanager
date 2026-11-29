@@ -7,8 +7,9 @@
 //   node tools/android/preflight.mjs --fix      # also installs the NDK and Gradle when missing
 //   --abis=arm64-v8a,x86_64                     # the ABIs to check Rust's targets for
 //
-// It changes nothing unless --fix is given: then the NDK (and on Windows the SDK's CMake) go
-// into the SDK folder with sdkmanager, and Gradle into ~/.gradle/mdm, checked by its SHA-256.
+// It changes nothing unless --fix is given: then Gradle goes into ~/.gradle/mdm, checked by its
+// SHA-256, and on Linux and macOS the NDK into the SDK folder with sdkmanager. On Windows
+// sdkmanager is a batch file, which this runs through no shell: it says the command to type.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -68,7 +69,8 @@ export async function preflight({ release = false, fix = false, abis = Object.ke
     else warn('no build-tools: sdkmanager "build-tools;36.0.0" (apksigner checks the signed APKs)');
     const sm = sdkmanager(sdk.dir);
     const install = async (pkg) => {
-      if (!sm) return false;
+      // Windows' sdkmanager.bat would need cmd.exe: the command is said instead.
+      if (!sm || WIN) return false;
       console.log(`  installing ${pkg} with sdkmanager`);
       const r = run(sm, [`--sdk_root=${sdk.dir}`, "--install", pkg], { input: "y\n".repeat(20), maxBuffer: 1 << 26 });
       return r.ok;
@@ -76,12 +78,11 @@ export async function preflight({ release = false, fix = false, abis = Object.ke
     let hasNdk = fs.existsSync(path.join(sdk.dir, "ndk", ndk, "source.properties"));
     if (!hasNdk && fix) hasNdk = (await install(`ndk;${ndk}`)) && fs.existsSync(path.join(sdk.dir, "ndk", ndk, "source.properties"));
     if (hasNdk) ok(`NDK ${ndk}`);
-    else bad(`NDK ${ndk} isn't installed`, `sdkmanager "ndk;${ndk}" (or run this with --fix)${sm ? "" : "; the SDK has no cmdline-tools/latest for sdkmanager"}`);
+    else bad(`NDK ${ndk} isn't installed`, `sdkmanager "ndk;${ndk}" ${WIN ? "" : " (or run this with --fix)"}${sm ? "" : "; the SDK has no cmdline-tools/latest for sdkmanager"}`);
     if (WIN) {
-      let cmake = sdkCmake(sdk.dir);
-      if (!cmake && fix) cmake = (await install("cmake;3.31.6")) && sdkCmake(sdk.dir);
+      const cmake = sdkCmake(sdk.dir);
       if (cmake) ok(`CMake and Ninja (BoringSSL): ${cmake}`);
-      else bad("no CMake with Ninja in the SDK", 'sdkmanager "cmake;3.31.6" (or --fix): BoringSSL is built for Android with them');
+      else bad("no CMake with Ninja in the SDK", 'sdkmanager "cmake;3.31.6": BoringSSL is built for Android with them');
     }
   }
 

@@ -41,8 +41,9 @@ Everything else is the same: files, torrents, queues, the Scheduler, the phone l
   with them) and Git for Windows (its `sh` runs 7-Zip's makefile)
 
 `node tools/android/preflight.mjs` checks all of this and says what is missing; `--fix`
-installs the NDK and CMake with `sdkmanager` and downloads Gradle 8.14.3 (checked against the
-SHA-256 above) into `~/.gradle/mdm`.
+downloads Gradle 8.14.3 (checked against the SHA-256 above) into `~/.gradle/mdm` and, on Linux
+and macOS, installs the NDK with `sdkmanager` (on Windows it says the `sdkmanager` command to
+type: it runs no batch file).
 
 ## Build
 

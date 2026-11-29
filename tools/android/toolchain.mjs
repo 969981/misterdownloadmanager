@@ -37,23 +37,11 @@ export const ABIS = {
 export const CARGO_NDK_MAJOR = 4;
 
 /**
- * spawn's arguments for a program. Gradle and apksigner run through Java directly (gradleCommand,
- * apksignerCommand), never a shell; the one batch file left, sdkmanager.bat (preflight --fix,
- * Windows), goes through cmd.exe since Node runs no .bat by itself, and only with arguments cmd
- * can't read as anything but text: each quoted, none with a quote, %, !, &, |, <, > or ^.
+ * Runs a program, never through a shell: Gradle and apksigner run through Java (gradleCommand,
+ * apksignerCommand), and no batch file is run at all (Node would need cmd.exe for one).
  */
-export function spawnArgs(cmd, args, opts = {}) {
-  if (!(WIN && /\.(bat|cmd)$/i.test(cmd))) return [cmd, args, opts];
-  for (const a of [cmd, ...args]) {
-    if (/["%!&|<>^\r\n]/.test(a)) throw new Error(`refusing to pass ${JSON.stringify(a)} through cmd.exe`);
-  }
-  const line = [cmd, ...args].map((a) => `"${a}"`).join(" ");
-  return ["cmd.exe", ["/d", "/s", "/c", `"${line}"`], { ...opts, windowsVerbatimArguments: true }];
-}
-
 export function run(cmd, args, opts = {}) {
-  const [c, a, o] = spawnArgs(cmd, args, opts);
-  const r = spawnSync(c, a, { encoding: "utf8", ...o });
+  const r = spawnSync(cmd, args, { encoding: "utf8", ...opts });
   return { ok: !r.error && r.status === 0, out: `${r.stdout || ""}${r.stderr || ""}`.trim(), status: r.status };
 }
 
