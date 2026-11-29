@@ -103,6 +103,9 @@ struct Shared {
     /// thread let the service go meanwhile, nothing running.
     reason: Option<String>,
     idled: bool,
+    /// The window has work for the background (a queue with downloads still to start): the
+    /// service stays, even between two downloads.
+    busy: bool,
 }
 
 /// The watched downloads and what the window and the notifications tell each other: one per
@@ -195,6 +198,12 @@ impl Hub {
 /// front). New ones are watched from now on; one no longer listed is watched until it ends.
 pub fn publish(list: Vec<Watch>) {
     hub().publish(list);
+}
+
+/// Whether the app has work while nothing downloads (a running queue's next download): the
+/// service isn't let go meanwhile.
+pub fn set_busy(on: bool) {
+    hub().lock().busy = on;
 }
 
 /// Why the window keeps the phone awake now (`super::keep_awake`): this thread gives it back
@@ -341,11 +350,11 @@ impl Ticker {
         // it comes back.
         let reason = s.reason.clone();
         // Asleep only once the service may go too: let go here, or by the window.
-        let settled = |s: &Shared| s.idled || s.reason.is_none();
+        let settled = |s: &Shared| (s.idled || s.reason.is_none()) && !s.busy;
         let mut quiet = false;
         if running.is_empty() {
             let since = *self.idle_since.get_or_insert(now);
-            if !s.idled && reason.is_some() && now.duration_since(since) >= IDLE_AFTER {
+            if !s.idled && !s.busy && reason.is_some() && now.duration_since(since) >= IDLE_AFTER {
                 s.idled = true;
                 drop(s);
                 teller.awake(None);

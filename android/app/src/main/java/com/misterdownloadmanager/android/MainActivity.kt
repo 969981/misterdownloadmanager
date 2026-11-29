@@ -3,6 +3,7 @@ package com.misterdownloadmanager.android
 import android.Manifest
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -25,6 +26,7 @@ class MainActivity : GameActivity() {
         // The keystore, alarms, locks and the downloads' service, for the app (libmdm.so).
         Platform.init(this)
         nativeHost(Platform)
+        display()
         // Started for a link (Share, or one opened with MDM): it goes to the app.
         links(intent)
         // Android 13 and later show the downloads' notification only with this permission;
@@ -92,6 +94,10 @@ class MainActivity : GameActivity() {
                 nativeTestDownload(it)
                 return
             }
+            intent?.getStringExtra(TEST_QUEUE)?.let {
+                nativeTestQueue(it)
+                return
+            }
         }
         val file = when (intent?.action) {
             // A content: address only (the manifest takes no file: one, another app's path).
@@ -122,6 +128,32 @@ class MainActivity : GameActivity() {
         }
     }
 
+    /** The screen turned, another display, the system's font size: the app draws at the new density. */
+    override fun onConfigurationChanged(newConfig: Configuration) {
+        super.onConfigurationChanged(newConfig)
+        display()
+    }
+
+    /**
+     * The display's density and the user's font scale, to the app: it draws at the display's
+     * own density (`DisplayMetrics`), and scales by the font size set in the system's settings.
+     */
+    private fun display() {
+        nativeDisplay(resources.displayMetrics.density, resources.configuration.fontScale)
+    }
+
+    /** In front: the window draws, and does the app's work again. */
+    override fun onStart() {
+        super.onStart()
+        nativeVisible(true)
+    }
+
+    /** In the background: the app's work (queues, a download's end) goes on without a window. */
+    override fun onStop() {
+        nativeVisible(false)
+        super.onStop()
+    }
+
     override fun onDestroy() {
         // GameActivity's destruction waits for the app's thread to end: the app is told first,
         // and closes (saving the list, as Exit does).
@@ -143,8 +175,17 @@ class MainActivity : GameActivity() {
 
     private external fun nativeTestDownload(url: String)
 
+    private external fun nativeTestQueue(urls: String)
+
+    private external fun nativeDisplay(density: Float, fontScale: Float)
+
+    private external fun nativeVisible(visible: Boolean)
+
     private companion object {
         /** A debug build's test extra: the address to download at once. */
         const val TEST_DOWNLOAD = "com.misterdownloadmanager.android.TEST_DOWNLOAD"
+
+        /** A debug build's test extra: addresses (separated by spaces) added to the main queue, which starts. */
+        const val TEST_QUEUE = "com.misterdownloadmanager.android.TEST_QUEUE"
     }
 }

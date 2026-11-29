@@ -4794,7 +4794,6 @@
 #. {site} = a web site's name such as "example.com" (keep the braces as they are)
 	This version of Mister Download Manager, from Google Play, doesn't download from {site}.	This version of Mister Download Manager, from Google Play, doesn't download from {site}.
 #. text in errors.rs
-#. error: the Google Play version of MDM downloads no helper program (yt-dlp, ffmpeg...); they come with the app and are updated with it
 	this version's helpers come with the app and are updated with it	this version's helpers come with the app and are updated with it
 #. text in the Download video window
 #. the Download video window: the page's video is copy-protected

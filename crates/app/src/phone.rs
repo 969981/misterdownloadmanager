@@ -1884,3 +1884,22 @@ impl App {
             .collect()
     }
 }
+
+impl App {
+    /// Whether there is work for the background runner (android.rs `background`): a download
+    /// running, or a queue running with downloads still to start.
+    #[cfg_attr(not(target_os = "android"), allow(dead_code))]
+    pub(crate) fn background_busy(&self) -> bool {
+        self.items.iter().any(|i| i.live.is_some()) || self.queues.iter().any(|q| q.running)
+    }
+
+    /// The tick the background runner gives the app with no window (android.rs): the
+    /// downloads, the queues and the Scheduler, as [`App::tick`]; the commands (a shared link,
+    /// a window to open) wait for the window.
+    #[cfg_attr(not(target_os = "android"), allow(dead_code))]
+    pub(crate) fn background_tick(&mut self, ctx: &egui::Context) {
+        self.commands_wait = true;
+        self.tick(ctx);
+        self.commands_wait = false;
+    }
+}

@@ -62,12 +62,31 @@ pub fn startup(setting: u16) -> f32 {
 /// taken ([`set`] applies at the next frame, whose window rects are still measured at the old
 /// zoom).
 pub fn start(ctx: &egui::Context, zoom: f32) {
-    ctx.options_mut(|o| o.zoom_factor = zoom);
+    ctx.options_mut(|o| o.zoom_factor = zoom * device());
 }
 
 /// Draw every window at `percent` from the next frame on.
 pub fn set(ctx: &egui::Context, percent: u16) {
-    ctx.set_zoom_factor(factor(percent));
+    ctx.set_zoom_factor(factor(percent) * device());
+}
+
+/// What the display puts in the window's zoom under the interface size: on Android its own
+/// density where winit's scale differs, and the user's font scale (android.rs
+/// `follow_display`); 1 elsewhere. The interface size is the zoom divided by it.
+pub fn device() -> f32 {
+    #[cfg(target_os = "android")]
+    {
+        crate::android::applied_device_zoom()
+    }
+    #[cfg(not(target_os = "android"))]
+    {
+        1.0
+    }
+}
+
+/// The interface size's zoom in `ctx`: its zoom without the display's part ([`device`]).
+pub fn interface_zoom(ctx: &egui::Context) -> f32 {
+    ctx.zoom_factor() / device()
 }
 
 /// The interface size keys, as a browser takes them, pressed in the window being drawn: Ctrl +
@@ -75,7 +94,7 @@ pub fn set(ctx: &egui::Context, percent: u16) {
 /// The size changes at once, in every window.
 pub fn keys(ctx: &egui::Context) {
     use egui::gui_zoom::kb_shortcuts as k;
-    let now = of_zoom(ctx.zoom_factor());
+    let now = of_zoom(interface_zoom(ctx));
     let want = ctx.input_mut(|i| {
         if i.consume_shortcut(&k::ZOOM_RESET) {
             Some(100)

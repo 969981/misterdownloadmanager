@@ -54,12 +54,15 @@ CI uses `android-ci`, the release's optimisation without its whole-program pass)
 (7-Zip without its RAR code). Each edition's Rust build has its own target folder
 (`target/android-<edition>`).
 
-CI builds both editions' debug APKs and runs them in an Android 14 emulator
-(`.github/workflows/android.yml`, `tools/android/smoke.sh`): the app starts, downloads a file from
-the lab server while it is in the background and its notification moves, and the Play edition
-refuses a YouTube address. Its screenshots, notifications and logs are the run's artifacts. A
-debug build takes one test extra for this, `com.misterdownloadmanager.android.TEST_DOWNLOAD` (an
-address downloaded at once); a release build ignores it.
+CI builds both editions' debug APKs and runs them in an Android 14 emulator at a Pixel 6's
+density (`.github/workflows/android.yml`, `tools/android/smoke.sh`): the app starts, downloads a
+file from the lab server while it is in the background and its notification moves, turns and
+takes a tablet's screen without restarting, finishes a queue of five downloads with the app in
+the background, and the Play edition refuses YouTube addresses shared, opened and handed over.
+Its screenshots, notifications and logs are the run's artifacts. A debug build takes two test
+extras for this, `com.misterdownloadmanager.android.TEST_DOWNLOAD` (an address downloaded at
+once) and `...TEST_QUEUE` (addresses added to the main queue, which starts); a release build
+ignores them.
 
 ## Before a store submission
 
@@ -136,7 +139,13 @@ advisory for now).
   notifications are told once a second by a thread of their own in `libmdm.so`
   (`crates/app/src/android/notices.rs`), which reads the downloads themselves: they keep moving
   with the app in the background, when the interface draws nothing. **Stop** and **Stop All**
-  stop the downloads at once there too
+  stop the downloads at once there too. What the window does besides drawing (a queue's next
+  download, a finished download's last steps, the Scheduler) goes on in the background too: a
+  thread ticks the app while the activity is stopped (`android.rs`, `background`), and the job
+  or service stays while a queue has downloads to start
+- Drawn at the display's own density (Android's `DisplayMetrics`), followed when it changes (the
+  screen turned, another display), with the font size set in Android's settings applied on top
+  of MDM's interface size
 - Links in: Share (text with links), a file's link opened with MDM (also a browser's "open the
   download with another app", such as Firefox for Android's), a magnet, a `.torrent` opened or
   shared; files out: **Open**, **Open with...**, **Share...** and **Open folder** through
@@ -152,13 +161,6 @@ advisory for now).
 
 - Controls inside the pages keep the desktop's size (21 point fields and check boxes; a touch
   near one reaches it); only the pages' main buttons are a finger's size
-- With the app in the background, the downloads already running go on and their notifications
-  move, but what the window itself does waits until the app is in front again: a queue's next
-  download, a finished download's last steps (moving it to its category's folder, extracting it).
-  The transfer job can't start them: it only keeps the process running, and the queues, their
-  order and every start are the window's logic, which eframe runs only while it has a window
-  (Android takes it away in the background). Running that logic without a window needs a change
-  in eframe (its Android backend drops the window when the app is suspended)
 - A torrent shared after it completes isn't kept running in the background (no download
   runs then, so nothing keeps the app awake; Android would end it)
 - If Android ends the app, its downloads stop where they were and go on at its next start;
