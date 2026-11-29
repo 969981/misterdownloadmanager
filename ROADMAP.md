@@ -682,7 +682,10 @@ Everything below ships together, in version 0.6.0, the next release.
   View → Draw with says why; tried again after a driver update or a month
   ([#1659](https://github.com/anefzaoui/misterdownloadmanager/issues/1659))
 - ✅ Options: a longer translation's note stays inside its page, whole on hover; HatchZip's
-  check box ends inside its group box ([#1845](https://github.com/anefzaoui/misterdownloadmanager/issues/1845))
+  check box ends inside its group box ([#1845](https://github.com/anefzaoui/misterdownloadmanager/issues/1845));
+  the note under Temporary directory in Save to wraps inside its group box too, so its first line
+  no longer crosses the group box's and the page's borders in Chinese (part of
+  [#192](https://github.com/anefzaoui/misterdownloadmanager/issues/192))
 - ✅ Hugging Face models and datasets (a whole repository or a folder, at a branch, tag or commit)
   and GitHub releases and tags pasted in Add URL or Link grabber: every file listed with its size
   and folder, unticked, downloaded as one group with the folders kept, each checked against the
