@@ -1708,7 +1708,15 @@ impl VideoDialog {
                 .x;
             let lx = pad + 12.0 + 20.0 + 12.0;
             let room = inner - (lx - pad) - size_w - 24.0;
-            let label = choice_label(&c.label);
+            // Its quality on its own ("1080p", "2160p · HDR"), what it is on the line under it;
+            // the most compatible and the sound alone by their own names.
+            let label = match c.height {
+                Some(h) if !c.label.starts_with(mdm_tools::resolve::COMPATIBLE) => match &c.range {
+                    Some(range) => format!("{h}p · {range}"),
+                    None => format!("{h}p"),
+                },
+                _ => choice_label(&c.label),
+            };
             let shown_label = elide(ui, &label, font_bold(16.0), room);
             let y0 = row.min.y - o.y;
             lead_text(
