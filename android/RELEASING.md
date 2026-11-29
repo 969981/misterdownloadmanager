@@ -136,8 +136,9 @@ node tools/android/verify-release.mjs <folder> --expect-cert c6e30c28ef5af75f9bd
 PowerShell: `$env:MDM_ANDROID_KEYSTORE_PROPS = "<the properties file>"` first. `release` takes
 `--abis` (all three by default), `--cargo-profile` (`release`: fat LTO, the smallest and
 fastest `libmdm.so`), `--unsigned` (no key: CI's) and, after `--`, more Gradle options
-(`-- --max-workers=2`). It builds `bundlePlayRelease` and `assembleFullRelease` in one Gradle
-run, so both editions get the same version; each edition's Rust is built into its own folder
+(`-- --max-workers=2`). It runs Gradle twice with the same version, `bundlePlayRelease` then
+`assembleFullRelease` (AGP builds no app bundle while the APKs are split per ABI, so a run
+that builds a bundle splits nothing); each edition's Rust is built into its own folder
 under `CARGO_TARGET_DIR` (else the repository's `target/`). A release build of all three ABIs
 takes a few hours with two build jobs, as `libmdm.so` is optimised as one unit for each ABI
 and edition. When it is done, it checks every file's signature (`apksigner`, `jarsigner`) and

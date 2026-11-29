@@ -90,20 +90,23 @@ async function release(argv) {
   const outputs = path.join(ANDROID, "app", "build", "outputs");
   for (const d of ["apk", "bundle"]) fs.rmSync(path.join(outputs, d), { recursive: true, force: true });
 
-  const status = gradle(tools, [
-    "bundlePlayRelease",
-    "assembleFullRelease",
-    `-Pmdm.abis=${abis.join(",")}`,
-    `-Pmdm.versionName=${versionName}`,
-    `-Pmdm.versionCode=${versionCode}`,
-    `-Pmdm.cargoProfile=${cargoProfile}`,
-    ...(unsigned ? [] : ["-Pmdm.requireSigning=true"]),
-    "--no-daemon",
-    "--console=plain",
-    // Anything after `--` goes to Gradle as it is (--max-workers=2, --offline...).
-    ...(argv.includes("--") ? argv.slice(argv.indexOf("--") + 1) : []),
-  ]);
-  if (status !== 0) return status;
+  // Two Gradle runs with the same version: AGP builds no app bundle while APKs are split per
+  // ABI (android/app/build.gradle.kts, splits), so the AAB first, then the split APKs.
+  for (const task of ["bundlePlayRelease", "assembleFullRelease"]) {
+    const status = gradle(tools, [
+      task,
+      `-Pmdm.abis=${abis.join(",")}`,
+      `-Pmdm.versionName=${versionName}`,
+      `-Pmdm.versionCode=${versionCode}`,
+      `-Pmdm.cargoProfile=${cargoProfile}`,
+      ...(unsigned ? [] : ["-Pmdm.requireSigning=true"]),
+      "--no-daemon",
+      "--console=plain",
+      // Anything after `--` goes to Gradle as it is (--max-workers=2, --offline...).
+      ...(argv.includes("--") ? argv.slice(argv.indexOf("--") + 1) : []),
+    ]);
+    if (status !== 0) return status;
+  }
 
   fs.mkdirSync(out, { recursive: true });
   const prefix = `MisterDownloadManager-${versionName}-android`;
