@@ -1852,7 +1852,7 @@ impl VideoDialog {
             } else {
                 pick_for(&self.subs, &self.pref).max(1)
             };
-            let name = items.get(pick).cloned().unwrap_or_default();
+            let name = items.get(pick).map_or("", |s| crate::i18n::t(s)).to_owned();
             let caption = format!("{} · {name}", crate::i18n::t("Subtitles"));
             let mut on = self.sub_pick > 0;
             check(ui, y, &mut on, &caption, true, "subs");
