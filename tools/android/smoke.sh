@@ -66,7 +66,22 @@ keep_evidence() {
 }
 trap keep_evidence EXIT
 
-uninstall_app() { adb uninstall "$PKG" || fail "adb uninstall failed after the $1 edition's checks"; }
+# MDM's transfer job (a user-initiated data transfer job, TransferJob) stays for a few seconds
+# after its last download (IDLE_AFTER in crates/app/src/android/notices.rs) and then ends itself.
+# Uninstalling the app while it still runs crashed the emulator's system process (Android 14,
+# API 34): JobNotificationCoordinator.removeNotificationAssociation cancels the job's notification
+# for a package already gone ("SecurityException: Caller ... cannot post for pkg ..."), so
+# `adb uninstall` answered "Failure calling service package: Broken pipe (32)" (CI run
+# 46252670770). An Android bug, not MDM's; the test waits as a user would for the job to end, and
+# a job that never ends fails it.
+transfer_job() {
+  adb shell dumpsys jobscheduler "$PKG" | grep -qF "$PKG/com.misterdownloadmanager.android.TransferJob"
+}
+no_transfer_job() { ! transfer_job; }
+uninstall_app() {
+  wait_for 30 no_transfer_job || fail "MDM's transfer job still runs 30 s after the $1 edition's last download"
+  adb uninstall "$PKG" || fail "adb uninstall failed after the $1 edition's checks"
+}
 
 # `$1` as one argument of a command `adb shell` hands the device's shell: in single quotes.
 device_arg() { printf "'%s'" "$(printf '%s' "$1" | sed "s/'/'\\\\''/g")"; }
