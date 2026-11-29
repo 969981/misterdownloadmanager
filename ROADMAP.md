@@ -758,7 +758,10 @@ Everything below ships together, in version 0.6.0, the next release.
   MDM again instead of closing it with a crash report; lost twice within 10 minutes, MDM draws
   with OpenGL from the next start ([#2128](https://github.com/anefzaoui/misterdownloadmanager/issues/2128))
 - ✅ Options: a longer translation's note stays inside its page, whole on hover; HatchZip's
-  check box ends inside its group box ([#1845](https://github.com/anefzaoui/misterdownloadmanager/issues/1845))
+  check box ends inside its group box ([#1845](https://github.com/anefzaoui/misterdownloadmanager/issues/1845));
+  the note under Temporary directory in Save to wraps inside its group box too, so its first line
+  no longer crosses the group box's and the page's borders in Chinese (part of
+  [#192](https://github.com/anefzaoui/misterdownloadmanager/issues/192))
 - ✅ Hugging Face models and datasets (a whole repository or a folder, at a branch, tag or commit)
   and GitHub releases and tags pasted in Add URL or Link grabber: every file listed with its size
   and folder, unticked, downloaded as one group with the folders kept, each checked against the
@@ -915,6 +918,9 @@ Everything below ships together, in version 0.6.0, the next release.
   ([#1773](https://github.com/anefzaoui/misterdownloadmanager/issues/1773))
 - ✅ CI and the release take NASM from nasm.us, checked against its pinned SHA256, and use
   Chocolatey's feed only when that download fails (its outage had stopped every Windows build)
+- ✅ CI keeps its build caches within GitHub's 10 GB: the Rust builds' caches are saved from
+  `main` only and without incremental files, so the Android jobs' Gradle cache stays and they no
+  longer fetch everything from Maven Central, which refused them at times (429)
 - ✅ Torrents: trackers are checked more carefully.
 - ✅ Download video: **Split into chapters** saves a video with chapters as one file per chapter
   too (numbered, titled, without encoding again), the whole video kept; `--split-chapters` on the
@@ -1591,7 +1597,8 @@ Everything below ships together, in version 0.6.0, the next release.
   another name) instead of a bare **Error** (follows [#762](https://github.com/anefzaoui/misterdownloadmanager/issues/762))
 - ✅ HTTPS servers with a self-signed, expired or untrusted certificate: when refused, MDM says why
   and offers **Continue once**, **Always for this site** (pinned to the certificate's SHA-256
-  fingerprint, site and port) or **Cancel**, with allowed sites listed in **Options → Sites
+  fingerprint, site and port) or **Cancel**, with the certificate's issuer, CN, SAN and validity
+  dates shown and the failing field in red, with allowed sites listed in **Options → Sites
   Logins → Certificates...** where they can be removed ([#1964](https://github.com/anefzaoui/misterdownloadmanager/issues/1964))
 - ✅ **Options → Downloads → Customize "Download progress" dialog → Edit...** works: it can turn
   off the progress window that opens when a download starts; the button was greyed and did

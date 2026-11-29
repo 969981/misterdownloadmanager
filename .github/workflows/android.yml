@@ -227,6 +227,7 @@ jobs:
           sudo udevadm trigger --name-match=kvm
 
       - name: Emulator smoke test
+        timeout-minutes: 40
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 34
@@ -246,7 +247,7 @@ jobs:
       # MediaProvider and its relaunches differ from Android 14's, and a phone's first start of
       # the app is often there (the debug APKs as above, the screens not taken again).
       - name: Emulator smoke test, Android 16
-        if: ${{ !cancelled() }}
+        timeout-minutes: 40
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 36

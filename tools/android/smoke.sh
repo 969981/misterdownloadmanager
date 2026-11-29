@@ -98,10 +98,16 @@ dl_files() { adb shell find "$DL" -type f 2>/dev/null | tr -d '\r' || true; }
 # Whether a file named `$1` is in the Download folder: the download reached its own name. (Read
 # whole first: `grep -q` ending the pipe early would fail it under pipefail.)
 in_downloads() {
-  local files
+  local files name
   files=$(dl_files)
-  grep -q "/$1\$" <<< "$files"
+  # The name's dots and the like taken as they are, not as a pattern's.
+  name=$(printf '%s' "$1" | sed 's/[][\.*^$]/\\&/g')
+  grep -q "/$name\$" <<< "$files"
 }
+
+# The resume states the app keeps in its own storage (files/mdm/states), one per line: none is
+# left once its download is done.
+states() { adb shell run-as "$PKG" ls files/mdm/states 2>/dev/null | tr -d '\r' || true; }
 
 # What a download keeps while it isn't done (its `.mdm.part`, a resume state, a save's staging
 # file) left in the Download folder, but for the names given (downloads still running).
@@ -283,6 +289,10 @@ for n in $(seq "$QUEUE_FILES"); do
 done
 left=$(leftovers 'smoke\.bin')
 [ -z "$left" ] || fail "a finished download left its files in the Download folder: $left"
+# Their resume states (in the app's own storage) went with them; the long download still runs.
+states > "$OUT/full-states.txt"
+left=$(grep -v '^smoke\.bin\.' "$OUT/full-states.txt" || true)
+[ -z "$left" ] || fail "a finished download left its resume state in the app's storage: $left"
 echo "queue: every file in $DL under its own name, nothing left beside them"
 adb shell cmd statusbar expand-notifications
 sleep 2
@@ -332,7 +342,9 @@ grep -q "^$DL/Documents/play-report\.pdf\$" "$OUT/play-download-folder.txt" \
   || fail "the PDF isn't in the Documents folder another app made"
 left=$(leftovers)
 [ -z "$left" ] || fail "a finished download left its files in the Download folder: $left"
-echo "play: both downloads under their names, nothing left beside them"
+left=$(states)
+[ -z "$left" ] || fail "a finished download left its resume state in the app's storage: $left"
+echo "play: both downloads under their names, nothing left beside them or in the app's storage"
 shot 11-play-downloads-done
 app_log > "$OUT/play-app.log"
 adb logcat -d > "$OUT/play-logcat.txt" || true
