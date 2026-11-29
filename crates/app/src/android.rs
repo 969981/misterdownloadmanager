@@ -129,6 +129,9 @@ pub trait Host: Send + Sync + 'static {
     fn version(&self) -> Option<String> {
         None
     }
+    /// Start the app again in a new process, this one ending (`Restart.kt`): its window's loop
+    /// ended though nobody asked ([`run`]).
+    fn restart(&self) {}
 }
 
 /// The clipboard's text ([`Host::clipboard`]), as lib.rs `clipboard_text` reads it elsewhere.
@@ -358,8 +361,30 @@ pub fn run(
     );
     links_channel(None);
     tracing::info!("the activity ended");
+    // Neither Exit nor the activity's end: the window's loop ended by itself. eframe ends it
+    // when a window event comes before its window exists, as winit sends one for a
+    // configuration change taken in place (a SIM registering, an overlay installed) in the
+    // first instants after the start: the app would be gone. It starts again instead, in a new
+    // process (one window event loop per process).
+    let asked = QUIT_ASKED.load(std::sync::atomic::Ordering::SeqCst)
+        || ENDING.load(std::sync::atomic::Ordering::SeqCst);
+    if !asked {
+        tracing::warn!("the window's loop ended before the app was closed: starting again");
+    }
     mdm_crash::logs::flush(std::time::Duration::from_secs(2));
+    if !asked && let Some(h) = host() {
+        h.restart();
+    }
     result
+}
+
+/// Exit (File → Exit, Exit when done...) was asked: the window's loop ending is meant
+/// ([`run`]).
+static QUIT_ASKED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+/// `App::quit`: the app closes because it was asked to.
+pub fn quit_asked() {
+    QUIT_ASKED.store(true, std::sync::atomic::Ordering::SeqCst);
 }
 
 /// The app's window, for what reaches it from Java between frames ([`back_pressed`]).

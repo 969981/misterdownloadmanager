@@ -203,5 +203,7 @@ orientation or resizing, on every release ([RELEASING.md](RELEASING.md)).
 - If Android ends the app, its downloads stop where they were and go on at its next start;
   resuming after the phone restarts isn't there (Android doesn't let an app open its screen by
   itself then). The same when Android closes the app's screen or starts it again for a change it
-  doesn't hand over (the manifest takes all it can in place): one process runs the app's window
-  once (winit makes one event loop per process), so the app saves, ends and starts again
+  doesn't hand over (the manifest takes all it can in place), or when a change taken in place
+  comes before its window exists (eframe ends its loop for a window event then): one process runs
+  the app's window once (winit makes one event loop per process), so the app saves, ends and
+  starts again

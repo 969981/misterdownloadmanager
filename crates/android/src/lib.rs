@@ -299,6 +299,12 @@ impl mdm_app::android::Host for JavaHost {
             .map(|_| ())
     }
 
+    fn restart(&self) {
+        if let Err(e) = self.call("restart", [None; 4]) {
+            log::warn!("starting the app again: {e}");
+        }
+    }
+
     fn version(&self) -> Option<String> {
         match self.call("version", [None; 4]) {
             Ok(v) => v,

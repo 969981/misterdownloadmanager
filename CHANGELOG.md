@@ -134,9 +134,10 @@ These changes come in version 0.6.0.
 - **Android: the app comes back when Android starts its screen again.** Android starts an app's
   screen again for some changes (a SIM registering, a system overlay installed, as on a phone just
   started); MDM's screen stayed black and Android said it wasn't responding. MDM now takes every
-  such change in place, and when Android starts the screen again anyway, the app starts again
-  with it, its downloads going on from where they were and their notifications taken away (none
-  is left stuck).
+  such change in place, and when Android starts the screen again anyway (or such a change comes
+  in the first instants after the start, before the screen is drawn, which ended the app), the
+  app starts again with it, its downloads going on from where they were and their notifications
+  taken away (none is left stuck).
 - **Android: Add link opens the "Add a link" sheet, and sheets stay above the keyboard.** The
   **Add link** button opened the old "Enter new address to download" page; it now opens the
   phone's **Add a link** sheet (the address with **Paste**; a link pasted goes straight on to
