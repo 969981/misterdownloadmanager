@@ -813,6 +813,10 @@
 #. window title: Options → Remote → aria2 RPC... (aria2 is a program's name: keep it)
 #, machine
 	aria2 RPC	aria2 RPC
+#. text in the settings
+#. the aria2 RPC's secret (Options → Remote → aria2 RPC) in the system's keychain (Credential Manager, the keyring): its name there
+#, machine
+	aria2 RPC secret	Dìomhaireachd aria2 RPC
 #. button in the Options window
 #. Options → Remote button: opens the settings of the aria2-compatible RPC server (AriaNg, browser add-ons made for aria2)
 #. the trailing ... means it opens a window: keep it

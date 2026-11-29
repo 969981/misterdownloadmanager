@@ -23,11 +23,13 @@ pub mod rpc;
 #[cfg(feature = "server")]
 mod http;
 #[cfg(feature = "server")]
+pub use http::{MAX_BODY, MAX_LAN_BODY, MAX_MESSAGE, READ_WAIT};
+#[cfg(feature = "server")]
 pub use server::*;
 
 #[cfg(feature = "server")]
 mod server {
-    use std::collections::HashMap;
+    use std::collections::{HashMap, VecDeque};
     use std::net::{IpAddr, Ipv4Addr, SocketAddr};
     use std::sync::atomic::{AtomicUsize, Ordering};
     use std::sync::{Arc, Mutex, Weak};
@@ -41,7 +43,7 @@ mod server {
     pub const ANSWER_WAIT: Duration = Duration::from_secs(5);
 
     /// Where and whether to listen, and the secret.
-    #[derive(Clone, Debug, Default, PartialEq, Eq)]
+    #[derive(Clone, Default, PartialEq, Eq)]
     pub struct Config {
         pub on: bool,
         /// 0: any free port (tests).
@@ -58,6 +60,111 @@ mod server {
         /// `--rpc-allow-origin-all`; without it only programs, browser add-ons and pages of
         /// the server itself may.
         pub pages: bool,
+        /// A connection on which nothing was read or written for this long is closed (None:
+        /// [`IDLE`]). Tests shorten it.
+        pub idle: Option<Duration>,
+        /// How long a WebSocket has to send a call with the right secret before it is closed
+        /// (None: [`AUTH_WAIT`]).
+        pub auth_wait: Option<Duration>,
+    }
+
+    /// Never the secret.
+    impl std::fmt::Debug for Config {
+        fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+            f.debug_struct("Config")
+                .field("on", &self.on)
+                .field("port", &self.port)
+                .field("network", &self.network)
+                .field("hosts", &self.hosts)
+                .field("secret", &if self.secret.is_empty() { "" } else { "(set)" })
+                .field("pages", &self.pages)
+                .field("idle", &self.idle)
+                .field("auth_wait", &self.auth_wait)
+                .finish()
+        }
+    }
+
+    /// A connection's other end (`ConnectInfo`).
+    #[derive(Clone, Copy, Debug)]
+    pub struct Peer(pub SocketAddr);
+
+    impl axum::extract::connect_info::Connected<axum::serve::IncomingStream<'_, Listener>> for Peer {
+        fn connect_info(stream: axum::serve::IncomingStream<'_, Listener>) -> Self {
+            Peer(*stream.remote_addr())
+        }
+    }
+
+    /// One accepted connection: closed once idle (`mdm_remote::tls::Idle`, as the remote
+    /// control's), and its place among [`MAX_CONNECTIONS`].
+    pub struct Conn {
+        io: mdm_remote::tls::Idle<tokio::net::TcpStream>,
+        _slot: tokio::sync::OwnedSemaphorePermit,
+    }
+
+    impl tokio::io::AsyncRead for Conn {
+        fn poll_read(
+            mut self: std::pin::Pin<&mut Self>,
+            cx: &mut std::task::Context<'_>,
+            buf: &mut tokio::io::ReadBuf<'_>,
+        ) -> std::task::Poll<std::io::Result<()>> {
+            std::pin::Pin::new(&mut self.io).poll_read(cx, buf)
+        }
+    }
+
+    impl tokio::io::AsyncWrite for Conn {
+        fn poll_write(
+            mut self: std::pin::Pin<&mut Self>,
+            cx: &mut std::task::Context<'_>,
+            buf: &[u8],
+        ) -> std::task::Poll<std::io::Result<usize>> {
+            std::pin::Pin::new(&mut self.io).poll_write(cx, buf)
+        }
+        fn poll_flush(
+            mut self: std::pin::Pin<&mut Self>,
+            cx: &mut std::task::Context<'_>,
+        ) -> std::task::Poll<std::io::Result<()>> {
+            std::pin::Pin::new(&mut self.io).poll_flush(cx)
+        }
+        fn poll_shutdown(
+            mut self: std::pin::Pin<&mut Self>,
+            cx: &mut std::task::Context<'_>,
+        ) -> std::task::Poll<std::io::Result<()>> {
+            std::pin::Pin::new(&mut self.io).poll_shutdown(cx)
+        }
+    }
+
+    /// The plain HTTP listener axum serves from: at most [`MAX_CONNECTIONS`] at once (the next
+    /// one waits), each closed once idle.
+    pub struct Listener {
+        tcp: tokio::net::TcpListener,
+        idle: Duration,
+        slots: Arc<tokio::sync::Semaphore>,
+    }
+
+    impl axum::serve::Listener for Listener {
+        type Io = Conn;
+        type Addr = SocketAddr;
+
+        async fn accept(&mut self) -> (Self::Io, Self::Addr) {
+            loop {
+                let Ok(slot) = self.slots.clone().acquire_owned().await else {
+                    return std::future::pending().await;
+                };
+                match self.tcp.accept().await {
+                    Ok((tcp, peer)) => {
+                        let _ = tcp.set_nodelay(true);
+                        let io = mdm_remote::tls::Idle::new(tcp, self.idle);
+                        return (Conn { io, _slot: slot }, peer);
+                    }
+                    // Out of file handles and the like: try again in a moment.
+                    Err(_) => tokio::time::sleep(Duration::from_millis(100)).await,
+                }
+            }
+        }
+
+        fn local_addr(&self) -> std::io::Result<Self::Addr> {
+            self.tcp.local_addr()
+        }
     }
 
     /// What the server is doing.
@@ -99,8 +206,12 @@ mod server {
         pub(crate) backend: Arc<dyn Backend + Send + Sync>,
         pub(crate) state: Mutex<State>,
         pub(crate) info: Mutex<crate::rpc::Info>,
-        /// Callers that sent a wrong secret, by address and page: until when they are paced.
+        /// Callers that sent a wrong secret, by address (and page): until when they are paced.
         pub(crate) paced: Mutex<HashMap<(IpAddr, String), Instant>>,
+        /// Every wrong secret of the last second, whoever sent it ([`GUESSES`]).
+        pub(crate) guesses: Mutex<VecDeque<Instant>>,
+        /// Turns to have a body read and handled ([`BODIES`] at once).
+        pub(crate) bodies: Arc<tokio::sync::Semaphore>,
         /// The notifications, to every open WebSocket.
         pub(crate) notes: tokio::sync::broadcast::Sender<String>,
         /// Open WebSockets: the downloads are looked at only while there are some.
@@ -123,7 +234,19 @@ mod server {
     /// How long a caller waits after a wrong secret before one is read again.
     pub const PACE: Duration = Duration::from_secs(1);
     /// The most WebSockets open at once.
-    pub const MAX_SOCKETS: usize = 64;
+    pub const MAX_SOCKETS: usize = 16;
+    /// The most connections open at once (the next one waits for one to close).
+    pub const MAX_CONNECTIONS: usize = 64;
+    /// Bodies read and handled at once: a request's memory (a body, its JSON) is bounded by
+    /// this many times its limit.
+    pub const BODIES: usize = 4;
+    /// The most wrong secrets taken in a second from every caller together; past them, no
+    /// secret is read until the second is over.
+    pub const GUESSES: usize = 10;
+    /// A connection idle this long is closed (headers, a body or a WebSocket that stopped).
+    pub const IDLE: Duration = Duration::from_secs(30);
+    /// How long a WebSocket has to send a call with the right secret.
+    pub const AUTH_WAIT: Duration = Duration::from_secs(10);
 
     impl Server {
         /// A server for the app behind `backend` (`version`: MDM's), off until
@@ -150,6 +273,8 @@ mod server {
                     ..Default::default()
                 }),
                 paced: Mutex::default(),
+                guesses: Mutex::default(),
+                bodies: Arc::new(tokio::sync::Semaphore::new(BODIES)),
                 notes,
                 sockets: AtomicUsize::new(0),
                 nudge: tokio::sync::Notify::new(),
@@ -239,19 +364,27 @@ mod server {
                 if l.set_nonblocking(true).is_err() {
                     continue;
                 }
+                let idle = st.config.idle.unwrap_or(IDLE);
                 let state = crate::http::State {
                     inner: this.clone(),
                     generation: st.generation,
                     secret: st.config.secret.clone(),
                     hosts: st.config.hosts.clone(),
                     pages: st.config.pages,
+                    auth_wait: st.config.auth_wait.unwrap_or(AUTH_WAIT),
+                    ping: (idle / 2).max(Duration::from_millis(200)),
                 };
                 st.tasks.push(this.rt.spawn(async move {
                     let Ok(tcp) = tokio::net::TcpListener::from_std(l) else {
                         return;
                     };
+                    let tcp = Listener {
+                        tcp,
+                        idle,
+                        slots: Arc::new(tokio::sync::Semaphore::new(MAX_CONNECTIONS)),
+                    };
                     let app = crate::http::router(Arc::new(state))
-                        .into_make_service_with_connect_info::<SocketAddr>();
+                        .into_make_service_with_connect_info::<Peer>();
                     if let Err(e) = axum::serve(tcp, app).await {
                         tracing::warn!("aria2 RPC stopped: {e}");
                     }
@@ -277,9 +410,13 @@ mod server {
             st.status = Some(Status::Listening(addrs));
         }
 
-        /// Whether `key` is paced now (and room to remember one more).
+        /// Whether `key` is paced now (and room to remember one more), or every caller is
+        /// (too many wrong secrets this second).
         pub(crate) fn is_paced(&self, key: &(IpAddr, String)) -> bool {
             let now = Instant::now();
+            if !guess_room(&mut self.guesses.lock().unwrap(), now) {
+                return true;
+            }
             let mut p = self.paced.lock().unwrap();
             if p.len() >= PACED_MOST {
                 p.retain(|_, until| *until > now);
@@ -291,14 +428,25 @@ mod server {
             p.get(key).is_some_and(|until| *until > now)
         }
 
-        /// `key` sent a wrong secret: paced from now.
+        /// `key` sent a wrong secret: paced from now, and counted among this second's.
         pub(crate) fn pace(&self, key: (IpAddr, String)) {
             tracing::info!("aria2 RPC: a wrong or missing secret ({})", key.0);
-            self.paced
-                .lock()
-                .unwrap()
-                .insert(key, Instant::now() + PACE);
+            let now = Instant::now();
+            self.guesses.lock().unwrap().push_back(now);
+            self.paced.lock().unwrap().insert(key, now + PACE);
         }
+    }
+
+    /// Whether another wrong secret may be read now: fewer than [`GUESSES`] in the last second
+    /// (`seen`, oldest first; the older ones are forgotten here).
+    pub(crate) fn guess_room(seen: &mut VecDeque<Instant>, now: Instant) -> bool {
+        while seen
+            .front()
+            .is_some_and(|t| now.duration_since(*t) >= Duration::from_secs(1))
+        {
+            seen.pop_front();
+        }
+        seen.len() < GUESSES
     }
 
     /// While WebSockets are open: the downloads every second (or at once when nudged), and the
@@ -326,6 +474,34 @@ mod server {
                 seen = Some(crate::notify::Seen::of(&s));
             }
             let _ = tokio::time::timeout(Duration::from_secs(1), this.nudge.notified()).await;
+        }
+    }
+
+    #[cfg(test)]
+    mod tests {
+        use super::*;
+
+        #[test]
+        fn every_caller_together_gets_a_few_wrong_secrets_a_second() {
+            let mut seen = VecDeque::new();
+            let t = Instant::now();
+            for _ in 0..GUESSES {
+                assert!(guess_room(&mut seen, t));
+                seen.push_back(t);
+            }
+            assert!(!guess_room(&mut seen, t + Duration::from_millis(500)));
+            assert!(guess_room(&mut seen, t + Duration::from_millis(1001)));
+        }
+
+        #[test]
+        fn the_secret_stays_out_of_logs() {
+            let c = Config {
+                secret: "do-not-print-me-ever".into(),
+                ..Default::default()
+            };
+            let shown = format!("{c:?}");
+            assert!(!shown.contains("do-not-print"), "{shown}");
+            assert!(shown.contains("(set)"));
         }
     }
 }

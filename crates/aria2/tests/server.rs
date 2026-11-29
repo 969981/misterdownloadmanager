@@ -1,8 +1,10 @@
 //! The aria2 RPC server over real sockets on this computer (127.0.0.1 only: any other bind fails
 //! the test, `mdm_remote::loopback_only`): JSON-RPC over HTTP POST and GET, the secret and its
-//! pacing, the Host and Origin checks, CORS for pages let in, the size limit, and a WebSocket
-//! with its answers and notifications. The app is played by a list of rows.
+//! pacing, the Host and Origin checks, CORS for pages let in, who may choose any folder, the
+//! limits (size, bodies at once, idle connections), and a WebSocket with its answers, its
+//! notifications (once it gave the secret) and its limits. The app is played by a list of rows.
 
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
@@ -17,10 +19,30 @@ const SECRET: &str = "a-long-test-secret";
 #[derive(Default)]
 struct App {
     rows: Mutex<Vec<Row>>,
+    /// Each add's `local` (may choose any folder).
+    locals: Mutex<Vec<bool>>,
+    /// Asks answered at once now, and the most at once so far; `slow`: each takes this long.
+    now: AtomicUsize,
+    most: AtomicUsize,
+    /// The lists asked for so far (each a snapshot of the downloads).
+    lists: AtomicUsize,
+    slow: Option<Duration>,
 }
 
 impl mdm_aria2::rpc::Backend for App {
     fn ask(&self, ask: Ask) -> Option<Answer> {
+        let n = self.now.fetch_add(1, Ordering::SeqCst) + 1;
+        self.most.fetch_max(n, Ordering::SeqCst);
+        if let Some(d) = self.slow {
+            std::thread::sleep(d);
+        }
+        self.now.fetch_sub(1, Ordering::SeqCst);
+        if let Ask::Add(a) = &ask {
+            self.locals.lock().unwrap().push(a.local);
+        }
+        if ask == Ask::List {
+            self.lists.fetch_add(1, Ordering::SeqCst);
+        }
         let mut rows = self.rows.lock().unwrap();
         Some(match ask {
             Ask::List => Answer::Snapshot(Snapshot {
@@ -53,15 +75,26 @@ struct Running {
 }
 
 fn start(rt: &tokio::runtime::Handle, pages: bool) -> Running {
+    start_with(
+        rt,
+        App::default(),
+        Config {
+            pages,
+            ..Default::default()
+        },
+    )
+}
+
+/// A server for `app` on 127.0.0.1, any free port, with `config` (its secret: [`SECRET`]).
+fn start_with(rt: &tokio::runtime::Handle, app: App, config: Config) -> Running {
     mdm_remote::loopback_only(true);
-    let app = Arc::new(App::default());
+    let app = Arc::new(app);
     let server = Server::new(rt.clone(), app.clone(), "0.0.0-test");
     server.apply(Config {
         on: true,
         port: 0,
         secret: SECRET.into(),
-        pages,
-        ..Default::default()
+        ..config
     });
     let Status::Listening(addrs) = server.status() else {
         panic!("not listening: {:?}", server.status());
@@ -105,10 +138,16 @@ async fn calls_need_the_secret_and_a_wrong_one_is_paced() {
     // Right after a wrong one, even the right secret isn't read.
     let (_, r) = post(s.port, &call("aria2.getVersion", SECRET, json!([])), &[]).await;
     assert_eq!(r["error"]["message"], "Unauthorized");
-    // A browser add-on is another caller: not paced by what a script guessed.
-    let ext = [("origin", "chrome-extension://abcdefghijklmnop")];
-    let (_, r) = post(s.port, &call("aria2.getVersion", SECRET, json!([])), &ext).await;
-    assert!(r["result"].is_object(), "{r}");
+    // An Origin a program sends is its own choice: the same address is the same caller,
+    // whatever Origin it names.
+    for origin in [
+        "chrome-extension://abcdefghijklmnop",
+        "chrome-extension://another",
+    ] {
+        let ext = [("origin", origin)];
+        let (_, r) = post(s.port, &call("aria2.getVersion", SECRET, json!([])), &ext).await;
+        assert_eq!(r["error"]["message"], "Unauthorized", "{origin}");
+    }
     // Its pace over, the script's right secret is taken again.
     let until = Instant::now() + Duration::from_secs(10);
     loop {
@@ -208,6 +247,75 @@ async fn hosts_and_pages_are_checked() {
     )
     .await;
     assert_eq!(r["error"]["message"], "Unauthorized");
+    // A page on this computer that guesses slows only itself: a program goes on.
+    let (_, r) = post(s.port, &call("aria2.getGlobalStat", SECRET, json!([])), &[]).await;
+    assert!(r["result"].is_object(), "{r}");
+    s.server.stop();
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn only_a_program_here_chooses_any_folder() {
+    let s = start(&tokio::runtime::Handle::current(), true);
+    let add = call("aria2.addUri", SECRET, json!([["https://a.example/f.bin"]]));
+    post(s.port, &add, &[]).await;
+    post(
+        s.port,
+        &add,
+        &[("origin", "chrome-extension://abcdefghijklmnop")],
+    )
+    .await;
+    post(s.port, &add, &[("origin", "https://ariang.example")]).await;
+    // The app is told: a program may choose any folder; an add-on or a page only MDM's own.
+    assert_eq!(*s.app.locals.lock().unwrap(), vec![true, false, false]);
+    s.server.stop();
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn a_few_bodies_at_once() {
+    let app = App {
+        slow: Some(Duration::from_millis(300)),
+        ..Default::default()
+    };
+    let s = start_with(&tokio::runtime::Handle::current(), app, Config::default());
+    let calls = (0..mdm_aria2::BODIES * 3).map(|_| {
+        let port = s.port;
+        tokio::spawn(async move {
+            post(port, &call("aria2.getGlobalStat", SECRET, json!([])), &[]).await
+        })
+    });
+    for c in futures::future::join_all(calls).await {
+        let (code, r) = c.unwrap();
+        assert_eq!(code, 200, "{r}");
+    }
+    // Every call was answered, never more than BODIES at once.
+    let most = s.app.most.load(Ordering::SeqCst);
+    assert!(most <= mdm_aria2::BODIES && most > 0, "{most} at once");
+    s.server.stop();
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn idle_connections_are_closed() {
+    use tokio::io::{AsyncReadExt, AsyncWriteExt};
+    let config = Config {
+        idle: Some(Duration::from_millis(500)),
+        ..Default::default()
+    };
+    let s = start_with(&tokio::runtime::Handle::current(), App::default(), config);
+    // Nothing sent at all; then half a request's headers; then a body that stops coming.
+    for sent in [
+        String::new(),
+        "POST /jsonrpc HTTP/1.1\r\nHost: 127.0.0.1\r\n".to_owned(),
+        "POST /jsonrpc HTTP/1.1\r\nHost: 127.0.0.1\r\nContent-Length: 100\r\n\r\n{\"id\":"
+            .to_owned(),
+    ] {
+        let mut tcp = tokio::net::TcpStream::connect(("127.0.0.1", s.port))
+            .await
+            .unwrap();
+        tcp.write_all(sent.as_bytes()).await.unwrap();
+        let mut rest = Vec::new();
+        let read = tokio::time::timeout(Duration::from_secs(20), tcp.read_to_end(&mut rest)).await;
+        assert!(read.is_ok(), "still open: {sent:?}");
+    }
     s.server.stop();
 }
 
@@ -264,6 +372,99 @@ async fn get_requests_and_limits() {
         .await
         .unwrap();
     assert_eq!(other.status().as_u16(), 404);
+    s.server.stop();
+}
+
+type Socket =
+    tokio_tungstenite::WebSocketStream<tokio_tungstenite::MaybeTlsStream<tokio::net::TcpStream>>;
+
+async fn socket(port: u16) -> Socket {
+    tokio_tungstenite::connect_async(format!("ws://127.0.0.1:{port}/jsonrpc"))
+        .await
+        .unwrap()
+        .0
+}
+
+/// Whether the socket closes (or fails) within `wait`, whatever it sends before.
+async fn closes(ws: &mut Socket, wait: Duration) -> bool {
+    let until = Instant::now() + wait;
+    while Instant::now() < until {
+        if let Ok(None | Some(Err(_)) | Some(Ok(Message::Close(_)))) =
+            tokio::time::timeout(Duration::from_millis(500), ws.next()).await
+        {
+            return true;
+        }
+    }
+    false
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn a_websocket_must_give_the_secret() {
+    let config = Config {
+        auth_wait: Some(Duration::from_millis(500)),
+        ..Default::default()
+    };
+    let s = start_with(&tokio::runtime::Handle::current(), App::default(), config);
+    // Silent: closed.
+    let mut silent = socket(s.port).await;
+    assert!(closes(&mut silent, Duration::from_secs(20)).await);
+    // Only lists, or a wrong secret: closed too.
+    let mut lister = socket(s.port).await;
+    lister
+        .send(Message::text(
+            json!({"jsonrpc":"2.0","id":1,"method":"system.listMethods"}).to_string(),
+        ))
+        .await
+        .unwrap();
+    assert!(closes(&mut lister, Duration::from_secs(20)).await);
+    // Too large a message: closed.
+    let mut big = socket(s.port).await;
+    let _ = big
+        .send(Message::text("x".repeat(mdm_aria2::MAX_MESSAGE + 1)))
+        .await;
+    assert!(closes(&mut big, Duration::from_secs(20)).await);
+    s.server.stop();
+}
+
+#[tokio::test(flavor = "multi_thread")]
+async fn notifications_only_after_the_secret() {
+    let s = start(&tokio::runtime::Handle::current(), false);
+    s.app.rows.lock().unwrap().push(Row {
+        gid: "1000000000000001".into(),
+        status: "waiting".into(),
+        ..Default::default()
+    });
+    let mut stranger = socket(s.port).await;
+    let mut owner = socket(s.port).await;
+    owner
+        .send(Message::text(
+            call("aria2.getVersion", SECRET, json!([])).to_string(),
+        ))
+        .await
+        .unwrap();
+    // The server's first look at the downloads (with a WebSocket open: getVersion asks the app
+    // nothing) is what changes are told against: the download starts only after it.
+    let until = Instant::now() + Duration::from_secs(30);
+    while s.app.lists.load(Ordering::SeqCst) == 0 {
+        assert!(Instant::now() < until, "the downloads were never looked at");
+        tokio::time::sleep(Duration::from_millis(50)).await;
+    }
+    s.app.rows.lock().unwrap()[0].status = "active".into();
+    let mut told = false;
+    while !told {
+        assert!(Instant::now() < until, "no notification");
+        if let Ok(Some(Ok(Message::Text(t)))) =
+            tokio::time::timeout(Duration::from_secs(2), owner.next()).await
+        {
+            told = t.as_str().contains("aria2.onDownloadStart");
+        }
+    }
+    // The socket that never gave the secret got nothing (pings aside).
+    while let Ok(Some(Ok(m))) =
+        tokio::time::timeout(Duration::from_millis(300), stranger.next()).await
+    {
+        assert!(!matches!(m, Message::Text(_)), "{m:?}");
+    }
     s.server.stop();
 }
 

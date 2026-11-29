@@ -194,10 +194,13 @@ pub struct Global {
     pub version: String,
 }
 
-/// The GID of download `id` when no aria2 program gave it one: `6d646d` ("mdm") and the id in
-/// ten hexadecimal digits.
+/// The start of the GIDs [`gid_of`] makes ("mdm"): never one a program chooses.
+pub const OWN_GIDS: &str = "6d646d";
+
+/// The GID of download `id` when no aria2 program gave it one: [`OWN_GIDS`] and the id in ten
+/// hexadecimal digits.
 pub fn gid_of(id: u64) -> String {
-    format!("6d646d{:010x}", id & 0xff_ffff_ffff)
+    format!("{OWN_GIDS}{:010x}", id & 0xff_ffff_ffff)
 }
 
 /// A GID as aria2 writes one: 16 hexadecimal digits, lower case, not all zeros.

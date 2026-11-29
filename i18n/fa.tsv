@@ -795,6 +795,10 @@
 #. a country's name (where a download's server is)
 #, machine
 	Argentina	آرژانتین
+#. text in the settings
+#. the aria2 RPC's secret (Options → Remote → aria2 RPC) in the system's keychain (Credential Manager, the keyring): its name there
+#, machine
+	aria2 RPC secret	رمز aria2 RPC
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine

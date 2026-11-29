@@ -29,7 +29,7 @@ magnet link or a `.torrent` file becomes a torrent of the list.
   `--rpc-allow-origin-all`). Tick it to use AriaNg in a browser tab.
 - **Secret** — what every call carries, aria2's "RPC secret token". MDM makes a long random one
   the first time; **Copy secret** copies it, **New secret** makes another (programs then need the
-  new one), and you can type your own (at least 8 characters, no spaces).
+  new one), and you can type your own (at least 16 characters, no spaces).
 - **Address** — what to give programs: `http://127.0.0.1:6800/jsonrpc` (or
   `ws://127.0.0.1:6800/jsonrpc` for a WebSocket). From another device, use this computer's local
   network address instead of `127.0.0.1`.
@@ -157,12 +157,21 @@ know is refused, as aria2 refuses it.
 
 ## Security
 
+**The secret is full control of your downloads.** Whoever has it can add downloads (to MDM's
+folders, or, for a program on this computer, any folder), pause and remove them, change the
+speed limit and how many run at once, and see every download in the list, with its address
+whole: a signed link's query (its token, its signature) included. Only downloads from a private
+window are never shown. Give it only to programs you trust, as you would a password, and make
+a new one (**New secret**) if one may have leaked.
+
 - **Off by default.** Nothing listens until you tick **Answer aria2 RPC calls**.
 - **A secret on every call.** Each call must carry the secret (`token:<secret>`), each one inside
   `system.multicall` too; only `system.listMethods` and `system.listNotifications`, which say
-  nothing about you, don't need it. A wrong or missing secret is answered `Unauthorized`. After a
-  wrong one, nothing that caller sends is read for a second, so a program can't guess the secret
-  quickly; a web page or add-on that guesses slows only itself.
+  nothing about you, don't need it. A wrong or missing secret is answered `Unauthorized`, and no
+  other secret in the same request is read (a batch or a multicall tries one secret, not
+  hundreds). After a wrong one, nothing from that address is read for a second; a web page on
+  this computer is counted apart, so a page that guesses slows only itself. All callers together
+  get ten wrong secrets a second at most. A secret you type needs at least 16 characters.
 - **This computer only, unless you allow the network.** It listens on `127.0.0.1`; with the local
   network allowed, on the remote control's local network addresses too, never on every address
   at once, so an adapter the internet reaches is never opened by surprise. Don't forward its port
@@ -170,17 +179,27 @@ know is refused, as aria2 refuses it.
 - **Web pages kept out.** A request must be sent to one of this computer's names or addresses, so a
   web page that points its own name at your computer (DNS rebinding) is refused. A web page of
   another site can't call it, nor read its answers, unless you tick **Let web pages use it**; even
-  then, only with the secret. JSONP isn't answered.
-- **Folders.** From this computer, a program may choose any folder, as MDM's command line can.
-  From the local network, `dir` must be one of MDM's download folders or a folder inside one; a
-  file's name is always a plain name.
+  then, only with the secret. JSONP isn't answered. A WebSocket must send a call with the secret
+  within 10 seconds or it is closed, and it is told of downloads only after it has.
+- **Folders.** A program on this computer may choose any folder, as MDM's command line can, but
+  a network share (`\\server\share`) only when it is one of MDM's download folders. Everyone else
+  (a web page, a browser add-on, a device on the local network) may only choose one of MDM's
+  download folders or a folder inside one, never a network share or a `\\?\` path. A file's name
+  is always a plain name.
 - **Nothing runs.** aria2's options that run a command when a download starts or ends
   (`on-download-complete` and the others) are accepted and never run; its options that write
   files (`log`, `save-session`) are ignored.
 - **Nothing private in the answers.** Answers never include a download's headers or cookies, and
-  an address's password is left out.
-- **Limits.** A request is at most 16 MB, a batch or a multicall 256 calls, at most 64 WebSockets
-  at once; anything that isn't proper JSON-RPC is answered with an error, never taken.
+  an address's password is left out (its query isn't: see above).
+- **Limits.** A request is at most 16 MB from this computer and 4 MB from the local network,
+  refused by its length before it is read; a few are read at once, each within 30 seconds; a
+  request holding too many JSON values (or a batch of more than 256 calls) is refused before it is
+  parsed; a WebSocket message is at most 2 MB (a larger `.torrent` file goes over HTTP), and at
+  most 16 WebSockets are open at once; a connection idle for 30 seconds is closed. Anything that
+  isn't proper JSON-RPC is answered with an error, never taken.
+- **The secret on disk** is kept in the system's keychain (Windows Credential Manager, the
+  Secret Service, the macOS keychain), as MDM's other passwords. A server without a window that
+  made its own keeps it in `aria2-secret` in its data folder, readable by its user only.
 
 See also: [Command line and automation](command-line.md) for MDM's own automation API, and
 [Control MDM from your phone](remote-control.md).

@@ -100,8 +100,12 @@ pub struct Auth<'a> {
     pub secret: &'a str,
     /// The caller sent a wrong secret a moment ago: none is read now.
     pub paced: bool,
-    /// Set when a wrong (or missing) secret came: the server paces the caller from now.
+    /// Set when a wrong (or missing) secret came: the server paces the caller from now, and no
+    /// other secret of this request is read.
     pub wrong: Cell<bool>,
+    /// Set when a call carried the right secret (a WebSocket is told the notifications from
+    /// then on).
+    right: Cell<bool>,
 }
 
 impl<'a> Auth<'a> {
@@ -110,13 +114,20 @@ impl<'a> Auth<'a> {
             secret,
             paced,
             wrong: Cell::new(false),
+            right: Cell::new(false),
         }
     }
 
+    /// Whether a call of this request carried the right secret.
+    pub fn right_seen(&self) -> bool {
+        self.right.get()
+    }
+
     /// Whether `given` (what followed `token:`) is the secret, in a time that doesn't depend on
-    /// where it differs.
+    /// where it differs. Once one secret of a request was wrong, none after it is read: a batch
+    /// or a multicall tries one secret, not hundreds.
     fn right(&self, given: &str) -> bool {
-        if self.paced || self.secret.is_empty() {
+        if self.paced || self.wrong.get() || self.secret.is_empty() {
             self.wrong.set(true);
             return false;
         }
@@ -127,9 +138,64 @@ impl<'a> Auth<'a> {
         }
         if diff != 0 {
             self.wrong.set(true);
+        } else {
+            self.right.set(true);
         }
         diff == 0
     }
+}
+
+/// The most JSON values one request may hold, and how deep: checked on the bytes before they
+/// are parsed ([`too_big`]), so a request can't make the server build a huge tree. A batch of
+/// [`MAX_CALLS`] multicalls of as many calls is far beyond what a program sends.
+pub const MAX_VALUES: usize = 100_000;
+pub const MAX_DEPTH: usize = 32;
+
+/// Why `body` is refused before it is parsed: too many values, too deep, or a batch of more
+/// than [`MAX_CALLS`] calls. One pass over the bytes, nothing kept.
+pub fn too_big(body: &[u8]) -> Option<&'static str> {
+    let (mut depth, mut values, mut top) = (0usize, 0usize, 0usize);
+    let (mut in_string, mut escaped) = (false, false);
+    let top_array = body
+        .iter()
+        .find(|b| !b.is_ascii_whitespace())
+        .is_some_and(|b| *b == b'[');
+    for &b in body {
+        if in_string {
+            match b {
+                _ if escaped => escaped = false,
+                b'\\' => escaped = true,
+                b'"' => in_string = false,
+                _ => {}
+            }
+            continue;
+        }
+        match b {
+            b'"' => in_string = true,
+            b'[' | b'{' => {
+                depth += 1;
+                values += 1;
+                if depth > MAX_DEPTH {
+                    return Some("too deep");
+                }
+            }
+            b']' | b'}' => depth = depth.saturating_sub(1),
+            b',' => {
+                values += 1;
+                if top_array && depth == 1 {
+                    top += 1;
+                    if top >= MAX_CALLS {
+                        return Some("too many calls");
+                    }
+                }
+            }
+            _ => {}
+        }
+        if values > MAX_VALUES {
+            return Some("too many values");
+        }
+    }
+    None
 }
 
 /// What the server knows besides the app: where it listens, whether pages may call it.
@@ -171,6 +237,9 @@ impl<'a> Calls<'a> {
 
     /// The answer to `body` (one request, or a batch), as JSON.
     pub fn handle(&self, body: &[u8]) -> String {
+        if let Some(why) = too_big(body) {
+            return reply(Value::Null, Err(fault(INVALID_REQUEST, why))).to_string();
+        }
         let v: Value = match serde_json::from_slice(body) {
             Ok(v) => v,
             Err(_) => {
@@ -1033,9 +1102,9 @@ mod tests {
         );
         let many = format!("[{}]", vec!["{}"; MAX_CALLS + 1].join(","));
         assert_eq!(rpc(&app, &many)["error"]["code"], INVALID_REQUEST);
-        // Deep nesting is refused by the reader, not a crash.
+        // Deep nesting is refused before it is read, not a crash.
         let deep = format!("{}{}", "[".repeat(10_000), "]".repeat(10_000));
-        assert_eq!(rpc(&app, &deep)["error"]["code"], PARSE_ERROR);
+        assert_eq!(rpc(&app, &deep)["error"]["code"], INVALID_REQUEST);
     }
 
     #[test]
@@ -1324,6 +1393,73 @@ mod tests {
         assert!(r["result"]["version"].is_string());
         let r: Value = serde_json::from_str(&c.handle_get(None, None, Some("!!"))).unwrap();
         assert_eq!(r["error"]["code"], PARSE_ERROR);
+    }
+
+    #[test]
+    fn one_wrong_secret_ends_the_requests_guesses() {
+        let app = App::default();
+        let auth = Auth::new(SECRET, false);
+        let info = info();
+        let c = Calls::new(&app, &auth, &info, true);
+        let tok = format!("token:{SECRET}");
+        let r: Value = serde_json::from_str(
+            &c.handle(
+                json!({"jsonrpc":"2.0","id":"m","method":"system.multicall","params":[[
+                    {"methodName":"aria2.getVersion","params":["token:guess-1"]},
+                    {"methodName":"aria2.getVersion","params":[tok]},
+                ]]})
+                .to_string()
+                .as_bytes(),
+            ),
+        )
+        .unwrap();
+        // The right secret after a wrong one isn't read.
+        assert_eq!(r["result"][1]["message"], "Unauthorized", "{r}");
+        assert!(auth.wrong.get() && !auth.right_seen());
+        // In a batch too.
+        let auth = Auth::new(SECRET, false);
+        let c = Calls::new(&app, &auth, &info, true);
+        let r: Value = serde_json::from_str(&c.handle(
+            json!([
+                {"jsonrpc":"2.0","id":1,"method":"aria2.getVersion","params":["token:guess-2"]},
+                {"jsonrpc":"2.0","id":2,"method":"aria2.getVersion","params":[format!("token:{SECRET}")]},
+            ])
+            .to_string()
+            .as_bytes(),
+        ))
+        .unwrap();
+        assert_eq!(r[1]["error"]["message"], "Unauthorized");
+        // The right one first: taken, and seen.
+        let auth = Auth::new(SECRET, false);
+        let c = Calls::new(&app, &auth, &info, true);
+        c.handle(
+            json!({"jsonrpc":"2.0","id":1,"method":"aria2.getVersion","params":[format!("token:{SECRET}")]})
+                .to_string()
+                .as_bytes(),
+        );
+        assert!(auth.right_seen() && !auth.wrong.get());
+    }
+
+    #[test]
+    fn huge_requests_are_refused_before_they_are_parsed() {
+        assert_eq!(too_big(br#"{"a":[1,2,3],"b":"x,[{"}"#), None);
+        // A batch of more calls than are taken.
+        let batch = format!("[{}]", vec!["{}"; MAX_CALLS + 1].join(","));
+        assert_eq!(too_big(batch.as_bytes()), Some("too many calls"));
+        // Commas inside strings don't count.
+        let quoted = format!("[\"{}\"]", ",".repeat(MAX_VALUES * 2));
+        assert_eq!(too_big(quoted.as_bytes()), None);
+        // Too many values, inside one call.
+        let many = format!("{{\"params\":[{}]}}", vec!["0"; MAX_VALUES + 2].join(","));
+        assert_eq!(too_big(many.as_bytes()), Some("too many values"));
+        let deep = format!("{}{}", "[".repeat(MAX_DEPTH + 1), "]".repeat(MAX_DEPTH + 1));
+        assert_eq!(too_big(deep.as_bytes()), Some("too deep"));
+        let app = App::default();
+        let auth = Auth::new(SECRET, false);
+        let info = info();
+        let c = Calls::new(&app, &auth, &info, true);
+        let r: Value = serde_json::from_str(&c.handle(many.as_bytes())).unwrap();
+        assert_eq!(r["error"]["code"], INVALID_REQUEST);
     }
 
     #[test]

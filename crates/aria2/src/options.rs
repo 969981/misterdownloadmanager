@@ -401,6 +401,10 @@ pub fn read_add(opts: Option<&Value>) -> Result<AddOptions, String> {
                 if !mdm_ipc::aria2::is_gid(&g) {
                     return Err("gid: 16 hexadecimal digits".into());
                 }
+                // MDM's own downloads' GIDs (`gid_of`) are never given out.
+                if g.starts_with(mdm_ipc::aria2::OWN_GIDS) {
+                    return Err("gid: GIDs starting 6d646d are MDM's own".into());
+                }
                 out.gid = Some(g);
             }
             "dir" => {
@@ -584,6 +588,7 @@ mod tests {
             json!({"split": "1000"}),
             json!({"pause": "yes"}),
             json!({"gid": "xyz"}),
+            json!({"gid": "6d646d0000000001"}),
             json!({"header": "no colon"}),
             json!({"header": "Bad Name: x"}),
             json!({"referer": "a\r\nInjected: 1"}),

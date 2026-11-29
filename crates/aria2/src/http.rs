@@ -10,17 +10,26 @@
 //!   of this server itself are taken; a web page of another site (its `Origin`, or a request the
 //!   browser marks `Sec-Fetch-Site: cross-site`) only while the user lets pages in, and only
 //!   with the secret like any other. Pages let in get CORS headers (and Chrome's private network
-//!   preflight answered); others get none, so their scripts can't read an answer either.
-//! * A caller that sent a wrong secret is paced: nothing it sends is read for a second.
+//!   preflight answered); others get none, so their scripts can't read an answer either. Only a
+//!   program on this computer may choose any folder; pages and add-ons get the local network's
+//!   rule (MDM's download folders only).
+//! * A caller that sent a wrong secret is paced: nothing it sends is read for a second. A caller
+//!   is its address (an `Origin` is a program's to choose); only a page on this computer, whose
+//!   origin its browser sets, is paced apart, so a page that guesses slows only itself. Every
+//!   caller together gets a few wrong secrets a second at most.
+//! * Size and time: a request's declared length, a few bodies read at once (the rest wait),
+//!   none read for longer than [`READ_WAIT`]; a request whose JSON holds too many values is
+//!   refused before it is parsed (`rpc::too_big`).
 
-use std::net::{IpAddr, SocketAddr};
+use std::net::IpAddr;
 use std::sync::Arc;
 use std::sync::atomic::Ordering;
+use std::time::Duration;
 
 use axum::Router;
 use axum::body::Bytes;
 use axum::extract::ws::{Message, WebSocket, WebSocketUpgrade};
-use axum::extract::{ConnectInfo, DefaultBodyLimit, FromRequestParts, Query, Request};
+use axum::extract::{ConnectInfo, FromRequestParts, Query, Request};
 use axum::http::{HeaderMap, HeaderValue, Method, StatusCode, header};
 use axum::middleware::Next;
 use axum::response::{IntoResponse, Response};
@@ -28,10 +37,20 @@ use axum::routing::any;
 use futures::{SinkExt, StreamExt};
 
 use crate::rpc::{Auth, Calls};
-use crate::server::Inner;
+use crate::server::{Inner, Peer};
 
-/// The largest request: a .torrent file of 10 MB in Base64, and room around it.
+/// The largest request from this computer: a .torrent file of 10 MB in Base64, and room
+/// around it.
 pub const MAX_BODY: usize = 16 << 20;
+/// The largest request from the local network.
+pub const MAX_LAN_BODY: usize = 4 << 20;
+/// The largest WebSocket message (a .torrent file of about 1.5 MB; larger ones over HTTP).
+pub const MAX_MESSAGE: usize = 2 << 20;
+/// The longest a request's body may take to come.
+pub const READ_WAIT: Duration = Duration::from_secs(30);
+/// The longest a request waits for its turn to be read (bodies read at once:
+/// `server::BODIES`).
+const TURN_WAIT: Duration = Duration::from_secs(10);
 
 pub(crate) struct State {
     pub(crate) inner: Arc<Inner>,
@@ -39,6 +58,10 @@ pub(crate) struct State {
     pub(crate) secret: String,
     pub(crate) hosts: Vec<String>,
     pub(crate) pages: bool,
+    /// How long a WebSocket has to send a call with the right secret.
+    pub(crate) auth_wait: Duration,
+    /// How often a WebSocket is pinged (it answers, and so isn't idle).
+    pub(crate) ping: Duration,
 }
 
 type S = axum::extract::State<Arc<State>>;
@@ -47,7 +70,6 @@ pub(crate) fn router(state: Arc<State>) -> Router {
     Router::new()
         .route("/jsonrpc", any(jsonrpc))
         .fallback(|| async { StatusCode::NOT_FOUND })
-        .layer(DefaultBodyLimit::max(MAX_BODY))
         .layer(axum::middleware::from_fn_with_state(state.clone(), guard))
         .with_state(state)
 }
@@ -104,9 +126,34 @@ impl Caller {
         }
     }
 
-    /// Who is paced as one caller: the page or add-on (a page that guesses paces only itself).
-    fn key(&self) -> String {
-        self.origin().unwrap_or("").to_owned()
+    /// Who is paced as one caller after a wrong secret ([`key`]).
+    fn key(&self, ip: IpAddr) -> (IpAddr, String) {
+        key(ip, matches!(self, Caller::Page(_)), self.origin())
+    }
+
+    /// May choose any folder: a program on this computer, as MDM's command line can.
+    fn local(&self, ip: IpAddr) -> bool {
+        ip.is_loopback() && *self == Caller::Program
+    }
+}
+
+/// Who is paced as one caller: its address. An `Origin` is a program's to choose (it could send
+/// a new one with every guess, and so never be paced); only a web page on this computer has one
+/// its browser sets, so such a page is paced apart from the other callers there (a page that
+/// guesses slows only itself, not AriaNg).
+pub(crate) fn key(ip: IpAddr, page: bool, origin: Option<&str>) -> (IpAddr, String) {
+    match origin {
+        Some(o) if page && ip.is_loopback() => (ip, o.to_owned()),
+        _ => (ip, String::new()),
+    }
+}
+
+/// The largest body taken from `ip`.
+pub(crate) fn body_limit(ip: IpAddr) -> usize {
+    if ip.is_loopback() {
+        MAX_BODY
+    } else {
+        MAX_LAN_BODY
     }
 }
 
@@ -193,13 +240,23 @@ struct GetQuery {
     jsoncallback: Option<String>,
 }
 
-async fn jsonrpc(s: S, ConnectInfo(peer): ConnectInfo<SocketAddr>, req: Request) -> Response {
+/// One request's calls: who sent them, and how it is paced.
+#[derive(Clone)]
+struct Who {
+    key: (IpAddr, String),
+    local: bool,
+}
+
+async fn jsonrpc(s: S, ConnectInfo(Peer(peer)): ConnectInfo<Peer>, req: Request) -> Response {
     let from = req
         .extensions()
         .get::<Caller>()
         .cloned()
         .unwrap_or(Caller::Program);
-    let key = (peer.ip(), from.key());
+    let who = Who {
+        key: from.key(peer.ip()),
+        local: from.local(peer.ip()),
+    };
     let wants_socket = req
         .headers()
         .get(header::UPGRADE)
@@ -212,13 +269,15 @@ async fn jsonrpc(s: S, ConnectInfo(peer): ConnectInfo<SocketAddr>, req: Request)
                 Ok(ws) => ws,
                 Err(e) => return e.into_response(),
             };
-            if s.inner.sockets.load(Ordering::SeqCst) >= crate::server::MAX_SOCKETS {
+            // Its place among the open WebSockets, taken now: let go when it closes, or when
+            // the upgrade doesn't happen.
+            let Some(slot) = Slot::take(&s.inner) else {
                 return refused(StatusCode::TOO_MANY_REQUESTS, "too many WebSockets");
-            }
+            };
             let s = s.0.clone();
-            ws.max_message_size(MAX_BODY)
-                .max_frame_size(MAX_BODY)
-                .on_upgrade(move |socket| socket_loop(socket, s, key))
+            ws.max_message_size(MAX_MESSAGE)
+                .max_frame_size(MAX_MESSAGE)
+                .on_upgrade(move |socket| socket_loop(socket, s, who, slot))
                 .into_response()
         }
         Method::GET => {
@@ -230,31 +289,53 @@ async fn jsonrpc(s: S, ConnectInfo(peer): ConnectInfo<SocketAddr>, req: Request)
             if q.jsoncallback.is_some() {
                 return refused(StatusCode::BAD_REQUEST, "JSONP isn't answered");
             }
-            let answer = run(s.0.clone(), key, move |c| {
+            let Some(turn) = turn(&s.inner).await else {
+                return refused(StatusCode::SERVICE_UNAVAILABLE, "busy: try again");
+            };
+            let (answer, _) = run(s.0.clone(), who, move |c| {
                 c.handle_get(q.method.as_deref(), q.id.as_deref(), q.params.as_deref())
             })
             .await;
+            drop(turn);
             json(answer)
         }
         Method::POST => {
+            let limit = body_limit(peer.ip());
             // Refused by its declared length before any of it is read.
             let declared = req
                 .headers()
                 .get(header::CONTENT_LENGTH)
                 .and_then(|v| v.to_str().ok())
                 .and_then(|v| v.trim().parse::<u64>().ok());
-            if declared.is_some_and(|n| n > MAX_BODY as u64) {
+            if declared.is_some_and(|n| n > limit as u64) {
                 return refused(StatusCode::PAYLOAD_TOO_LARGE, "too large");
             }
-            let body = match axum::body::to_bytes(req.into_body(), MAX_BODY).await {
-                Ok(b) => b,
-                Err(_) => return refused(StatusCode::PAYLOAD_TOO_LARGE, "too large"),
+            // A few bodies read and handled at once; the others wait their turn.
+            let Some(turn) = turn(&s.inner).await else {
+                return refused(StatusCode::SERVICE_UNAVAILABLE, "busy: try again");
             };
-            let answer = run(s.0.clone(), key, move |c| c.handle(&body)).await;
+            let read =
+                tokio::time::timeout(READ_WAIT, axum::body::to_bytes(req.into_body(), limit)).await;
+            let body = match read {
+                Ok(Ok(b)) => b,
+                Ok(Err(_)) => return refused(StatusCode::PAYLOAD_TOO_LARGE, "too large"),
+                Err(_) => return refused(StatusCode::REQUEST_TIMEOUT, "too slow"),
+            };
+            let (answer, _) = run(s.0.clone(), who, move |c| c.handle(&body)).await;
+            drop(turn);
             json(answer)
         }
         _ => StatusCode::METHOD_NOT_ALLOWED.into_response(),
     }
+}
+
+/// A turn to have a body read and handled ([`crate::server::BODIES`] at once), waited for
+/// [`TURN_WAIT`] at most.
+async fn turn(inner: &Arc<Inner>) -> Option<tokio::sync::OwnedSemaphorePermit> {
+    tokio::time::timeout(TURN_WAIT, inner.bodies.clone().acquire_owned())
+        .await
+        .ok()?
+        .ok()
 }
 
 fn json(body: String) -> Response {
@@ -262,47 +343,74 @@ fn json(body: String) -> Response {
 }
 
 /// Run one request's calls off the async threads (the app's answers are waited for), pacing
-/// the caller after a wrong secret and looking for notifications after a change.
-async fn run<F>(s: Arc<State>, key: (IpAddr, String), f: F) -> String
+/// the caller after a wrong secret and looking for notifications after a change. With whether
+/// a call carried the right secret.
+async fn run<F>(s: Arc<State>, who: Who, f: F) -> (String, bool)
 where
     F: FnOnce(&Calls) -> String + Send + 'static,
 {
-    let local = key.0.is_loopback();
     tokio::task::spawn_blocking(move || {
-        let paced = s.inner.is_paced(&key);
+        let paced = s.inner.is_paced(&who.key);
         let auth = Auth::new(&s.secret, paced);
         let info = s.inner.info.lock().unwrap().clone();
-        let calls = Calls::new(s.inner.backend.as_ref(), &auth, &info, local);
+        let calls = Calls::new(s.inner.backend.as_ref(), &auth, &info, who.local);
         let answer = f(&calls);
         if auth.wrong.get() && !paced {
-            s.inner.pace(key);
+            s.inner.pace(who.key);
         }
         if calls.changed.get() {
             s.inner.nudge.notify_one();
         }
-        answer
+        (answer, auth.right_seen())
     })
     .await
     .unwrap_or_default()
 }
 
-/// One WebSocket: each text frame a request (or batch), answered in a text frame; the
-/// notifications sent as they come. Closed when the server restarts (turned off, moved, a new
-/// secret).
-async fn socket_loop(socket: WebSocket, s: Arc<State>, key: (IpAddr, String)) {
-    struct Open<'a>(&'a Inner);
-    impl Drop for Open<'_> {
-        fn drop(&mut self) {
-            self.0.sockets.fetch_sub(1, Ordering::SeqCst);
+/// A WebSocket's place among [`crate::server::MAX_SOCKETS`], taken before its upgrade and let
+/// go when it is dropped (the socket closed, or the upgrade never happened).
+pub(crate) struct Slot(Arc<Inner>);
+
+impl Slot {
+    fn take(inner: &Arc<Inner>) -> Option<Slot> {
+        let mut n = inner.sockets.load(Ordering::SeqCst);
+        loop {
+            if n >= crate::server::MAX_SOCKETS {
+                return None;
+            }
+            match inner
+                .sockets
+                .compare_exchange(n, n + 1, Ordering::SeqCst, Ordering::SeqCst)
+            {
+                Ok(_) => return Some(Slot(inner.clone())),
+                Err(now) => n = now,
+            }
         }
     }
-    s.inner.sockets.fetch_add(1, Ordering::SeqCst);
-    let _open = Open(&s.inner);
+}
+
+impl Drop for Slot {
+    fn drop(&mut self) {
+        self.0.sockets.fetch_sub(1, Ordering::SeqCst);
+    }
+}
+
+/// One WebSocket: each text frame a request (or batch), answered in a text frame. It must send
+/// a call with the right secret within `auth_wait`, or it is closed; the notifications go to it
+/// only once it has. Pinged now and then (its answers keep it from being idle); closed when the
+/// server restarts (turned off, moved, a new secret).
+async fn socket_loop(socket: WebSocket, s: Arc<State>, who: Who, _slot: Slot) {
     s.inner.nudge.notify_one();
     let mut notes = s.inner.notes.subscribe();
     let (mut tx, mut rx) = socket.split();
     let current = || s.inner.state.lock().unwrap().generation == s.generation;
-    let mut tick = tokio::time::interval(std::time::Duration::from_secs(2));
+    let mut tick = tokio::time::interval(s.ping);
+    tick.tick().await;
+    // A restart (off, moved, a new secret) is looked for every second.
+    let mut check = tokio::time::interval(Duration::from_secs(1));
+    let deadline = tokio::time::sleep(s.auth_wait);
+    tokio::pin!(deadline);
+    let mut authed = false;
     loop {
         tokio::select! {
             msg = rx.next() => {
@@ -315,26 +423,69 @@ async fn socket_loop(socket: WebSocket, s: Arc<State>, key: (IpAddr, String)) {
                 if !current() {
                     break;
                 }
-                let answer = run(s.clone(), key.clone(), move |c| c.handle(&body)).await;
+                let Some(turn) = turn(&s.inner).await else {
+                    break;
+                };
+                let (answer, right) = run(s.clone(), who.clone(), move |c| c.handle(&body)).await;
+                drop(turn);
+                authed |= right;
                 if tx.send(Message::Text(answer.into())).await.is_err() {
                     break;
                 }
             }
             note = notes.recv() => match note {
-                Ok(n) => {
+                Ok(n) if authed => {
                     if !current() || tx.send(Message::Text(n.into())).await.is_err() {
                         break;
                     }
                 }
-                Err(tokio::sync::broadcast::error::RecvError::Lagged(_)) => continue,
+                Ok(_) | Err(tokio::sync::broadcast::error::RecvError::Lagged(_)) => continue,
                 Err(_) => break,
             },
-            _ = tick.tick() => {
+            _ = &mut deadline, if !authed => break,
+            _ = check.tick() => {
                 if !current() {
+                    break;
+                }
+            }
+            _ = tick.tick() => {
+                if !current() || tx.send(Message::Ping(Bytes::new())).await.is_err() {
                     break;
                 }
             }
         }
     }
     let _ = tx.send(Message::Close(None)).await;
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn callers_are_paced_by_their_address_but_pages_here() {
+        let here: IpAddr = "127.0.0.1".parse().unwrap();
+        let lan: IpAddr = "192.168.1.9".parse().unwrap();
+        // A program's Origin is its own choice: the address alone.
+        assert_eq!(key(here, false, Some("chrome-extension://a")).1, "");
+        assert_eq!(key(lan, true, Some("https://page.example")).1, "");
+        // A page on this computer, whose origin its browser sets, apart.
+        assert_eq!(
+            key(here, true, Some("https://page.example")).1,
+            "https://page.example"
+        );
+    }
+
+    #[test]
+    fn only_a_program_here_chooses_any_folder() {
+        let here: IpAddr = "127.0.0.1".parse().unwrap();
+        let lan: IpAddr = "192.168.1.9".parse().unwrap();
+        assert!(Caller::Program.local(here));
+        assert!(!Caller::Program.local(lan));
+        assert!(!Caller::Extension("chrome-extension://a".into()).local(here));
+        assert!(!Caller::Page("https://p.example".into()).local(here));
+        assert!(!Caller::Same("http://127.0.0.1:6800".into()).local(here));
+        assert_eq!(body_limit(here), MAX_BODY);
+        assert_eq!(body_limit(lan), MAX_LAN_BODY);
+    }
 }

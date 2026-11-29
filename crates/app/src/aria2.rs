@@ -53,8 +53,9 @@ pub fn new_secret() -> String {
         .collect()
 }
 
-/// A secret the user typed is taken when it has at least this many characters.
-pub const MIN_SECRET: usize = 8;
+/// A secret the user typed is taken when it has at least this many characters (MDM's own are
+/// 32).
+pub const MIN_SECRET: usize = 16;
 
 /// The server for `settings`, started (or not) as they say.
 pub fn start(
@@ -92,6 +93,7 @@ pub fn config(settings: &Settings) -> mdm_aria2::Config {
         hosts: remote.hosts,
         secret: settings.aria2_token.trim().to_owned(),
         pages: settings.aria2_pages,
+        ..Default::default()
     }
 }
 
@@ -127,6 +129,48 @@ fn inside(dir: &Path, root: &Path) -> bool {
     };
     let (d, r) = (norm(dir), norm(root));
     !r.is_empty() && d.len() >= r.len() && d[..r.len()] == r[..]
+}
+
+/// What a path starts with on Windows: a network share (`\\host\share`, `\\?\UNC\…`), a
+/// device (`\\.\…`), or another `\\?\` path. None elsewhere, and for a plain `C:\…`.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum Root {
+    Share,
+    Device,
+    Verbatim,
+}
+
+fn root_of(p: &Path) -> Option<Root> {
+    use std::path::{Component, Prefix};
+    match p.components().next() {
+        Some(Component::Prefix(pre)) => match pre.kind() {
+            Prefix::UNC(..) | Prefix::VerbatimUNC(..) => Some(Root::Share),
+            Prefix::DeviceNS(..) => Some(Root::Device),
+            Prefix::Verbatim(..) | Prefix::VerbatimDisk(..) => Some(Root::Verbatim),
+            Prefix::Disk(..) => None,
+        },
+        _ => None,
+    }
+}
+
+/// Why an add's `dir` is refused, given MDM's download folders (`roots`). A program on this
+/// computer (`local`) may choose any folder, as MDM's command line can, but a network share only
+/// when it is one of `roots` (or inside one), and never a device. Everyone else (a web page, a
+/// browser add-on, the local network) only `roots` or a folder inside one, and never a share,
+/// device or `\\?\` path, even one of them: the folder rule of the local network.
+fn dir_refused(dir: &Path, local: bool, roots: &[PathBuf]) -> Option<&'static str> {
+    let ours = roots.iter().any(|r| inside(dir, r));
+    match (root_of(dir), local) {
+        (Some(Root::Device), _) => Some("dir: a device's path isn't a folder"),
+        (Some(_), false) => Some("dir: a network share isn't taken from here"),
+        (Some(Root::Share), true) if !ours => {
+            Some("dir: a network share must be one of MDM's download folders")
+        }
+        (_, false) if !ours => Some(
+            "dir: from a web page, a browser add-on or the local network, it must be one of MDM's download folders",
+        ),
+        _ => None,
+    }
 }
 
 /// aria2's status of `i` (`queued`: it waits in a running queue).
@@ -335,17 +379,15 @@ impl App {
                 .any(|r| r.gid == gid)
     }
 
-    /// Whether a call from the local network may save into `dir`: one of MDM's download
-    /// folders (a category's, the default one), or a folder inside one. A call from this
-    /// computer may choose any folder, as the command line's `/p` does.
-    fn aria2_dir_allowed(&self, dir: &Path) -> bool {
+    /// MDM's download folders: the default one and each category's ([`dir_refused`]).
+    fn aria2_roots(&self) -> Vec<PathBuf> {
         let mut roots = vec![self.downloads.clone()];
         roots.extend(
             Category::all()
                 .into_iter()
                 .map(|c| self.settings.category_dir(c, &self.downloads)),
         );
-        roots.iter().any(|r| inside(dir, r))
+        roots
     }
 
     /// `aria2.addUri` / `aria2.addTorrent`: added as a silent command line's download is (its
@@ -362,10 +404,9 @@ impl App {
             return Answer::Error(why);
         }
         if let Some(d) = &a.dir
-            && !a.local
-            && !self.aria2_dir_allowed(d)
+            && let Some(why) = dir_refused(d, a.local, &self.aria2_roots())
         {
-            return fail("from the local network, dir must be one of MDM's download folders");
+            return fail(why);
         }
         let torrent = match (&a.torrent, &a.uri) {
             (Some(bytes), _) => Some((mdm_torrent::Source::File(bytes.clone()), false)),
@@ -772,6 +813,53 @@ mod tests {
         assert!(!inside(&sibling, &root));
         if cfg!(windows) {
             assert!(inside(Path::new("c:\\users\\ann\\downloads\\x"), &root));
+        }
+    }
+
+    #[test]
+    fn folders_by_who_asks() {
+        let root = if cfg!(windows) {
+            PathBuf::from("C:\\Users\\Ann\\Downloads")
+        } else {
+            PathBuf::from("/home/ann/Downloads")
+        };
+        let roots = vec![root.clone()];
+        let elsewhere = if cfg!(windows) {
+            PathBuf::from(
+                "C:\\Users\\Ann\\AppData\\Roaming\\Microsoft\\Windows\\Start Menu\\Programs\\Startup",
+            )
+        } else {
+            PathBuf::from("/home/ann/.config/autostart")
+        };
+        // A program here: anywhere on the disk; others: MDM's folders only.
+        assert_eq!(dir_refused(&elsewhere, true, &roots), None);
+        assert!(dir_refused(&elsewhere, false, &roots).is_some());
+        assert_eq!(dir_refused(&root.join("Video"), false, &roots), None);
+        if cfg!(windows) {
+            let share = PathBuf::from("\\\\fileserver\\drop");
+            let verbatim_share = PathBuf::from("\\\\?\\UNC\\fileserver\\drop");
+            let device = PathBuf::from("\\\\.\\PhysicalDrive0");
+            let verbatim = PathBuf::from("\\\\?\\C:\\Users\\Ann\\Downloads");
+            let forward = PathBuf::from("//fileserver/drop");
+            for p in [&share, &verbatim_share, &forward] {
+                // A share: never from a page, an add-on or the network; from a program here,
+                // only one of MDM's folders.
+                assert!(dir_refused(p, false, &roots).is_some(), "{p:?}");
+                assert!(dir_refused(p, true, &roots).is_some(), "{p:?}");
+                assert!(
+                    dir_refused(p, false, std::slice::from_ref(&share)).is_some(),
+                    "{p:?}"
+                );
+            }
+            // A share that is one of MDM's folders (the user chose it), from a program here.
+            assert_eq!(
+                dir_refused(&share.join("x"), true, std::slice::from_ref(&share)),
+                None
+            );
+            assert!(dir_refused(&device, true, &roots).is_some());
+            // `\\?\` around one of MDM's folders: a program here, yes; anyone else, no.
+            assert_eq!(dir_refused(&verbatim, true, &roots), None);
+            assert!(dir_refused(&verbatim, false, &roots).is_some());
         }
     }
 
