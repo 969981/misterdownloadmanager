@@ -2461,7 +2461,10 @@ These ship in a later version, when they're ready.
   the Browser page waits for the phone's browser); its release
   build and signing (in review: the Google Play edition's app bundle and the full edition's
   APKs for each processor, signed, their version code from git, checked as the stores read
-  them, and built unsigned in CI); then its releases
+  them, and built unsigned in CI); what the first closed test's start-check found (in review:
+  the screen coming back after Android starts it again, Add link's sheet above the keyboard,
+  MDM's folders made without asking, the downloads' progress kept in the app's storage, an
+  emulator run on Android 16 in CI); then its releases
 
 ### Bugs being looked into
 

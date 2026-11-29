@@ -21,6 +21,19 @@ const LATEST: &str = "https://api.github.com/repos/anefzaoui/misterdownloadmanag
 /// rate limit (#1337).
 const REPO_PATH: &str = "anefzaoui/misterdownloadmanager";
 pub const VERSION: &str = env!("CARGO_PKG_VERSION");
+
+/// The version About shows: [`VERSION`], or on Android the package's own `versionName`, which a
+/// build ahead of the workspace's version names (`0.6.0-pre`, android/RELEASING.md).
+#[cfg(target_os = "android")]
+pub fn shown_version() -> &'static str {
+    crate::android::version()
+}
+
+/// The version About shows: [`VERSION`] (Android's is the package's own).
+#[cfg(not(target_os = "android"))]
+pub fn shown_version() -> &'static str {
+    VERSION
+}
 pub const COMMIT: &str = env!("MDM_COMMIT");
 /// While MDM runs, the automatic check comes again this often (it also checks at every start).
 pub const CHECK_EVERY: i64 = 24 * 3600;
@@ -936,7 +949,7 @@ impl About {
                 );
                 let version = crate::i18n::fmt(
                     crate::i18n::t("Version {version} ({commit})"),
-                    &[("version", VERSION), ("commit", COMMIT)],
+                    &[("version", shown_version()), ("commit", COMMIT)],
                 );
                 // Copyable: bug reports ask for it.
                 let rect = winui::text(&p, o.x + 80.0, o.y + 46.0, &version, winui::MUTED());

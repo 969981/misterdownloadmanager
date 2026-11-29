@@ -103,6 +103,8 @@ object Platform {
                 Opener.open(activity.get() ?: app, a.orEmpty(), b.orEmpty())
                 "ok:"
             }
+            // The package's versionName, as the system and the store show it (About shows it).
+            "version" -> app.packageManager.getPackageInfo(app.packageName, 0).versionName?.let { "ok:$it" } ?: "none"
             "toBack" -> activity.get()?.let {
                 it.runOnUiThread { it.moveTaskToBack(true) }
                 "ok:"

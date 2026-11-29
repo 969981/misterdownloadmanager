@@ -2,9 +2,10 @@
 # The Android app's smoke test in an emulator (.github/workflows/android.yml): both editions'
 # debug APKs installed and started, a download from the lab server run with the app in the
 # background, and its notification read twice to see it move; the screen turned and grown to a
-# tablet's; a queue that goes on and finishes with the app in the background; the Play edition
-# refusing YouTube addresses by each way a link comes in. Screenshots, the notifications and the
-# app's log go to $OUT.
+# tablet's; a queue that goes on and finishes with the app in the background, each of its files
+# then in the Download folder under its own name; the Play edition refusing YouTube addresses by
+# each way a link comes in, and downloading into a folder it makes and one another app made.
+# Screenshots, the notifications and the app's log go to $OUT.
 #
 #   tools/android/smoke.sh <full.apk> <play.apk> <out folder>
 #
@@ -29,9 +30,85 @@ TEST_QUEUE=com.misterdownloadmanager.android.TEST_QUEUE
 FILE_URL="http://10.0.2.2:8090/gen/48M/smoke.bin?rate=256K&max_conns=1"
 # The queue's files: 4 MB at 64 KB/s a connection, several seconds each.
 QUEUE_FILES=5
+# Where the app saves (its category folders, made by the app as a download needs one).
+DL=/sdcard/Download/MisterDownloadManager
 
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
 fail() { echo "FAIL: $*" >&2; exit 1; }
+
+# Whatever step fails, what the system and the app said is kept (the logs below were only saved
+# at the end of each edition's part, so an early failure left none). Two failures seen in CI had
+# nothing to read: `adb uninstall` answering "Failure calling service package: Broken pipe (32)"
+# (Binder's DEAD_OBJECT, the package service gone in the middle of the call) after every check had
+# passed, and a black screen 15 s after the start, the download never asked for.
+keep_evidence() {
+  local status=$?
+  [ "$status" -eq 0 ] && return 0
+  set +e
+  echo "== the test failed (exit $status): keeping the evidence in $OUT/failed-*"
+  sleep 5
+  adb logcat -b all -d > "$OUT/failed-logcat.txt" 2>&1
+  echo "-- the crash buffer:"
+  adb logcat -b crash -d 2>&1 | tail -n 80
+  adb shell run-as "$PKG" cat files/mdm/logs/mdm.log > "$OUT/failed-app.log" 2>&1
+  adb shell pidof "$PKG" > "$OUT/failed-state.txt" 2>&1
+  {
+    echo "-- boot completed / system_server pid"
+    adb shell getprop sys.boot_completed
+    adb shell pidof system_server
+    echo "-- activities"
+    adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity|mFocusedApp'
+    echo "-- the app's jobs"
+    adb shell dumpsys jobscheduler | grep -F -A 12 "$PKG"
+    echo "-- the app's frames"
+    adb shell dumpsys gfxinfo "$PKG" | head -40
+  } >> "$OUT/failed-state.txt" 2>&1
+  adb exec-out screencap -p > "$OUT/failed-screen.png" 2>/dev/null
+  echo "-- the end of the app's log:"
+  tail -n 40 "$OUT/failed-app.log"
+}
+trap keep_evidence EXIT
+
+# MDM's transfer job (a user-initiated data transfer job, TransferJob) stays for a few seconds
+# after its last download (IDLE_AFTER in crates/app/src/android/notices.rs) and then ends itself.
+# Uninstalling the app while it still runs crashed the emulator's system process (Android 14,
+# API 34): JobNotificationCoordinator.removeNotificationAssociation cancels the job's notification
+# for a package already gone ("SecurityException: Caller ... cannot post for pkg ..."), so
+# `adb uninstall` answered "Failure calling service package: Broken pipe (32)" (CI run
+# 46252670770). An Android bug, not MDM's; the test waits as a user would for the job to end, and
+# a job that never ends fails it. Only a registered job's own line counts (`JOB #u0a192/1: 3e8d627
+# <package>/<service>`): the same dump lists the job's history too, which names it long after it
+# ended (CI run 46255814918 failed on that).
+transfer_job() {
+  adb shell dumpsys jobscheduler "$PKG" \
+    | grep -qE "^ *JOB #[^ ]+: [0-9a-f]+ ${PKG//./\\.}/com\\.misterdownloadmanager\\.android\\.TransferJob"
+}
+no_transfer_job() { ! transfer_job; }
+uninstall_app() {
+  wait_for 30 no_transfer_job || {
+    adb shell dumpsys jobscheduler "$PKG" > "$OUT/$1-jobs-at-uninstall.txt" 2>&1 || true
+    fail "MDM's transfer job still runs 30 s after the $1 edition's last download (see $1-jobs-at-uninstall.txt)"
+  }
+  adb uninstall "$PKG" || fail "adb uninstall failed after the $1 edition's checks"
+}
+
+# Every file under the app's Download folder (paths), as the phone's shared storage has them.
+dl_files() { adb shell find "$DL" -type f 2>/dev/null | tr -d '\r' || true; }
+
+# Whether a file named `$1` is in the Download folder: the download reached its own name. (Read
+# whole first: `grep -q` ending the pipe early would fail it under pipefail.)
+in_downloads() {
+  local files
+  files=$(dl_files)
+  grep -q "/$1\$" <<< "$files"
+}
+
+# What a download keeps while it isn't done (its `.mdm.part`, a resume state, a save's staging
+# file) left in the Download folder, but for the names given (downloads still running).
+leftovers() {
+  local keep=${1:-'^$'}
+  dl_files | grep -E '\.mdm\.part$|\.mdm\.json$|\.craft_tmp$' | grep -Ev "$keep" || true
+}
 
 # `$1` as one argument of a command `adb shell` hands the device's shell: in single quotes.
 device_arg() { printf "'%s'" "$(printf '%s' "$1" | sed "s/'/'\\\\''/g")"; }
@@ -98,6 +175,27 @@ wait_for 60 sh -c "adb shell pidof $PKG >/dev/null" || fail "the app didn't star
 sleep 15
 adb shell pidof "$PKG" >/dev/null || fail "the app ended after starting"
 shot 01-started
+
+echo "== relaunched by Android (a configuration change it doesn't hand over): the app comes back"
+# An emulator just booted relaunched the activity 3 s after its start (a resource overlay
+# installed: assetsPaths) and the app's thread, which can't run in a second activity, held the
+# old one's destruction: a black screen, then "isn't responding" (CI run 46255789092). The
+# debug build's TEST_RELAUNCH relaunches it as Android does (Activity.recreate).
+first_pid=$(adb shell pidof "$PKG" | tr -d '
+')
+adb shell am start -n "$PKG/$ACTIVITY" --ez com.misterdownloadmanager.android.TEST_RELAUNCH true
+relaunched() {
+  local now
+  now=$(adb shell pidof "$PKG" | tr -d '
+')
+  [ -n "$now" ] && [ "$now" != "$first_pid" ] && in_front
+}
+wait_for 60 relaunched || fail "the app didn't come back after Android relaunched its activity"
+sleep 10
+in_front || fail "the app isn't in front after its relaunch"
+# (Its process's: the events log keeps what came before the test.)
+adb logcat -d -b events | grep -F "am_anr" | grep -F "[0,$first_pid,$PKG,"   && fail "the app wasn't responding as Android relaunched it"
+shot 01b-relaunched
 
 echo "== a download, then the app in the background"
 adb shell am start -n "$PKG/$ACTIVITY" --es "$TEST" "$(device_arg "$FILE_URL")"
@@ -175,13 +273,24 @@ wait_for 300 queue_finished \
 in_front && fail "the app came to the front during the queue"
 notes > "$OUT/queue-notifications.txt"
 echo "queue: all $QUEUE_FILES complete with the app in the background"
+# The files themselves, under their own names, in the folder the app made: a download whose last
+# step failed shows "Error · 100%" and keeps its `.mdm.part` (Android 16's MediaProvider refused
+# replacing its resume state beside it in the shared storage).
+dl_files > "$OUT/full-download-folder.txt"
+cat "$OUT/full-download-folder.txt"
+for n in $(seq "$QUEUE_FILES"); do
+  in_downloads "queue$n.bin" || fail "queue$n.bin isn't in the Download folder under its name"
+done
+left=$(leftovers 'smoke\.bin')
+[ -z "$left" ] || fail "a finished download left its files in the Download folder: $left"
+echo "queue: every file in $DL under its own name, nothing left beside them"
 adb shell cmd statusbar expand-notifications
 sleep 2
 shot 09-queue-done-in-background
 adb shell cmd statusbar collapse
 app_log > "$OUT/full-app.log"
 adb logcat -d > "$OUT/full-logcat.txt" || true
-adb uninstall "$PKG"
+uninstall_app full
 
 echo "== the Play edition: YouTube addresses refused, however they come in"
 adb install -r "$PLAY_APK"
@@ -200,10 +309,33 @@ wait_for 30 refused_all \
   || fail "the Play edition didn't refuse every YouTube address ($(refusals) of 3 refused)"
 sleep 2
 shot 10-play-refuses-youtube
-app_log > "$OUT/play-app.log"
-adb logcat -d > "$OUT/play-logcat.txt" || true
 notes > "$OUT/play-notifications.txt"
 [ -s "$OUT/play-notifications.txt" ] && fail "the Play edition started a download for YouTube"
+
+echo "== the Play edition: downloads reach their names, in a folder it makes and one it found"
+# A folder another app made before (as a person's phone has them): the PDF goes into it. The
+# MP3's folder (Music) isn't there: the app makes it.
+adb shell rm -rf "$DL/Music" "$DL/Documents"
+adb shell mkdir -p "$DL/Documents"
+adb shell am start -n "$PKG/$ACTIVITY" --es "$TEST" "$(device_arg "http://10.0.2.2:8090/gen/6M/play-tune.mp3?rate=1M")"
+adb shell am start -n "$PKG/$ACTIVITY" --es "$TEST" "$(device_arg "http://10.0.2.2:8090/gen/3M/play-report.pdf?rate=1M")"
+play_done() { in_downloads play-tune.mp3 && in_downloads play-report.pdf; }
+if ! wait_for 120 play_done; then
+  dl_files > "$OUT/play-download-folder.txt"
+  fail "the Play edition's downloads didn't reach their names: $(tr '\n' ' ' < "$OUT/play-download-folder.txt")"
+fi
+dl_files > "$OUT/play-download-folder.txt"
+cat "$OUT/play-download-folder.txt"
+grep -q "^$DL/Music/play-tune\.mp3\$" "$OUT/play-download-folder.txt" \
+  || fail "the MP3 isn't in the Music folder the app made"
+grep -q "^$DL/Documents/play-report\.pdf\$" "$OUT/play-download-folder.txt" \
+  || fail "the PDF isn't in the Documents folder another app made"
+left=$(leftovers)
+[ -z "$left" ] || fail "a finished download left its files in the Download folder: $left"
+echo "play: both downloads under their names, nothing left beside them"
+shot 11-play-downloads-done
+app_log > "$OUT/play-app.log"
+adb logcat -d > "$OUT/play-logcat.txt" || true
 adb shell pidof "$PKG" >/dev/null || fail "the Play edition ended"
-adb uninstall "$PKG"
+uninstall_app play
 echo "smoke test passed"

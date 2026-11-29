@@ -33,14 +33,35 @@ const PAD: f32 = 16.0;
 /// The margin of the cards and the list from the screen's sides.
 const EDGE: f32 = 12.0;
 
+/// The window above the soft keyboard (Android's, while it is up; the whole window elsewhere):
+/// where a sheet or page stands, so the text box being typed in and its buttons stay in sight.
+pub(crate) fn above_keyboard(ctx: &egui::Context) -> egui::Rect {
+    let room = ctx.content_rect();
+    let covered = keyboard_height(ctx).min(room.height() * 0.7);
+    egui::Rect::from_min_max(room.min, pos2(room.max.x, room.max.y - covered))
+}
+
+/// The soft keyboard's height over the window (Android's), in points.
+#[cfg(target_os = "android")]
+fn keyboard_height(ctx: &egui::Context) -> f32 {
+    crate::android::keyboard_height(ctx)
+}
+
+/// No soft keyboard covers a desktop's window.
+#[cfg(not(target_os = "android"))]
+fn keyboard_height(_: &egui::Context) -> f32 {
+    0.0
+}
+
 /// The width a sheet's contents can use ([`sheet`]): the window's.
 pub fn sheet_width(ctx: &egui::Context) -> f32 {
     ctx.content_rect().width()
 }
 
-/// The height a sheet's contents can use ([`sheet`]): the window's, less its top bar.
+/// The height a sheet's contents can use ([`sheet`]): the window's above the keyboard, less its
+/// top bar.
 pub fn sheet_height(ctx: &egui::Context) -> f32 {
-    ctx.content_rect().height() - BAR_H
+    above_keyboard(ctx).height() - BAR_H
 }
 
 fn sheet_rise_key() -> egui::Id {
@@ -69,7 +90,7 @@ pub(crate) fn sheet<R>(
     body: impl FnOnce(&mut Ui) -> R,
 ) -> (R, bool) {
     let _ = bg;
-    let room = ctx.content_rect();
+    let room = above_keyboard(ctx);
     let rise = ctx.data_mut(|d| d.remove_temp::<f32>(sheet_rise_key()));
     if let Some(height) = rise {
         return rising_sheet(ctx, id, title, room, height, body);
@@ -947,7 +968,8 @@ impl App {
         let p = ui.painter().clone();
         card(&p, winui::rect(at));
         let live: Vec<&Item> = self.items.iter().filter(|i| i.live.is_some()).collect();
-        let speed: f64 = live.iter().map(|i| i.rate()).sum();
+        // From +0.0: an empty f64 sum is -0.0, shown "-0.000 KB/sec" while nothing runs.
+        let speed = live.iter().map(|i| i.rate()).fold(0.0, |a, b| a + b);
         let unfinished: Vec<&Item> = self
             .items
             .iter()
@@ -1275,7 +1297,7 @@ impl App {
         let version = crate::i18n::fmt(
             // i18n: the phone's Settings page, under About: the app's version, "Version 0.6.0"
             crate::i18n::t("Version {version}"),
-            &[("version", &crate::i18n::ltr(crate::help::VERSION))],
+            &[("version", &crate::i18n::ltr(crate::help::shown_version()))],
         );
         let groups: Vec<(&str, Vec<SettingRow>)> = vec![
             (

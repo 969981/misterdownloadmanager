@@ -131,6 +131,24 @@ These changes come in version 0.6.0.
 
 ### Fixed
 
+- **Android: the app comes back when Android starts its screen again.** Android starts an app's
+  screen again for some changes (a SIM registering, a system overlay installed, as on a phone just
+  started); MDM's screen stayed black and Android said it wasn't responding. MDM now takes every
+  such change in place, and when Android starts the screen again anyway, the app starts again
+  with it, its downloads going on from where they were.
+- **Android: Add link opens the "Add a link" sheet, and sheets stay above the keyboard.** The
+  **Add link** button opened the old "Enter new address to download" page; it now opens the
+  phone's **Add a link** sheet (the address with **Paste**; a link pasted goes straight on to
+  the file's name, size and **Save to**). The keyboard no longer comes and goes without end when
+  a text box has it, and the sheet being typed in stands above it.
+- **Android: MDM's folders are made without asking.** A download into a category folder that
+  isn't there yet (Compressed, Documents...) makes it, instead of a desktop-style
+  **Create folder** question; when a folder can't be made, the question is a phone sheet.
+- **Android: downloads keep their progress in the app's own storage.** A download's resume
+  state is no longer written beside the file in the phone's Download folder (where the phone's
+  media database fought each save of it), but in the app's own storage.
+- **Android: small fixes.** The speed reads `0.000 KB/sec` while nothing downloads (it said
+  `-0.000`), and **Settings → About** shows the app's own version.
 - **Browser add-on: magnet links clicked in a page reach MDM** ([#2025](https://github.com/anefzaoui/misterdownloadmanager/issues/2025)): plain clicks on `magnet:` links now open **Add torrent** in MDM when **Tasks → Torrent settings → Open magnet links and .torrent files with Mister Download Manager** is on, without relying on Windows' `magnet:` protocol association. Clicks with modifier keys stay with the browser, and if MDM does not take the link, the click passes on to the browser. Right-clicking a magnet link and choosing **Download with Mister Download Manager** always sends it to MDM.
 - **A menu no longer stays on the screen when the main window hides** ([#2016](https://github.com/anefzaoui/misterdownloadmanager/pull/2016); thanks to [@Ormicron](https://github.com/Ormicron) for finding it and the fix): with a menu bar's menu or a submenu open, minimizing the window (to the taskbar or to the notification area) or hiding it to the tray left the menu's window over other programs, since the hidden window drew no frame that would have closed it. The menus now close and their windows hide as the main window hides or minimizes, on Windows, Linux and macOS.
 - Torrents: ticking another file on a finished torrent no longer checks every piece again ([#2079](https://github.com/anefzaoui/misterdownloadmanager/issues/2079); thanks to [@Vhierly](https://github.com/Vhierly) for the fix). With **Keep sharing after download** off (the default), a finished torrent leaves MDM's torrent session, and its record of the pieces already there went with it, so ticking a file later read and checked the whole torrent again before fetching that file. MDM now keeps that record when a finished torrent leaves the session, so only the new file's pieces are fetched and checked; it is dropped when you delete the torrent, run **Recheck**, or a file of it was replaced on the disk.
