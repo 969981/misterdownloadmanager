@@ -83,6 +83,11 @@ impl Tool {
 }
 
 pub struct VideoDialog {
+    /// Send to (#2141): the paired MDMs' names (the app sets them each frame). A video goes as
+    /// its file: downloaded here, then handed over.
+    pub peers: Vec<String>,
+    /// The MDM picked in Send to, by its place in `peers`.
+    pub send_to: Option<usize>,
     page: String,
     /// The browser's request context for `page` as it came (VideoAdd::context).
     context: mdm_ipc::Command,
@@ -222,6 +227,8 @@ impl VideoDialog {
     fn blank(folder: PathBuf) -> Self {
         let folder = folder.display().to_string();
         VideoDialog {
+            peers: Vec::new(),
+            send_to: None,
             page: String::new(),
             context: Default::default(),
             from_browser: String::new(),
@@ -1347,6 +1354,23 @@ impl VideoDialog {
         {
             self.open_helpers();
         }
+        // Send to (#2141), after Helpers when there is room before Download Now: downloaded
+        // here, its file then handed to the paired phone or computer.
+        // i18n: Download video's button: a menu of the paired phones and computers to send the video to (it is downloaded here first, then its file is sent)
+        let send_label = crate::i18n::mark("Send to");
+        let send_w = winui::menu_button_width(&p, send_label, 80.0, 140.0);
+        let send_x = helpers_at.0 + helpers_at.1 + 8.0;
+        let mut send_pick = None;
+        if !self.peers.is_empty() && send_x + send_w <= now_at.0 - 8.0 && ready {
+            let names: Vec<&str> = self.peers.iter().map(String::as_str).collect();
+            send_pick = winui::menu_button(
+                ui,
+                r(o, send_x, buttons_y, send_w, 21.0),
+                send_label,
+                &names,
+                "video-send-to",
+            );
+        }
         let now = winui::button(
             ui,
             r(o, now_at.0, buttons_y, now_at.1, 21.0),
@@ -1389,6 +1413,11 @@ impl VideoDialog {
         let asking = self.list.as_ref().is_some_and(|l| l.asking());
         if cancel || (winui::escape_pressed(ui) && !asking) {
             return Outcome::Closed;
+        }
+        if let Some(i) = send_pick {
+            self.send_to = Some(i);
+            self.start_now = Some(true);
+            return Outcome::Done(());
         }
         if ready && (now || later) {
             // A playlist of many asks first; Yes comes back as `confirmed`.

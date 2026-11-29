@@ -56,7 +56,19 @@ pub fn config(settings: &Settings) -> mdm_remote::Config {
         port: settings.remote_port,
         listen: settings.remote_listen.clone(),
         hosts,
+        name: device_name(),
+        edition: mdm_remote::Edition::Full,
     }
+}
+
+/// This MDM's name for the other MDMs (#2141): `MDM_DEVICE_NAME` when set (two copies on one
+/// computer, a server's), else the computer's.
+pub fn device_name() -> String {
+    std::env::var("MDM_DEVICE_NAME")
+        .ok()
+        .map(|n| mdm_remote::devices::clean_name(&n))
+        .filter(|n| !n.is_empty())
+        .unwrap_or_else(mdm_remote::addrs::display_name)
 }
 
 /// The page's own texts (crates/remote/web), English as written there.

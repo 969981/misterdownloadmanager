@@ -4,6 +4,7 @@
 //! every answer forbids framing, sniffing and caching.
 
 use std::net::SocketAddr;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -25,6 +26,10 @@ const MAX_TORRENT: usize = 10 << 20;
 const MAX_BODY: usize = 64 << 10;
 /// The longest address taken.
 const MAX_URL: usize = 8192;
+/// The longest Cookie, Referer or User-Agent taken with an address (#2141).
+const MAX_HEADER: usize = 16 << 10;
+/// The largest piece of a file handed over (#2141), a little over the sender's.
+const MAX_PIECE: usize = crate::client::CHUNK + (64 << 10);
 /// How long the app gets to answer.
 const ANSWER_WAIT: Duration = Duration::from_secs(5);
 
@@ -91,6 +96,13 @@ pub fn router(state: Arc<State>) -> Router {
         .route("/api/act", post(act))
         .route("/api/queue", post(queue))
         .route("/api/forget", post(forget))
+        .route("/api/about", get(about))
+        .route("/api/file", post(file_start))
+        .route(
+            "/api/file/{id}",
+            axum::routing::put(file_piece).layer(DefaultBodyLimit::max(MAX_PIECE)),
+        )
+        .route("/api/file/{id}/done", post(file_done))
         .layer(DefaultBodyLimit::max(MAX_BODY))
         .layer(axum::middleware::from_fn_with_state(state.clone(), guard))
         .with_state(state)
@@ -218,15 +230,19 @@ impl FromRequestParts<Arc<State>> for Paired {
     }
 }
 
-/// Hand `cmd` (marked remote) to the app and answer with what it says.
-async fn ask(s: &State, mut cmd: mdm_ipc::Command) -> Response {
+/// Hand `cmd` (marked remote) to the app: its answer, None when it gave none in time.
+async fn ask_raw(s: &State, mut cmd: mdm_ipc::Command) -> Option<String> {
     cmd.remote = true;
     let sink = s.inner.sink.clone();
-    let answer = tokio::task::spawn_blocking(move || sink.ask(cmd, ANSWER_WAIT))
+    tokio::task::spawn_blocking(move || sink.ask(cmd, ANSWER_WAIT))
         .await
         .ok()
-        .flatten();
-    match answer {
+        .flatten()
+}
+
+/// Hand `cmd` (marked remote) to the app and answer with what it says.
+async fn ask(s: &State, cmd: mdm_ipc::Command) -> Response {
+    match ask_raw(s, cmd).await {
         Some(a) => json(a),
         None => error(StatusCode::SERVICE_UNAVAILABLE, "no-answer"),
     }
@@ -307,6 +323,23 @@ struct AddBody {
     /// Start now (else it waits in `queue`, the main queue by default).
     #[serde(default)]
     start: bool,
+    /// Another MDM sending a download (#2141): what its request needs, and its file's name.
+    #[serde(default)]
+    referer: Option<String>,
+    #[serde(default)]
+    cookies: Option<String>,
+    #[serde(default)]
+    user_agent: Option<String>,
+    #[serde(default)]
+    name: Option<String>,
+}
+
+/// A header's value as sent: none when empty, refused when too long or not one line.
+fn header_value(v: Option<String>) -> Result<Option<String>, ()> {
+    match v.map(|v| v.trim().to_owned()).filter(|v| !v.is_empty()) {
+        Some(v) if v.len() > MAX_HEADER || v.chars().any(char::is_control) => Err(()),
+        v => Ok(v),
+    }
 }
 
 async fn add(s: S, _: Paired, axum::Json(b): axum::Json<AddBody>) -> Response {
@@ -314,6 +347,34 @@ async fn add(s: S, _: Paired, axum::Json(b): axum::Json<AddBody>) -> Response {
     if url.is_empty() || url.len() > MAX_URL {
         return error(StatusCode::BAD_REQUEST, "bad-address");
     }
+    // The Play edition never downloads from these sites, whoever sends the address: the sender
+    // hands over the file instead (edition.rs).
+    let edition = s.inner.state.lock().unwrap().config.edition;
+    if let Some(site) = edition.refuses(url) {
+        let body = serde_json::json!({
+            "error": "this edition doesn't download from this site",
+            "code": "edition-refuses",
+            "site": site,
+        });
+        return (
+            StatusCode::FORBIDDEN,
+            [(header::CONTENT_TYPE, "application/json")],
+            body.to_string(),
+        )
+            .into_response();
+    }
+    let (Ok(referer), Ok(cookies), Ok(user_agent)) = (
+        header_value(b.referer),
+        header_value(b.cookies),
+        header_value(b.user_agent),
+    ) else {
+        return error(StatusCode::BAD_REQUEST, "bad-header");
+    };
+    // A plain file name only: the app numbers it in the category's folder.
+    let name = b
+        .name
+        .map(|n| mdm_engine::naming::sanitize(&n))
+        .filter(|n| n != "download");
     ask(
         &s,
         mdm_ipc::Command {
@@ -322,6 +383,10 @@ async fn add(s: S, _: Paired, axum::Json(b): axum::Json<AddBody>) -> Response {
             queue: b.queue.filter(|q| !q.is_empty()),
             later: !b.start,
             silent: true,
+            referer,
+            cookies,
+            user_agent,
+            name,
             ..Default::default()
         },
     )
@@ -396,6 +461,192 @@ async fn queue(s: S, _: Paired, axum::Json(b): axum::Json<QueueBody>) -> Respons
         },
     )
     .await
+}
+
+/// This MDM: its name, edition and version, and its install's id (#2141). A paired MDM asks
+/// before sending, to know whether to send the address or the file.
+async fn about(s: S, _: Paired) -> Response {
+    let (name, edition) = {
+        let st = s.inner.state.lock().unwrap();
+        (st.config.name.clone(), st.config.edition)
+    };
+    json(
+        serde_json::to_string(&crate::client::About {
+            name,
+            edition,
+            version: env!("CARGO_PKG_VERSION").to_owned(),
+            protocol: crate::client::PROTOCOL,
+            id: s.inner.instance.clone(),
+        })
+        .unwrap_or_default(),
+    )
+}
+
+#[derive(Deserialize)]
+struct FileBody {
+    name: String,
+    size: u64,
+    sha256: String,
+}
+
+fn ok_start(started: Result<std::io::Result<(String, u64)>, tokio::task::JoinError>) -> Response {
+    match started {
+        Ok(Ok((id, at))) => json(serde_json::json!({ "id": id, "at": at }).to_string()),
+        _ => error(StatusCode::INTERNAL_SERVER_ERROR, "cannot-write"),
+    }
+}
+
+/// A file handover starts, or goes on (files.rs): its id and the bytes held already.
+async fn file_start(s: S, Paired(device): Paired, axum::Json(b): axum::Json<FileBody>) -> Response {
+    let sha = b.sha256.trim().to_ascii_lowercase();
+    if sha.len() != 64 || !sha.bytes().all(|c| c.is_ascii_hexdigit()) {
+        return error(StatusCode::BAD_REQUEST, "bad-checksum");
+    }
+    let name = b.name.trim();
+    if name.is_empty() || name.len() > 1024 {
+        return error(StatusCode::BAD_REQUEST, "bad-name");
+    }
+    let name = mdm_engine::naming::sanitize(name);
+    let id = crate::files::id_of(&device, &sha, b.size);
+    let inner = s.inner.clone();
+    // Going on with one: in its own folder.
+    if inner.files.get(&id, &device).is_some() {
+        return ok_start(
+            tokio::task::spawn_blocking(move || {
+                inner
+                    .files
+                    .start(&device, &name, b.size, &sha, Path::new(""))
+            })
+            .await,
+        );
+    }
+    // A new one: the folder the app puts such a file in, and room there for it.
+    let answer = ask_raw(
+        &s,
+        mdm_ipc::Command {
+            received: Some(mdm_ipc::Received::Where { name: name.clone() }),
+            ..Default::default()
+        },
+    )
+    .await;
+    let Some(dir) = answer
+        .as_deref()
+        .and_then(|a| serde_json::from_str::<serde_json::Value>(a).ok())
+        .and_then(|v| v.get("dir").and_then(|d| d.as_str()).map(PathBuf::from))
+        .filter(|d| d.is_absolute())
+    else {
+        return error(StatusCode::SERVICE_UNAVAILABLE, "no-folder");
+    };
+    let room = tokio::task::spawn_blocking({
+        let dir = dir.clone();
+        move || {
+            let at = dir.ancestors().find(|d| d.is_dir()).map(Path::to_owned)?;
+            mdm_engine::disk::volume_of(&at).map(|v| v.free)
+        }
+    })
+    .await
+    .ok()
+    .flatten();
+    if room.is_some_and(|free| free < b.size) {
+        return error(StatusCode::INSUFFICIENT_STORAGE, "no-space");
+    }
+    ok_start(
+        tokio::task::spawn_blocking(move || inner.files.start(&device, &name, b.size, &sha, &dir))
+            .await,
+    )
+}
+
+#[derive(Deserialize)]
+struct PieceQuery {
+    at: u64,
+}
+
+/// One piece of a file handed over, written at the length held when that is `at`.
+async fn file_piece(
+    s: S,
+    Paired(device): Paired,
+    axum::extract::Path(id): axum::extract::Path<String>,
+    Query(q): Query<PieceQuery>,
+    body: Bytes,
+) -> Response {
+    let Some(rec) = s.inner.files.get(&id, &device) else {
+        return error(StatusCode::NOT_FOUND, "no-such-file");
+    };
+    let wrote = tokio::task::spawn_blocking(move || {
+        let rec = rec.lock().unwrap();
+        crate::files::write(&rec, q.at, &body)
+    })
+    .await;
+    use crate::files::Wrote;
+    match wrote {
+        Ok(Ok(Wrote::At(at))) => json(serde_json::json!({ "at": at }).to_string()),
+        Ok(Ok(Wrote::Elsewhere(at))) => (
+            StatusCode::CONFLICT,
+            [(header::CONTENT_TYPE, "application/json")],
+            serde_json::json!({ "error": "wrong offset", "code": "wrong-offset", "at": at })
+                .to_string(),
+        )
+            .into_response(),
+        Ok(Ok(Wrote::TooLong)) => error(StatusCode::BAD_REQUEST, "too-long"),
+        _ => error(StatusCode::INTERNAL_SERVER_ERROR, "cannot-write"),
+    }
+}
+
+/// A file handed over is all there: checked by its SHA-256, placed, and added to the list as a
+/// finished download.
+async fn file_done(
+    s: S,
+    Paired(device): Paired,
+    axum::extract::Path(id): axum::extract::Path<String>,
+) -> Response {
+    let Some(rec) = s.inner.files.get(&id, &device) else {
+        return error(StatusCode::NOT_FOUND, "no-such-file");
+    };
+    let from = s
+        .inner
+        .devices
+        .lock()
+        .unwrap()
+        .list()
+        .into_iter()
+        .find(|d| d.id == device)
+        .map(|d| d.name)
+        .unwrap_or_default();
+    let checked = tokio::task::spawn_blocking(move || {
+        let rec = rec.lock().unwrap();
+        (rec.size, crate::files::finish(&rec))
+    })
+    .await;
+    let (size, checked) = match checked {
+        Ok((size, Ok(c))) => (size, c),
+        _ => return error(StatusCode::INTERNAL_SERVER_ERROR, "cannot-write"),
+    };
+    use crate::files::Checked;
+    match checked {
+        Checked::Short(at) => (
+            StatusCode::CONFLICT,
+            [(header::CONTENT_TYPE, "application/json")],
+            serde_json::json!({ "error": "not all there", "code": "short", "at": at }).to_string(),
+        )
+            .into_response(),
+        Checked::Damaged => {
+            s.inner.files.end(&id);
+            tracing::info!("send to device: a file handed over was damaged on the way");
+            error(StatusCode::UNPROCESSABLE_ENTITY, "checksum-mismatch")
+        }
+        Checked::Placed(path) => {
+            s.inner.files.end(&id);
+            tracing::info!("send to device: a file was handed over by {from}");
+            ask(
+                &s,
+                mdm_ipc::Command {
+                    received: Some(mdm_ipc::Received::Placed { path, size, from }),
+                    ..Default::default()
+                },
+            )
+            .await
+        }
+    }
 }
 
 /// The device unpairs itself (the page's Forget this device).

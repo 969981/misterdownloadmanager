@@ -66,6 +66,65 @@ Select one and click **Remove**: it is refused from its next request on, at once
 Lost your phone? Remove it in Options. To stop everyone at once, untick the box: nothing listens
 any more.
 
+## Send downloads to a phone or another computer
+
+MDM can also hand a download to another MDM on the same network, a phone's or another
+computer's, so it downloads there instead of here: right-click a download → **Send to ▸** and
+the device's name. **Download File Info** and **Download video** have a **Send to** button too.
+
+1. On the other device, turn on its remote control (as above) and choose **Pair a device...**: it
+   shows a code.
+2. Here: **Options → Remote → Send to devices...** (or right-click a download → **Send to ▸ Pair
+   a device...**). The MDMs on this network are listed under **Found on this network**: click
+   one, or type its address. Type the code it shows and click **Pair**.
+3. From then on, **Send to ▸** lists it.
+
+What is sent:
+
+- **A download that isn't finished** goes as its address, with what its request needs: the page
+  it came from, the browser's cookies for it, its User-Agent and its file name. It starts there
+  at once, in the category its type gives. The cookies go only to the paired device, inside the
+  encrypted connection, and are never written to a log.
+- **A finished download** goes as its file: handed over in pieces, so a connection that drops
+  goes on where it stopped when you send it again, and checked at the end against its SHA-256.
+  It lands in the category's folder there, under a name of its own (never over another file),
+  and joins its list as finished, **Received from** this computer.
+- **A torrent** goes as its magnet link.
+- **A video** (and an image gallery) is downloaded here first, then its file is sent: the other
+  device doesn't need yt-dlp.
+
+The sending MDM checks the other one's certificate: it must be the one it had when they were
+paired. If it isn't (another device answering at its address), nothing is sent and MDM says so;
+pair again only if you trust it. A device that moved to another address (a new DHCP lease) is
+found again on the network by itself.
+
+**Unpairing:** select the device in **Send to devices...** and click **Remove**: it is
+unpaired on both sides (on the other one as soon as it answers). On the other device, removing
+this computer from its **Paired devices** does the same: the next send says it was unpaired,
+and it leaves the list.
+
+Sending needs no remote control of its own: only the device that receives has its remote
+control on.
+
+### Finding devices on the network
+
+While its remote control is on, MDM announces itself on the local network with DNS-SD (multicast
+DNS, the service `_mdm._tcp`), on the addresses it listens on only, with its name, so the others
+can list it without anyone typing an address. **Found on this network** only lists: pairing
+still needs the code the device shows, and an announcement is never trusted for anything else.
+Some networks (guest Wi-Fi, some office networks) block multicast: type the address there
+(**Options → Remote** on the other device shows it).
+
+### Editions
+
+MDM for Android comes in two editions: the full one (GitHub, F-Droid), which downloads every
+address as the desktop does, and the Google Play one, which **never downloads from YouTube or
+its video servers** (`youtube.com`, `youtu.be`, `youtube-nocookie.com`, `googlevideo.com`),
+whoever sends the address. A computer sending such a download to a Play edition knows it (each
+MDM says its edition when asked) and downloads it itself, then hands the finished file over:
+the phone receives a file from your own paired computer and never contacts YouTube. If the
+address is sent anyway, the phone refuses it.
+
 ## Where it listens
 
 - **Listen on**: **Every local network address** (the default) listens on each private address of
@@ -92,8 +151,46 @@ What keeps the remote control safe, in short:
   Options, to compare with the one the phone's browser shows.
 - **Web pages can't use it**: requests must name MDM's own address, come from its own page, and
   carry the token; MDM's page can't be shown inside another site.
-- **Only downloads**: a paired device lists, adds, pauses, starts and removes downloads, and
-  starts and stops queues. It can't change settings, open windows on the computer, or see
-  folders (the list it gets has no paths).
+- **Only downloads**: a paired device lists, adds, pauses, starts and removes downloads, hands
+  over finished files (into the category's folder, under a name of their own, never over
+  another file), and starts and stops queues. It can't change settings, open windows on the
+  computer, or see folders (the list it gets has no paths).
+- **Send to device**: discovery only lists devices, sending needs a pairing, the paired
+  device's certificate is pinned when paired, and only local network addresses (and this
+  computer's) are paired with or sent to, never through a proxy.
 
 Found a problem? Please report it privately, as [SECURITY.md](../SECURITY.md) says.
+
+## For developers: the Send to device protocol
+
+Another MDM is a paired device like a phone's browser (`POST /api/pair` with the code, then a
+`Bearer` token on each request). The sender pins the certificate it saw when pairing; a pairing
+link's `#pair=<code>&fp=<sha256 hex>` (the QR code) gives the pin before the first connection.
+
+| Request | What it does |
+|---|---|
+| `GET /api/about` | `{name, edition, version, protocol, id}`: `edition` is `full` or `play` (an unknown one is taken as the strictest), `id` the install's id, as discovery's `id=` |
+| `POST /api/add` | `{url, start, referer?, cookies?, user_agent?, name?}`; a Play edition answers `403` `edition-refuses` (with `site`) for YouTube's addresses |
+| `POST /api/file` | `{name, size, sha256}` starts a file handover, or goes on with one: `{id, at}`, `at` the bytes it holds; `507` `no-space` |
+| `PUT /api/file/<id>?at=<n>` | one piece (at most 4 MB) at length `n`: `{at}`; `409` `wrong-offset` with its own `at` |
+| `POST /api/file/<id>/done` | checked by its SHA-256 and placed: the list's answer (`{id}`); `409` `short`, `422` `checksum-mismatch` (sent again from the start) |
+
+A handover's id is the same for the same file from the same device, so one cut off goes on
+after a restart of either side; one left a week is removed with its part file.
+
+### On Android (the next step)
+
+The Android app (its shell, phone layout and notifications are coming) runs this same remote
+control, from the same code:
+
+- **Phone → computer:** the phone pairs with a computer's remote control by scanning its QR
+  code (the pin comes with it), then **Send to ▸ <computer>** on a download, or on a link shared
+  to MDM, sends the address with its cookies, Referer and name through `POST /api/add`.
+- **Computer → phone:** the phone's remote control listens while the app's download service
+  runs; its **Pair a device...** shows the code, typed on the computer. Android may stop a
+  background app's network: the computer then says the device doesn't answer.
+- **The Play edition** answers `edition: play` and refuses YouTube's addresses at `POST
+  /api/add`, as the app's own gate does for addresses typed or shared on the phone; files handed
+  over are what it receives instead.
+- CI runs a desktop MDM on the runner and the app in an emulator, which reaches it at
+  `10.0.2.2`.
