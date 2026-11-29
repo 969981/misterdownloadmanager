@@ -33,35 +33,15 @@ const PAD: f32 = 16.0;
 /// The margin of the cards and the list from the screen's sides.
 const EDGE: f32 = 12.0;
 
-/// The window above the soft keyboard (Android's, while it is up; the whole window elsewhere):
-/// where a sheet or page stands, so the text box being typed in and its buttons stay in sight.
-pub(crate) fn above_keyboard(ctx: &egui::Context) -> egui::Rect {
-    let room = ctx.content_rect();
-    let covered = keyboard_height(ctx).min(room.height() * 0.7);
-    egui::Rect::from_min_max(room.min, pos2(room.max.x, room.max.y - covered))
-}
-
-/// The soft keyboard's height over the window (Android's), in points.
-#[cfg(target_os = "android")]
-fn keyboard_height(ctx: &egui::Context) -> f32 {
-    crate::android::keyboard_height(ctx)
-}
-
-/// No soft keyboard covers a desktop's window.
-#[cfg(not(target_os = "android"))]
-fn keyboard_height(_: &egui::Context) -> f32 {
-    0.0
-}
-
 /// The width a sheet's contents can use ([`sheet`]): the window's.
 pub fn sheet_width(ctx: &egui::Context) -> f32 {
     ctx.content_rect().width()
 }
 
-/// The height a sheet's contents can use ([`sheet`]): the window's above the keyboard, less its
-/// top bar.
+/// The height a sheet's contents can use ([`sheet`]): the window's (above the soft keyboard while
+/// it is up, `android.rs`), less its top bar.
 pub fn sheet_height(ctx: &egui::Context) -> f32 {
-    above_keyboard(ctx).height() - BAR_H
+    ctx.content_rect().height() - BAR_H
 }
 
 fn sheet_rise_key() -> egui::Id {
@@ -90,7 +70,7 @@ pub(crate) fn sheet<R>(
     body: impl FnOnce(&mut Ui) -> R,
 ) -> (R, bool) {
     let _ = bg;
-    let room = above_keyboard(ctx);
+    let room = ctx.content_rect();
     let rise = ctx.data_mut(|d| d.remove_temp::<f32>(sheet_rise_key()));
     if let Some(height) = rise {
         return rising_sheet(ctx, id, title, room, height, body);
@@ -181,9 +161,13 @@ fn rising_sheet<R>(
     height: f32,
     body: impl FnOnce(&mut Ui) -> R,
 ) -> (R, bool) {
-    const HEAD: f32 = 62.0;
+    // The handle, MDM's icon and the title; only the handle where the window is too short for
+    // the whole sheet (split screen, the keyboard up): its contents have the room, and scroll
+    // in it (a finger moves them, `dialogs::scroll`) so the buttons are reached.
+    let fits = height + 62.0 + 20.0 <= room.height() - 24.0;
+    let head = if fits { 62.0 } else { 24.0 };
     let shown = entrance(ctx, id, 0.25);
-    let total = (height + HEAD + 20.0).min(room.height() - 24.0);
+    let total = (height + head + 20.0).min(room.height() - if fits { 24.0 } else { 4.0 });
     let top_y = room.max.y - total * shown;
     egui::Area::new(id)
         .order(egui::Order::Foreground)
@@ -237,24 +221,26 @@ fn rising_sheet<R>(
                 2.0,
                 colors().phone_handle,
             );
-            let head_y = panel.min.y + 42.0;
-            logo(
-                ui,
-                egui::Rect::from_center_size(
-                    pos2(room.min.x + PAD + 13.0, head_y),
-                    egui::vec2(26.0, 26.0),
-                ),
-            );
-            let tx = room.min.x + PAD + 36.0;
-            let shown_title = elide(ui, title, font_bold(20.0), room.max.x - PAD - tx);
-            lead_text(
-                ui,
-                pos2(tx, head_y),
-                &shown_title,
-                font_bold(20.0),
-                colors().phone_text,
-            );
-            let below = egui::Rect::from_min_max(pos2(room.min.x, panel.min.y + HEAD), room.max);
+            if fits {
+                let head_y = panel.min.y + 42.0;
+                logo(
+                    ui,
+                    egui::Rect::from_center_size(
+                        pos2(room.min.x + PAD + 13.0, head_y),
+                        egui::vec2(26.0, 26.0),
+                    ),
+                );
+                let tx = room.min.x + PAD + 36.0;
+                let shown_title = elide(ui, title, font_bold(20.0), room.max.x - PAD - tx);
+                lead_text(
+                    ui,
+                    pos2(tx, head_y),
+                    &shown_title,
+                    font_bold(20.0),
+                    colors().phone_text,
+                );
+            }
+            let below = egui::Rect::from_min_max(pos2(room.min.x, panel.min.y + head), room.max);
             let mut rest = ui.new_child(egui::UiBuilder::new().max_rect(below));
             rest.set_clip_rect(below.intersect(ui.clip_rect()));
             // (The dialog scrolls its own layout when the screen is shorter: `dialogs::scroll`.)

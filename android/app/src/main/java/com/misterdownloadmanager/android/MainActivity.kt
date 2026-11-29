@@ -36,6 +36,9 @@ class MainActivity : GameActivity() {
         super.onCreate(savedInstanceState)
         // The keystore, alarms, locks and the downloads' service, for the app (libmdm.so).
         Platform.init(this)
+        // A process that ended (the app relaunched, or ended by Android) left its downloads'
+        // notifications behind: this one shows its own.
+        Notices.clearRunning(this)
         nativeHost(Platform)
         display()
         // Started for a link (Share, or one opened with MDM): it goes to the app.
@@ -182,6 +185,9 @@ class MainActivity : GameActivity() {
         // doesn't hand over (the manifest lists all it can), the app starts again in a new one,
         // its downloads going on from where they were.
         nativeEnding()
+        // Nothing runs any more: the downloads' notifications and the job or service go with it.
+        Notices.clearRunning(this)
+        Transfers.stop(this)
         if (isChangingConfigurations) {
             Log.i("mdm", "the activity is relaunched: starting the app again")
             startAgain(null)

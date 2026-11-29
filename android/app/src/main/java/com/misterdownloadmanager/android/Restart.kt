@@ -40,13 +40,33 @@ class Restart : Activity() {
         private const val PID = "com.misterdownloadmanager.android.RESTART_PID"
         private const val AGAIN = "com.misterdownloadmanager.android.RESTART_INTENT"
 
-        /** The app's process ends, and the app starts again in a new one with `intent` (null: as its icon starts it). */
+        /** No second start this soon after the last: a relaunch that comes back at once would loop. */
+        private const val AGAIN_AFTER_MS = 10_000L
+
+        /**
+         * The app's process ends, and the app starts again in a new one with `intent` (null: as
+         * its icon starts it); it only closes when it was started again less than 10 s ago, or
+         * the start is refused.
+         */
         fun now(context: Context, intent: Intent?) {
-            val restart = Intent(context, Restart::class.java)
-                .putExtra(PID, Process.myPid())
-                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
-            if (intent != null) restart.putExtra(AGAIN, Intent(intent))
-            context.startActivity(restart)
+            val prefs = context.getSharedPreferences("restart", Context.MODE_PRIVATE)
+            val now = System.currentTimeMillis()
+            val last = prefs.getLong("at", 0L)
+            if (now - last in 0 until AGAIN_AFTER_MS) {
+                Log.w("mdm", "started again ${now - last} ms ago: closing instead")
+            } else {
+                // Written before the process ends (commit, not apply).
+                prefs.edit().putLong("at", now).commit()
+                val restart = Intent(context, Restart::class.java)
+                    .putExtra(PID, Process.myPid())
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION)
+                if (intent != null) restart.putExtra(AGAIN, Intent(intent))
+                try {
+                    context.startActivity(restart)
+                } catch (e: Exception) {
+                    Log.w("mdm", "the app couldn't be started again", e)
+                }
+            }
             Process.killProcess(Process.myPid())
         }
     }

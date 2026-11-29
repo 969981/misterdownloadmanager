@@ -15814,7 +15814,7 @@ impl Drop for App {
 /// takes 5 s over it as one that keeps the computer from shutting down. Linux's logind gives
 /// 90 s between its SIGTERM and its SIGKILL by default, some desktops less: the same 4 s there.
 /// (macOS: lib.rs.)
-#[cfg(any(windows, target_os = "linux", target_os = "android"))]
+#[cfg(any(windows, target_os = "linux"))]
 const SESSION_END: Duration = Duration::from_millis(4000);
 
 /// What of [`SESSION_END`] is kept for writing the list, after the downloads' last saves.
@@ -15830,11 +15830,18 @@ impl App {
     /// what an Exit does at its end, now, within [`SESSION_END`], on the window's thread between
     /// two frames. Nobody is there to answer a question: nothing is asked. The process ends
     /// right after (lib.rs). Android: the activity is destroyed (`android::activity_ending`).
-    #[cfg(any(windows, target_os = "linux", target_os = "android"))]
+    #[cfg(any(windows, target_os = "linux"))]
     pub fn end_session(&mut self) {
+        self.end_within(SESSION_END);
+    }
+
+    /// [`App::end_session`] within `within` (Android's activity ends on its main thread, which
+    /// must answer within 5 s: `android::activity_ending`).
+    #[cfg(any(windows, target_os = "linux", target_os = "android"))]
+    pub fn end_within(&mut self, within: Duration) {
         tracing::info!("the session is ending: stopping the downloads and saving the list");
         self.exiting = true;
-        self.finish(Some(Instant::now() + SESSION_END));
+        self.finish(Some(Instant::now() + within));
     }
 
     /// The tray icon goes, as at an Exit: when only MDM is closed (the Restart Manager) and the

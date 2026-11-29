@@ -6492,7 +6492,15 @@ pub struct Gate<T, A, Q> {
 }
 
 /// [`ensure_folder`]'s: whether the folder is there; Create folder.
-pub type FolderGate<T> = Gate<T, bool, CreateFolder>;
+pub type FolderGate<T> = Gate<T, FolderLook, CreateFolder>;
+
+/// What [`ensure_folder`] found of a folder: whether it is there (or was made without asking),
+/// and why it couldn't be made when that was tried.
+#[derive(Clone, Debug, PartialEq)]
+pub struct FolderLook {
+    there: bool,
+    error: Option<String>,
+}
 
 /// [`ensure_files_free`]'s: the torrent's files found there; Existing files.
 pub type FilesGate<T> = Gate<T, Vec<PathBuf>, ExistingFiles>;
@@ -6654,12 +6662,38 @@ fn ensure_folder_with<T>(
         folder,
         || {
             move |f: &PathBuf| {
-                f.as_os_str().is_empty() || is_dir(f.as_path()) || made_without_asking(f)
+                if f.as_os_str().is_empty() || is_dir(f.as_path()) {
+                    return FolderLook {
+                        there: true,
+                        error: None,
+                    };
+                }
+                match made_without_asking(f) {
+                    Some(Ok(())) => FolderLook {
+                        there: true,
+                        error: None,
+                    },
+                    Some(Err(e)) => FolderLook {
+                        there: false,
+                        error: Some(e),
+                    },
+                    None => FolderLook {
+                        there: false,
+                        error: None,
+                    },
+                }
             }
         },
-        |there| {
-            (!there).then(|| CreateFolder {
+        |look| {
+            (!look.there).then(|| CreateFolder {
                 nth,
+                // Making it was tried: the question says why it failed from the start.
+                error: look.error.map(|e| {
+                    crate::i18n::fmt(
+                        crate::i18n::t("The folder could not be created: {error}"),
+                        &[("error", &e)],
+                    )
+                }),
                 ..CreateFolder::new(folder.to_owned())
             })
         },
@@ -6668,25 +6702,37 @@ fn ensure_folder_with<T>(
     .map(|(v, _)| v)
 }
 
-/// A missing download folder made at once, without the Create folder question: on Android,
-/// where the folders a download goes to are MDM's own (its category folders in the phone's
-/// `Download/MisterDownloadManager`, made the first time one is used) or one picked in Android's
-/// folder picker, which exists; nothing is typed there. Elsewhere the question asks (a typed
-/// path may be a mistake). False when it isn't made: the question then says why.
-fn made_without_asking(folder: &Path) -> bool {
-    if !cfg!(target_os = "android") {
-        return false;
+/// A missing download folder made at once, without the Create folder question, when it is MDM's
+/// own: on Android, a folder in MDM's own `Download/MisterDownloadManager` (its category folders,
+/// made the first time one is used). Any other (a path typed in the desktop's layout on a tablet,
+/// a picked folder gone since) is asked about. None: not tried; Some(Err): tried, and why it
+/// failed (the question shows it).
+fn made_without_asking(folder: &Path) -> Option<Result<(), String>> {
+    if !mdm_own_folder(folder) {
+        return None;
     }
-    match std::fs::create_dir_all(folder) {
+    Some(match std::fs::create_dir_all(folder) {
         Ok(()) => {
             tracing::info!("made the download folder {}", folder.display());
-            true
+            Ok(())
         }
         Err(e) => {
             tracing::warn!("the download folder {} not made: {e}", folder.display());
-            false
+            Err(e.to_string())
         }
-    }
+    })
+}
+
+/// Whether `folder` is MDM's own download folder or one in it (Android's).
+#[cfg(target_os = "android")]
+fn mdm_own_folder(folder: &Path) -> bool {
+    crate::android::downloads_dir().is_some_and(|own| folder.starts_with(own))
+}
+
+/// The desktop's: every missing folder is asked about.
+#[cfg(not(target_os = "android"))]
+fn mdm_own_folder(_: &Path) -> bool {
+    false
 }
 
 /// [`ensure_replace_asked`]'s: whether a file is at the typed name; the duplicate question,

@@ -277,6 +277,18 @@ pub fn run(
     let states = data.join("states");
     let states_kept = mdm_engine::state::keep_states_in(states.clone());
     let mut loaded = crate::store::load();
+    // An earlier build kept them beside the files: those of unfinished downloads move in once,
+    // so the downloads go on from where they were.
+    let adopted = if states_kept.is_ok() {
+        loaded
+            .items
+            .iter()
+            .filter(|i| i.status != crate::model::Status::Complete)
+            .filter(|i| mdm_engine::state::adopt_beside(&i.dest))
+            .count()
+    } else {
+        0
+    };
     // A phone's first start: the list's rows show each download's progress, and the system's
     // notification its end; the desktop's progress and "Download complete" windows, which would
     // cover the whole screen there, open only when asked for (Options can have them back).
@@ -291,6 +303,9 @@ pub fn run(
         crate::help::VERSION,
         crate::help::COMMIT
     );
+    if adopted > 0 {
+        tracing::info!("{adopted} resume state(s) moved from beside their downloads");
+    }
     // A save a crash cut short left its staging file among the states.
     match states_kept {
         Ok(()) => {
@@ -424,7 +439,9 @@ static KEYBOARD_PX: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32:
 /// many pixels of the window's bottom it covers. The window keeps its size (resizing it as the
 /// keyboard comes laid every page out again in the middle of the keyboard's own animation, and
 /// the text box whose keyboard it was lost it: the keyboard went and came back again and again);
-/// the phone's sheets and pages stand above the keyboard instead ([`keyboard_height`]).
+/// the content rect egui lays out in leaves it out instead (`OnAndroid::raw_input_hook`): the
+/// phone's sheets and pages and the desktop layout's windows (a tablet, a phone turned) stand
+/// above it.
 pub fn keyboard_changed(px: i32) {
     let px = u32::try_from(px).unwrap_or(0);
     if KEYBOARD_PX.swap(px, std::sync::atomic::Ordering::Relaxed) != px {
@@ -686,20 +703,25 @@ pub fn activity_ending() {
     let Some(app) = app else {
         return;
     };
-    // The window's thread or the background one may be in the middle of a pass: a moment.
-    let until = std::time::Instant::now() + std::time::Duration::from_secs(2);
-    loop {
-        match app.try_lock() {
-            Ok(mut app) => return app.end_session(),
-            Err(std::sync::TryLockError::Poisoned(p)) => return p.into_inner().end_session(),
-            Err(std::sync::TryLockError::WouldBlock) if std::time::Instant::now() < until => {
-                std::thread::sleep(std::time::Duration::from_millis(20));
-            }
-            Err(std::sync::TryLockError::WouldBlock) => {
-                tracing::warn!("the activity ends while the app is busy: the list not saved now");
-                return;
-            }
-        }
+    // On a thread of its own, waited for a bounded time: the activity's thread is Android's
+    // main thread, which must answer within 5 s (the window's thread or the background one
+    // may be in the middle of a pass, a disk slow to take the list).
+    let (done, finished) = std::sync::mpsc::channel();
+    let ended = std::thread::Builder::new()
+        .name("activity-end".into())
+        .spawn(move || {
+            let mut app = app
+                .lock()
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
+            app.end_within(std::time::Duration::from_millis(2500));
+            let _ = done.send(());
+        });
+    if ended.is_err()
+        || finished
+            .recv_timeout(std::time::Duration::from_millis(3200))
+            .is_err()
+    {
+        tracing::warn!("the activity ends before the app could save everything");
     }
 }
 
@@ -795,6 +817,14 @@ impl eframe::App for OnAndroid {
     }
 
     fn raw_input_hook(&mut self, ctx: &egui::Context, raw: &mut egui::RawInput) {
+        // The soft keyboard covers the window's bottom: egui leaves a safe area's insets out of
+        // the content rect, so what is laid out stays above it. The window keeps its size.
+        let screen = ctx.viewport_rect().height();
+        let covered = keyboard_height(ctx).min(screen * 0.7);
+        raw.safe_area_insets = Some(egui::SafeAreaInsets(egui::epaint::MarginF32 {
+            bottom: covered,
+            ..Default::default()
+        }));
         self.typed_events(ctx, raw);
         // Back: a key's (BrowserBack) and the gesture's ([`back_pressed`]).
         let mut backs = BACKS.swap(0, std::sync::atomic::Ordering::Relaxed);

@@ -153,7 +153,9 @@ orientation or resizing, on every release ([RELEASING.md](RELEASING.md)).
   picks another category), Download later and the green Start download; a link already copied
   goes straight to it. **Add link** without one opens the sheet with the address box (and
   **Use authorization**) first: a link pasted goes straight on, a typed one with OK or the
-  keyboard's Go. While the keyboard is up, the sheet or page being typed in stands above it
+  keyboard's Go. While the keyboard is up, everything is laid out above it (the window keeps its
+  size; egui's content rect leaves the keyboard out): the phone's sheets and pages, and the
+  windows of the desktop's layout on a tablet or a phone turned
 - A download's page: a card of its figures, the classic segment bar of its connections over its
   progress bar, Pause (or the green Resume) and Cancel, its address (copied by a tap) and where
   it is saved, Properties / Open folder, its connections
@@ -163,9 +165,10 @@ orientation or resizing, on every release ([RELEASING.md](RELEASING.md)).
   little smaller to fit); pages slide in, menus rise from the bottom; **Back** closes the page,
   menu or selection in front, and on the list sends the app to the background
 - Downloads in `Download/MisterDownloadManager`, each type in its category's folder (made when
-  a download first needs it, without asking); what a download needs to go on (its resume state)
-  in the app's own storage, not beside the file (the phone's media database keeps a row for each
-  file there and fought each save of it). Kept going in the background: on Android 14 and
+  a download first needs it, without asking; a folder elsewhere that isn't there is asked about);
+  what a download needs to go on (its resume state) in the app's own storage, not beside the file
+  (the phone's media database keeps a row for each file there and fought each save of it; one
+  an earlier build left there is moved in at the start). Kept going in the background: on Android 14 and
   later by a user-initiated data transfer job (what Android gives a download the user started,
   with no time limit), on older ones by a data sync foreground service. Its notification says
   how they go ("2 downloading, 1.25 MB/sec") and has **Stop All**; each download has its own

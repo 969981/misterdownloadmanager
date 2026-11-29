@@ -135,18 +135,23 @@ These changes come in version 0.6.0.
   screen again for some changes (a SIM registering, a system overlay installed, as on a phone just
   started); MDM's screen stayed black and Android said it wasn't responding. MDM now takes every
   such change in place, and when Android starts the screen again anyway, the app starts again
-  with it, its downloads going on from where they were.
+  with it, its downloads going on from where they were and their notifications taken away (none
+  is left stuck).
 - **Android: Add link opens the "Add a link" sheet, and sheets stay above the keyboard.** The
   **Add link** button opened the old "Enter new address to download" page; it now opens the
   phone's **Add a link** sheet (the address with **Paste**; a link pasted goes straight on to
   the file's name, size and **Save to**). The keyboard no longer comes and goes without end when
-  a text box has it, and the sheet being typed in stands above it.
-- **Android: MDM's folders are made without asking.** A download into a category folder that
-  isn't there yet (Compressed, Documents...) makes it, instead of a desktop-style
-  **Create folder** question; when a folder can't be made, the question is a phone sheet.
+  a text box has it, and what is being typed in stands above it: the phone's sheets and pages,
+  and the windows on a tablet or a phone turned sideways.
+- **Android: MDM's folders are made without asking.** A download into one of MDM's category
+  folders that isn't there yet (Compressed, Documents...) makes it, instead of a desktop-style
+  **Create folder** question. Another folder that isn't there is still asked about, and when a
+  folder can't be made, the question is a phone sheet that says why.
 - **Android: downloads keep their progress in the app's own storage.** A download's resume
   state is no longer written beside the file in the phone's Download folder (where the phone's
-  media database fought each save of it), but in the app's own storage.
+  media database fought each save of it), but in the app's own storage; one an earlier build
+  left beside its file is moved there at the start, so the download goes on from where it was.
+  Long names in any script fit (a state's name keeps at most 200 bytes of the file's).
 - **Android: small fixes.** The speed reads `0.000 KB/sec` while nothing downloads (it said
   `-0.000`), and **Settings → About** shows the app's own version.
 - **Browser add-on: magnet links clicked in a page reach MDM** ([#2025](https://github.com/anefzaoui/misterdownloadmanager/issues/2025)): plain clicks on `magnet:` links now open **Add torrent** in MDM when **Tasks → Torrent settings → Open magnet links and .torrent files with Mister Download Manager** is on, without relying on Windows' `magnet:` protocol association. Clicks with modifier keys stay with the browser, and if MDM does not take the link, the click passes on to the browser. Right-clicking a magnet link and choosing **Download with Mister Download Manager** always sends it to MDM.
