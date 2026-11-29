@@ -33,6 +33,23 @@ QUEUE_FILES=5
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
 fail() { echo "FAIL: $*" >&2; exit 1; }
 
+# Uninstall `$PKG`, `$1` naming the step. `adb uninstall` failed at times with "Failure calling
+# service package: Broken pipe (32)": Binder's DEAD_OBJECT, the package service gone in the middle
+# of the call. The logcat saved before it ends a second earlier, so on a failure this keeps what
+# the system said after it (every buffer, the crash one included), the app's jobs and its process,
+# then fails as before.
+uninstall_app() {
+  adb shell dumpsys jobscheduler 2>/dev/null | grep -F -A 12 "$PKG" > "$OUT/$1-jobs-before-uninstall.txt" || true
+  adb shell pidof "$PKG" > "$OUT/$1-pid-before-uninstall.txt" 2>&1 || true
+  if adb uninstall "$PKG"; then return 0; fi
+  sleep 5
+  adb logcat -b all -d > "$OUT/$1-logcat-after-uninstall.txt" 2>&1 || true
+  adb logcat -b crash -d 2>&1 | tail -n 80 || true
+  adb shell getprop sys.boot_completed > "$OUT/$1-boot-after-uninstall.txt" 2>&1 || true
+  adb shell pidof system_server >> "$OUT/$1-boot-after-uninstall.txt" 2>&1 || true
+  fail "adb uninstall failed after the $1 edition's checks (logs: $1-logcat-after-uninstall.txt)"
+}
+
 # `$1` as one argument of a command `adb shell` hands the device's shell: in single quotes.
 device_arg() { printf "'%s'" "$(printf '%s' "$1" | sed "s/'/'\\\\''/g")"; }
 
@@ -181,7 +198,7 @@ shot 09-queue-done-in-background
 adb shell cmd statusbar collapse
 app_log > "$OUT/full-app.log"
 adb logcat -d > "$OUT/full-logcat.txt" || true
-adb uninstall "$PKG"
+uninstall_app full
 
 echo "== the Play edition: YouTube addresses refused, however they come in"
 adb install -r "$PLAY_APK"
@@ -205,5 +222,5 @@ adb logcat -d > "$OUT/play-logcat.txt" || true
 notes > "$OUT/play-notifications.txt"
 [ -s "$OUT/play-notifications.txt" ] && fail "the Play edition started a download for YouTube"
 adb shell pidof "$PKG" >/dev/null || fail "the Play edition ended"
-adb uninstall "$PKG"
+uninstall_app play
 echo "smoke test passed"
