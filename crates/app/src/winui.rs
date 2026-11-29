@@ -816,7 +816,7 @@ pub fn label_into(
 
 /// `s` with its single line breaks joined (a space, or nothing between letters of scripts
 /// written without spaces: Chinese, Japanese, Thai…), blank lines kept as paragraph breaks.
-fn reflow(s: &str) -> String {
+pub(crate) fn reflow(s: &str) -> String {
     let spaceless = |c: char| {
         matches!(c as u32,
             0x0E00..=0x0EFF   // Thai, Lao

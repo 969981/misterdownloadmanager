@@ -4,6 +4,9 @@ mod app;
 mod archtest;
 mod batch;
 mod browsericons;
+mod calm_form;
+mod calm_sheet;
+mod calm_win;
 mod categories;
 mod checksum;
 mod chrome;
@@ -627,7 +630,19 @@ fn app() -> eframe::Result {
         .window
         .filter(|_| scale::test_zoom().is_none() && !offscreen())
         .filter(|[x, y, w, h]| *w >= 600 && *h >= 300 && on_a_screen(x + 40, y + 10));
-    let size = saved.map_or([930.0 * z, 470.0 * z], |[_, _, w, h]| [w as f32, h as f32]);
+    let mut size = saved.map_or([930.0 * z, 470.0 * z], |[_, _, w, h]| [w as f32, h as f32]);
+    // Off-screen shots of the whole window at a size of their own (MDM_SHOT_SIZE=1160x720).
+    if offscreen()
+        && let Some((w, h)) = std::env::var("MDM_SHOT_SIZE")
+            .ok()
+            .and_then(|v| {
+                v.split_once('x')
+                    .map(|(w, h)| (w.parse().ok(), h.parse().ok()))
+            })
+            .and_then(|(w, h): (Option<f32>, Option<f32>)| Some((w?, h?)))
+    {
+        size = [w, h];
+    }
     let mut viewport = quiet(
         window_builder()
             .with_title(MAIN_TITLE)

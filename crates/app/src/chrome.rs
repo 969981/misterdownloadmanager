@@ -169,6 +169,11 @@ pub fn paint_image(ui: &Ui, painter: &egui::Painter, src: egui::ImageSource<'sta
 /// the standard Win32 bar (text at item.x + 7, width = text + 14; light-main.md), in both modes
 /// (user decision 2026-11-01: dark mode only changes colours, never sizes or places; IDM's dark
 /// bar was wider).
+/// The menu bar's titles in order (Calm's menu button lists them).
+pub fn menu_titles() -> [&'static str; 5] {
+    MENUS.map(|m| m.0)
+}
+
 const MENUS: [(&str, f32, f32, f32); 5] = [
     ("&Tasks", 0.0, 42.0, 7.0),
     ("&File", 42.0, 32.0, 49.0),
@@ -429,7 +434,7 @@ pub fn menu_letter(label: &str) -> String {
         .unwrap_or_default()
 }
 
-fn plain(label: &str) -> (String, Option<usize>) {
+pub(crate) fn plain(label: &str) -> (String, Option<usize>) {
     let mut out = String::new();
     let mut mnemonic = None;
     let mut chars = label.chars().peekable();
@@ -487,7 +492,7 @@ pub fn key_label(spec: &'static str) -> String {
 
 /// A menu label without the shortcut IDM writes into some labels ("Find (Ctrl-F)"), when the
 /// menu shows the shortcut in its own column.
-fn without_shortcut(text: &str) -> &str {
+pub(crate) fn without_shortcut(text: &str) -> &str {
     let t = text.trim_end();
     if let Some(open) = t.rfind(" (")
         && t.ends_with(')')

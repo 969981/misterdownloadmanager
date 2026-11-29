@@ -9,6 +9,10 @@ use crate::icons::Icon;
 use crate::model::Category;
 use crate::regional::DateOrder;
 use crate::settings::{self, ProxyKind, Settings};
+
+/// The same pages drawn in the Calm design (View → Interface → Calm).
+#[path = "calm_options.rs"]
+pub(crate) mod calm;
 // Pages are laid out in English pixels: `fill` makes each one where it is on screen, `text`
 // starts at an English pen, and a widget given a screen rect (from `r`) turns it back into its
 // English rect (`winui::rect` both ways) before laying out its inside.
@@ -419,6 +423,8 @@ pub struct OptionsDialog {
     pub snoozed_until: Option<crate::finish::Until>,
     /// Resume now was clicked: the app ends the snooze (at once, not on OK).
     pub resume_snooze: bool,
+    /// The Calm design's state: what the app shows now, what it is asked, the update check.
+    calm: calm::State,
 }
 
 impl OptionsDialog {
@@ -443,6 +449,11 @@ impl OptionsDialog {
         self
     }
 
+    /// Calm: Help → Check for updates opened its About page: the check starts at once.
+    pub fn check_updates_now(&mut self) {
+        self.calm.check_now = true;
+    }
+
     /// With Save to's category `key` chosen (its settings name, `Programs`; a user's by its
     /// name), for `/show options:saveto:<category>`: screenshots of a category's file types.
     pub fn with_category(mut self, key: &str, downloads: &std::path::Path) -> Self {
@@ -452,6 +463,22 @@ impl OptionsDialog {
             self.cat_dir = display_dir(&self.s.category_dir(cats[i], downloads));
         }
         self
+    }
+
+    /// With the app's runtime (the Calm About page's update check).
+    pub fn with_runtime(mut self, rt: tokio::runtime::Handle) -> Self {
+        self.calm.rt = Some(rt);
+        self
+    }
+
+    /// What the app has now that the Calm Appearance page shows, and which design to draw.
+    pub fn set_look(&mut self, look: calm::Look) {
+        self.calm.look = look;
+    }
+
+    /// What the Calm pages asked the app to do since the last frame.
+    pub fn take_asks(&mut self) -> Vec<calm::Ask> {
+        std::mem::take(&mut self.calm.asks)
     }
 
     /// With the app's remote control (Remote: its state, devices and pairing).
@@ -588,6 +615,11 @@ impl OptionsDialog {
             ua_auto: settings.own_user_agent().is_none(),
             snoozed_until: None,
             resume_snooze: false,
+            calm: calm::State::new(calm::Look {
+                interface: settings.interface.clone(),
+                dark_mode_support: settings.dark_mode_support,
+                always_dark: settings.always_dark,
+            }),
         }
     }
 
@@ -629,7 +661,26 @@ impl OptionsDialog {
         if modal || self.page != 0 {
             self.recording_hotkey = false;
         }
-        let outcome = window(
+        let calm = calm::on(&self.calm.look);
+        if !calm && self.page > REMOTE_PAGE {
+            self.page = 0;
+        }
+        let outcome = if calm {
+            self.calm_window(ctx, downloads, modal)
+        } else {
+            self.classic_window(ctx, downloads, modal)
+        };
+        self.after_window(ctx, downloads, outcome)
+    }
+
+    /// The classic dialog's window: its tabs, the page, OK and Help.
+    fn classic_window(
+        &mut self,
+        ctx: &egui::Context,
+        downloads: &std::path::Path,
+        modal: bool,
+    ) -> Outcome<()> {
+        window(
             ctx,
             "options",
             "Mister Download Manager Configuration",
@@ -689,7 +740,16 @@ impl OptionsDialog {
                     Outcome::Open
                 }
             },
-        );
+        )
+    }
+
+    /// The entry dialogs over the window, then OK's settings (`outcome` the window's).
+    fn after_window(
+        &mut self,
+        ctx: &egui::Context,
+        downloads: &std::path::Path,
+        outcome: Outcome<()>,
+    ) -> Outcome<Settings> {
         if self.sub.is_some() {
             self.sub_dialog(ctx);
         }

@@ -84,6 +84,8 @@ impl Query {
 pub struct Find {
     pub query: Query,
     focused: bool,
+    /// The Calm layout merged the window's title bar into its page (macOS).
+    merged: bool,
 }
 
 impl Find {
@@ -91,11 +93,16 @@ impl Find {
         Find {
             query: last.cloned().unwrap_or_default(),
             focused: false,
+            merged: false,
         }
     }
 
     /// `Done` on Find.
     pub fn show(&mut self, ctx: &egui::Context) -> Outcome<()> {
+        if crate::dialogs::calm() {
+            return self.calm_show(ctx);
+        }
+        crate::calm_win::leave(crate::i18n::t("Find file"), &mut self.merged);
         window(
             ctx,
             "find",
@@ -189,6 +196,133 @@ impl Find {
                 }
             },
         )
+    }
+}
+
+impl Find {
+    /// The window in the Calm layout (View → Interface → Calm): what to find, where to look and
+    /// how, Cancel and Find at the bottom right.
+    fn calm_show(&mut self, ctx: &egui::Context) -> Outcome<()> {
+        use crate::calm_sheet::{self as sheet, Btn};
+        use egui::{Id, pos2};
+        const SIZE: [f32; 2] = [440.0, 352.0];
+        let p = crate::app::calm::pal();
+        window(ctx, "find", "Find file", SIZE, false, p.bg, |ui, o| {
+            let full = crate::calm_win::page(
+                ui,
+                &p,
+                crate::i18n::t("Find file"),
+                o,
+                SIZE,
+                &mut self.merged,
+                sheet::Tile::Icon("search", crate::app::calm::ic::SEARCH),
+                crate::i18n::t("Find file"),
+                &[(crate::i18n::t("Find a download"), p.ink2)],
+                "find",
+            );
+            let (x0, x1) = (full.left() + sheet::PAD, full.right() - sheet::PAD);
+            let q = &mut self.query;
+            let mut y = full.top() + sheet::HEAD_H + 8.0;
+            let edit = sheet::input(
+                ui,
+                &p,
+                egui::Rect::from_min_max(pos2(x0, y), pos2(x1, y + 30.0)),
+                &mut q.text,
+                true,
+                false,
+                false,
+                None,
+                Id::unique("find-calm-text"),
+                crate::i18n::t("Find:"),
+            );
+            if !self.focused {
+                edit.request_focus();
+                self.focused = true;
+            }
+            y += 46.0;
+            let rows: [(&mut bool, &str, &str); 3] = [
+                (
+                    &mut q.name,
+                    crate::i18n::t("File name or part of the name"),
+                    "name",
+                ),
+                (
+                    &mut q.description,
+                    crate::i18n::t("Description or part of the description"),
+                    "description",
+                ),
+                (
+                    &mut q.site,
+                    crate::i18n::t("Site name/Download link/Parent web page/Referer"),
+                    "site",
+                ),
+            ];
+            for (on, label, k) in rows {
+                sheet::check_row(
+                    ui,
+                    &p,
+                    pos2(x0, y),
+                    on,
+                    label,
+                    true,
+                    x1,
+                    Id::unique(("find-calm", k)),
+                );
+                y += 28.0;
+            }
+            y += 8.0;
+            ui.painter()
+                .hline(x0..=x1, y, egui::Stroke::new(1.0, p.line));
+            y += 16.0;
+            sheet::check_row(
+                ui,
+                &p,
+                pos2(x0, y),
+                &mut q.case,
+                crate::i18n::t("Match case"),
+                true,
+                x1,
+                Id::unique("find-calm-case"),
+            );
+            y += 28.0;
+            sheet::check_row(
+                ui,
+                &p,
+                pos2(x0, y),
+                &mut q.whole,
+                crate::i18n::t("Match whole string only"),
+                true,
+                x1,
+                Id::unique("find-calm-whole"),
+            );
+            let can = !q.text.trim().is_empty() && (q.name || q.description || q.site);
+            let top = sheet::footer(ui, &p, full);
+            let (b, _) = sheet::buttons_right(
+                ui,
+                &p,
+                x1,
+                top,
+                &[
+                    (crate::i18n::t("Find"), Btn::Primary, can),
+                    (crate::i18n::t("Cancel"), Btn::Ghost, true),
+                ],
+                "find-calm",
+            );
+            crate::calm_win::why(
+                ui,
+                &p,
+                &b[0],
+                !can,
+                "Type what to find, and tick at least one place to look",
+            );
+            if b[1].clicked() || winui::escape_pressed(ui) {
+                Outcome::Closed
+            } else if can && (b[0].clicked() || winui::enter_pressed(ui)) {
+                Outcome::Done(())
+            } else {
+                Outcome::Open
+            }
+        })
     }
 }
 

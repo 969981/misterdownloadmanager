@@ -10,6 +10,9 @@ use crate::dialogs::{Outcome, window};
 use crate::model::{Item, Status};
 use crate::winui::{self, ButtonKind, LIGHT_BG, LIGHT_TEXT, r, text};
 
+#[path = "calm_props.rs"]
+mod calm;
+
 /// What OK changes.
 pub struct Changes {
     pub id: u64,
@@ -24,6 +27,19 @@ pub struct Changes {
     pub direct: Option<bool>,
     /// Connection... changed its own request settings (#1778): the next start asks with them.
     pub own: Option<crate::model::OwnRequest>,
+}
+
+impl Changes {
+    /// Nothing differs from `item`.
+    fn unchanged(&self, item: &Item) -> bool {
+        self.address.is_none()
+            && self.move_to.is_none()
+            && self.direct.is_none()
+            && self.own.is_none()
+            && self.description == item.description
+            && self.referer.as_deref() == item.context.referer.as_deref().filter(|r| !r.is_empty())
+            && self.login == item.login.clone().filter(|(l, _)| !l.is_empty())
+    }
 }
 
 pub struct Properties {
@@ -47,6 +63,18 @@ pub struct Properties {
     /// Connection...'s window while it is open, and the most connections Options allows.
     request: Option<(crate::requestedit::RequestEdit, u32)>,
     request_wanted: bool,
+    /// Drawn in the Calm design (View → Interface → Calm, `calm_props.rs`); the app sets it.
+    pub calm: bool,
+    /// The connections a download from its address gets now (the app sets it): the Calm
+    /// window's Connections, while it has no number of its own.
+    pub connections: u32,
+    /// The Calm window's Show details is open.
+    calm_more: bool,
+    /// The Calm window's value being edited in place, what it was before (Escape puts it
+    /// back), and that its box takes the keyboard next.
+    calm_edit: Option<calm::Field>,
+    calm_before: String,
+    calm_focus: bool,
 }
 
 impl Properties {
@@ -69,6 +97,12 @@ impl Properties {
             own: item.own.clone(),
             request: None,
             request_wanted: false,
+            calm: false,
+            connections: 8,
+            calm_more: false,
+            calm_edit: None,
+            calm_before: String::new(),
+            calm_focus: false,
         }
     }
 
@@ -114,15 +148,19 @@ impl Properties {
         icons: &mut ShellIcons,
         item: &Item,
     ) -> Outcome<Changes> {
-        let outcome = window(
-            ctx,
-            &format!("properties-{}", self.id),
-            "File Properties",
-            [477.0, 420.0],
-            false,
-            LIGHT_BG(),
-            |ui, o| self.body(ui, o, icons, item),
-        );
+        let outcome = if self.calm {
+            self.calm_window(ctx, item)
+        } else {
+            window(
+                ctx,
+                &format!("properties-{}", self.id),
+                "File Properties",
+                [477.0, 420.0],
+                false,
+                LIGHT_BG(),
+                |ui, o| self.body(ui, o, icons, item),
+            )
+        };
         // Connection... (#1778): its own window over this one, until OK or Cancel.
         let running = item.live.is_some();
         if let Some((edit, limit)) = &mut self.request {
@@ -164,7 +202,7 @@ impl Properties {
                     .ok()
                     .filter(|u| self.address_editable(item) && *u != item.url);
                 let referer = self.referer.trim();
-                Outcome::Done(Changes {
+                let changes = Changes {
                     id: self.id,
                     description: self.description.clone(),
                     referer: (!referer.is_empty()).then(|| referer.to_owned()),
@@ -174,7 +212,13 @@ impl Properties {
                     move_to: self.move_to.take(),
                     direct: (self.direct != item.direct).then_some(self.direct),
                     own: (self.own != item.own).then(|| self.own.clone()),
-                })
+                };
+                // The Calm window closes with its changes made in place: none, nothing to do.
+                if self.calm && changes.unchanged(item) {
+                    Outcome::Closed
+                } else {
+                    Outcome::Done(changes)
+                }
             }
             Outcome::Closed => Outcome::Closed,
             Outcome::Open => Outcome::Open,

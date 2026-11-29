@@ -16,6 +16,9 @@ use mdm_tools::resolve::ListPage;
 use crate::dialogs::{Confirm, Outcome};
 use crate::winui::{self, ButtonKind, r};
 
+#[path = "playlistdlg_calm.rs"]
+mod calm;
+
 /// Adding more than this many downloads at once is asked first.
 pub const CONFIRM_ABOVE: usize = 500;
 
@@ -351,9 +354,29 @@ impl PlaylistView {
     fn status_line(&self, ui: &mut Ui, o: Pos2, right: f32) {
         let p = ui.painter().clone();
         let line_y = o.y + 70.0;
-        let n = self.entries.len();
-        let status = if self.listing.is_some() {
+        if self.listing.is_some() {
             crate::torrentdlg::spinner(ui, pos2(o.x + 18.0, line_y - 4.0), 6.0);
+        }
+        let status = self.status_text();
+        let x = if self.listing.is_some() { 31.0 } else { 11.0 };
+        let rc = winui::fit(
+            ui,
+            &p,
+            o.x + x,
+            line_y,
+            &status,
+            winui::TEXT(),
+            o.x + right,
+            "playlist-status",
+        );
+        // How far the listing is, or where it stopped, is read out too.
+        winui::readable(ui, rc, "playlist-status", &status);
+    }
+
+    /// The status line's words: how far the listing is, or the title and how many.
+    fn status_text(&self) -> String {
+        let n = self.entries.len();
+        if self.listing.is_some() {
             match self.total {
                 Some(t) => crate::i18n::fmt(
                     // i18n: in Download video, while a playlist is listed: {n} videos listed so far, {total} in all
@@ -400,39 +423,19 @@ impl PlaylistView {
                     ("count", &crate::i18n::integer(n as u64)),
                 ],
             )
-        };
-        let x = if self.listing.is_some() { 31.0 } else { 11.0 };
-        let rc = winui::fit(
-            ui,
-            &p,
-            o.x + x,
-            line_y,
-            &status,
-            winui::TEXT(),
-            o.x + right,
-            "playlist-status",
-        );
-        // How far the listing is, or where it stopped, is read out too.
-        winui::readable(ui, rc, "playlist-status", &status);
+        }
     }
 
     /// Why nothing is listed, or that the list was cut at the most MDM lists.
     fn notes(&self, ui: &mut Ui, o: Pos2) {
         let p = ui.painter().clone();
-        let (text, color) = if let Some(e) = &self.error {
-            (e.clone(), winui::ERROR())
-        } else if self.capped {
-            let text = crate::i18n::fmt(
-                // i18n: in Download video, a list longer than MDM lists: only its first {n} videos are shown
-                crate::i18n::t("Only the first {n} videos are listed."),
-                &[(
-                    "n",
-                    &crate::i18n::integer(mdm_tools::playlist::MAX_ENTRIES as u64),
-                )],
-            );
-            (text, winui::MUTED())
-        } else {
+        let Some((text, error)) = self.note() else {
             return;
+        };
+        let color = if error {
+            winui::ERROR()
+        } else {
+            winui::MUTED()
         };
         let rc = winui::fit(
             ui,
@@ -445,6 +448,25 @@ impl PlaylistView {
             "playlist-note",
         );
         winui::readable(ui, rc, "playlist-note", &text);
+    }
+
+    /// The note under the status line, and whether it says what went wrong.
+    fn note(&self) -> Option<(String, bool)> {
+        if let Some(e) = &self.error {
+            Some((e.clone(), true))
+        } else if self.capped {
+            let text = crate::i18n::fmt(
+                // i18n: in Download video, a list longer than MDM lists: only its first {n} videos are shown
+                crate::i18n::t("Only the first {n} videos are listed."),
+                &[(
+                    "n",
+                    &crate::i18n::integer(mdm_tools::playlist::MAX_ENTRIES as u64),
+                )],
+            );
+            Some((text, false))
+        } else {
+            None
+        }
     }
 
     /// The checklist: only the rows in view are drawn, whatever the list's length.

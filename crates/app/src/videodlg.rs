@@ -15,6 +15,9 @@ use crate::dialogs::{Outcome, window};
 use crate::model::Category;
 use crate::winui::{self, ButtonKind, r, text};
 
+#[path = "videodlg_calm.rs"]
+mod calm;
+
 type Slot<T> = Arc<Mutex<Option<Result<T, String>>>>;
 
 /// What Download Now or Later adds: a video, or a playlist's (#69). Both boxed: each is large,
@@ -162,6 +165,8 @@ pub struct VideoDialog {
     /// The file name MDM last gave (the choice's, with the part's words): File name follows the
     /// choice and the part while it still holds it.
     auto_name: String,
+    /// What the Calm layout keeps (View → Interface → Calm, `videodlg_calm.rs`).
+    calm_view: calm::View,
 }
 
 /// How much lower than before Part (#1662) the rows under Subtitles are: its two lines.
@@ -264,6 +269,7 @@ impl VideoDialog {
             part_exact: false,
             part_at: None,
             auto_name: String::new(),
+            calm_view: Default::default(),
         }
     }
 
@@ -543,6 +549,7 @@ impl VideoDialog {
             self.chosen = i;
             // The list shows 8 rows.
             self.rows.show_row(i, 8);
+            self.calm_view.list.reveal(i);
             self.name_from_choice();
         }
     }
@@ -623,16 +630,21 @@ impl VideoDialog {
             self.confirmed = Some(now);
             ctx.request_repaint();
         }
-        let height = 422.0 + PART_ROWS + self.split_row() + self.sound_row() + COVER_ROW;
-        let out = window(
-            ctx,
-            "video-page",
-            "Download video from a page",
-            [500.0, height],
-            false,
-            winui::BG(),
-            |ui, o| self.body(ui, o, rt),
-        );
+        let out = if crate::dialogs::calm() {
+            self.calm_window(ctx, rt)
+        } else {
+            self.leave_calm();
+            let height = 422.0 + PART_ROWS + self.split_row() + self.sound_row() + COVER_ROW;
+            window(
+                ctx,
+                "video-page",
+                "Download video from a page",
+                [500.0, height],
+                false,
+                winui::BG(),
+                |ui, o| self.body(ui, o, rt),
+            )
+        };
         // A playlist's quality chosen, a list or a video looked up: Save to follows (#611).
         self.follow_sound();
         // Helpers... open: on Close, the helpers are read again (another program, or MDM's own).
@@ -825,91 +837,17 @@ impl VideoDialog {
         self.error = None;
     }
 
-    fn body(&mut self, ui: &mut Ui, o: Pos2, rt: &tokio::runtime::Handle) -> Outcome<()> {
-        let p = ui.painter().clone();
-        let (dir, ytdlp, ffmpeg) = self.tools.get_or_insert_with(tools).clone();
-        text(
-            &p,
-            o.x + 11.0,
-            o.y + 21.0,
-            crate::i18n::t("Page address"),
-            winui::TEXT(),
-        );
-        // Look up is as wide as its label in this language (#172); the address ends 8 px before.
-        let (look_x, look_w) =
-            winui::buttons_to_right(&p, 489.0, 8.0, &[("Look up", 90.0)], 160.0)[0];
-        let edit = winui::edit(
-            ui,
-            r(o, 11.0, 28.0, look_x - 8.0 - 11.0, 21.0),
-            &mut self.page,
-            true,
-            false,
-        );
-        if !self.focused {
-            edit.request_focus();
-            self.focused = true;
-        }
-        let busy = self.lookup.is_some() || self.install.is_some();
-        let page_ok =
-            url::Url::parse(self.page.trim()).is_ok_and(|u| matches!(u.scheme(), "http" | "https"));
-        let can_look = page_ok && !busy && ytdlp.is_some();
-        let look = winui::button(
-            ui,
-            r(o, look_x, 28.0, look_w, 21.0),
-            "Look up",
-            if can_look {
-                ButtonKind::Default
-            } else {
-                ButtonKind::Disabled
-            },
-            false,
-            None,
-        )
-        .clicked()
-            || (edit.has_focus()
-                && can_look
-                && winui::enter_pressed(ui)
-                && winui::take_key(ui, egui::Key::Enter));
-        // Opened for a page: look it up as soon as yt-dlp is there.
-        let look = look || (can_look && std::mem::take(&mut self.auto_look));
-        if look
-            && can_look
-            && let Some(tool) = &ytdlp
-        {
-            // A typed or pasted address too (#359); the box shows what is looked up.
-            self.page = mdm_tools::pages::video_address(self.page.trim());
-            let slot: Slot<(Looked, Option<Declared>)> = Arc::new(Mutex::new(None));
-            let (out, exe, page, ctx, rt) = (
-                slot.clone(),
-                tool.exe.clone(),
-                self.page.trim().to_owned(),
-                ui.ctx().clone(),
-                rt.clone(),
-            );
-            let browser = from_browser(&self.context());
-            self.looking = Some((exe.clone(), browser.clone()));
-            std::thread::spawn(move || {
-                let res = look_up(&exe, &page, &browser, &rt);
-                *out.lock().unwrap() = Some(res);
-                ctx.request_repaint();
-            });
-            self.lookup = Some(slot);
-            self.looked_up = self.page.trim().to_owned();
-            self.video = None;
-            // A list being listed stops (dropped).
-            self.list = None;
-            self.error = None;
-        }
-
-        // The status line: a helper missing or installing / looking up / the title.
-        let line_y = o.y + 70.0;
-        let installing = self.install.as_ref().map(|(t, _)| *t);
-        // #852: YouTube looked up without a JavaScript runtime lists only some of its qualities
-        // (on some days only the sound): said on the title's line and the one under it, with
-        // the help page's section on installing one.
-        let runtime_note =
-            self.error.is_none() && self.video.as_ref().is_some_and(|(v, _)| v.needs_js_runtime);
-        let offer = match (&ytdlp, &ffmpeg) {
+    /// The helper to offer, its Install button's label (English; none where MDM can't install
+    /// it) and the line that says why it's needed: yt-dlp missing, the JavaScript runtime
+    /// YouTube asked for, or ffmpeg.
+    fn offer(
+        &self,
+        dir: &Option<PathBuf>,
+        ytdlp: &Option<mdm_tools::Installed>,
+        ffmpeg: &Option<mdm_tools::Installed>,
+        runtime_note: bool,
+    ) -> Option<(Tool, &'static str, &'static str)> {
+        match (ytdlp, ffmpeg) {
             (None, _) => Some((
                 Tool::YtDlp,
                 // i18n: button: download and install the yt-dlp program
@@ -963,7 +901,104 @@ impl VideoDialog {
                 ),
             )),
             _ => None,
-        };
+        }
+    }
+
+    /// Look the page up with yt-dlp `tool`, off the window's thread.
+    fn start_look_up(
+        &mut self,
+        tool: &mdm_tools::Installed,
+        ctx: &egui::Context,
+        rt: &tokio::runtime::Handle,
+    ) {
+        // A typed or pasted address too (#359); the box shows what is looked up.
+        self.page = mdm_tools::pages::video_address(self.page.trim());
+        let slot: Slot<(Looked, Option<Declared>)> = Arc::new(Mutex::new(None));
+        let (out, exe, page, ctx, rt) = (
+            slot.clone(),
+            tool.exe.clone(),
+            self.page.trim().to_owned(),
+            ctx.clone(),
+            rt.clone(),
+        );
+        let browser = from_browser(&self.context());
+        self.looking = Some((exe.clone(), browser.clone()));
+        std::thread::spawn(move || {
+            let res = look_up(&exe, &page, &browser, &rt);
+            *out.lock().unwrap() = Some(res);
+            ctx.request_repaint();
+        });
+        self.lookup = Some(slot);
+        self.looked_up = self.page.trim().to_owned();
+        self.video = None;
+        // A list being listed stops (dropped).
+        self.list = None;
+        self.error = None;
+    }
+
+    fn body(&mut self, ui: &mut Ui, o: Pos2, rt: &tokio::runtime::Handle) -> Outcome<()> {
+        let p = ui.painter().clone();
+        let (dir, ytdlp, ffmpeg) = self.tools.get_or_insert_with(tools).clone();
+        text(
+            &p,
+            o.x + 11.0,
+            o.y + 21.0,
+            crate::i18n::t("Page address"),
+            winui::TEXT(),
+        );
+        // Look up is as wide as its label in this language (#172); the address ends 8 px before.
+        let (look_x, look_w) =
+            winui::buttons_to_right(&p, 489.0, 8.0, &[("Look up", 90.0)], 160.0)[0];
+        let edit = winui::edit(
+            ui,
+            r(o, 11.0, 28.0, look_x - 8.0 - 11.0, 21.0),
+            &mut self.page,
+            true,
+            false,
+        );
+        if !self.focused {
+            edit.request_focus();
+            self.focused = true;
+        }
+        let busy = self.lookup.is_some() || self.install.is_some();
+        let page_ok =
+            url::Url::parse(self.page.trim()).is_ok_and(|u| matches!(u.scheme(), "http" | "https"));
+        let can_look = page_ok && !busy && ytdlp.is_some();
+        let look = winui::button(
+            ui,
+            r(o, look_x, 28.0, look_w, 21.0),
+            "Look up",
+            if can_look {
+                ButtonKind::Default
+            } else {
+                ButtonKind::Disabled
+            },
+            false,
+            None,
+        )
+        .clicked()
+            || (edit.has_focus()
+                && can_look
+                && winui::enter_pressed(ui)
+                && winui::take_key(ui, egui::Key::Enter));
+        // Opened for a page: look it up as soon as yt-dlp is there.
+        let look = look || (can_look && std::mem::take(&mut self.auto_look));
+        if look
+            && can_look
+            && let Some(tool) = &ytdlp
+        {
+            self.start_look_up(tool, ui.ctx(), rt);
+        }
+
+        // The status line: a helper missing or installing / looking up / the title.
+        let line_y = o.y + 70.0;
+        let installing = self.install.as_ref().map(|(t, _)| *t);
+        // #852: YouTube looked up without a JavaScript runtime lists only some of its qualities
+        // (on some days only the sound): said on the title's line and the one under it, with
+        // the help page's section on installing one.
+        let runtime_note =
+            self.error.is_none() && self.video.as_ref().is_some_and(|(v, _)| v.needs_js_runtime);
+        let offer = self.offer(&dir, &ytdlp, &ffmpeg, runtime_note);
         // The Install button, as wide as its label in this language, and the status line up to
         // 9 px before it (to the window's edge without one).
         let install_at = offer

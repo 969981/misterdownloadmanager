@@ -108,11 +108,13 @@ CONTEXT_ROLES = {
 # Where the texts of each file appear.
 PLACES = {
     "app.rs": "the main window",
+    "calm.rs": "the Calm interface's main window",
     "batch.rs": "the Batch download window",
     "checksum.rs": "the Checksum window",
     "deleter.rs": "the main window's messages (deleting downloads' files)",
     "chrome.rs": "the main window (menus, toolbar, Categories pane)",
     "dialogs.rs": "a dialog box",
+    "complete_calm.rs": "the Download complete window in the Calm layout",
     "extractq.rs": "extracting archives (a download's log, the Archive password window)",
     "find.rs": "the Find window",
     "grabber.rs": "the Link grabber window",
@@ -120,11 +122,28 @@ PLACES = {
     "list.rs": "the download list",
     "model.rs": "the download list (sizes, speeds, status)",
     "options.rs": "the Options window",
+    "calm_options.rs": "the Options window",
     "progress.rs": "a download's progress window",
+    "progress_calm.rs": "a download's progress window in the Calm layout",
+    "grabber_calm.rs": "the Link grabber window in the Calm layout",
+    "torrentdlg_calm.rs": "the Add torrent window in the Calm layout",
+    "calm_sheet.rs": "a window in the Calm layout",
+    "calm_form.rs": "the Calm design's sheet windows (New download, Details)",
+    "calm_add.rs": "the New download window (Download File Info, Enter new address) in the Calm layout",
+    "calm_props.rs": "a download's File Properties window in the Calm layout",
+    "calm_dlg.rs": "a dialog box in the Calm layout (Columns, Speed Limiter settings, Download later, Downloads complete)",
+    "calm_win.rs": "a window in the Calm layout",
+    "batch_calm.rs": "the Batch download window in the Calm layout",
+    "help_calm.rs": "the Help menu's windows in the Calm layout (shortcuts, Tell a friend)",
+    "langpick_calm.rs": "the Language window in the Calm layout",
+    "playlistdlg_calm.rs": "the Download video window in the Calm layout (a playlist)",
+    "videodlg_calm.rs": "the Download video window in the Calm layout",
+    "torrentsettings_calm.rs": "the Torrent settings window in the Calm layout",
     "properties.rs": "a download's Properties window",
     "queue.rs": "the queues",
     "quota.rs": "the Scheduler's download limits",
     "scheduler.rs": "the Scheduler window",
+    "scheduler_calm.rs": "the Scheduler window in the Calm layout",
     "settings.rs": "the settings",
     "torrentdlg.rs": "the Add torrent window",
     "torrents.rs": "torrent downloads",
@@ -355,6 +374,8 @@ def all_sinks(sources):
 def collect():
     out = Rows()
     files = [f for f in sorted(SRC.glob("*.rs")) if f.name != "i18n.rs"]
+    # The Calm interface's main window lives in app/ (a child module of app.rs).
+    files += [SRC / "app" / "calm.rs"]
     sources = {f.name: f.read_text(encoding="utf-8") for f in files}
     sinks_of = all_sinks(sources)
     for f in files:

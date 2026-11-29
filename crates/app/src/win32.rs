@@ -10947,6 +10947,22 @@ pub fn open_file_in_front(path: &std::path::Path) -> Result<(), std::io::Error> 
     Ok(())
 }
 
+/// The whole size of the volume holding `dir`, in bytes (Calm's storage footer).
+#[allow(unsafe_code)]
+pub fn volume_total(dir: &std::path::Path) -> Option<u64> {
+    use std::os::windows::ffi::OsStrExt;
+    use windows_sys::Win32::Storage::FileSystem::GetDiskFreeSpaceExW;
+    let mut wide: Vec<u16> = dir.as_os_str().encode_wide().collect();
+    if !matches!(wide.last(), Some(&c) if c == u16::from(b'\\') || c == u16::from(b'/')) {
+        wide.push(u16::from(b'\\'));
+    }
+    wide.push(0);
+    let (mut avail, mut total, mut free) = (0u64, 0u64, 0u64);
+    // SAFETY: `wide` is NUL-terminated; the three outputs are valid u64s.
+    let ok = unsafe { GetDiskFreeSpaceExW(wide.as_ptr(), &mut avail, &mut total, &mut free) };
+    (ok != 0).then_some(total)
+}
+
 /// The file calls MDM's program makes, watched (#1292, diskwatch.rs): their entries in the
 /// program's import table point at a watch of ours, which hands each call to
 /// [`crate::diskwatch::call`] and then makes it. Rust's own file functions (`File::open`,

@@ -20,6 +20,10 @@ use crate::winui::{
     r, text,
 };
 
+/// The same Scheduler drawn in the Calm design (View → Interface → Calm).
+#[path = "scheduler_calm.rs"]
+mod calm;
+
 /// What the app does for the Scheduler.
 pub enum Action {
     /// The edited queues (in order; new ones appended, deleted ones gone) and Download limits.
@@ -172,6 +176,9 @@ pub struct Scheduler {
     naming: Option<String>,
     /// Delete's question, for this queue, while it is asked.
     deleting: Option<(usize, crate::dialogs::Confirm)>,
+    /// Drawn in the Calm design (the app sets it before each frame), and what only that keeps.
+    pub calm: bool,
+    calm_view: calm::View,
 }
 
 /// How much lower everything under "Start download at" sits than in IDM's window: the room for
@@ -247,6 +254,8 @@ impl Scheduler {
             naming: None,
             deleting: None,
             base,
+            calm: false,
+            calm_view: Default::default(),
         };
         s.applied = s.state();
         s
@@ -330,16 +339,20 @@ impl Scheduler {
             .collect();
         let running = running.as_slice();
         let naming = self.naming.is_some() || self.deleting.is_some();
-        let outcome = window(
-            ctx,
-            "scheduler",
-            // i18n: noun: the tool that starts and stops queues on time
-            "Scheduler",
-            [651.0, 465.0 + DY],
-            false,
-            LIGHT_BG(),
-            |ui, o| self.body(ui, o, icons, items, running, wake_error, actions, naming),
-        );
+        let outcome = if self.calm {
+            self.calm_window(ctx, items, running, wake_error, actions, naming)
+        } else {
+            window(
+                ctx,
+                "scheduler",
+                // i18n: noun: the tool that starts and stops queues on time
+                "Scheduler",
+                [651.0, 465.0 + DY],
+                false,
+                LIGHT_BG(),
+                |ui, o| self.body(ui, o, icons, items, running, wake_error, actions, naming),
+            )
+        };
         if self.naming.is_some() {
             self.name_prompt(ctx);
         }

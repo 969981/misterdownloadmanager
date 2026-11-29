@@ -12,6 +12,33 @@ use url::Url;
 use crate::model::{self, Category};
 use crate::winui::{self, ButtonKind, r};
 
+#[path = "calm_add.rs"]
+mod calm_add;
+/// Download complete drawn in the Calm design (View → Interface → Calm).
+#[path = "complete_calm.rs"]
+mod complete_calm;
+
+#[path = "calm_msg.rs"]
+mod calm_msg;
+
+#[path = "calm_dlg.rs"]
+mod calm_dlg;
+
+/// Whether the message boxes and questions are drawn in the Calm design (View → Interface →
+/// Calm, `calm_msg.rs`): the app says so each frame, before its windows are drawn.
+static CALM: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
+
+/// The interface chosen (Calm or classic), for the message boxes and questions.
+pub fn set_calm(on: bool) {
+    CALM.store(on, std::sync::atomic::Ordering::Relaxed);
+}
+
+/// Whether the Calm design is on: the message boxes, and the windows drawn from a classic
+/// one's state that read it rather than keep a flag of their own (Download video, Find…).
+pub(crate) fn calm() -> bool {
+    CALM.load(std::sync::atomic::Ordering::Relaxed)
+}
+
 pub enum Outcome<T> {
     Open,
     Done(T),
@@ -1008,6 +1035,8 @@ pub struct AddUrl {
     filled: Option<(String, String)>,
     /// The clipboard's link, read off the window's thread (#661).
     clip: crate::clipboard::Prefill,
+    /// Drawn in the Calm design (View → Interface → Calm, `calm_add.rs`); the app sets it.
+    pub calm: bool,
 }
 
 pub struct NewUrl {
@@ -1023,6 +1052,15 @@ impl AddUrl {
         AddUrl {
             history: history.to_vec(),
             clip: crate::clipboard::Prefill::ask(),
+            ..AddUrl::default()
+        }
+    }
+
+    /// Opens with `address` in the box (Calm's command bar: a link typed or pasted there).
+    pub fn with_address(history: &[String], address: &str) -> Self {
+        AddUrl {
+            history: history.to_vec(),
+            address: address.trim().to_owned(),
             ..AddUrl::default()
         }
     }
@@ -1092,6 +1130,9 @@ impl AddUrl {
             self.fill_from_clipboard(&clip);
         }
         self.follow_site_login(site_login);
+        if self.calm {
+            return self.calm_show(ctx);
+        }
         window(
             ctx,
             "add-url",
@@ -1523,6 +1564,14 @@ pub struct FileInfo {
     pub new_allowed_certs: Vec<mdm_engine::AllowedCert>,
     /// Certificate warning prompt open over this Download File Info window (#1964).
     cert_ask: Option<(String, mdm_engine::CertInfo)>,
+    /// Drawn in the Calm design (View → Interface → Calm, `calm_add.rs`); the app sets it.
+    pub calm: bool,
+    /// The Calm window's Start: Now (0), Tonight (1) or After others (2); Download does it.
+    when: u8,
+    /// Connections per download and a recent download speed (bytes a second), for the Calm
+    /// window's estimate at its foot. The app sets them each frame.
+    pub connections: u32,
+    pub speed: Option<f64>,
 }
 
 /// How `FileInfo`'s background probe failed (#1964).
@@ -1642,7 +1691,17 @@ impl FileInfo {
             once_certs: Vec::new(),
             new_allowed_certs: Vec::new(),
             cert_ask: None,
+            calm: false,
+            when: 0,
+            connections: 8,
+            speed: None,
         }
+    }
+
+    /// Calm's Start → Tonight was chosen: the download goes to the main queue, which starts at
+    /// night when it has no start time of its own (`App::start_tonight`).
+    pub fn tonight(&self) -> bool {
+        self.calm && self.when == 1
     }
 
     /// Its window, to bring it to the front (the same address handed over again, #1741).
@@ -2085,6 +2144,10 @@ impl FileInfo {
         }
         let zip_state = self.zip_preview_state();
         let mut open_zip = false;
+        if self.calm {
+            let out = self.calm_window(ctx, &zip_state, &mut open_zip);
+            return self.after_dialog(ctx, out, open_zip);
+        }
         // The "Download through" line (#44) takes a row of its own while an account takes the
         // address: the window grows by it.
         let dy = if self.through.is_some() { 26.0 } else { 0.0 };
@@ -2576,6 +2639,17 @@ impl FileInfo {
                 }
             },
         );
+        self.after_dialog(ctx, out, open_zip)
+    }
+
+    /// What follows the window's frame, whichever design drew it: Zip preview opened when
+    /// Preview was pressed, the certificate question while one is asked.
+    fn after_dialog(
+        &mut self,
+        ctx: &egui::Context,
+        out: Outcome<Start>,
+        open_zip: bool,
+    ) -> Outcome<Start> {
         if open_zip {
             self.open_zip_preview(ctx);
         }
@@ -2760,6 +2834,18 @@ pub fn cert_warning(
     let fp = format_fingerprint(&info.sha256);
     // i18n: window title when a server's HTTPS certificate is refused
     let title = crate::i18n::t("Security Alert");
+    if calm() {
+        let site_line = crate::i18n::fmt(
+            crate::i18n::t("Site: {site}"),
+            &[("site", &crate::i18n::ltr(&site))],
+        );
+        let fp_line = crate::i18n::fmt(
+            crate::i18n::t("Certificate (SHA-256): {fingerprint}"),
+            &[("fingerprint", &fp)],
+        );
+        return calm_msg::cert_warning(ctx, &site_line, reason, &fp, &fp_line, nth);
+    }
+    calm_msg::leave("Security Alert", nth.unwrap_or(Nth::FIRST));
     let body = |ui: &mut Ui, o: Pos2| {
         let p = ui.painter().clone();
         let mut y = o.y + 18.0;
@@ -2910,6 +2996,8 @@ pub struct Complete {
     /// The file was dragged out of the box to a place MDM couldn't learn (#869): Open and Open
     /// folder say so.
     pub moved_away: bool,
+    /// Drawn in the Calm design (the app sets it before each frame).
+    pub calm: bool,
 }
 
 impl Complete {
@@ -2928,10 +3016,14 @@ impl Complete {
             opening: None,
             snooze: None,
             moved_away: i.moved_away,
+            calm: false,
         }
     }
 
     pub fn show(&mut self, ctx: &egui::Context) -> Outcome<()> {
+        if self.calm {
+            return self.show_calm(ctx);
+        }
         let id = format!("complete-{}", self.id);
         self.seen |= notice_seen(ctx, &id);
         notice(
@@ -3205,6 +3297,8 @@ pub struct GroupDone {
     pub dont_show: bool,
     pub seen: bool,
     pub snooze: Option<crate::finish::SnoozeFor>,
+    /// The Calm layout merged the window's title bar into its page (macOS).
+    merged: bool,
 }
 
 /// How many failed downloads a summary names; "and N more" says the rest.
@@ -3239,6 +3333,7 @@ impl GroupDone {
             dont_show: false,
             seen: false,
             snooze: None,
+            merged: false,
         }
     }
 
@@ -3274,6 +3369,10 @@ impl GroupDone {
     }
 
     pub fn show(&mut self, ctx: &egui::Context) -> Outcome<GroupAction> {
+        if calm() {
+            return self.calm_show(ctx);
+        }
+        self.leave_calm();
         let id = format!("group-done-{}", self.group);
         self.seen |= notice_seen(ctx, &id);
         let client = self.client();
@@ -3453,6 +3552,10 @@ pub struct SpeedSettings {
     /// How much taller the note is than IDM's three lines (a longer translation): the rows
     /// below it and the window move down by this much (from the frame before).
     note_extra: f32,
+    /// The Calm layout's: how much taller its note is than three lines, and whether it merged
+    /// the window's title bar (macOS).
+    calm_extra: f32,
+    merged: bool,
 }
 
 /// What Speed Limiter settings → OK sets.
@@ -3473,10 +3576,16 @@ impl SpeedSettings {
             global_kb: s.global_limit_kb.to_string(),
             only_active: s.global_only_active,
             note_extra: 0.0,
+            calm_extra: 0.0,
+            merged: false,
         }
     }
 
     pub fn show(&mut self, ctx: &egui::Context) -> Outcome<SpeedChoice> {
+        if calm() {
+            return self.calm_show(ctx);
+        }
+        self.leave_calm();
         let extra = self.note_extra;
         window(
             ctx,
@@ -3643,6 +3752,10 @@ pub fn grow_to(ctx: &egui::Context, key: &str, lines: usize, planned: usize) {
 /// A notice with OK, sized to its text (crate::i18n::t("Cannot find …")): one line when it
 /// fits, wrapped and taller when it doesn't (a long path or reason is never cut off).
 pub fn message(ctx: &egui::Context, id: &str, title: &str, text: &str) -> Outcome<()> {
+    if calm() {
+        return calm_msg::message(ctx, id, title, text);
+    }
+    calm_msg::leave(title, Nth::FIRST);
     // Tahoma −11 averages about 5.5 px a character; the box is kept between 260 and 480 px.
     let width = (text.chars().count() as f32 * 5.6 + 40.0).clamp(260.0, 480.0);
     let extra = grow_extra(ctx, id);
@@ -3724,6 +3837,10 @@ impl LimitNotice {
     }
 
     pub fn show(&mut self, ctx: &egui::Context) -> Outcome<()> {
+        if calm() {
+            return self.calm(ctx);
+        }
+        calm_msg::leave("Download limits", Nth::FIRST);
         window(
             ctx,
             "limit-notice",
@@ -3800,6 +3917,17 @@ impl TurnOffCountdown {
             TurnOff::Sleep => crate::i18n::t("The computer will go to sleep in {n} seconds."),
             TurnOff::Hibernate => crate::i18n::t("The computer will hibernate in {n} seconds."),
         };
+        if calm() {
+            let line = crate::i18n::fmt(
+                sentence,
+                &[(
+                    "n",
+                    &crate::i18n::integer(left.as_secs() + u64::from(left.subsec_millis() > 0)),
+                )],
+            );
+            return self.calm(ctx, &line, left.is_zero());
+        }
+        calm_msg::leave("Mister Download Manager", Nth::FIRST);
         question(
             ctx,
             "turn-off",
@@ -3967,8 +4095,78 @@ impl ConfirmDelete {
         }
     }
 
-    pub fn show(&mut self, ctx: &egui::Context) -> Outcome<(bool, bool)> {
+    /// The question: about the one download, or how many.
+    fn asked(&self) -> String {
         let n = self.ids.len() as u64;
+        if n == 1 && self.unfinished {
+            crate::i18n::t(
+                "The selected download is not complete. Are you sure you want to delete
+it from Mister Download Manager list of downloads?",
+            )
+            .to_owned()
+        } else if n == 1 {
+            // The whole name (two similar names must stay apart): the box grows.
+            let name = self.name.clone();
+            crate::i18n::fmt(
+                crate::i18n::t(
+                    "Are you sure you want to delete \"{name}\" from Mister Download Manager list of downloads?",
+                ),
+                // A file name keeps its own direction (an Arabic one reads right to left).
+                &[("name", &crate::i18n::isolate(&name))],
+            )
+        } else {
+            // Two or more (one download has its own sentences above); the singular form
+            // is for languages whose "one" form also counts 21, 31…
+            crate::i18n::fmt(
+                // i18n: never shown for a single download
+                &crate::i18n::tn(
+                    n,
+                    "Are you sure you want to delete {n} download from Mister Download Manager list of downloads?",
+                    "Are you sure you want to delete these {n} downloads from Mister Download Manager list of downloads?",
+                ),
+                &[("n", &crate::i18n::integer(n))],
+            )
+        }
+    }
+
+    /// The box's caption: the file, or how many.
+    fn files_label(&self) -> String {
+        let n = self.ids.len() as u64;
+        if n == 1 {
+            crate::i18n::t("Also delete the file from disk").to_owned()
+        } else {
+            crate::i18n::fmt(
+                // i18n: never shown for a single file
+                &crate::i18n::tn(
+                    n,
+                    "Also delete the {n} file from disk",
+                    "Also delete the {n} files from disk",
+                ),
+                &[("n", &crate::i18n::integer(n))],
+            )
+        }
+    }
+
+    /// Under the box while it is ticked: how many finished files go too (#1563).
+    fn finished_line(&self) -> Option<String> {
+        (self.files && self.finished > 0).then(|| {
+            crate::i18n::fmt(
+                // i18n: under "Also delete the files from disk", while it is ticked: how many of the downloads being deleted are finished, whose complete files are deleted from the disk too
+                &crate::i18n::tn(
+                    self.finished,
+                    "This also deletes {n} finished file.",
+                    "This also deletes {n} finished files.",
+                ),
+                &[("n", &crate::i18n::integer(self.finished))],
+            )
+        })
+    }
+
+    pub fn show(&mut self, ctx: &egui::Context) -> Outcome<(bool, bool)> {
+        if calm() {
+            return self.calm(ctx);
+        }
+        calm_msg::leave("Confirm deletion of downloads", Nth::FIRST);
         let extra = grow_extra(ctx, "confirm-delete");
         // The finished files' line under the box, while it is ticked (#1563).
         let warned = grow_extra(ctx, "confirm-delete-finished");
@@ -3982,65 +4180,16 @@ impl ConfirmDelete {
             |ui, o| {
                 let p = ui.painter().clone();
                 let black = winui::LIGHT_TEXT();
-                let text = if n == 1 && self.unfinished {
-                    crate::i18n::t(
-                        "The selected download is not complete. Are you sure you want to delete
-it from Mister Download Manager list of downloads?",
-                    )
-                    .to_owned()
-                } else if n == 1 {
-                    // The whole name (two similar names must stay apart): the box grows.
-                    let name = self.name.clone();
-                    crate::i18n::fmt(
-                        crate::i18n::t(
-                            "Are you sure you want to delete \"{name}\" from Mister Download Manager list of downloads?",
-                        ),
-                        // A file name keeps its own direction (an Arabic one reads right to left).
-                        &[("name", &crate::i18n::isolate(&name))],
-                    )
-                } else {
-                    // Two or more (one download has its own sentences above); the singular form
-                    // is for languages whose "one" form also counts 21, 31…
-                    crate::i18n::fmt(
-                        // i18n: never shown for a single download
-                        &crate::i18n::tn(
-                            n,
-                            "Are you sure you want to delete {n} download from Mister Download Manager list of downloads?",
-                            "Are you sure you want to delete these {n} downloads from Mister Download Manager list of downloads?",
-                        ),
-                        &[("n", &crate::i18n::integer(n))],
-                    )
-                };
+                let text = self.asked();
                 let lines =
                     winui::paragraph(&p, o.x + 11.0, o.y + 21.0, &text, black, o.x + 362.0, 13.0);
                 grow_to(ui.ctx(), "confirm-delete", lines, 3);
                 let o = o + vec2(0.0, extra);
-                let files = if n == 1 {
-                    crate::i18n::t("Also delete the file from disk").to_owned()
-                } else {
-                    crate::i18n::fmt(
-                        // i18n: never shown for a single file
-                        &crate::i18n::tn(
-                            n,
-                            "Also delete the {n} file from disk",
-                            "Also delete the {n} files from disk",
-                        ),
-                        &[("n", &crate::i18n::integer(n))],
-                    )
-                };
+                let files = self.files_label();
                 winui::checkbox_light(ui, o + vec2(24.0, 60.0), &mut self.files, &files, true);
                 // Ticked, the finished downloads' files go too: said, so none is lost by
                 // surprise (#1563); under the box, beside its caption.
-                let warn = if self.files && self.finished > 0 {
-                    let text = crate::i18n::fmt(
-                        // i18n: under "Also delete the files from disk", while it is ticked: how many of the downloads being deleted are finished, whose complete files are deleted from the disk too
-                        &crate::i18n::tn(
-                            self.finished,
-                            "This also deletes {n} finished file.",
-                            "This also deletes {n} finished files.",
-                        ),
-                        &[("n", &crate::i18n::integer(self.finished))],
-                    );
+                let warn = if let Some(text) = self.finished_line() {
                     let lines = winui::paragraph(
                         &p,
                         o.x + 40.0,
@@ -4122,6 +4271,9 @@ pub struct Columns {
     /// window grows by what it takes beyond that, the list keeps its width. Measured as the
     /// window is drawn (a new window is hidden until its second frame, so it opens at its size).
     side_w: f32,
+    /// The Calm layout's list, and whether it merged the window's title bar (macOS).
+    calm_list: crate::calm_sheet::ListState,
+    merged: bool,
 }
 
 impl Columns {
@@ -4136,6 +4288,8 @@ impl Columns {
             reset: false,
             focus_requested: false,
             side_w: 95.0,
+            calm_list: Default::default(),
+            merged: false,
         }
     }
 
@@ -4161,7 +4315,22 @@ impl Columns {
     }
 
     pub fn show(&mut self, ctx: &egui::Context) -> Outcome<ColumnsChoice> {
-        let out = window(
+        let out = if calm() {
+            self.calm_show(ctx)
+        } else {
+            self.leave_calm();
+            self.classic(ctx)
+        };
+        if matches!(out, Outcome::Open) && !self.focus_requested && focus_when_shown(ctx, "columns")
+        {
+            focus(ctx, dialog_viewport("columns"));
+            self.focus_requested = true;
+        }
+        out
+    }
+
+    fn classic(&mut self, ctx: &egui::Context) -> Outcome<ColumnsChoice> {
+        window(
             ctx,
             "columns",
             "Columns",
@@ -4348,13 +4517,7 @@ impl Columns {
                     Outcome::Open
                 }
             },
-        );
-        if matches!(out, Outcome::Open) && !self.focus_requested && focus_when_shown(ctx, "columns")
-        {
-            focus(ctx, dialog_viewport("columns"));
-            self.focus_requested = true;
-        }
-        out
+        )
     }
 }
 
@@ -4622,6 +4785,10 @@ pub fn next_confirmation() -> Option<Confirmation> {
     QUESTIONS.lock().unwrap().pop_front()
 }
 pub fn show_confirmation(ctx: &egui::Context, ask: &Confirmation) -> Outcome<bool> {
+    if calm() {
+        return calm_msg::confirmation(ctx, ask.title, &ask.text);
+    }
+    calm_msg::leave(ask.title, Nth::FIRST);
     let id = "torrent-file-permission";
     let extra = grow_extra(ctx, id);
     question(
@@ -4928,6 +5095,10 @@ impl Duplicate {
                 3,
             )
         };
+        if calm() {
+            return self.calm(ctx, id, title, said, answers);
+        }
+        calm_msg::leave(title, self.nth);
         let short = 20.0 * (3 - answers) as f32;
         question_nth(
             ctx,
@@ -5006,6 +5177,8 @@ pub struct QueuePick {
     icons: Vec<winui::ItemIcon>,
     chosen: usize,
     start: bool,
+    /// The Calm layout merged the window's title bar into its page (macOS).
+    merged: bool,
 }
 
 impl QueuePick {
@@ -5020,10 +5193,15 @@ impl QueuePick {
             icons,
             chosen: 0,
             start: false,
+            merged: false,
         }
     }
 
     pub fn show(&mut self, ctx: &egui::Context) -> Outcome<(usize, bool)> {
+        if calm() {
+            return self.calm_show(ctx);
+        }
+        self.leave_calm();
         window(
             ctx,
             "queue-pick",
@@ -5101,6 +5279,10 @@ impl Confirm {
     pub fn show(&mut self, ctx: &egui::Context) -> Outcome<()> {
         let text = self.text.clone();
         let key = format!("confirm-{}", self.title);
+        if calm() {
+            return self.calm(ctx, &key);
+        }
+        calm_msg::leave(self.title, Nth::FIRST);
         let extra = grow_extra(ctx, &key);
         question(
             ctx,
@@ -5183,6 +5365,10 @@ impl DeleteCategory {
             crate::i18n::t("Delete the category \"{category}\"? Its files stay where they are."),
             &[("category", &crate::i18n::isolate(&self.category.shown()))],
         );
+        if calm() {
+            return self.calm(ctx, &text);
+        }
+        calm_msg::leave("Delete category", Nth::FIRST);
         question(
             ctx,
             key,
@@ -5284,6 +5470,10 @@ impl CreateFolder {
 
     /// `Done` once the folder exists (created on Yes); `Closed` on No, Escape or the close box.
     pub fn show(&mut self, ctx: &egui::Context) -> Outcome<()> {
+        if calm() {
+            return self.calm(ctx);
+        }
+        calm_msg::leave("Create folder", self.nth);
         let folder = self.folder.display().to_string();
         question_nth(
             ctx,
@@ -5340,37 +5530,44 @@ impl CreateFolder {
                     None,
                 )
                 .clicked();
-                // Made beside the window (#743): a drive slow to answer doesn't hold it.
-                let made = self.making.as_ref().and_then(|m| m.answer(&self.folder));
-                if made.is_some() {
-                    self.making = None;
-                }
-                if let Some(Err(e)) = &made {
-                    self.error = Some(crate::i18n::fmt(
-                        crate::i18n::t("The folder could not be created: {error}"),
-                        &[("error", e)],
-                    ));
-                }
-                if no || winui::escape_pressed(ui) {
-                    Outcome::Closed
-                } else if made == Some(Ok(())) {
-                    Outcome::Done(())
-                } else {
-                    if (yes || winui::enter_pressed(ui)) && self.making.is_none() {
-                        let making = crate::launch::Asked::default();
-                        let _ = making.get(
-                            &self.folder,
-                            std::time::Duration::MAX,
-                            std::time::Duration::ZERO,
-                            Some(ui.ctx()),
-                            |f| std::fs::create_dir_all(f).map_err(|e| e.to_string()),
-                        );
-                        self.making = Some(making);
-                    }
-                    Outcome::Open
-                }
+                self.answered(ui, yes, no)
             },
         )
+    }
+}
+
+impl CreateFolder {
+    /// Yes (`yes`, or Enter) makes the folder beside the window; `Done` once it is there.
+    fn answered(&mut self, ui: &Ui, yes: bool, no: bool) -> Outcome<()> {
+        // Made beside the window (#743): a drive slow to answer doesn't hold it.
+        let made = self.making.as_ref().and_then(|m| m.answer(&self.folder));
+        if made.is_some() {
+            self.making = None;
+        }
+        if let Some(Err(e)) = &made {
+            self.error = Some(crate::i18n::fmt(
+                crate::i18n::t("The folder could not be created: {error}"),
+                &[("error", e)],
+            ));
+        }
+        if no || winui::escape_pressed(ui) {
+            Outcome::Closed
+        } else if made == Some(Ok(())) {
+            Outcome::Done(())
+        } else {
+            if (yes || winui::enter_pressed(ui)) && self.making.is_none() {
+                let making = crate::launch::Asked::default();
+                let _ = making.get(
+                    &self.folder,
+                    std::time::Duration::MAX,
+                    std::time::Duration::ZERO,
+                    Some(ui.ctx()),
+                    |f| std::fs::create_dir_all(f).map_err(|e| e.to_string()),
+                );
+                self.making = Some(making);
+            }
+            Outcome::Open
+        }
     }
 }
 
@@ -5407,6 +5604,10 @@ impl ExistingFiles {
                 "and {n} other files",
             )
         });
+        if calm() {
+            return self.calm(ctx, more.as_deref());
+        }
+        calm_msg::leave("Files already there", Nth::FIRST);
         question(
             ctx,
             "existing-files",

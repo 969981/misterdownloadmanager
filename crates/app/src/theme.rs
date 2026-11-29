@@ -252,6 +252,33 @@ pub fn follow_system(ctx: &egui::Context) -> bool {
     true
 }
 
+/// Calm's text weight: the prototype's Geist, as a browser on the Mac draws it, is a little
+/// heavier than plain coverage on a light surface, so Calm's light mode lifts the glyphs' edges
+/// (gamma 0.75, matched by measuring the ink of the prototype's and Calm's text). Dark mode and
+/// Classic keep [`apply_mode`]'s rendering. Run each frame; changes the atlas only on a change.
+pub fn calm_text_weight(ctx: &egui::Context, calm: bool) {
+    let tf = if dark_surface() && calm {
+        // A touch heavier than egui's dark default (about gamma 0.5): Geist on a dark page
+        // read thin on a Retina screen.
+        egui::epaint::FontColorTransferFunction::Gamma(0.42)
+    } else if dark_surface() {
+        egui::epaint::FontColorTransferFunction::DARK_MODE_DEFAULT
+    } else if calm {
+        egui::epaint::FontColorTransferFunction::Gamma(0.62)
+    } else {
+        egui::epaint::FontColorTransferFunction::LIGHT_MODE_DEFAULT
+    };
+    if ctx
+        .style_of(ctx.theme())
+        .visuals
+        .text_options
+        .color_transfer_function
+        != tf
+    {
+        ctx.all_styles_mut(|s| s.visuals.text_options.color_transfer_function = tf);
+    }
+}
+
 /// Match egui's glyph rendering to the surface: a dark one thickens light-on-dark text
 /// (`TwoCoverageMinusCoverageSq`), which makes black-on-white text look heavy, so a light one
 /// uses plain coverage. The glyph atlas is shared, so this follows the main window's.
@@ -462,6 +489,12 @@ const SCRIPT_FONTS: &[(&str, &[&str], &[&str])] = &[
     ("hangul", &["AppleSDGothicNeo.ttc"], &["ko"]),
     ("khmer", &["Supplemental/Khmer Sangam MN.ttf"], &["km"]),
     ("lao", &["Supplemental/Lao Sangam MN.ttf"], &["lo"]),
+    // Bangla in macOS's own interface font for it (Kohinoor Bangla), not Arial Unicode's.
+    (
+        "bangla",
+        &["KohinoorBangla.ttc", "Supplemental/Bangla Sangam MN.ttc"],
+        &["bn", "as"],
+    ),
     ("ethiopic", &["Supplemental/Kefa.ttc", "Kefa.ttc"], &["am"]),
     (
         "cherokee",
@@ -1116,6 +1149,13 @@ const MACOS_FALLBACK_FONTS: &[FallbackFont] = &[
         key: "lao",
         ranges: &[(0x0E80, 0x0EFF)],
         files: &["Supplemental/Lao Sangam MN.ttf"],
+    },
+    // Bangla (and Assamese) in a file name: Kohinoor Bangla, macOS's own Bangla interface font,
+    // ahead of Arial Unicode's plainer letters.
+    FallbackFont {
+        key: "bangla",
+        ranges: &[(0x0980, 0x09FF)],
+        files: &["KohinoorBangla.ttc", "Supplemental/Bangla Sangam MN.ttc"],
     },
     FallbackFont {
         key: "ethiopic",
@@ -2088,6 +2128,38 @@ fn font_definitions(code: &str, all: bool) -> egui::FontDefinitions {
             }
         }
     }
+    // Calm's own type (View → Interface → Calm): Geist, bundled, regular, medium and semibold, each a
+    // family of its own; the scripts and symbols below follow it as everywhere.
+    for (key, family, bytes) in [
+        (
+            "geist",
+            "calm",
+            &include_bytes!("../assets/fonts/geist/Geist-Regular.ttf")[..],
+        ),
+        (
+            "geist-medium",
+            "calm-medium",
+            &include_bytes!("../assets/fonts/geist/Geist-Medium.ttf")[..],
+        ),
+        (
+            "geist-semibold",
+            "calm-semibold",
+            &include_bytes!("../assets/fonts/geist/Geist-SemiBold.ttf")[..],
+        ),
+    ] {
+        // Unhinted, as a browser on the Mac draws it: hinting snapped the stems to pixels, which
+        // made the letters narrower and harder-edged than the prototype's.
+        let mut data = font_data(bytes.to_vec());
+        data.tweak.hinting = Some(false);
+        data.tweak.subpixel_binning = Some(true);
+        defs.font_data.insert(key.into(), std::sync::Arc::new(data));
+        let mut list = vec![key.to_owned()];
+        if let Some(ui) = defs.families.get(&egui::FontFamily::Proportional) {
+            list.extend(ui.iter().cloned());
+        }
+        defs.families
+            .insert(egui::FontFamily::Name(family.into()), list);
+    }
     // A fallback's glyphs sit on the baseline of the family's first font (Japanese next to
     // Latin digits, Georgian in a Tahoma line), not centred in its row.
     let on_baseline = |bytes: Vec<u8>| {
@@ -2200,7 +2272,11 @@ pub fn set_smooth_text(ctx: &egui::Context, on: bool) {
 /// macOS keep egui's defaults.
 #[cfg(windows)]
 fn sharp_text(defs: &mut egui::FontDefinitions) {
-    for data in defs.font_data.values_mut() {
+    // Not Calm's Geist: it is drawn unhinted, as the prototype is.
+    for (key, data) in defs.font_data.iter_mut() {
+        if key.starts_with("geist") {
+            continue;
+        }
         let data = std::sync::Arc::make_mut(data);
         data.tweak.hinting_target =
             egui::epaint::text::HintingTarget::Smooth(egui::epaint::text::SmoothHinting {

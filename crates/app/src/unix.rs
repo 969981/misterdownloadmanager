@@ -4693,8 +4693,118 @@ pub fn macos_bring_window_forward(title: &str) -> Option<bool> {
         let lift = macos_window_needs_lift(active.as_bool(), hidden.as_bool(), key.as_bool());
         if lift {
             activate_for_window(app, target);
+            // Remembered: when this window closes while it is still the one in front, the
+            // other app gets the keyboard back instead of MDM's main window coming up.
+            LIFTED.store(target as usize, std::sync::atomic::Ordering::Relaxed);
         }
         Some(lift)
+    }
+}
+
+/// macOS: the visible window titled `title` put in front of every app's windows without
+/// activating MDM or taking the keyboard (`orderFrontRegardless`): a progress window shows over
+/// the browser the download came from, and typing there goes on. Returns whether it was found.
+#[cfg(target_os = "macos")]
+#[allow(unsafe_code)]
+pub fn macos_float_window(title: &str) -> bool {
+    use objc2::msg_send;
+    use objc2::runtime::{AnyObject, Bool};
+    let want = objc2_foundation::NSString::from_str(&crate::i18n::os_text(title));
+    // SAFETY: on the main thread (`ns_app`); iterates `[NSApp windows]` and orders one front.
+    unsafe {
+        let Some(app) = ns_app() else {
+            return false;
+        };
+        let windows: *mut AnyObject = msg_send![app, windows];
+        if windows.is_null() {
+            return false;
+        }
+        let count: usize = msg_send![windows, count];
+        for i in 0..count {
+            let win: *mut AnyObject = msg_send![windows, objectAtIndex: i];
+            if win.is_null() {
+                continue;
+            }
+            let visible: Bool = msg_send![win, isVisible];
+            let t: *mut AnyObject = msg_send![win, title];
+            if !visible.as_bool() || t.is_null() {
+                continue;
+            }
+            let same: Bool = msg_send![t, isEqualToString: &*want];
+            if same.as_bool() {
+                let _: () = msg_send![win, orderFrontRegardless];
+                return true;
+            }
+        }
+        false
+    }
+}
+
+/// The window [`macos_bring_window_forward`] last lifted over another app's (its address, only
+/// compared, never used).
+#[cfg(target_os = "macos")]
+static LIFTED: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
+
+/// macOS: MDM's windows now, by address (only compared, never used).
+#[cfg(target_os = "macos")]
+#[allow(unsafe_code)]
+unsafe fn window_addresses(app: *mut objc2::runtime::AnyObject) -> Vec<usize> {
+    use objc2::msg_send;
+    use objc2::runtime::AnyObject;
+    // SAFETY: main thread; reads `[NSApp windows]`.
+    unsafe {
+        let windows: *mut AnyObject = msg_send![app, windows];
+        if windows.is_null() {
+            return Vec::new();
+        }
+        let count: usize = msg_send![windows, count];
+        (0..count)
+            .map(|i| {
+                let w: *mut AnyObject = msg_send![windows, objectAtIndex: i];
+                w as usize
+            })
+            .collect()
+    }
+}
+
+/// macOS, each frame: a window MDM lifted over another app (Download File Info, the video
+/// button's window, a progress window) that closes while MDM is still active, and the user
+/// didn't turn to another MDM window meanwhile: MDM steps back (`deactivate`), so the app the
+/// user was in gets the keyboard again and MDM's main window isn't brought up in its place (as
+/// AppKit does with the next window of the active app).
+#[cfg(target_os = "macos")]
+#[allow(unsafe_code)]
+pub fn macos_step_back_if_lifted() {
+    use objc2::msg_send;
+    use objc2::runtime::{AnyObject, Bool};
+    let lifted = LIFTED.load(std::sync::atomic::Ordering::Relaxed);
+    if lifted == 0 {
+        return;
+    }
+    // SAFETY: on the main thread (`ns_app`); reads NSApp's windows, key window and state.
+    unsafe {
+        let Some(app) = ns_app() else {
+            return;
+        };
+        let active: Bool = msg_send![app, isActive];
+        if !active.as_bool() {
+            // The user went elsewhere: nothing to hand back.
+            LIFTED.store(0, std::sync::atomic::Ordering::Relaxed);
+            return;
+        }
+        let open = window_addresses(app).contains(&lifted);
+        let key: *mut AnyObject = msg_send![app, keyWindow];
+        let key = key as usize;
+        if open {
+            // Still open: the user picking another MDM window ends the watch.
+            if key != 0 && key != lifted {
+                LIFTED.store(0, std::sync::atomic::Ordering::Relaxed);
+            }
+            return;
+        }
+        LIFTED.store(0, std::sync::atomic::Ordering::Relaxed);
+        let _: () = msg_send![app, deactivate];
+        tracing::info!("a lifted window closed in front: MDM steps back");
     }
 }
 
@@ -6939,4 +7049,181 @@ mod fileclip_tests {
         assert_eq!(text, "/home/user/Downloads/a report.pdf\n/tmp/b.zip");
         assert!(super::copied_files(&[std::path::Path::new("relative.zip")]).is_none());
     }
+}
+
+/// The whole size of the volume holding `dir`, in bytes (Calm's storage footer).
+#[allow(unsafe_code)]
+pub fn volume_total(dir: &Path) -> Option<u64> {
+    use std::os::unix::ffi::OsStrExt;
+    let c = std::ffi::CString::new(dir.as_os_str().as_bytes()).ok()?;
+    let mut st: libc::statvfs = unsafe { std::mem::zeroed() };
+    // SAFETY: `c` is a valid NUL-terminated path and `st` a writable statvfs.
+    if unsafe { libc::statvfs(c.as_ptr(), &mut st) } != 0 {
+        return None;
+    }
+    let block = if st.f_frsize > 0 {
+        st.f_frsize as u64
+    } else {
+        st.f_bsize as u64
+    };
+    Some((st.f_blocks as u64).saturating_mul(block))
+}
+
+/// macOS: the main window's title bar merged into its content (Calm draws its own top row under
+/// the window buttons, as the prototype does) or back to the system's own (`on` false). Returns
+/// whether the main window was found.
+#[cfg(target_os = "macos")]
+#[allow(unsafe_code)]
+pub fn macos_unified_titlebar(on: bool) -> bool {
+    macos_unified_titlebar_of(crate::MAIN_TITLE, on)
+}
+
+/// [`macos_unified_titlebar`] for the window titled `title` (Calm's Options).
+#[cfg(target_os = "macos")]
+#[allow(unsafe_code)]
+pub fn macos_unified_titlebar_of(title: &str, on: bool) -> bool {
+    use objc2::msg_send;
+    use objc2::runtime::{AnyObject, Bool};
+    // NSWindowStyleMaskFullSizeContentView = 1 << 15; NSWindowTitleHidden = 1, Visible = 0.
+    const FULL_SIZE: usize = 1 << 15;
+    let title = objc2_foundation::NSString::from_str(title);
+    // SAFETY: on the main thread (`ns_app`); reads and sets the main window's own style.
+    unsafe {
+        let Some(app) = ns_app() else {
+            return false;
+        };
+        let windows: *mut AnyObject = msg_send![app, windows];
+        if windows.is_null() {
+            return false;
+        }
+        let count: usize = msg_send![windows, count];
+        for i in 0..count {
+            let win: *mut AnyObject = msg_send![windows, objectAtIndex: i];
+            if win.is_null() {
+                continue;
+            }
+            let t: *mut AnyObject = msg_send![win, title];
+            if t.is_null() {
+                continue;
+            }
+            let same: Bool = msg_send![t, isEqualToString: &*title];
+            if !same.as_bool() {
+                continue;
+            }
+            let style: usize = msg_send![win, styleMask];
+            let want = if on {
+                style | FULL_SIZE
+            } else {
+                style & !FULL_SIZE
+            };
+            if want != style {
+                let _: () = msg_send![win, setStyleMask: want];
+            }
+            let _: () = msg_send![win, setTitlebarAppearsTransparent: Bool::new(on)];
+            let _: () = msg_send![win, setTitleVisibility: if on { 1isize } else { 0isize }];
+            // An empty unified toolbar makes the title bar as tall as Calm's top row, with the
+            // window buttons centred in it.
+            if on {
+                let have: *mut AnyObject = msg_send![win, toolbar];
+                if have.is_null()
+                    && let Some(class) = objc2::runtime::AnyClass::get(c"NSToolbar")
+                {
+                    let bar: *mut AnyObject = msg_send![class, new];
+                    if !bar.is_null() {
+                        let _: () = msg_send![bar, setShowsBaselineSeparator: Bool::NO];
+                        let _: () = msg_send![win, setToolbar: bar];
+                        let _: () = msg_send![bar, release];
+                    }
+                }
+                // NSWindowToolbarStyleUnified = 3.
+                let _: () = msg_send![win, setToolbarStyle: 3isize];
+            } else {
+                let none: *mut AnyObject = std::ptr::null_mut();
+                let _: () = msg_send![win, setToolbar: none];
+            }
+            return true;
+        }
+        false
+    }
+}
+
+/// macOS: the window titled `title` with its window buttons (close, minimize, zoom) shown or
+/// hidden: a Calm sheet that draws its own × hides them. Returns whether the window was found.
+#[cfg(target_os = "macos")]
+#[allow(unsafe_code)]
+pub fn macos_window_buttons_of(title: &str, shown: bool) -> bool {
+    use objc2::msg_send;
+    use objc2::runtime::{AnyObject, Bool};
+    let title = objc2_foundation::NSString::from_str(title);
+    // SAFETY: on the main thread (`ns_app`); reads and sets the window's own buttons.
+    unsafe {
+        let Some(app) = ns_app() else {
+            return false;
+        };
+        let windows: *mut AnyObject = msg_send![app, windows];
+        if windows.is_null() {
+            return false;
+        }
+        let count: usize = msg_send![windows, count];
+        for i in 0..count {
+            let win: *mut AnyObject = msg_send![windows, objectAtIndex: i];
+            if win.is_null() {
+                continue;
+            }
+            let t: *mut AnyObject = msg_send![win, title];
+            if t.is_null() {
+                continue;
+            }
+            let same: Bool = msg_send![t, isEqualToString: &*title];
+            if !same.as_bool() {
+                continue;
+            }
+            // NSWindowCloseButton, NSWindowMiniaturizeButton, NSWindowZoomButton.
+            for kind in 0usize..3 {
+                let b: *mut AnyObject = msg_send![win, standardWindowButton: kind];
+                if b.is_null() {
+                    continue;
+                }
+                let hidden: Bool = msg_send![b, isHidden];
+                if hidden.as_bool() == shown {
+                    let _: () = msg_send![b, setHidden: Bool::new(!shown)];
+                }
+            }
+            return true;
+        }
+        false
+    }
+}
+
+/// Elsewhere the volume has no name Calm shows: it says "Download disk".
+#[cfg(not(target_os = "macos"))]
+pub fn volume_name(_dir: &Path) -> Option<String> {
+    None
+}
+
+/// The name of the volume `dir` is on, as Finder shows it ("Macintosh HD", a USB drive's own).
+#[cfg(target_os = "macos")]
+#[allow(unsafe_code)]
+pub fn volume_name(dir: &Path) -> Option<String> {
+    use std::ffi::CStr;
+    use std::os::unix::ffi::OsStrExt as _;
+    let c = std::ffi::CString::new(dir.as_os_str().as_bytes()).ok()?;
+    // SAFETY: `statfs` fills the struct it's given for a NUL-terminated path.
+    let mount = unsafe {
+        let mut s: libc::statfs = std::mem::zeroed();
+        if libc::statfs(c.as_ptr(), &mut s) != 0 {
+            return None;
+        }
+        CStr::from_ptr(s.f_mntonname.as_ptr())
+            .to_string_lossy()
+            .into_owned()
+    };
+    if let Some(name) = mount.strip_prefix("/Volumes/") {
+        return Some(name.to_owned());
+    }
+    // The startup disk (/ and its data volume): the link in /Volumes that points to /.
+    std::fs::read_dir("/Volumes").ok()?.flatten().find_map(|e| {
+        let to = std::fs::canonicalize(e.path()).ok()?;
+        (to == Path::new("/")).then(|| e.file_name().to_string_lossy().into_owned())
+    })
 }

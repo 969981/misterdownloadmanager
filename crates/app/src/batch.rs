@@ -6,6 +6,9 @@ use egui::{Pos2, Ui, vec2};
 use crate::dialogs::{Outcome, window};
 use crate::winui::{self, ButtonKind, LIGHT_BG, LIGHT_TEXT, r, text};
 
+#[path = "batch_calm.rs"]
+mod calm;
+
 pub struct Batch {
     address: String,
     letters: bool,
@@ -26,6 +29,10 @@ pub struct Batch {
     /// With one folder for every download (Options → Save to, #1973): General's folder, where
     /// an empty Save to's files go, shown in the empty box.
     one_folder: Option<String>,
+    /// The Calm layout's: how much taller its note is than planned, and whether it merged the
+    /// window's title bar (macOS).
+    calm_extra: f32,
+    calm_merged: bool,
 }
 
 /// What a pattern's addresses are made from: address, letters, from, to, size.
@@ -56,6 +63,8 @@ impl Batch {
             cached: None,
             focus_to: false,
             one_folder: None,
+            calm_extra: 0.0,
+            calm_merged: false,
         }
     }
 
@@ -175,15 +184,20 @@ impl Batch {
             Some(Err(e)) => (&[], Some(*e)),
             None => (&[], None),
         };
-        let outcome = window(
-            ctx,
-            "batch",
-            "Batch download",
-            [474.0, 420.0],
-            false,
-            LIGHT_BG(),
-            |ui, o| self.body(ui, o, urls, why),
-        );
+        let outcome = if crate::dialogs::calm() {
+            self.calm_window(ctx, urls, why)
+        } else {
+            self.leave_calm();
+            window(
+                ctx,
+                "batch",
+                "Batch download",
+                [474.0, 420.0],
+                false,
+                LIGHT_BG(),
+                |ui, o| self.body(ui, o, urls, why),
+            )
+        };
         let out = match outcome {
             Outcome::Done(()) => Outcome::Done(Added {
                 urls: urls.to_vec(),

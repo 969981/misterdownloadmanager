@@ -27,6 +27,8 @@ use crate::store;
 use crate::winui;
 use mdm_ipc as ipc;
 
+pub(crate) mod calm;
+
 /// A node of the Categories tree, what the list shows (saved: the last one comes back).
 #[derive(Clone, Copy, PartialEq, Eq, Debug, serde::Serialize, serde::Deserialize)]
 pub(crate) enum View {
@@ -530,6 +532,14 @@ enum Cmd {
     ToggleAlwaysDark,
     /// View → Theme → a theme (#45): a built-in's id or a theme file's name.
     Theme(&'static str),
+    /// View → Interface → Classic or Calm.
+    Interface(&'static str),
+    /// Calm: show or hide the sidebar.
+    CalmSidebar,
+    /// Calm's sort button: sort the list by this column (`list::TITLES`), or by nothing.
+    CalmSort(Option<usize>),
+    /// Calm's sort button: ascending (true) or descending.
+    CalmSortDir(bool),
     /// View → Theme → Open themes folder.
     OpenThemesFolder,
     /// View → Theme → Add a theme file: a theme or a Base16 or pywal colour scheme, copied
@@ -1221,6 +1231,10 @@ enum Popup {
     DropTarget,
     /// Categories right-click: the node's view (None: the "Queues" root).
     Node(Option<View>),
+    /// Calm's menu button: every menu of the menu bar, as submenus.
+    AppMenu,
+    /// Calm's sort button: what the list is sorted by.
+    CalmSort,
 }
 
 /// Hidden to the tray, the window's memory is given back 2 s after it hid (its last frames done),
@@ -1471,6 +1485,9 @@ pub struct App {
     update_checked_this_run: Option<i64>,
     progress: Vec<Progress>,
     complete: Vec<Complete>,
+    /// Calm: the download that just finished, shown as a toast inside the main window instead
+    /// of Download complete's own window (its id, and when it finished in egui's time).
+    pub(crate) calm_toast: Option<(u64, f64)>,
     /// Downloads just finished whose progress window shows them whole for a moment
     /// ([`progress::SHOWN_WHOLE`]) before it gives way to Download complete: each one's id, and
     /// when it finished.
@@ -1601,6 +1618,9 @@ pub struct App {
     /// File downloads' smoothed speed, when measured, and the global limiter's byte count
     /// then (`file_speed`).
     file_speed: (f64, Instant, u64),
+    /// A download's speed as last seen while some ran (bytes a second): the Calm Download File
+    /// Info's estimate.
+    recent_speed: Option<f64>,
     /// A blocklist is being fetched (torrents::refresh_blocklist).
     blocklist_busy: std::sync::Arc<std::sync::atomic::AtomicBool>,
     /// The public tracker list, as last fetched (#1776, torrents::PublicTrackers).
@@ -2420,6 +2440,7 @@ impl App {
             cert_ask: None,
             progress: Vec::new(),
             complete: Vec::new(),
+            calm_toast: None,
             finishing: Vec::new(),
             groups_open: Default::default(),
             group_finished: Default::default(),
@@ -2488,6 +2509,7 @@ impl App {
             torrent_cap: (None, Instant::now()),
             global_cap: None,
             file_speed: (0.0, Instant::now(), 0),
+            recent_speed: None,
             blocklist_busy: Default::default(),
             public_trackers: Default::default(),
             torrents_started: false,
@@ -2993,7 +3015,8 @@ impl App {
             self.start(id, true);
         } else {
             // "Download Later": the main download queue (IDM's default), or the one picked.
-            self.queue_later(vec![id], self.settings.queue_panel_later);
+            // Tonight is the main queue's.
+            self.queue_later(vec![id], self.settings.queue_panel_later && !fi.tonight());
         }
         self.dirty = true;
     }
@@ -3043,9 +3066,25 @@ impl App {
         if matches!(start, Start::Now) {
             self.start(id, true);
         } else {
-            self.queue_later(vec![id], self.settings.queue_panel_later);
+            self.queue_later(vec![id], self.settings.queue_panel_later && !fi.tonight());
         }
         self.dirty = true;
+    }
+
+    /// Calm's Download File Info → Start → Tonight: the main queue starts every day at 01:00
+    /// when it has no start time of its own (the Scheduler's start time, as set there).
+    fn start_tonight(&mut self) {
+        let Some(q) = self.queues.first_mut() else {
+            return;
+        };
+        if q.schedule.start_at.is_none() {
+            q.schedule.start_at = Some((1, 0, 0));
+            q.schedule.once = None;
+            if !q.schedule.days.iter().any(|d| *d) {
+                q.schedule.days = [true; 7];
+            }
+            self.dirty = true;
+        }
     }
 
     /// Options → Downloads → "Start downloading immediately while displaying Download File    /// Info": once the address answered (name and size known) and its folder exists, the
@@ -3139,7 +3178,7 @@ impl App {
             self.stop(id);
         }
         if !now {
-            self.queue_later(vec![id], self.settings.queue_panel_later);
+            self.queue_later(vec![id], self.settings.queue_panel_later && !fi.tonight());
         }
         self.dirty = true;
     }
@@ -3749,6 +3788,8 @@ impl App {
             }
             // Add torrent with its magnet box empty, as the toolbar's Add magnet link opens it.
             "add-magnet" => self.run(Cmd::AddMagnet, None, ctx),
+            // add-torrent:<path or magnet>: Add torrent with that torrent looked up (screenshots).
+            "add-torrent" => self.open_torrent_dialog(Some(tab.to_owned()), ctx),
             // Off-screen test copies: Download later's queue selection panel for the first
             // download, as Download Later opens it when Options asks for it (#2008's shots).
             "queue-pick" if crate::offscreen() && first.is_some() => {
@@ -3986,6 +4027,22 @@ impl App {
                 }
             }
             "delete-completed" => self.run(Cmd::DeleteCompleted, None, ctx),
+            // The message boxes and questions (screenshots of their Calm look): Redownload's
+            // question on the first download, a notice, and Download limits' notice.
+            "ask-redownload" if first.is_some() => self.run(Cmd::Redownload, first, ctx),
+            "notice" => {
+                self.notice = Some(cant_move_notice(&crate::i18n::fmt(
+                    crate::i18n::t("The folder could not be created: {error}"),
+                    &[("error", "Permission denied")],
+                )));
+            }
+            "limit-notice" => {
+                self.limit_notice = Some(dialogs::LimitNotice::new(
+                    500,
+                    4,
+                    std::time::Duration::from_secs(5400),
+                ));
+            }
             // File Properties' Refresh download address on the first download, OK pressed:
             // `properties-address:<address>` (checks of a slow disk: the window never waits for
             // its resume state to be rewritten).
@@ -4116,6 +4173,9 @@ impl App {
                     "sounds" => 8,
                     "regional" => 9,
                     "remote" | "pair" => 11,
+                    // The Calm design's own pages.
+                    "appearance" => crate::options::calm::LOOK_PAGE,
+                    "about" => crate::options::calm::ABOUT_PAGE,
                     // Downloads → Customize "Download progress" dialog → Edit... (#1041).
                     "progress" => 3,
                     _ => 0,
@@ -9461,6 +9521,26 @@ impl App {
                 self.theme_checked = None;
                 self.dirty = true;
             }
+            Cmd::Interface(id) => {
+                self.settings.interface = id.to_owned();
+                self.dirty = true;
+                ctx.request_repaint();
+            }
+            Cmd::CalmSidebar => {
+                self.show_categories = !self.show_categories;
+                ctx.request_repaint();
+            }
+            Cmd::CalmSort(col) => {
+                let asc = self.list.sort.is_some_and(|(_, a)| a);
+                self.list.sort = col.map(|c| (c, asc));
+                self.dirty = true;
+                ctx.request_repaint();
+            }
+            Cmd::CalmSortDir(asc) => {
+                self.list.sort = Some((self.list.sort.map_or(list::ADDED, |(c, _)| c), asc));
+                self.dirty = true;
+                ctx.request_repaint();
+            }
             Cmd::Theme(id) => {
                 self.settings.theme = id.to_owned();
                 // A theme file is read beside the window's thread (#1292), and applied as it is
@@ -9673,6 +9753,19 @@ impl App {
             Cmd::HelpPage(page) => crate::help::open_page(page),
             Cmd::Shortcuts => self.shortcuts = Some(crate::help::Shortcuts),
             Cmd::ReportProblem => crate::help::report_problem(),
+            // Calm: Settings → About, this version's own page (its updates, its repository),
+            // not the classic window; Check for updates starts its check there at once.
+            Cmd::CheckUpdates | Cmd::About if self.settings.interface == "calm" => {
+                let check = matches!(cmd, Cmd::CheckUpdates);
+                self.run(Cmd::Options, None, ctx);
+                self.options = self
+                    .options
+                    .take()
+                    .map(|o| o.on_page(crate::options::calm::ABOUT_PAGE));
+                if check && let Some(o) = &mut self.options {
+                    o.check_updates_now();
+                }
+            }
             Cmd::CheckUpdates => {
                 if self.updates.is_none() {
                     self.updates = Some(crate::help::Updates::check(&self.rt, ctx));
@@ -9765,7 +9858,8 @@ impl App {
                             &self.downloads,
                             self.host_limits.learned(),
                         )
-                        .with_remote(self.remote.clone()),
+                        .with_remote(self.remote.clone())
+                        .with_runtime(self.rt.clone()),
                     );
                 } else {
                     dialogs::raise(ctx, dialogs::dialog_viewport("options"));
@@ -10302,6 +10396,15 @@ impl App {
         if let Some(w) = window.and_then(Progress::when_done) {
             self.when_done(w);
         }
+        // Calm: the progress window stays, showing its download done (closed by hand), and the
+        // main window's toast says it; no window of its own comes up, nothing takes the focus.
+        if self.settings.interface == "calm" {
+            let quiet = early.contains(&id) || self.group_finished.remove(&id);
+            if !quiet && self.settings.show_complete && this_file {
+                self.complete_window(id);
+            }
+            return;
+        }
         self.progress.retain(|p| p.id != id);
         if early.contains(&id) {
             return;
@@ -10320,6 +10423,12 @@ impl App {
     fn complete_window(&mut self, id: u64) {
         if self.snooze.active(unix_now()) {
             self.snoozed_finished += 1;
+            return;
+        }
+        // Calm: no window of its own; a toast in the main window says it (it shows when the
+        // window is looked at, and never brings the window up).
+        if self.settings.interface == "calm" {
+            self.calm_toast = Some((id, f64::NAN));
             return;
         }
         if let Some(i) = self.items.iter().find(|i| i.id == id) {
@@ -10705,6 +10814,7 @@ impl App {
             .position(|e| matches!(e, I(_, Cmd::ToggleAlwaysDark, ..)))
         {
             menu.insert(at + 1, self.theme_menu());
+            menu.insert(at + 1, self.interface_menu());
             menu.insert(at + 2, self.interface_size_menu());
             #[cfg(windows)]
             menu.insert(at + 3, self.text_menu());
@@ -10783,6 +10893,23 @@ impl App {
 
     /// View → Interface size (#262): every window larger, as a browser zooms (Ctrl + / Ctrl − /
     /// Ctrl 0 too). The size shown is the zoom drawn now, a test run's MDM_ZOOM too.
+    /// View → Interface: the classic IDM layout or the modern Calm one (`calm.rs`).
+    fn interface_menu(&self) -> MenuEntry<Cmd> {
+        use MenuEntry::{Radio, Sub};
+        let on = |id: &str| self.settings.interface == id;
+        // i18n: View menu: the main window's layout
+        Sub(
+            "Interface",
+            true,
+            vec![
+                // i18n: View → Interface: the classic layout (IDM's toolbar, tree and columns)
+                Radio("Classic", Cmd::Interface("classic"), true, on("classic")),
+                // i18n: View → Interface: the modern layout (a sidebar, cards and live speed)
+                Radio("Calm", Cmd::Interface("calm"), true, on("calm")),
+            ],
+        )
+    }
+
     fn interface_size_menu(&self) -> MenuEntry<Cmd> {
         let now = crate::scale::of_zoom(self.zoom);
         let items = crate::scale::STEPS
@@ -11213,6 +11340,48 @@ impl App {
                 None,
             ),
             Popup::Node(node) => (self.node_entries(node), None),
+            Popup::CalmSort => {
+                use MenuEntry::Radio;
+                let (col, asc) = self.list.sort.unwrap_or((list::ADDED, true));
+                let on = |c: usize| col == c;
+                (
+                    vec![
+                        // i18n: Calm's sort menu: by the file's name
+                        Radio("Name", Cmd::CalmSort(Some(0)), true, on(0)),
+                        // i18n: Calm's sort menu: by the file's size
+                        Radio("Size", Cmd::CalmSort(Some(2)), true, on(2)),
+                        // i18n: Calm's sort menu: by how far each download has come
+                        Radio("Progress", Cmd::CalmSort(Some(3)), true, on(3)),
+                        Radio("Time left", Cmd::CalmSort(Some(4)), true, on(4)),
+                        // i18n: Calm's sort menu: by the download's speed
+                        Radio("Speed", Cmd::CalmSort(Some(5)), true, on(5)),
+                        // i18n: Calm's sort menu: by when each download was added
+                        Radio(
+                            "Date added",
+                            Cmd::CalmSort(Some(list::ADDED)),
+                            true,
+                            on(list::ADDED),
+                        ),
+                        MenuEntry::Sep,
+                        // i18n: Calm's sort menu: smallest, oldest or A first
+                        Radio("Ascending", Cmd::CalmSortDir(true), true, asc),
+                        // i18n: Calm's sort menu: largest, newest or Z first
+                        Radio("Descending", Cmd::CalmSortDir(false), true, !asc),
+                    ],
+                    None,
+                )
+            }
+            Popup::AppMenu => {
+                let titles = chrome::menu_titles();
+                let subs = titles
+                    .iter()
+                    .enumerate()
+                    .map(|(i, t)| {
+                        MenuEntry::Sub(crate::i18n::tc("menubar", t), true, self.menu_entries(i))
+                    })
+                    .collect();
+                (subs, None)
+            }
             Popup::DropTarget => (
                 vec![
                     MenuEntry::Item("Show Mister Download Manager", Cmd::ShowMain, true, false),
@@ -11827,6 +11996,27 @@ impl App {
         // A style theme's title bar, drawn above the layout (Windows; #45), mirrored right to
         // left as the progress window's.
         let full = self.drawn_caption(ui, full);
+        // Calm draws its top row under the window buttons (macOS), Classic keeps the system's
+        // title bar: switched once per change of interface.
+        #[cfg(target_os = "macos")]
+        {
+            let want = self.settings.interface == "calm";
+            let id = egui::Id::unique("calm-unified-titlebar");
+            if ui.ctx().data(|d| d.get_temp::<bool>(id)) != Some(want)
+                && crate::unix::macos_unified_titlebar(want)
+            {
+                ui.ctx().data_mut(|d| d.insert_temp(id, want));
+                ui.ctx().request_repaint();
+            }
+        }
+        crate::theme::calm_text_weight(ui.ctx(), self.settings.interface == "calm");
+        #[cfg(target_os = "macos")]
+        if !crate::offscreen() {
+            crate::unix::macos_step_back_if_lifted();
+        }
+        if self.settings.interface == "calm" {
+            return self.paint_calm(ui, full);
+        }
         // Whether the keys are in use, read before the panes take theirs (Tab, the arrows, End):
         // read only after them, the press that moved the keys was gone and no focus ring showed
         // (the toolbar's, the tree's, the preview pane's, #1368).
@@ -13819,6 +14009,29 @@ impl App {
         self.dirty = true;
     }
 
+    /// One of the Calm Options pages' requests (`options::calm::Ask`).
+    fn calm_options_ask(&mut self, ask: crate::options::calm::Ask, ctx: &egui::Context) {
+        use crate::options::calm::Ask;
+        match ask {
+            Ask::Interface(id) => self.run(Cmd::Interface(id), None, ctx),
+            Ask::Mode {
+                dark_mode_support,
+                always_dark,
+            } => {
+                self.settings.dark_mode_support = dark_mode_support;
+                self.settings.always_dark = always_dark;
+                self.theme_checked = None;
+                self.dirty = true;
+                ctx.request_repaint();
+            }
+            Ask::ChooseLanguage => self.run(Cmd::ChooseLanguage, None, ctx),
+            Ask::RestartForUpdate => {
+                self.options = None;
+                self.run(Cmd::Exit, None, ctx);
+            }
+        }
+    }
+
     /// IDM looks for a new version once a week; so do we (off: the switch in Check for updates). Found: the
     /// update window says so; otherwise nothing shows.
     /// The automatic update check: a few seconds after every start, then once a day while MDM
@@ -14071,6 +14284,7 @@ impl App {
         // The windows that come up by themselves wait while a full-screen app, a presentation or
         // the locked screen is on (#1773): the system asked, each such window below asks whether
         // it may show, and those no longer asked for leave the line at the end.
+        crate::dialogs::set_calm(self.settings.interface == "calm");
         let now = Instant::now();
         self.hold.on = self.settings.hold_popups;
         self.hold.begin(now, crate::hold::system);
@@ -14139,6 +14353,7 @@ impl App {
         }
         self.grabber_checks(ctx);
         if let Some(d) = &mut self.grabber {
+            d.calm = self.settings.interface == "calm";
             match d.show(ctx) {
                 Outcome::Open => {}
                 Outcome::Closed => self.grabber = None,
@@ -14281,6 +14496,7 @@ impl App {
             }
         }
         if let Some(d) = &mut self.add_url {
+            d.calm = self.settings.interface == "calm";
             let out = d.show(ctx, |url| self.settings.site_login(url));
             // Every address that goes on is remembered for the Address drop list.
             if let Outcome::Done(new) = &out {
@@ -14401,6 +14617,8 @@ impl App {
             let Some(item) = items.iter().find(|i| i.id == pr.id) else {
                 return false;
             };
+            pr.calm = settings.interface == "calm";
+            pr.connections = settings.connections_for(&item.url);
             match pr.show(ctx, icons, item) {
                 Outcome::Open => {
                     if pr.take_files_requested() {
@@ -14679,10 +14897,15 @@ impl App {
         }
         let local_torrent = self.torrent_account().is_none();
         let (items, host) = (&self.items, &self.torrent_host);
+        let mut share_asked = None;
         if let Some(t) = &mut self.torrent_dlg {
-            let closed = match t.show(ctx, &self.rt, local_torrent, || {
+            t.calm = self.settings.interface == "calm";
+            t.keep_sharing = self.settings.torrent_keep_sharing;
+            let out = t.show(ctx, &self.rt, local_torrent, || {
                 torrent_claims(items, host, None)
-            }) {
+            });
+            share_asked = t.sharing_asked.take();
+            let closed = match out {
                 Outcome::Open => false,
                 Outcome::Closed => true,
                 Outcome::Done(add) => {
@@ -14703,6 +14926,17 @@ impl App {
                 self.torrent_closed = true;
                 ctx.request_repaint();
             }
+        }
+        // Calm Add torrent's Keep sharing switch: Torrent settings' own.
+        if let Some(share) = share_asked.filter(|s| *s != self.settings.torrent_keep_sharing) {
+            self.settings.torrent_keep_sharing = share;
+            self.torrent_host.set_sharing(
+                &self.rt,
+                self.session_hashes(),
+                self.complete_torrents(),
+                share,
+            );
+            self.dirty = true;
         }
         if let Some(g) = &mut self.gallery_dlg {
             match g.show(ctx, &self.rt) {
@@ -14783,6 +15017,11 @@ impl App {
         }
         if let Some(d) = &mut self.options {
             d.snoozed_until = self.snooze.until(unix_now());
+            d.set_look(crate::options::calm::Look {
+                interface: self.settings.interface.clone(),
+                dark_mode_support: self.settings.dark_mode_support,
+                always_dark: self.settings.always_dark,
+            });
             match d.show(ctx, &self.downloads) {
                 Outcome::Open => {}
                 Outcome::Closed => {
@@ -14801,8 +15040,18 @@ impl App {
                 }
             }
         }
+        // What the Calm design's pages asked for at once (Appearance, About's update).
+        let asks = self
+            .options
+            .as_mut()
+            .map(|d| d.take_asks())
+            .unwrap_or_default();
+        for ask in asks {
+            self.calm_options_ask(ask, ctx);
+        }
         if let Some(mut s) = self.scheduler.take() {
             let mut actions = Vec::new();
+            s.calm = self.settings.interface == "calm";
             let open = s.show(
                 ctx,
                 &mut self.icons,
@@ -14837,6 +15086,20 @@ impl App {
         // Each Download File Info window open (#1741), in the order they opened: each answers
         // for its own address.
         let mut still_open = Vec::new();
+        // A recent speed per download, for the Calm window's estimate: the running ones'
+        // average, the last seen once none runs.
+        if !self.file_infos.is_empty() {
+            let (sum, n) = self
+                .items
+                .iter()
+                .filter_map(|i| i.live.as_ref())
+                .map(|l| l.speed.average())
+                .filter(|v| *v > 0.0)
+                .fold((0.0, 0u32), |(s, n), v| (s + v, n + 1));
+            if n > 0 {
+                self.recent_speed = Some(sum / f64::from(n));
+            }
+        }
         for mut fi in std::mem::take(&mut self.file_infos) {
             self.start_early(&mut fi);
             // The downloads waiting for a window (a browser selection's arrive one by one, more
@@ -14847,6 +15110,9 @@ impl App {
             {
                 self.zip_preview_asked = None;
             }
+            fi.calm = self.settings.interface == "calm";
+            fi.connections = self.settings.max_connections;
+            fi.speed = self.recent_speed;
             let out = fi.show(ctx, &mut self.icons);
             if std::mem::take(&mut fi.new_category) {
                 self.category_for_file_info = Some(fi.nth);
@@ -14905,11 +15171,19 @@ impl App {
                         self.after_stop.push((id, None));
                     }
                     self.add_zip_pick(&fi, start);
+                    if fi.tonight() {
+                        self.start_tonight();
+                    }
                 }
-                Outcome::Done(start) => match fi.early {
-                    Some(id) => self.adopt_early(&fi, id, start),
-                    None => self.add(&mut fi, start),
-                },
+                Outcome::Done(start) => {
+                    match fi.early {
+                        Some(id) => self.adopt_early(&fi, id, start),
+                        None => self.add(&mut fi, start),
+                    }
+                    if fi.tonight() {
+                        self.start_tonight();
+                    }
+                }
             }
         }
         // Any opened meanwhile come after them.
@@ -14977,6 +15251,7 @@ impl App {
             p.tray = tray;
             p.minimize_to_tray = self.settings.minimize_to_tray;
             p.main_shown = !self.hidden;
+            p.calm = self.settings.interface == "calm";
             // Hidden: not shown (its window is gone) until the tray or the list brings it back.
             if p.hidden && tray {
                 continue;
@@ -15031,6 +15306,12 @@ impl App {
                 progress::Action::Keep => self.keep_by_hand(id),
                 progress::Action::Resume => self.start(id, true),
                 progress::Action::Cancel => self.cancel_download(id),
+                progress::Action::Open => self.open_item(id),
+                progress::Action::Reveal => {
+                    if let Some(i) = self.items.iter().find(|i| i.id == id) {
+                        crate::dialogs::show_in_folder(&i.dest);
+                    }
+                }
                 progress::Action::Rename(name) => {
                     if let Some(item) = self.item(id) {
                         item.rename_on_complete = name;
@@ -15107,6 +15388,7 @@ impl App {
                 keep.push(c);
                 continue;
             }
+            c.calm = self.settings.interface == "calm";
             match c.show(ctx) {
                 Outcome::Open => keep.push(c),
                 Outcome::Done(()) | Outcome::Closed => {

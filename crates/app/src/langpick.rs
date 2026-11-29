@@ -11,6 +11,9 @@ use crate::winui::{self, ButtonKind, r};
 
 crate::theme::themed! {}
 
+#[path = "langpick_calm.rs"]
+mod calm;
+
 const W: f32 = 380.0;
 const H: f32 = 452.0;
 /// The search box and the list in the window: [x, y, width, height].
@@ -35,6 +38,11 @@ pub struct Picker {
     keys_moved: bool,
     /// The list was shown once: its first view scrolled to the language selected.
     scrolled: bool,
+    /// The Calm layout's list, whether it had the keys, and whether the window's title bar
+    /// is merged into the page (macOS).
+    calm_list: crate::calm_sheet::ListState,
+    calm_list_focused: bool,
+    calm_merged: bool,
 }
 
 impl Picker {
@@ -54,6 +62,9 @@ impl Picker {
             focus_asked: false,
             keys_moved: false,
             scrolled: false,
+            calm_list: Default::default(),
+            calm_list_focused: false,
+            calm_merged: false,
         }
     }
 
@@ -89,6 +100,10 @@ impl Picker {
             // i18n: window title (the interface language)
             crate::i18n::mark("Language")
         };
+        if crate::dialogs::calm() {
+            return self.calm_show(ctx, title);
+        }
+        self.leave_calm(title);
         window(
             ctx,
             "language",

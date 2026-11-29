@@ -21,6 +21,9 @@
 use std::path::PathBuf;
 use std::sync::{Arc, Mutex};
 
+#[path = "grabber_calm.rs"]
+mod calm;
+
 use egui::{Pos2, Rect, Ui, pos2, vec2};
 use url::Url;
 
@@ -319,6 +322,11 @@ pub struct Grabber {
     origins: std::collections::HashMap<Origin, usize>,
     /// `model::categories_changed` when the links' categories were worked out.
     categories: u64,
+    /// Drawn in the Calm layout (View → Interface → Calm, `grabber_calm.rs`).
+    pub calm: bool,
+    calm_view: calm::View,
+    /// The Calm layout's filter by type: only this category's links show (and are added).
+    only: Option<Category>,
 }
 
 impl Grabber {
@@ -343,6 +351,9 @@ impl Grabber {
             editing: false,
             origins: Default::default(),
             categories: crate::model::categories_changed(),
+            calm: false,
+            calm_view: Default::default(),
+            only: None,
         }
     }
 
@@ -623,7 +634,7 @@ impl Grabber {
 
     /// Shown (not a hidden web page, nor a hidden picture located on the page)?
     fn shows(&self, l: &Link) -> bool {
-        !l.hidden(self.hide_pages, self.hide_images)
+        !l.hidden(self.hide_pages, self.hide_images) && self.only.is_none_or(|c| l.category == c)
     }
 
     /// Each package's links that show, counted in one pass over the links.
@@ -819,9 +830,9 @@ impl Grabber {
     fn tick_package(&mut self, k: usize) {
         let (on, n) = self.ticks(k);
         let to = on < n;
-        let (pages, images) = (self.hide_pages, self.hide_images);
+        let (pages, images, only) = (self.hide_pages, self.hide_images, self.only);
         for l in self.links.iter_mut().filter(|l| l.pkg == k) {
-            if !l.hidden(pages, images) {
+            if !l.hidden(pages, images) && only.is_none_or(|c| l.category == c) {
                 l.on = to;
             }
         }
@@ -860,15 +871,20 @@ impl Grabber {
         if self.links.iter().any(|l| l.state == LinkState::Checking) {
             ctx.request_repaint_after(std::time::Duration::from_millis(250));
         }
-        let out = window(
-            ctx,
-            "grabber",
-            "Link grabber",
-            [640.0, BUTTONS_Y + 30.0],
-            true,
-            LIGHT_BG(),
-            |ui, o| self.body(ui, o),
-        );
+        let out = if self.calm {
+            self.calm_window(ctx)
+        } else {
+            self.leave_calm();
+            window(
+                ctx,
+                "grabber",
+                "Link grabber",
+                [640.0, BUTTONS_Y + 30.0],
+                true,
+                LIGHT_BG(),
+                |ui, o| self.body(ui, o),
+            )
+        };
         match out {
             Outcome::Open => Outcome::Open,
             Outcome::Closed => Outcome::Closed,

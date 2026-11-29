@@ -13,6 +13,11 @@ use crate::winui::{self, ButtonKind, fill_l as fill, px_l as px, r, text};
 
 use crate::winui::caption::CaptionButton;
 
+// The Calm layout's drawing of this window (its own file beside this one, where the text
+// catalog's extractor finds it).
+#[path = "progress_calm.rs"]
+mod calm;
+
 /// The drawn title bar's height (#63): Windows only, where the frame is ours
 /// (win32::progress_frame); Linux and macOS keep the system's decorations, which take no buttons
 /// of ours (Wayland even places them itself), so the hide button sits in the tab row there.
@@ -364,6 +369,11 @@ pub struct Progress {
     /// An endless stream's window (#1780), once seen as one: its Pause button is laid out for
     /// "Stop and keep" too, as `live_stream`'s for "Stop and save".
     endless: bool,
+    /// View → Interface → Calm (set by the app each frame): the window is drawn in the modern
+    /// layout (`progress::calm`), on the same state and with the same actions.
+    pub calm: bool,
+    /// What only the Calm layout keeps between frames (its speed history, its open menu).
+    calm_view: calm::View,
 }
 
 pub enum Action {
@@ -392,6 +402,10 @@ pub enum Action {
     Rename(Option<String>),
     /// Close the dialog, keep downloading.
     Close,
+    /// Calm, the download finished: open its file (as the list's Open does).
+    Open,
+    /// Calm, the download finished: show its file in the file manager.
+    Reveal,
     /// Hide the dialog in the notification area, keep downloading (#63).
     Hide,
 }
@@ -443,6 +457,8 @@ impl Progress {
             rename_guard: None,
             live_stream: false,
             endless: false,
+            calm: false,
+            calm_view: calm::View::default(),
         }
     }
 
@@ -540,6 +556,9 @@ impl Progress {
     }
 
     pub fn show(&mut self, ctx: &egui::Context, item: &Item, snap: Option<&Snapshot>) -> Action {
+        if self.calm {
+            return self.show_calm(ctx, item, snap);
+        }
         crate::crash::window("progress");
         let frac = item.fraction();
         let title = window_title(frac, &item.file_name);
@@ -745,6 +764,26 @@ impl Progress {
             self.minimized = false;
             self.minimized_sent = false;
         }
+        let action = self.pending_action(action);
+        if matches!(action, Action::Close | Action::Cancel) {
+            crate::dialogs::forget_place(ctx, key);
+        }
+        // Gone (hidden keeps its place): the next window gets its thin frame again.
+        if closing {
+            #[cfg(windows)]
+            if let Some(h) = hwnd {
+                crate::win32::forget_caption(h);
+            }
+            ctx.data_mut(|d| {
+                d.remove::<Framed>(key.with("framed"));
+            });
+        }
+        action
+    }
+
+    /// The page's changes waiting to be told to the app, one a frame, when the window itself
+    /// asked for nothing: a download limit, then an upload one, files, a rename.
+    fn pending_action(&mut self, action: Action) -> Action {
         let action = match (action, self.pending_limit.take()) {
             (Action::None, Some((limit, remember))) => Action::Limit(limit, remember),
             (a, _) => a,
@@ -762,27 +801,13 @@ impl Progress {
             Action::None => self.pending_choose.take().unwrap_or(Action::None),
             a => a,
         };
-        let action = match action {
+        match action {
             Action::None => self
                 .pending_rename
                 .take()
                 .map_or(Action::None, Action::Rename),
             a => a,
-        };
-        if matches!(action, Action::Close | Action::Cancel) {
-            crate::dialogs::forget_place(ctx, key);
         }
-        // Gone (hidden keeps its place): the next window gets its thin frame again.
-        if closing {
-            #[cfg(windows)]
-            if let Some(h) = hwnd {
-                crate::win32::forget_caption(h);
-            }
-            ctx.data_mut(|d| {
-                d.remove::<Framed>(key.with("framed"));
-            });
-        }
-        action
     }
 
     /// `frac`: the download's fraction as it is (the text); `drawn`: the bar's fill and the
@@ -1088,9 +1113,9 @@ impl Progress {
         self.tab = Tab::Status;
     }
 
-    /// The Speed Limiter tab, live for this download. Returns true when "Hide tab" is pressed.
-    fn limiter_page(&mut self, ui: &mut Ui, o: Pos2, item: &Item) -> bool {
-        let p = ui.painter().clone();
+    /// The Speed Limiter's boxes from the download's limits, once: its upload limit, the
+    /// limit it runs under, a remembered one.
+    fn init_limits(&mut self, item: &Item) {
         if !self.limit_init {
             if let Some(rate) = item.torrent.as_ref().and_then(|t| t.upload_limit) {
                 self.up_on = true;
@@ -1108,6 +1133,12 @@ impl Progress {
             }
             self.limit_init = true;
         }
+    }
+
+    /// The Speed Limiter tab, live for this download. Returns true when "Hide tab" is pressed.
+    fn limiter_page(&mut self, ui: &mut Ui, o: Pos2, item: &Item) -> bool {
+        let p = ui.painter().clone();
+        self.init_limits(item);
         text(
             &p,
             o.x + 33.0,
@@ -1449,65 +1480,7 @@ impl Progress {
         // the sizes and times, which say nothing then (a site's page, #701; an answer far smaller
         // than the browser's file, #1460; a video's failed merge, what stays for Resume).
         let explained = web_page || item.got_other_answer() || item.merge_failed();
-        let status = match item.status {
-            // A live stream being recorded or saved shows no progress of its own: said first.
-            _ if let Some(live) = live_status(item.live_state()) => live.to_owned(),
-            // A torrent reading and checking its files says so, not "Receiving data" (#39).
-            _ if let Some(checking) = item.torrent_checking() => checking,
-            // After the last byte: the file checked, a video's streams joined (#736), as the
-            // list says, not "Connecting...".
-            _ if let Some(finishing) = item.finishing(false) => finishing,
-            // A torrent its debrid service is downloading (#44).
-            Status::Downloading if item.at_service().is_some() => {
-                item.at_service().unwrap_or_default()
-            }
-            Status::Downloading => {
-                // A video (yt-dlp) has no engine connections: data arriving is the sign.
-                let receiving = snap.is_some_and(|s| {
-                    s.connections
-                        .iter()
-                        .any(|c| matches!(c.status, ConnStatus::Receiving))
-                }) || ((item.video.is_some() || item.torrent.is_some())
-                    && item.rate() > 0.0);
-                // Every byte in and none on its way (#736): the last of it written out, the
-                // file named; nothing is connecting.
-                let completing = item.torrent.is_none()
-                    && snap.is_some_and(|s| {
-                        s.state == mdm_engine::download::State::Completing
-                            || (s.size.is_some_and(|t| t > 0 && s.downloaded >= t)
-                                && !s
-                                    .connections
-                                    .iter()
-                                    .any(|c| matches!(c.status, ConnStatus::Connecting)))
-                    });
-                if completing {
-                    // i18n: a download's status: every byte is in, the file is being written out and given its name
-                    crate::i18n::t("Finishing...")
-                } else if receiving {
-                    crate::i18n::t("Receiving data...")
-                } else {
-                    crate::i18n::t("Connecting...")
-                }
-                .to_owned()
-            }
-            // i18n: a download's status (state it is in, not a command): finished
-            Status::Complete => crate::i18n::t("Complete").to_owned(),
-            // i18n: a download's status (state it is in, not a command): stopped for now
-            Status::Stopped => crate::i18n::t("Paused").to_owned(),
-            // i18n: a download's status (state it is in, not a command): waiting in a queue
-            Status::Queued => crate::i18n::t("Waiting").to_owned(),
-            // The site's page instead of the file (#701): why, and what to do, under it.
-            Status::Error if explained => crate::i18n::t("Error").to_owned(),
-            Status::Error => crate::i18n::fmt(
-                // i18n: a download's status: it failed, with the reason
-                crate::i18n::t("Error: {error}"),
-                &[(
-                    "error",
-                    // i18n: the reason a download failed is not known
-                    item.error.as_deref().unwrap_or(crate::i18n::t("unknown")),
-                )],
-            ),
-        };
+        let status = status_text(item, snap, explained);
         fit(
             ui,
             "url",
@@ -1760,6 +1733,68 @@ impl Progress {
         if enabled && self.rename_show_saved {
             text(p, o.x + saved_x, o.y + base, saved_text, winui::SUCCESS());
         }
+    }
+}
+
+/// The download's state as the Status row says it ("Receiving data...", "Paused", why it
+/// failed); `explained`: the reason takes rows of its own below, so only "Error".
+fn status_text(item: &Item, snap: Option<&Snapshot>, explained: bool) -> String {
+    match item.status {
+        // A live stream being recorded or saved shows no progress of its own: said first.
+        _ if let Some(live) = live_status(item.live_state()) => live.to_owned(),
+        // A torrent reading and checking its files says so, not "Receiving data" (#39).
+        _ if let Some(checking) = item.torrent_checking() => checking,
+        // After the last byte: the file checked, a video's streams joined (#736), as the
+        // list says, not "Connecting...".
+        _ if let Some(finishing) = item.finishing(false) => finishing,
+        // A torrent its debrid service is downloading (#44).
+        Status::Downloading if item.at_service().is_some() => item.at_service().unwrap_or_default(),
+        Status::Downloading => {
+            // A video (yt-dlp) has no engine connections: data arriving is the sign.
+            let receiving = snap.is_some_and(|s| {
+                s.connections
+                    .iter()
+                    .any(|c| matches!(c.status, ConnStatus::Receiving))
+            }) || ((item.video.is_some() || item.torrent.is_some())
+                && item.rate() > 0.0);
+            // Every byte in and none on its way (#736): the last of it written out, the
+            // file named; nothing is connecting.
+            let completing = item.torrent.is_none()
+                && snap.is_some_and(|s| {
+                    s.state == mdm_engine::download::State::Completing
+                        || (s.size.is_some_and(|t| t > 0 && s.downloaded >= t)
+                            && !s
+                                .connections
+                                .iter()
+                                .any(|c| matches!(c.status, ConnStatus::Connecting)))
+                });
+            if completing {
+                // i18n: a download's status: every byte is in, the file is being written out and given its name
+                crate::i18n::t("Finishing...")
+            } else if receiving {
+                crate::i18n::t("Receiving data...")
+            } else {
+                crate::i18n::t("Connecting...")
+            }
+            .to_owned()
+        }
+        // i18n: a download's status (state it is in, not a command): finished
+        Status::Complete => crate::i18n::t("Complete").to_owned(),
+        // i18n: a download's status (state it is in, not a command): stopped for now
+        Status::Stopped => crate::i18n::t("Paused").to_owned(),
+        // i18n: a download's status (state it is in, not a command): waiting in a queue
+        Status::Queued => crate::i18n::t("Waiting").to_owned(),
+        // The site's page instead of the file (#701): why, and what to do, under it.
+        Status::Error if explained => crate::i18n::t("Error").to_owned(),
+        Status::Error => crate::i18n::fmt(
+            // i18n: a download's status: it failed, with the reason
+            crate::i18n::t("Error: {error}"),
+            &[(
+                "error",
+                // i18n: the reason a download failed is not known
+                item.error.as_deref().unwrap_or(crate::i18n::t("unknown")),
+            )],
+        ),
     }
 }
 
