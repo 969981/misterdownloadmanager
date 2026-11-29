@@ -302,7 +302,7 @@ right-to-left window.
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/images/video-button-youtube.webp" alt="The Download video button over a YouTube video in Chrome"><br><sub><b>One click on YouTube</b>: the Download video button appears over the video.</sub></td>
+    <td width="50%"><img src="docs/images/video-button-youtube.webp" alt="The Download video button over a YouTube video in Chrome"><br><sub><b>One click on YouTube</b>: the Download video button appears with the video.</sub></td>
     <td width="50%"><img src="docs/images/video-button-page.webp" alt="The Download video button over a video file playing in Chrome"><br><sub><b>Any video on any page</b>: drag the button where you like, it stays there.</sub></td>
   </tr>
   <tr>
@@ -342,7 +342,7 @@ right-to-left window.
   when MDM isn't running. Its toolbar button finds **all the images on a page**, at the largest
   size the page lists, filtered by size and type, and sends them to the Link grabber; the
   right-click menu's **Download all links** brings the page's pictures too, hidden until you ask.
-- **Downloads videos** from web pages (a button appears over the video, on many pages before it plays; playlists,
+- **Downloads videos** from web pages (a button appears just above the video, never over the picture, on many pages before it plays, dark or light as the site is; playlists,
   subtitles, the sound alone), **image galleries** with gallery-dl, and **torrents and magnet links**
   (sequential order, RSS feeds, sharing limits, your own trackers and an optional public tracker list for more peers).
 - **Many links at once**: the Link grabber sorts them into packages and extracts the archives
@@ -366,7 +366,9 @@ right-to-left window.
 - **Through your VPN only**, if you want: hold every download to one network adapter, with a kill
   switch, and choose an encrypted DNS. Each download shows its server's country.
 - **From your phone, or on a server**: control MDM from a phone on your home network, or run it
-  without a window on a NAS (Docker, Unraid) ([how](docs/server.md)). On a Windows Server or a
+  without a window on a NAS (Docker, Unraid) ([how](docs/server.md)). **Send to ▸** hands a
+  download, or its finished file, to another MDM on your network, found without typing an
+  address ([how](docs/remote-control.md#send-downloads-to-a-phone-or-another-computer)). On a Windows Server or a
   virtual machine with no graphics card, it offers a lighter software renderer (Mesa's llvmpipe),
   downloaded only if you say yes ([how](docs/troubleshooting.md#the-window-freezes-or-draws-wrongly)).
 - **Works from scripts too**: IDM's command-line switches, a command-line tool, and a local API for other programs ([how](docs/command-line.md)).
@@ -478,7 +480,7 @@ pieces fit.
 | [`mdm-mcp`](crates/mcp) | The MCP server, for AI assistants |
 | [`mdm-nmhost`](crates/nmhost) | The browser's native messaging host |
 | [`mdm-ipc`](crates/ipc) | Talking to a running app; shared capture rules; the extension's IDs |
-| [`mdm-remote`](crates/remote) | The remote control: the HTTPS server and page a paired phone uses |
+| [`mdm-remote`](crates/remote) | The remote control: the HTTPS server and page a paired phone uses, and Send to device (pairing with another MDM, discovery, file handover) |
 | [`mdm-crash`](crates/crash) | Crash and freeze reports: the monitor, minidumps, stacks |
 | [`mdm-debrid`](crates/debrid) | Debrid accounts through the services' official APIs |
 | [`mdm-extract`](crates/extract) | Archive extraction (zip, tar, gz, xz; 7z and RAR through 7-Zip; in place through HatchZip) |

@@ -589,8 +589,9 @@
 #. label in the preview pane: when the download was added to the list
 #, machine
 	Added:	ເພີ່ມເມື່ອ:
-#. text in the Batch download window; text in a dialog box; label in the Options window; text in a download's progress window
+#. text in the Batch download window; text in a dialog box; label in the Options window; text in the Options window; text in a download's progress window
 #. noun: the web address (URL)
+#. column title: a paired device's network address
 #. column title: the web address (URL)
 #, machine
 	Address	ທີ່ຢູ່
@@ -1665,6 +1666,10 @@
 #. column title: a paired phone's or computer's name
 #, machine
 	Device	ອຸປະກອນ
+#. text in the Options window
+#. Options → Remote → Send to devices: label above the list of devices this MDM sends to
+#, machine
+	Devices this MDM sends to:	ອຸປະກອນທີ່ MDM ນີ້ສົ່ງໄປ:
 #. text in the Add torrent window
 #. the DHT (finding peers without trackers) is turned off in Torrent settings
 #, machine
@@ -2430,6 +2435,10 @@
 #. remote control page (on a phone): question before unpairing this phone
 #, machine
 	Forget this device? It needs a new code to connect again.	ລືມອຸປະກອນນີ້ບໍ? ມັນຕ້ອງການລະຫັດໃໝ່ເພື່ອເຊື່ອມຕໍ່ອີກຄັ້ງ.
+#. text in the Options window
+#. Options → Remote → Send to devices: label above the list of MDMs found on the local network (not paired yet)
+#, machine
+	Found on this network:	ພົບໃນເຄືອຂ່າຍນີ້:
 #. text in the Scheduler window
 #. Friday, as short as a calendar's column head (two letters in English)
 #, machine
@@ -2473,6 +2482,7 @@
 	from a page (yt-dlp)	ຈາກໜ້າ (yt-dlp)
 #. message or event log entry in the main window
 #. where a download came from (its Properties): a phone or computer paired in Options → Remote
+#. where a download came from (its Properties): a file a paired phone or computer handed over
 #, machine
 	from a paired device	ຈາກອຸປະກອນທີ່ຈັບຄູ່ແລ້ວ
 #. message or event log entry in the main window
@@ -2902,10 +2912,16 @@
 #, machine
 	Issuer: {issuer}	ຜູ້ອອກ: {issuer}
 #. text in the Options window
+#, machine
+	It could not be paired.	ບໍ່ສາມາດຈັບຄູ່ໄດ້.
+#. text in the Options window
 #. Options → Remote → Status: it could not start; {error} = the system's reason
 #. {error} = an error message (keep the braces as they are)
 #, machine
 	It could not start: {error}	ມັນບໍ່ສາມາດເລີ່ມຕົ້ນໄດ້: {error}
+#. message or event log entry in the main window
+#, machine
+	it does not answer. Check that MDM runs there, on the same network.	ມັນບໍ່ຕອບ. ກວດສອບວ່າ MDM ກຳລັງເຮັດວຽກຢູ່ບ່ອນນັ້ນ, ໃນເຄືອຂ່າຍດຽວກັນ.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
@@ -2918,10 +2934,17 @@
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
 	it is not an archive MDM extracts	ມັນບໍ່ແມ່ນໄຟລ໌ເກັບທີ່ MDM ແຍກໄດ້
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: the address isn't on the local network
+#, machine
+	it is not on the local network.	ມັນບໍ່ໄດ້ຢູ່ໃນເຄືອຂ່າຍທ້ອງຖິ່ນ.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
 	it needs a password	ມັນຕ້ອງການລະຫັດຜ່ານ
+#. text in the Options window
+#, machine
+	It shows no code now. Click Pair a device there first.	ຕອນນີ້ມັນບໍ່ສະແດງລະຫັດ. ໃຫ້ຄລິກ Pair a device ຢູ່ບ່ອນນັ້ນກ່ອນ.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted in place (after "Couldn't extract {name}: "); {folder} holds the files extracted so far
 #, machine
@@ -2930,6 +2953,10 @@
 #. Torrent settings, under "Find peers on the local network"
 #, machine
 	It tells the computers on your network which torrents you have.	ມັນບອກຄອມພິວເຕີໃນເຄືອຂ່າຍຂອງທ່ານວ່າທ່ານມີ torrent ໃດແດ່.
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: the device unpaired this computer
+#, machine
+	it unpaired this computer. Pair it again to send to it.	ມັນໄດ້ຍົກເລີກການຈັບຄູ່ຄອມພິວເຕີນີ້. ຈັບຄູ່ມັນອີກຄັ້ງເພື່ອສົ່ງໄປຫາ.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
@@ -2951,6 +2978,13 @@
 #. RSS feeds window: in the empty list of articles of a feed not read yet
 #, machine
 	Its articles show here once the feed is read.	ບົດຄວາມຂອງມັນຈະສະແດງຢູ່ບ່ອນນີ້ເມື່ອຟີດຖືກອ່ານແລ້ວ.
+#. message or event log entry in the main window
+#, machine
+	its certificate changed since it was paired. Pair it again if you trust it.	ໃບຢັ້ງຢືນຂອງມັນປ່ຽນແປງຕັ້ງແຕ່ຖືກຈັບຄູ່. ຈັບຄູ່ມັນອີກຄັ້ງຖ້າທ່ານໄວ້ໃຈມັນ.
+#. text in the Options window
+#. Options → Remote → Send to devices: the device's certificate is not the one expected
+#, machine
+	Its certificate is not the one expected. Pair it again from its own code.	ໃບຢັ້ງຢືນຂອງມັນບໍ່ແມ່ນອັນທີ່ຄາດໄວ້. ຈັບຄູ່ມັນອີກຄັ້ງຈາກລະຫັດຂອງມັນເອງ.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted in place (after "Couldn't extract {name}: "); HatchZip took its files out (the archive is gone), but moving them stopped: {to} holds those moved, {left} the others, {error} the system's reason
 #. {error} = an error message (keep the braces as they are)
@@ -4150,6 +4184,10 @@
 #. text in the Options window
 #, machine
 	Note: These settings don't relate to queue processing	ໝາຍເຫດ: ການຕັ້ງຄ່າເຫຼົ່ານີ້ບໍ່ກ່ຽວຂ້ອງກັບການປະມວນຜົນຄິວ
+#. text in the Options window
+#. Options → Remote → Send to devices: nothing answered at the address
+#, machine
+	Nothing answers there. Check that its remote control is on, on the same network.	ບໍ່ມີການຕອບກັບຢູ່ບ່ອນນັ້ນ. ກວດສອບວ່າເປີດການຄວບຄຸມໄລຍະໄກໄວ້ ແລະຢູ່ໃນເຄືອຂ່າຍດຽວກັນ.
 #. message or event log entry in the main window
 #, machine
 	Nothing to download in {item}: drop links, a .torrent file, or a list of addresses (.txt, .ef2).	ບໍ່ມີຫຍັງໃຫ້ດາວໂຫຼດໃນ {item}: ວາງລິ້ງ, ໄຟລ໌ .torrent, ຫຼືລາຍການທີ່ຢູ່ (.txt, .ef2).
@@ -4397,7 +4435,8 @@
 #. text in gallerydlg.rs; text in the Download video window
 #, machine
 	Page address	ທີ່ຢູ່ໜ້າ
-#. text in remote.rs
+#. button in the Options window; text in remote.rs
+#. button: pair with the device whose address and code are typed
 #. remote control page (on a phone): button: pair this phone with MDM
 #, machine
 	Pair	ຈັບຄູ່
@@ -4422,6 +4461,11 @@
 #. Options → Remote: label above the list of paired phones and computers
 #, machine
 	Paired devices:	ອຸປະກອນທີ່ຈັບຄູ່ແລ້ວ:
+#. text in the Options window
+#. Options → Remote → Send to devices: pairing is going on
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Pairing...	ກຳລັງຈັບຄູ່...
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -4727,6 +4771,10 @@
 #. column title: how much came from the peer
 #, machine
 	Received	ໄດ້ຮັບ
+#. message or event log entry in the main window
+#. a download's event log: its file was handed over by a paired phone or computer; {device} = its name
+#, machine
+	Received from {device}	ໄດ້ຮັບຈາກ {device}
 #. text in a download's progress window
 #. the trailing ... means it is still going on: keep it
 #, machine
@@ -5056,6 +5104,10 @@
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
 #, machine
 	Selected: {files}, {size}	ເລືອກແລ້ວ: {files}, {size}
+#. text in the Options window
+#. Options → Remote → Send to devices: what the window does; "Remote" and "Pair a device" are MDM's page and button on the other device
+#, machine
+	Send downloads to a phone or another computer with MDM on this network. On it, turn on Remote and click Pair a device, then type its code here.	ສົ່ງລາຍການດາວໂຫຼດໄປຫາໂທລະສັບ ຫຼືຄອມພິວເຕີອື່ນທີ່ມີ MDM ໃນເຄືອຂ່າຍນີ້. ຢູ່ອຸປະກອນນັ້ນ, ເປີດ Remote ແລະຄລິກ Pair a device, ຈາກນັ້ນພິມລະຫັດຂອງອຸປະກອນນັ້ນຢູ່ນີ້.
 #. text in crashui.rs
 #. crash report window button: open GitHub's crash report form filled in
 #, machine
@@ -5063,6 +5115,24 @@
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Send this to a friend:	ສົ່ງອັນນີ້ໃຫ້ໝູ່:
+#. text in a dialog box; text in the Download video window
+#. Download File Info's button: a menu of the paired phones and computers to send this download to
+#. Download video's button: a menu of the paired phones and computers to send the video to (it is downloaded here first, then its file is sent)
+#, machine
+	Send to	ສົ່ງໄປຫາ
+#. message or event log entry in the main window
+#. title of the message saying what Send to device did
+#, machine
+	Send to device	ສົ່ງໄປຫາອຸປະກອນ
+#. window title in the Options window
+#. window title: Options → Remote → Send to devices...
+#, machine
+	Send to devices	ສົ່ງໄປຫາອຸປະກອນ
+#. button in the Options window
+#. Options → Remote button: opens the window that pairs MDM with a phone or another computer it sends downloads to
+#. the trailing ... means it opens a window: keep it
+#, machine
+	Send to devices...	ສົ່ງໄປຫາອຸປະກອນ...
 #. text in the Options window
 #. Options → Accounts: checkbox: magnet links and .torrent files go to the first account's service, which downloads them; MDM then downloads the files from it (no connections to peers)
 #, machine
@@ -5888,6 +5958,10 @@
 #, machine
 	the code expired: sign in again	ລະຫັດໝົດອາຍຸ: ເຂົ້າສູ່ລະບົບອີກຄັ້ງ
 #. message or event log entry in the main window
+#. Send to device: why it was not sent: the pairing code was refused
+#, machine
+	the code was refused.	ລະຫັດຖືກປະຕິເສດ.
+#. message or event log entry in the main window
 #. in the empty download list, under its title
 #, machine
 	The column filters hide every download in this view.	ຕົວກອງຄໍລຳເຊື່ອງການດາວໂຫຼດທັງໝົດໃນມຸມມອງນີ້.
@@ -5998,6 +6072,10 @@
 #. text in extension.rs
 #, machine
 	The extension is already in this app. Apple hasn't notarized this build, so Safari needs these steps to allow it.	ສ່ວນຂະຫຍາຍຢູ່ໃນແອັບນີ້ແລ້ວ. Apple ຍັງບໍ່ໄດ້ຮັບຮອງເວີຊັນນີ້, ດັ່ງນັ້ນ Safari ຈຶ່ງຕ້ອງໃຊ້ຂັ້ນຕອນເຫຼົ່ານີ້ເພື່ອອະນຸຍາດ.
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: the file arrived damaged (its checksum differs)
+#, machine
+	the file arrived damaged. Send it again.	ໄຟລ໌ມາຮອດເສຍຫາຍ. ສົ່ງມັນອີກຄັ້ງ.
 #. text in errors.rs
 #, machine
 	the file changed on the server	ໄຟລ໌ປ່ຽນແປງໃນເຊີບເວີ
@@ -6335,6 +6413,10 @@
 #. why OK is greyed when naming a new queue
 #, machine
 	There is already a queue with this name	ມີຄິວທີ່ມີຊື່ນີ້ຢູ່ແລ້ວ
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: not enough free space on the device
+#, machine
+	there is not enough free space on it.	ມີພື້ນທີ່ຫວ່າງບໍ່ພຽງພໍ.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: "); HatchZip is a program's name
 #, machine
@@ -6805,6 +6887,9 @@
 #. Site rule: OK with no site, or one with a space in it
 #, machine
 	Type a site, such as example.com or *.example.com	ພິມເວັບໄຊ, ເຊັ່ນ example.com ຫຼື *.example.com
+#. text in the Options window
+#, machine
+	Type an address of the local network, such as 192.168.1.20.	ພິມທີ່ຢູ່ຂອງເຄືອຂ່າຍທ້ອງຖິ່ນ, ເຊັ່ນ 192.168.1.20.
 #. text in the settings
 #. Options → DNS: no server address was typed
 #, machine
@@ -7169,7 +7254,8 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 	volume {n} of it is missing	ສ່ວນ {n} ຂອງມັນຫາຍໄປ
-#. text in remote.rs
+#. text in the Options window; text in remote.rs
+#. Options → Remote → Send to devices: codes were tried too fast
 #. remote control page (on a phone): codes were tried too fast
 #, machine
 	Wait a moment, then try again.	ລໍຖ້າຈັກໜ້ອຍ, ແລ້ວລອງໃໝ່ອີກຄັ້ງ.
@@ -7304,7 +7390,8 @@
 #. remote control page (on a phone): pairing failed and the code is void now
 #, machine
 	Wrong code. Show a new code in MDM and try again.	ລະຫັດຜິດ. ສະແດງລະຫັດໃໝ່ໃນ MDM ແລະລອງໃໝ່ອີກຄັ້ງ.
-#. text in remote.rs
+#. text in the Options window; text in remote.rs
+#. Options → Remote → Send to devices: the code typed is wrong; {n} = how many more codes may be tried
 #. remote control page (on a phone): pairing failed; {n} = how many more codes may be tried
 #. {n} = a number (keep the braces as they are)
 #, machine
@@ -7507,6 +7594,10 @@
 #. Options → Remote → Pair a device: done; {device} = the name it was given
 #, machine
 	{device} is paired. It can control MDM now.	{device} ຖືກຈັບຄູ່ແລ້ວ. ມັນສາມາດຄວບຄຸມ MDM ໄດ້ແລ້ວ.
+#. text in the Options window
+#. Options → Remote → Send to devices: paired; {device} = its name
+#, machine
+	{device} is paired. Right-click a download, then Send to.	{device} ຈັບຄູ່ແລ້ວ. ຄລິກຂວາທີ່ລາຍການດາວໂຫຼດ, ຈາກນັ້ນເລືອກ Send to.
 #. text in phone.rs; text in remote.rs; text in traypanel.rs
 #. how much of a download (or of several) is in: "5.6 GB of 10.7 GB"
 #. remote control page (on a phone): progress; {done} and {size} are sizes ("1.2 MB of 7.5 MB")
@@ -7661,6 +7752,16 @@
 #. {name} = a file name; {error} = an error message (keep the braces as they are)
 #, machine
 	{name} could not be downloaded: {error}	ບໍ່ສາມາດດາວໂຫຼດ {name} ໄດ້: {error}
+#. message or event log entry in the main window
+#. Send to device: a download could not be sent; {name} = its file name or address, {device} = the paired device's name, {why} = the reason
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	{name} could not be sent to {device}: {why}	{name} ບໍ່ສາມາດສົ່ງໄປຫາ {device} ໄດ້: {why}
+#. message or event log entry in the main window
+#. Send to device: the download failed here, so its file can't be sent; {name} = its file name
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	{name} failed here, so it was not sent.	{name} ດາວໂຫຼດບໍ່ສຳເລັດ, ດັ່ງນັ້ນຈຶ່ງບໍ່ໄດ້ສົ່ງ.
 #. text in extracting archives (a download's log, the Archive password window)
 #. in the "7-Zip needed" window: {name} is the archive's file name; 7-Zip is a program's name
 #. {name} = a file name (keep the braces as they are)
@@ -7691,6 +7792,11 @@
 #. {name} = a file name (keep the braces as they are)
 #, machine
 	{name} isn't offered as {how}.	ບໍ່ສາມາດໃຊ້ {name} ເປັນ {how} ໄດ້.
+#. message or event log entry in the main window
+#. Send to device: a download was sent; {name} = its file name or address, {device} = the paired phone's or computer's name
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	{name} was sent to {device}.	{name} ຖືກສົ່ງໄປຫາ {device} ແລ້ວ.
 #. message or event log entry in the main window
 #. a video's or gallery's log: a newer yt-dlp (or gallery-dl) is in, and the download starts again with it; {name} = yt-dlp or gallery-dl, {version} = the new version
 #. {name} = a file name; {version} = a version number (keep the braces as they are)
@@ -9496,6 +9602,11 @@ menu	OpenGL's first frame didn't show within 10 seconds	ເຟຣມທຳອິ
 #. View → Draw with: a greyed note; why MDM no longer draws with OpenGL: MDM crashed or was closed while starting with it
 #, machine
 menu	OpenGL's last start ended before its first frame	ການເລີ່ມຕົ້ນຄັ້ງສຸດທ້າຍຂອງ OpenGL ສິ້ນສຸດລົງກ່ອນເຟຣມທຳອິດ
+#. menu command in the main window
+#. right-click → Send to: opens the window that pairs MDM with a phone or another computer to send downloads to
+#. the trailing ... means it opens a window: keep it
+#, machine
+menu	Pair a device...	ຈັບຄູ່ອຸປະກອນ...
 #. menu command in the main window; menu command in a download's progress window
 #. what double-clicking a download does — noun: show its properties
 #. noun: opens the download's Properties window
@@ -9563,6 +9674,15 @@ menu	Schedule	ຕາຕະລາງເວລາ
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 menu	Select &all	ເລືອກທັ&ງໝົດ
+#. menu command in the main window
+#. right-click menu: the submenu of the paired MDMs (a phone, another computer) a download can be sent to
+#, machine
+menu	Send to	ສົ່ງໄປຫາ
+#. menu command in the main window
+#. verb: sends the downloaded file to another app (Android's share sheet)
+#. the trailing ... means it opens a window: keep it
+#, machine
+menu	Share...	ແບ່ງປັນ...
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine

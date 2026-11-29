@@ -589,8 +589,9 @@
 #. label in the preview pane: when the download was added to the list
 #, machine
 	Added:	已新增：
-#. text in the Batch download window; text in a dialog box; label in the Options window; text in a download's progress window
+#. text in the Batch download window; text in a dialog box; label in the Options window; text in the Options window; text in a download's progress window
 #. noun: the web address (URL)
+#. column title: a paired device's network address
 #. column title: the web address (URL)
 #, machine
 	Address	位址
@@ -1665,6 +1666,10 @@
 #. column title: a paired phone's or computer's name
 #, machine
 	Device	裝置
+#. text in the Options window
+#. Options → Remote → Send to devices: label above the list of devices this MDM sends to
+#, machine
+	Devices this MDM sends to:	此 MDM 傳送至的裝置：
 #. text in the Add torrent window
 #. the DHT (finding peers without trackers) is turned off in Torrent settings
 #, machine
@@ -2426,6 +2431,10 @@
 #. remote control page (on a phone): question before unpairing this phone
 #, machine
 	Forget this device? It needs a new code to connect again.	忘記此裝置？它需要新的代碼才能再次連線。
+#. text in the Options window
+#. Options → Remote → Send to devices: label above the list of MDMs found on the local network (not paired yet)
+#, machine
+	Found on this network:	在此網路上找到：
 #. text in the Scheduler window
 #. Friday, as short as a calendar's column head (two letters in English)
 #, machine
@@ -2469,6 +2478,7 @@
 	from a page (yt-dlp)	來自頁面 (yt-dlp)
 #. message or event log entry in the main window
 #. where a download came from (its Properties): a phone or computer paired in Options → Remote
+#. where a download came from (its Properties): a file a paired phone or computer handed over
 #, machine
 	from a paired device	來自已配對的裝置
 #. message or event log entry in the main window
@@ -2898,10 +2908,16 @@
 #, machine
 	Issuer: {issuer}	發行者: {issuer}
 #. text in the Options window
+#, machine
+	It could not be paired.	無法配對。
+#. text in the Options window
 #. Options → Remote → Status: it could not start; {error} = the system's reason
 #. {error} = an error message (keep the braces as they are)
 #, machine
 	It could not start: {error}	無法啟動：{error}
+#. message or event log entry in the main window
+#, machine
+	it does not answer. Check that MDM runs there, on the same network.	沒有回應。請檢查 MDM 是否在同一網路上執行。
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
@@ -2914,10 +2930,17 @@
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
 	it is not an archive MDM extracts	它不是 MDM 解壓縮的封存
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: the address isn't on the local network
+#, machine
+	it is not on the local network.	不在本機網路上。
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
 	it needs a password	它需要密碼
+#. text in the Options window
+#, machine
+	It shows no code now. Click Pair a device there first.	現在沒有顯示代碼。請先按一下「配對裝置」。
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted in place (after "Couldn't extract {name}: "); {folder} holds the files extracted so far
 #, machine
@@ -2926,6 +2949,10 @@
 #. Torrent settings, under "Find peers on the local network"
 #, machine
 	It tells the computers on your network which torrents you have.	它會告訴您網路上的電腦您有哪些 torrent。
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: the device unpaired this computer
+#, machine
+	it unpaired this computer. Pair it again to send to it.	已解除此電腦的配對。請重新配對才能傳送。
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
@@ -2947,6 +2974,13 @@
 #. RSS feeds window: in the empty list of articles of a feed not read yet
 #, machine
 	Its articles show here once the feed is read.	讀取摘要後，其文章會顯示於此。
+#. message or event log entry in the main window
+#, machine
+	its certificate changed since it was paired. Pair it again if you trust it.	自配對後憑證已變更。如果您信任它，請重新配對。
+#. text in the Options window
+#. Options → Remote → Send to devices: the device's certificate is not the one expected
+#, machine
+	Its certificate is not the one expected. Pair it again from its own code.	其憑證與預期的不同。請從其本身的代碼重新配對。
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted in place (after "Couldn't extract {name}: "); HatchZip took its files out (the archive is gone), but moving them stopped: {to} holds those moved, {left} the others, {error} the system's reason
 #. {error} = an error message (keep the braces as they are)
@@ -4146,6 +4180,10 @@
 #. text in the Options window
 #, machine
 	Note: These settings don't relate to queue processing	注意：這些設定與佇列處理無關
+#. text in the Options window
+#. Options → Remote → Send to devices: nothing answered at the address
+#, machine
+	Nothing answers there. Check that its remote control is on, on the same network.	沒有回應。請檢查其遠端控制是否已開啟，並在同一網路上。
 #. message or event log entry in the main window
 #, machine
 	Nothing to download in {item}: drop links, a .torrent file, or a list of addresses (.txt, .ef2).	{item} 中沒有可下載的項目：請拖曳連結、.torrent 檔案或位址清單 (.txt, .ef2)。
@@ -4393,7 +4431,8 @@
 #. text in gallerydlg.rs; text in the Download video window
 #, machine
 	Page address	頁面位址
-#. text in remote.rs
+#. button in the Options window; text in remote.rs
+#. button: pair with the device whose address and code are typed
 #. remote control page (on a phone): button: pair this phone with MDM
 #, machine
 	Pair	配對
@@ -4418,6 +4457,11 @@
 #. Options → Remote: label above the list of paired phones and computers
 #, machine
 	Paired devices:	已配對的裝置:
+#. text in the Options window
+#. Options → Remote → Send to devices: pairing is going on
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Pairing...	正在配對...
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -4715,6 +4759,10 @@
 #. column title: how much came from the peer
 #, machine
 	Received	已接收
+#. message or event log entry in the main window
+#. a download's event log: its file was handed over by a paired phone or computer; {device} = its name
+#, machine
+	Received from {device}	已從 {device} 接收
 #. text in a download's progress window
 #. the trailing ... means it is still going on: keep it
 #, machine
@@ -5044,6 +5092,10 @@
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
 #, machine
 	Selected: {files}, {size}	已選取: {files}，{size}
+#. text in the Options window
+#. Options → Remote → Send to devices: what the window does; "Remote" and "Pair a device" are MDM's page and button on the other device
+#, machine
+	Send downloads to a phone or another computer with MDM on this network. On it, turn on Remote and click Pair a device, then type its code here.	將下載項目傳送至此網路上執行 MDM 的手機或另一部電腦。在該裝置上，開啟「遠端」並按一下「配對裝置」，然後在此輸入其代碼。
 #. text in crashui.rs
 #. crash report window button: open GitHub's crash report form filled in
 #, machine
@@ -5051,6 +5103,24 @@
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Send this to a friend:	傳送給朋友:
+#. text in a dialog box; text in the Download video window
+#. Download File Info's button: a menu of the paired phones and computers to send this download to
+#. Download video's button: a menu of the paired phones and computers to send the video to (it is downloaded here first, then its file is sent)
+#, machine
+	Send to	傳送至
+#. message or event log entry in the main window
+#. title of the message saying what Send to device did
+#, machine
+	Send to device	傳送至裝置
+#. window title in the Options window
+#. window title: Options → Remote → Send to devices...
+#, machine
+	Send to devices	傳送至裝置
+#. button in the Options window
+#. Options → Remote button: opens the window that pairs MDM with a phone or another computer it sends downloads to
+#. the trailing ... means it opens a window: keep it
+#, machine
+	Send to devices...	傳送至裝置...
 #. text in the Options window
 #. Options → Accounts: checkbox: magnet links and .torrent files go to the first account's service, which downloads them; MDM then downloads the files from it (no connections to peers)
 #, machine
@@ -5871,6 +5941,10 @@
 #, machine
 	the code expired: sign in again	代碼已過期：請重新登入
 #. message or event log entry in the main window
+#. Send to device: why it was not sent: the pairing code was refused
+#, machine
+	the code was refused.	代碼已遭拒。
+#. message or event log entry in the main window
 #. in the empty download list, under its title
 #, machine
 	The column filters hide every download in this view.	欄篩選條件隱藏了此檢視中的所有下載項目。
@@ -5981,6 +6055,10 @@
 #. text in extension.rs
 #, machine
 	The extension is already in this app. Apple hasn't notarized this build, so Safari needs these steps to allow it.	擴充功能已包含在此應用程式中。Apple 尚未對此組建版本進行公證，因此需要執行這些步驟，Safari 才會允許使用。
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: the file arrived damaged (its checksum differs)
+#, machine
+	the file arrived damaged. Send it again.	檔案已損壞。請重新傳送。
 #. text in errors.rs
 #, machine
 	the file changed on the server	伺服器上的檔案已變更
@@ -6318,6 +6396,10 @@
 #. why OK is greyed when naming a new queue
 #, machine
 	There is already a queue with this name	已有同名的佇列
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: not enough free space on the device
+#, machine
+	there is not enough free space on it.	其上沒有足夠的可用空間。
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: "); HatchZip is a program's name
 #, machine
@@ -6788,6 +6870,9 @@
 #. Site rule: OK with no site, or one with a space in it
 #, machine
 	Type a site, such as example.com or *.example.com	請輸入網站，例如 example.com 或 *.example.com
+#. text in the Options window
+#, machine
+	Type an address of the local network, such as 192.168.1.20.	輸入本機網路位址，例如 192.168.1.20。
 #. text in the settings
 #. Options → DNS: no server address was typed
 #, machine
@@ -7160,7 +7245,8 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 	volume {n} of it is missing	缺少第 {n} 磁碟區
-#. text in remote.rs
+#. text in the Options window; text in remote.rs
+#. Options → Remote → Send to devices: codes were tried too fast
 #. remote control page (on a phone): codes were tried too fast
 #, machine
 	Wait a moment, then try again.	請稍候片刻，然後再試一次。
@@ -7295,7 +7381,8 @@
 #. remote control page (on a phone): pairing failed and the code is void now
 #, machine
 	Wrong code. Show a new code in MDM and try again.	代碼錯誤。請在 MDM 中顯示新代碼，然後再試一次。
-#. text in remote.rs
+#. text in the Options window; text in remote.rs
+#. Options → Remote → Send to devices: the code typed is wrong; {n} = how many more codes may be tried
 #. remote control page (on a phone): pairing failed; {n} = how many more codes may be tried
 #. {n} = a number (keep the braces as they are)
 #, machine
@@ -7498,6 +7585,10 @@
 #. Options → Remote → Pair a device: done; {device} = the name it was given
 #, machine
 	{device} is paired. It can control MDM now.	{device} 已配對。現在可以控制 MDM。
+#. text in the Options window
+#. Options → Remote → Send to devices: paired; {device} = its name
+#, machine
+	{device} is paired. Right-click a download, then Send to.	{device} 已配對。請以滑鼠右鍵按一下下載項目，然後選取「傳送至」。
 #. text in phone.rs; text in remote.rs; text in traypanel.rs
 #. how much of a download (or of several) is in: "5.6 GB of 10.7 GB"
 #. remote control page (on a phone): progress; {done} and {size} are sizes ("1.2 MB of 7.5 MB")
@@ -7652,6 +7743,16 @@
 #. {name} = a file name; {error} = an error message (keep the braces as they are)
 #, machine
 	{name} could not be downloaded: {error}	無法下載 {name}：{error}
+#. message or event log entry in the main window
+#. Send to device: a download could not be sent; {name} = its file name or address, {device} = the paired device's name, {why} = the reason
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	{name} could not be sent to {device}: {why}	無法將 {name} 傳送至 {device}：{why}
+#. message or event log entry in the main window
+#. Send to device: the download failed here, so its file can't be sent; {name} = its file name
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	{name} failed here, so it was not sent.	{name} 在此失敗，因此未傳送。
 #. text in extracting archives (a download's log, the Archive password window)
 #. in the "7-Zip needed" window: {name} is the archive's file name; 7-Zip is a program's name
 #. {name} = a file name (keep the braces as they are)
@@ -7682,6 +7783,11 @@
 #. {name} = a file name (keep the braces as they are)
 #, machine
 	{name} isn't offered as {how}.	{name} 不提供 {how}。
+#. message or event log entry in the main window
+#. Send to device: a download was sent; {name} = its file name or address, {device} = the paired phone's or computer's name
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	{name} was sent to {device}.	已將 {name} 傳送至 {device}。
 #. message or event log entry in the main window
 #. a video's or gallery's log: a newer yt-dlp (or gallery-dl) is in, and the download starts again with it; {name} = yt-dlp or gallery-dl, {version} = the new version
 #. {name} = a file name; {version} = a version number (keep the braces as they are)
@@ -9491,6 +9597,11 @@ menu	OpenGL's first frame didn't show within 10 seconds	OpenGL 的第一個畫�
 #. View → Draw with: a greyed note; why MDM no longer draws with OpenGL: MDM crashed or was closed while starting with it
 #, machine
 menu	OpenGL's last start ended before its first frame	OpenGL 的上次啟動在第一個畫面顯示前結束
+#. menu command in the main window
+#. right-click → Send to: opens the window that pairs MDM with a phone or another computer to send downloads to
+#. the trailing ... means it opens a window: keep it
+#, machine
+menu	Pair a device...	配對裝置...
 #. menu command in the main window; menu command in a download's progress window
 #. what double-clicking a download does — noun: show its properties
 #. noun: opens the download's Properties window
@@ -9558,6 +9669,10 @@ menu	Schedule	排程
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 menu	Select &all	全選(&A)
+#. menu command in the main window
+#. right-click menu: the submenu of the paired MDMs (a phone, another computer) a download can be sent to
+#, machine
+menu	Send to	傳送至
 #. menu command in the main window
 #. verb: sends the downloaded file to another app (Android's share sheet)
 #. the trailing ... means it opens a window: keep it

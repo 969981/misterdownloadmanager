@@ -589,8 +589,9 @@
 #. label in the preview pane: when the download was added to the list
 #, machine
 	Added:	Ajouté le :
-#. text in the Batch download window; text in a dialog box; label in the Options window; text in a download's progress window
+#. text in the Batch download window; text in a dialog box; label in the Options window; text in the Options window; text in a download's progress window
 #. noun: the web address (URL)
+#. column title: a paired device's network address
 #. column title: the web address (URL)
 #, machine
 	Address	Adresse
@@ -1665,6 +1666,10 @@
 #. column title: a paired phone's or computer's name
 #, machine
 	Device	Appareil
+#. text in the Options window
+#. Options → Remote → Send to devices: label above the list of devices this MDM sends to
+#, machine
+	Devices this MDM sends to:	Appareils auxquels ce MDM envoie des fichiers :
 #. text in the Add torrent window
 #. the DHT (finding peers without trackers) is turned off in Torrent settings
 #, machine
@@ -2430,6 +2435,10 @@
 #. remote control page (on a phone): question before unpairing this phone
 #, machine
 	Forget this device? It needs a new code to connect again.	Oublier cet appareil ? Il aura besoin d’un nouveau code pour se reconnecter.
+#. text in the Options window
+#. Options → Remote → Send to devices: label above the list of MDMs found on the local network (not paired yet)
+#, machine
+	Found on this network:	Trouvés sur ce réseau :
 #. text in the Scheduler window
 #. Friday, as short as a calendar's column head (two letters in English)
 #, machine
@@ -2473,6 +2482,7 @@
 	from a page (yt-dlp)	à partir d’une page (yt-dlp)
 #. message or event log entry in the main window
 #. where a download came from (its Properties): a phone or computer paired in Options → Remote
+#. where a download came from (its Properties): a file a paired phone or computer handed over
 #, machine
 	from a paired device	depuis un appareil jumelé
 #. message or event log entry in the main window
@@ -2902,10 +2912,16 @@
 #, machine
 	Issuer: {issuer}	Émetteur : {issuer}
 #. text in the Options window
+#, machine
+	It could not be paired.	L’appariement a échoué.
+#. text in the Options window
 #. Options → Remote → Status: it could not start; {error} = the system's reason
 #. {error} = an error message (keep the braces as they are)
 #, machine
 	It could not start: {error}	Impossible de démarrer : {error}
+#. message or event log entry in the main window
+#, machine
+	it does not answer. Check that MDM runs there, on the same network.	il ne répond pas. Vérifiez que MDM est en cours d’exécution sur le même réseau.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
@@ -2918,10 +2934,17 @@
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
 	it is not an archive MDM extracts	ce n’est pas une archive que MDM extrait
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: the address isn't on the local network
+#, machine
+	it is not on the local network.	il n’est pas sur le réseau local.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
 	it needs a password	il a besoin d’un mot de passe
+#. text in the Options window
+#, machine
+	It shows no code now. Click Pair a device there first.	Il n’affiche plus de code. Cliquez d’abord sur « Apparier un appareil » sur celui-ci.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted in place (after "Couldn't extract {name}: "); {folder} holds the files extracted so far
 #, machine
@@ -2930,6 +2953,10 @@
 #. Torrent settings, under "Find peers on the local network"
 #, machine
 	It tells the computers on your network which torrents you have.	Il indique aux ordinateurs de votre réseau les torrents que vous avez.
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: the device unpaired this computer
+#, machine
+	it unpaired this computer. Pair it again to send to it.	il a désapparié cet ordinateur. Appariez-le de nouveau pour lui envoyer des fichiers.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
@@ -2951,6 +2978,13 @@
 #. RSS feeds window: in the empty list of articles of a feed not read yet
 #, machine
 	Its articles show here once the feed is read.	Ses articles s’affichent ici une fois le flux lu.
+#. message or event log entry in the main window
+#, machine
+	its certificate changed since it was paired. Pair it again if you trust it.	son certificat a changé depuis qu’il a été apparié. Appariez-le de nouveau si vous lui faites confiance.
+#. text in the Options window
+#. Options → Remote → Send to devices: the device's certificate is not the one expected
+#, machine
+	Its certificate is not the one expected. Pair it again from its own code.	Son certificat n’est pas celui attendu. Appariez-le de nouveau à partir de son propre code.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted in place (after "Couldn't extract {name}: "); HatchZip took its files out (the archive is gone), but moving them stopped: {to} holds those moved, {left} the others, {error} the system's reason
 #. {error} = an error message (keep the braces as they are)
@@ -4145,6 +4179,10 @@
 #. text in the Options window
 #, machine
 	Note: These settings don't relate to queue processing	Remarque : Ces paramètres ne concernent pas le traitement de la file d’attente
+#. text in the Options window
+#. Options → Remote → Send to devices: nothing answered at the address
+#, machine
+	Nothing answers there. Check that its remote control is on, on the same network.	Rien ne répond là-bas. Vérifiez que sa télécommande est activée, sur le même réseau.
 #. message or event log entry in the main window
 #, machine
 	Nothing to download in {item}: drop links, a .torrent file, or a list of addresses (.txt, .ef2).	Rien à télécharger dans {item} : déposez des liens, un fichier .torrent ou une liste d’adresses (.txt, .ef2).
@@ -4392,7 +4430,8 @@
 #. text in gallerydlg.rs; text in the Download video window
 #, machine
 	Page address	Adresse de la page
-#. text in remote.rs
+#. button in the Options window; text in remote.rs
+#. button: pair with the device whose address and code are typed
 #. remote control page (on a phone): button: pair this phone with MDM
 #, machine
 	Pair	Jumeler
@@ -4722,6 +4761,10 @@
 #. column title: how much came from the peer
 #, machine
 	Received	Reçu
+#. message or event log entry in the main window
+#. a download's event log: its file was handed over by a paired phone or computer; {device} = its name
+#, machine
+	Received from {device}	Reçu de {device}
 #. text in a download's progress window
 #. the trailing ... means it is still going on: keep it
 #, machine
@@ -5055,6 +5098,10 @@
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
 #, machine
 	Selected: {files}, {size}	Sélectionné : {files}, {size}
+#. text in the Options window
+#. Options → Remote → Send to devices: what the window does; "Remote" and "Pair a device" are MDM's page and button on the other device
+#, machine
+	Send downloads to a phone or another computer with MDM on this network. On it, turn on Remote and click Pair a device, then type its code here.	Envoyez des téléchargements vers un téléphone ou un autre ordinateur avec MDM sur ce réseau. Sur cet appareil, activez la fonction « À distance » et cliquez sur « Jumeler un appareil », puis saisissez son code ici.
 #. text in crashui.rs
 #. crash report window button: open GitHub's crash report form filled in
 #, machine
@@ -5062,6 +5109,19 @@
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Send this to a friend:	Envoyer ceci à un ami :
+#. text in a dialog box; text in the Download video window
+#. Download File Info's button: a menu of the paired phones and computers to send this download to
+#. Download video's button: a menu of the paired phones and computers to send the video to (it is downloaded here first, then its file is sent)
+#, machine
+	Send to	Envoyer à
+#. message or event log entry in the main window
+#. title of the message saying what Send to device did
+#, machine
+	Send to device	Envoyer à l’appareil
+#. window title in the Options window
+#. window title: Options → Remote → Send to devices...
+#, machine
+	Send to devices	Envoyer à des appareils
 #. text in the Options window
 #. Options → Accounts: checkbox: magnet links and .torrent files go to the first account's service, which downloads them; MDM then downloads the files from it (no connections to peers)
 #, machine
@@ -5887,6 +5947,10 @@
 #, machine
 	the code expired: sign in again	le code a expiré : reconnectez-vous
 #. message or event log entry in the main window
+#. Send to device: why it was not sent: the pairing code was refused
+#, machine
+	the code was refused.	le code a été refusé.
+#. message or event log entry in the main window
 #. in the empty download list, under its title
 #, machine
 	The column filters hide every download in this view.	Les filtres de colonne masquent tous les téléchargements dans cette vue.
@@ -5997,6 +6061,10 @@
 #. text in extension.rs
 #, machine
 	The extension is already in this app. Apple hasn't notarized this build, so Safari needs these steps to allow it.	L’extension est déjà dans cette application. Apple n’a pas notarisé cette version; Safari a donc besoin de ces étapes pour l’autoriser.
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: the file arrived damaged (its checksum differs)
+#, machine
+	the file arrived damaged. Send it again.	le fichier est arrivé endommagé. Renvoyez-le.
 #. text in errors.rs
 #, machine
 	the file changed on the server	le fichier a changé sur le serveur
@@ -6334,6 +6402,10 @@
 #. why OK is greyed when naming a new queue
 #, machine
 	There is already a queue with this name	Il existe déjà une file d’attente portant ce nom
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: not enough free space on the device
+#, machine
+	there is not enough free space on it.	il n’y a pas assez d’espace libre dessus.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: "); HatchZip is a program's name
 #, machine
@@ -6804,6 +6876,9 @@
 #. Site rule: OK with no site, or one with a space in it
 #, machine
 	Type a site, such as example.com or *.example.com	Tapez un site, tel que example.com ou *.example.com
+#. text in the Options window
+#, machine
+	Type an address of the local network, such as 192.168.1.20.	Tapez une adresse du réseau local, telle que 192.168.1.20.
 #. text in the settings
 #. Options → DNS: no server address was typed
 #, machine
@@ -7176,7 +7251,8 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 	volume {n} of it is missing	le volume {n} est manquant
-#. text in remote.rs
+#. text in the Options window; text in remote.rs
+#. Options → Remote → Send to devices: codes were tried too fast
 #. remote control page (on a phone): codes were tried too fast
 #, machine
 	Wait a moment, then try again.	Attendez un instant, puis réessayez.
@@ -7311,7 +7387,8 @@
 #. remote control page (on a phone): pairing failed and the code is void now
 #, machine
 	Wrong code. Show a new code in MDM and try again.	Code incorrect. Affichez un nouveau code dans MDM et réessayez.
-#. text in remote.rs
+#. text in the Options window; text in remote.rs
+#. Options → Remote → Send to devices: the code typed is wrong; {n} = how many more codes may be tried
 #. remote control page (on a phone): pairing failed; {n} = how many more codes may be tried
 #. {n} = a number (keep the braces as they are)
 #, machine
@@ -7514,6 +7591,10 @@
 #. Options → Remote → Pair a device: done; {device} = the name it was given
 #, machine
 	{device} is paired. It can control MDM now.	{device} est jumelé. Il peut maintenant contrôler MDM.
+#. text in the Options window
+#. Options → Remote → Send to devices: paired; {device} = its name
+#, machine
+	{device} is paired. Right-click a download, then Send to.	{device} est apparié. Faites un clic droit sur un téléchargement, puis sur Envoyer à.
 #. text in phone.rs; text in remote.rs; text in traypanel.rs
 #. how much of a download (or of several) is in: "5.6 GB of 10.7 GB"
 #. remote control page (on a phone): progress; {done} and {size} are sizes ("1.2 MB of 7.5 MB")
@@ -7672,6 +7753,16 @@
 #. {name} = a file name; {error} = an error message (keep the braces as they are)
 #, machine
 	{name} could not be downloaded: {error}	{name} n’a pas pu être téléchargé : {error}
+#. message or event log entry in the main window
+#. Send to device: a download could not be sent; {name} = its file name or address, {device} = the paired device's name, {why} = the reason
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	{name} could not be sent to {device}: {why}	{name} n’a pas pu être envoyé à {device} : {why}
+#. message or event log entry in the main window
+#. Send to device: the download failed here, so its file can't be sent; {name} = its file name
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	{name} failed here, so it was not sent.	{name} a échoué ici, il n’a donc pas été envoyé.
 #. text in extracting archives (a download's log, the Archive password window)
 #. in the "7-Zip needed" window: {name} is the archive's file name; 7-Zip is a program's name
 #. {name} = a file name (keep the braces as they are)
@@ -7702,6 +7793,11 @@
 #. {name} = a file name (keep the braces as they are)
 #, machine
 	{name} isn't offered as {how}.	{name} n'est pas offert en tant que {how}.
+#. message or event log entry in the main window
+#. Send to device: a download was sent; {name} = its file name or address, {device} = the paired phone's or computer's name
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	{name} was sent to {device}.	{name} a été envoyé à {device}.
 #. message or event log entry in the main window
 #. a video's or gallery's log: a newer yt-dlp (or gallery-dl) is in, and the download starts again with it; {name} = yt-dlp or gallery-dl, {version} = the new version
 #. {name} = a file name; {version} = a version number (keep the braces as they are)
@@ -9588,6 +9684,10 @@ menu	Schedule	Planifier
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 menu	Select &all	Sélectionner &tout
+#. menu command in the main window
+#. right-click menu: the submenu of the paired MDMs (a phone, another computer) a download can be sent to
+#, machine
+menu	Send to	Envoyer à
 #. menu command in the main window
 #. verb: sends the downloaded file to another app (Android's share sheet)
 #. the trailing ... means it opens a window: keep it

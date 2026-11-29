@@ -630,6 +630,10 @@
    "source": "<g1>Download all links</g1> and <g2>Download selected links</g2> send a long list of links in parts of up to 1 MB, so a page with tens of thousands of links reaches Link grabber whole. A single link longer than that, which no server takes, can't be sent: it is left out, the others still reach Link grabber, and this page opens to say so. When a site's cookies alone fill the 1 MB, no link can go with them: sign out and back in to the site, as above.",
    "text": "<g1>모든 링크 다운로드</g1> 및 <g2>선택한 링크 다운로드</g2>는 최대 1MB 단위로 긴 링크 목록을 전송하므로, 수만 개의 링크가 있는 페이지도 링크 그래버에 온전히 도달합니다. 서버가 허용하지 않는 1MB보다 긴 단일 링크는 전송할 수 없습니다. 해당 링크는 제외되고 다른 링크는 링크 그래버에 도달하며, 이 페이지가 열려 이를 알립니다. 사이트의 쿠키만으로 1MB를 채우면 링크를 함께 보낼 수 없습니다. 위와 같이 사이트에서 로그아웃했다가 다시 로그인하세요."
   },
+  "0848d3e90e519d14": {
+   "source": ", <x1/>, <x2/>, <x3/>, <x4/>, <x5/>, <x6/>, <x7/>, <x8/>, <x9/>, <x10/>, <x11/>, <x12/>,",
+   "text": ", <x1/>, <x2/>, <x3/>, <x4/>, <x5/>, <x6/>, <x7/>, <x8/>, <x9/>, <x10/>, <x11/>, <x12/>,"
+  },
   "084f72ae121f3c2a": {
    "source": "<g1>Delete</g1> takes the gallery off the list. Its folder and pictures stay, even if you tick the box to delete files: delete the folder yourself if you want it gone.",
    "text": "<g1>삭제</g1>는 목록에서 갤러리를 제거합니다. 파일을 삭제하는 상자를 선택하더라도 폴더와 사진은 유지됩니다. 삭제를 원하면 직접 폴더를 삭제하세요."
@@ -1233,6 +1237,10 @@
   "100ad6083d713ab8": {
    "source": "<g1><g2></g2></g1> <g3>Options where you expect them</g3> <g4>Every setting where an IDM user looks first: connections, proxies, folders, sounds.</g4>",
    "text": "<g1><g2></g2></g1> <g3>익숙한 위치에 있는 옵션</g3> <g4>IDM 사용자가 가장 먼저 찾는 연결, 프록시, 폴더, 소리 설정을 모두 제공합니다.</g4>"
+  },
+  "100d4e493d69a8c6": {
+   "source": "MDM for Android comes in two editions: the full one (GitHub, F-Droid), which downloads every address as the desktop does, and the Google Play one, which <g1>never downloads from YouTube or its video servers</g1> (<x2/>, <x3/>, <x4/>, <x5/>), whoever sends the address. A computer sending such a download to a Play edition knows it (each MDM says its edition when asked) and downloads it itself, then hands the finished file over: the phone receives a file from your own paired computer and never contacts YouTube. If the address is sent anyway, the phone refuses it.",
+   "text": "Android용 MDM은 두 가지 에디션으로 제공됩니다. 전체 에디션(GitHub, F-Droid)은 데스크톱과 마찬가지로 모든 주소를 다운로드하며, Google Play 에디션은 주소를 누가 보내든 <g1>YouTube 또는 해당 비디오 서버</g1>(<x2/>, <x3/>, <x4/>, <x5/>)에서 절대 다운로드하지 않습니다. 이러한 다운로드를 Play 에디션으로 보내는 컴퓨터는 이를 인지하고(각 MDM은 요청 시 자신의 에디션을 알림) 직접 다운로드한 다음 완료된 파일을 넘겨줍니다. 휴대폰은 페어링된 컴퓨터에서 파일을 수신하며 YouTube에 직접 연결하지 않습니다. 주소가 어쨌든 전송되면 휴대폰은 이를 거부합니다."
   },
   "101d3ce9bd048a45": {
    "source": "<g1>Check for updates</g1>: the release notes scroll (the wheel, a trackpad, their scroll bar, and the arrow, Page and Home/End keys); their lines no longer break mid-sentence, and links show as their text (issue #5).",
@@ -2450,6 +2458,10 @@
    "source": "Download Mister Download Manager 0.5.2 — free for Windows, macOS and Linux",
    "text": "Mister Download Manager 0.5.2 다운로드 — Windows, macOS, Linux용 무료"
   },
+  "200ca60723e2fbc1": {
+   "source": "<g1>Move it</g1>: drag it by its dots to any spot over the video, to a corner or edge, or elsewhere outside the player, above, under or beside it (for a site that covers its player or draws its own controls where the button would be); near an edge or outside, the edge and the spots it snaps to (the corners and the middle) show. Outside the player it stays inside on that edge when the window has no room there (a player at the top of the window, full screen). It stays where you put it on that site; the menu's <g2>Put the button back in its corner</g2> brings it back to its own place outside the player, and the add-on's popup has <g3>Settings → Download button over videos → Reset</g3> for every site (its filters too).",
+   "text": "<g1>이동</g1>: 점을 드래그하여 동영상 위의 아무 지점, 모서리나 가장자리, 또는 플레이어 바깥의 다른 곳(위, 아래 또는 옆)으로 옮길 수 있습니다(플레이어를 가리거나 버튼이 있을 자리에 자체 컨트롤을 그리는 사이트의 경우). 가장자리 근처나 바깥에 있을 때, 창에 공간이 없으면(창 상단에 있는 플레이어, 전체 화면) 해당 가장자리 안쪽에 머무릅니다. 사용자가 해당 사이트에 배치한 위치에 머무릅니다. 메뉴의 <g2>버튼을 제자리로 되돌리기</g2>를 클릭하면 플레이어 바깥의 원래 위치로 돌아오고, 애드온 팝업에는 모든 사이트에 대한 <g3>설정 → 동영상 위 다운로드 버튼 → 다시 설정</g3>이 있습니다(필터도 포함)."
+  },
   "205082935db97950": {
    "source": "It works with assistants that support MCP, the Model Context Protocol: Claude Desktop, Claude Code, Cursor, VS Code and others.",
    "text": "이 기능은 Model Context Protocol(MCP)을 지원하는 비서(Claude Desktop, Claude Code, Cursor, VS Code 등)와 함께 작동합니다."
@@ -2714,6 +2726,10 @@
    "source": "<g1>Home</g1> / <g2>End</g2>",
    "text": "<g1>Home</g1> / <g2>End</g2>"
   },
+  "235e6316fb65eedd": {
+   "source": "CI runs a desktop MDM on the runner and the app in an emulator, which reaches it at <x1/>.",
+   "text": "CI는 러너에서 데스크톱 MDM을 실행하고 에뮬레이터에서 앱을 실행하며, 이 앱은 <x1/>에서 MDM에 연결됩니다."
+  },
   "2365e47d5b9e0466": {
    "source": "Accounts: your debrid accounts.",
    "text": "계정: 디브리드 계정."
@@ -2801,6 +2817,10 @@
   "2461ee7efa8da964": {
    "source": "Yes. When a video has subtitles, the Subtitles list in the video window offers them: the uploader's languages and the site's automatic captions. They're…",
    "text": "예. 비디오에 자막이 있는 경우, 비디오 창의 자막 목록에서 업로더의 언어와 사이트의 자동 캡션을 제공합니다. 이 자막은…"
+  },
+  "2467f9b3a3d789dc": {
+   "source": "Right-click a download, choose <g1>Send to</g1>, and pick a paired phone or computer: it downloads there instead. Pair once in <g2>Options → Remote → Send to devices...</g2>: the MDMs on your network are listed, no address to type, and you enter the code the other one shows. A download that isn't finished goes as its address, with its cookies and file name; a finished one goes as its file, checked at the end, and goes on where it stopped if the Wi-Fi drops. Finding a device only lists it: sending always needs the pairing.",
+   "text": "다운로드를 마우스 오른쪽 버튼으로 클릭하고 <g1>보내기</g1>를 선택한 다음 페어링된 휴대폰이나 컴퓨터를 선택하세요. 그러면 해당 장치로 다운로드됩니다. <g2>옵션 → 원격 → 장치로 보내기...</g2>에서 한 번 페어링하면 네트워크의 MDM 목록이 표시되고 주소를 입력할 필요 없이 다른 장치에 표시된 코드를 입력하면 됩니다. 완료되지 않은 다운로드는 주소, 쿠키 및 파일 이름과 함께 전송됩니다. 완료된 다운로드는 파일로 전송되며, 마지막에 확인되고 Wi-Fi 연결이 끊어져도 중단된 지점부터 다시 시작됩니다. 장치를 찾으면 목록에만 표시되며, 보내려면 항상 페어링이 필요합니다."
   },
   "246896eedd2eb25a": {
    "source": "<g1>Mister Download Manager</g1> appears. Make sure it is turned on.",
@@ -2998,6 +3018,10 @@
    "source": "If an error message quotes something you typed, that text is in the report, so read it before sending.",
    "text": "오류 메시지에 입력한 내용이 인용된 경우, 해당 내용은 보고서에 포함됩니다. 보내기 전에 확인하세요."
   },
+  "26ef69e970888a8f": {
+   "source": "Send downloads to a phone or another computer",
+   "text": "휴대폰 또는 다른 컴퓨터로 다운로드 보내기"
+  },
   "270083ee32a0f734": {
    "source": "Browser add-on users",
    "text": "브라우저 확장 프로그램 사용자"
@@ -3174,6 +3198,10 @@
    "source": "Requests",
    "text": "요청"
   },
+  "28f5e2c314ef25d5": {
+   "source": ": <x1/> is <x2/> or <x3/> (an unknown one is taken as the strictest), <x4/> the install's id (said to paired MDMs only)",
+   "text": ": <x1/>은 <x2/> 또는 <x3/>(알 수 없는 것은 가장 엄격한 것으로 간주됨), <x4/>는 설치 ID(페어링된 MDM에만 알림)"
+  },
   "291af5108373e0c4": {
    "source": "MDM downloads yt-dlp, ffmpeg and gallery-dl from their official releases on GitHub. Where GitHub can't be reached or is very slow, as often in mainland…",
    "text": "MDM은 yt-dlp, ffmpeg, gallery-dl을 GitHub의 공식 릴리스에서 다운로드합니다. GitHub에 연결할 수 없거나 속도가 매우 느린 경우(중국 본토에서 자주 발생)…"
@@ -3201,6 +3229,10 @@
   "29b29fea4e1dcc73": {
    "source": "Download limits",
    "text": "다운로드 제한"
+  },
+  "29c0b6d1e224fa3a": {
+   "source": "Send to device (automation API): the MDMs the running app sends to and those found on the network; pair with another MDM's remote control with the code it shows; send it downloads of the list (a finished one as its file) or an address; unpair, on both sides. See <g1>Send downloads to a phone or another computer</g1>.",
+   "text": "장치로 보내기 (자동화 API): 실행 중인 MDM 앱이 다운로드를 보내는 MDM과 네트워크에서 발견된 MDM을 표시합니다. 다른 MDM의 원격 제어와 표시된 코드로 페어링합니다. 목록의 다운로드(완료된 파일) 또는 주소를 보냅니다. 양쪽에서 페어링을 해제합니다. <g1>휴대폰 또는 다른 컴퓨터로 다운로드 보내기</g1>를 참조하세요."
   },
   "29c62272ce90056c": {
    "source": "Archive extraction (#37): zip, tar, gz and xz in process; 7z and RAR through an installed 7-Zip, run as its own program; in place through HatchZip when asked. Archive tests (<x1/>, #1661): <x2/>, a ZIP in process without it, and a ZIP's damaged entries placed in the file",
@@ -3573,10 +3605,6 @@
   "2e238218e51993b0": {
    "source": "Mac",
    "text": "Mac"
-  },
-  "2e3cb33a528c6b52": {
-   "source": ", <x1/>, <x2/>, <x3/>, <x4/>, <x5/>, <x6/>, <x7/>, <x8/>,",
-   "text": ", <x1/>, <x2/>, <x3/>, <x4/>, <x5/>, <x6/>, <x7/>, <x8/>,"
   },
   "2e62158daf22f3df": {
    "source": "A folder given to Link grabber (#1774, <x1/>) is read with its subfolders, breadth first: an FTP folder by <x2/>, else <x3/> (<x4/>, one session for every folder), a web server's listing page (\"Index of\", recognized by its title) as <x5/> reads a page. An entry is a name in the folder, matched by name: a link elsewhere (another host, the folder above, a query, a deeper path) or a name that isn't plain is no entry, and FTP's symbolic links aren't followed. The depth asked (at most <x6/>), <x7/>, <x8/> and each listing's size bound it. The app makes each folder's files a package whose folder is the tree's under the download folder (<x9/>); the lab server serves made-up trees, a hostile one and a huge one (<x10/>) over HTTP and FTP for the end-to-end tests.",
@@ -4546,10 +4574,6 @@
    "source": "The main window in the Aero theme",
    "text": "Aero 테마의 메인 창"
   },
-  "3bca89c3d77cea30": {
-   "source": "The button over a video. Drag it along the edge; it stays where you put it.",
-   "text": "동영상 위의 버튼. 가장자리를 따라 드래그하면 놓은 위치에 유지됩니다."
-  },
   "3be7c9bf17b63dcf": {
    "source": "A public tracker list",
    "text": "공개 트래커 목록"
@@ -4793,6 +4817,10 @@
   "3ee3f6088b3f3e5a": {
    "source": "<g1>Breeze</g1>, after KDE Plasma's look: rounded corners, buttons and boxes whose edge takes the accent under the pointer or when focused, KDE's check boxes and radio buttons (the accent's edge, a tick in the text's colour), a focus frame, KDE's Breeze icons (LGPL-3.0-or-later) and a title bar in KDE's style: the title centred, round buttons that fill under the pointer (Close in red).",
    "text": "KDE Plasma의 모양을 본뜬 <g1>Breeze</g1>: 둥근 모서리, 포인터 아래나 포커스 시 가장자리에 강조색이 나타나는 버튼과 상자, KDE의 확인란과 라디오 버튼(강조색 가장자리, 텍스트 색상의 체크 표시), 포커스 프레임, KDE의 Breeze 아이콘(LGPL-3.0-or-later), 그리고 KDE 스타일의 제목 표시줄: 제목은 중앙에, 포인터 아래에서 채워지는 둥근 버튼(닫기는 빨간색)."
+  },
+  "3f02a6a8bbcc5128": {
+   "source": "Here: <g1>Options → Remote → Send to devices...</g1> (or right-click a download → <g2>Send to ▸ Pair a device...</g2>). The MDMs on this network are listed under <g3>Found on this network</g3>: click one, or type its address. Type the code it shows and click <g4>Pair</g4>.",
+   "text": "현재 장치에서 <g1>옵션 → 원격 → 장치로 보내기...</g1>를 선택하거나(또는 다운로드를 마우스 오른쪽 버튼으로 클릭 → <g2>보내기 ▸ 장치 페어링...</g2>) 이 네트워크에서 발견된 MDM 목록이 <g3>이 네트워크에서 발견됨</g3> 아래에 표시됩니다. 장치를 클릭하거나 주소를 입력하세요. 표시된 코드를 입력하고 <g4>페어링</g4>을 클릭하세요."
   },
   "3f11ebeb619b7f7f": {
    "source": "ARM64",
@@ -5850,6 +5878,10 @@
    "source": "Many sites hand out links that only work for a while, or only while you are signed in. Resuming then fails, because the old address no longer answers.",
    "text": "많은 사이트에서 잠시 동안만 작동하거나 로그인한 상태에서만 작동하는 링크를 제공합니다. 이 경우 이전 주소가 더 이상 응답하지 않아 다운로드를 다시 시작할 수 없습니다."
   },
+  "4db18341411b5fbf": {
+   "source": "The button beside a video. Drag it anywhere along the player; it stays where you put it.",
+   "text": "비디오 옆에 있는 버튼입니다. 플레이어의 어느 곳이든 끌어다 놓으면 그 자리에 유지됩니다."
+  },
   "4db4decb0b5987fc": {
    "source": "Copied several links at once, a list or a whole forum post? Choose <g1>Tasks → Add batch download from clipboard</g1> (<g2>Ctrl+B</g2>, also in the tray icon's menu). MDM reads the clipboard then, and only then, and finds every download link in the text: <x3/>, <x4/>, <x5/> and magnet links, one per line or among other words, in Markdown (<x6/>) or between <x7/> and <x8/>. Each one is listed once in <g9>Link grabber</g9>, ticked and sorted into packages: pick a folder for each package, then <g10>Start</g10> or <g11>Add to queue</g11>. Downloads added together end with one <g12>Downloads complete</g12> summary. Magnet links are added as torrents with all their files once their files are known. <x13/>, <x14/> and <x15/> links count as the address wrapped in them, here and for a single copied link. A copied address with a number in its name, such as <x16/>, opens <g17>Batch download</g17> instead (below). If the clipboard holds no text, or no link, MDM says so.",
    "text": "여러 링크, 목록 또는 전체 포럼 게시물을 한 번에 복사했습니까? <g1>작업 → 클립보드에서 일괄 다운로드 추가</g1>(<g2>Ctrl+B</g2>, 트레이 아이콘 메뉴에서도 사용 가능)를 선택하세요. MDM은 클립보드를 읽고 텍스트에서 모든 다운로드 링크를 찾습니다. <x3/>, <x4/>, <x5/> 및 마그넷 링크는 한 줄에 하나씩 또는 다른 단어들 사이에, Markdown(<x6/>) 또는 <x7/>과 <x8/> 사이에 있을 수 있습니다. 각 링크는 <g9>링크 그래버</g9>에 한 번씩 나열되고, 선택되어 패키지로 분류됩니다. 각 패키지에 대한 폴더를 선택한 다음 <g10>시작</g10> 또는 <g11>대기열에 추가</g11>를 클릭합니다. 함께 추가된 다운로드는 하나의 <g12>다운로드 완료</g12> 요약으로 끝납니다. 마그넷 링크는 파일이 알려지면 모든 파일과 함께 토렌트로 추가됩니다. <x13/>, <x14/> 및 <x15/> 링크는 여기에 래핑된 주소로 간주되며, 단일 복사된 링크의 경우에도 마찬가지입니다. <x16/>와 같이 이름에 숫자가 포함된 복사된 주소는 대신 <g17>일괄 다운로드</g17>를 엽니다(아래 참조). 클립보드에 텍스트나 링크가 없으면 MDM이 이를 알립니다."
@@ -6514,6 +6546,10 @@
    "source": "The main window on Windows 11: the toolbar, the categories on the left and the download list on the right",
    "text": "Windows 11의 메인 창: 도구 모음, 왼쪽의 카테고리, 오른쪽의 다운로드 목록"
   },
+  "572a4cab2a31e7cd": {
+   "source": ": the sender's SPAKE2 message (<x1/>, identities <x2/> / <x3/>), its own certificate's SHA-256 and its name. Paced and counted as a typed code (one try a second, five per address, twenty in all). Answered <x4/>: the receiver's message (<x5/>) and its proof, HMAC-SHA256 under the key of <x6/>, the role, both messages, the receiver's certificate's SHA-256 (as it serves it) and the sender's, each with its length.",
+   "text": ": 발신자의 SPAKE2 메시지(<x1/>, ID <x2/> / <x3/>), 자체 인증서의 SHA-256 및 이름. 입력된 코드와 동일하게 속도 및 횟수 제한(초당 한 번 시도, 주소당 다섯 번, 총 스무 번). <x4/>로 응답: 수신자의 메시지(<x5/>) 및 증명, <x6/>의 키 아래 HMAC-SHA256, 역할, 두 메시지, 수신자의 인증서 SHA-256(제공하는 대로) 및 발신자의 인증서, 각각 길이 포함."
+  },
   "5730437f2b40d7c8": {
    "source": "You can also <g1>open the form yourself</g1>; it asks for the same details.",
    "text": "직접 <g1>양식을 열 수도 있습니다</g1>. 동일한 세부 정보를 요청합니다."
@@ -7058,6 +7094,10 @@
    "source": "Share it",
    "text": "공유하기"
   },
+  "5e22e93501e285bc": {
+   "source": "<x1/> on a download, or on a link shared to MDM, sends the address with its cookies, Referer and name through <x2/>.",
+   "text": "다운로드 또는 MDM에 공유된 링크에서 <x1/>을(를) 사용하면 주소와 쿠키, Referer 및 이름이 <x2/>을(를) 통해 전송됩니다."
+  },
   "5e2b599e5502fd7a": {
    "source": "Release page and files on GitHub",
    "text": "GitHub의 릴리스 페이지와 파일"
@@ -7566,10 +7606,6 @@
    "source": "the programs: <x1/>, <x2/> (the browser helper), <x3/> and <x4/>;",
    "text": "프로그램: <x1/>, <x2/> (브라우저 도우미), <x3/> 및 <x4/>;"
   },
-  "64cc24a1446a1da1": {
-   "source": "Point at a video and a small <g1>Download video</g1> button appears at its edge. It opens MDM's <g2>Download video from a page</g2> window with the qualities on offer (see <g3>video downloads</g3>). On many pages it finds the video before it plays, from the stream address the page wrote for its player. You can hide it on one video or one site, or turn it off in <g4>Options</g4>.",
-   "text": "비디오를 가리키면 가장자리에 작은 <g1>비디오 다운로드</g1> 버튼이 나타납니다. 이 버튼을 클릭하면 MDM의 <g2>페이지에서 비디오 다운로드</g2> 창이 열리고, 사용 가능한 화질 목록이 표시됩니다 (<g3>비디오 다운로드</g3> 참조). 많은 페이지에서 비디오가 재생되기 전에 페이지가 플레이어용으로 작성한 스트림 주소에서 비디오를 찾습니다. 특정 비디오나 사이트에서 이 버튼을 숨기거나 <g4>옵션</g4>에서 끌 수 있습니다."
-  },
   "64e4c03c8252a3bc": {
    "source": "<g1>Test archives when their download completes, up to 4 GB</g1> (on by default) — a ZIP, 7z or RAR archive (a split one once its last volume is in) is read back and every file in it checked before its download counts as done, with the 7-Zip named below (a ZIP without 7-Zip by MDM itself). A larger one isn't tested by itself, as a test reads the whole file: right-click → <g2>Test archive</g2> tests it. A damaged ZIP's damaged files are downloaded again; any other damaged archive is offered for <g3>Redownload</g3>. See <g4>Testing archives</g4>.",
    "text": "<g1>다운로드 완료 시 최대 4GB 압축 파일 테스트</g1> (기본값: 켜짐) — ZIP, 7z 또는 RAR 압축 파일(분할 압축 파일은 마지막 볼륨이 있을 때)은 다운로드가 완료된 것으로 간주되기 전에 다시 읽고 그 안의 모든 파일이 아래 명시된 7-Zip으로 확인됩니다(7-Zip이 없는 ZIP은 MDM 자체에서 확인). 4GB보다 큰 파일은 테스트 시 전체 파일을 읽으므로 자동으로 테스트되지 않습니다. 마우스 오른쪽 버튼 클릭 → <g2>압축 파일 테스트</g2>를 통해 테스트할 수 있습니다. 손상된 ZIP 파일의 손상된 파일은 다시 다운로드됩니다. 다른 손상된 압축 파일은 <g3>다시 다운로드</g3>를 제안합니다. <g4>압축 파일 테스트</g4>를 참조하세요."
@@ -7781,6 +7817,10 @@
   "6827e4a6218bda8d": {
    "source": "7z and RAR archives keep their files in blocks whose place in the file 7-Zip's test doesn't give, and a split archive's volumes are separate downloads: those are tested, and offered for <g1>Redownload</g1> when damaged, never repaired in part.",
    "text": "7z 및 RAR 압축 파일은 7-Zip 테스트에서 파일 내 위치를 제공하지 않는 블록에 파일을 보관하며, 분할 압축 파일의 볼륨은 별도의 다운로드입니다. 이러한 파일은 테스트되고, 손상된 경우 <g1>다시 다운로드</g1>가 제안되며, 부분적으로 복구되지 않습니다."
+  },
+  "682b40df2ac84974": {
+   "source": "<g1>What a pairing allows:</g1> another MDM paired this way may say what it is, add a download (with what its request needs) and hand over files, nothing else: it can't list, pause or remove your downloads. A phone's browser or the browser add-on keeps what it always had (list, add an address, pause, start, remove, queues) and can't hand over files.",
+   "text": "<g1>페어링이 허용하는 것:</g1> 이 방식으로 페어링된 다른 MDM은 자신을 알리고, 다운로드를 추가하고(요청에 필요한 정보 포함), 파일을 넘겨줄 수 있습니다. 그 외의 다른 작업은 할 수 없습니다. 즉, 사용자의 다운로드 목록을 보거나, 일시 중지하거나, 제거할 수 없습니다. 휴대폰의 브라우저 또는 브라우저 추가 기능은 항상 가지고 있던 기능(목록, 주소 추가, 일시 중지, 시작, 제거, 대기열)을 유지하며 파일을 넘겨줄 수 없습니다."
   },
   "684645667b5fa81d": {
    "source": "2. Save downloads to the stick",
@@ -8109,6 +8149,10 @@
   "6ca29de6d5dd4396": {
    "source": "<g1>Where it comes from:</g1> MDM downloads gallery-dl from its releases on Codeberg. It accepts it only when the release's checksum list is signed by gallery-dl's author's key, pinned in MDM, and the program matches that list. It keeps it up to date by itself, as it does yt-dlp (<g2>Keeping them up to date</g2>): a gallery that fails with gallery-dl's <g3>unexpected error</g3> has MDM look for a newer gallery-dl at once and try again with it. It keeps the previous version and never goes back to an older one by itself. On Windows (gallery-dl's 32-bit build on 32-bit Windows, its x64 one on Windows on ARM, which Windows 11 runs translated) and on Linux (x86-64) MDM installs it; on macOS and on Linux on ARM, install it with your system's packages, Homebrew (<x4/>) or pip.",
    "text": "<g1>출처:</g1> MDM은 Codeberg 릴리스에서 gallery-dl을 다운로드합니다. MDM에 고정된 gallery-dl 작성자의 키로 릴리스의 체크섬 목록이 서명되고 프로그램이 해당 목록과 일치하는 경우에만 이를 허용합니다. yt-dlp와 마찬가지로 자체적으로 최신 상태를 유지합니다(<g2>최신 상태 유지</g2>). gallery-dl의 <g3>예기치 않은 오류</g3>로 인해 갤러리가 실패하면 MDM은 즉시 최신 gallery-dl을 찾아 다시 시도합니다. 이전 버전을 유지하며 자체적으로 이전 버전으로 되돌아가지 않습니다. Windows(32비트 Windows에서는 gallery-dl의 32비트 빌드, Windows on ARM에서는 x64 빌드 - Windows 11에서 번역 실행) 및 Linux(x86-64)에서는 MDM이 이를 설치합니다. macOS 및 Linux on ARM에서는 시스템 패키지, Homebrew(<x4/>) 또는 pip를 사용하여 설치하세요."
+  },
+  "6caf92bc9bb6ec79": {
+   "source": "The sender checks that proof with the certificate it saw on this connection: a wrong code or another certificate (a relay's) fails here, and it stops. Then <x1/> <x2/> with its own proof (role <x3/>); the receiver checks it the same way and answers <x4/>. The sender pins the certificate.",
+   "text": "발신자는 이 연결에서 본 인증서로 해당 증명을 확인합니다. 잘못된 코드나 다른 인증서(중계자의 인증서)는 여기서 실패하며, 중지됩니다. 그런 다음 <x1/> <x2/>를 자체 증명(역할 <x3/>)과 함께 보냅니다. 수신자는 동일한 방식으로 확인하고 <x4/>로 응답합니다. 발신자는 인증서를 고정합니다."
   },
   "6ce3230b372c3ecd": {
    "source": "If you'd rather install one yourself, any of them works; then look the video up again. If MDM still says so, the new program's folder isn't on the <x1/> MDM started with (Windows' installers add it for programs started after them): quit MDM (<g2>Tasks → Exit</g2>) and start it again.",
@@ -8558,6 +8602,10 @@
    "source": "Paste a Google Drive link as it is, the one <g1>Share → Copy link</g1> gives:",
    "text": "Google Drive 링크를 <g1>공유 → 링크 복사</g1>에서 제공하는 그대로 붙여넣으세요."
   },
+  "72868ebd51255cfa": {
+   "source": "Send a download to another device",
+   "text": "다른 장치로 다운로드 보내기"
+  },
   "7297ca101de5145e": {
    "source": "The list couldn't be read from GitHub when this page was built. Everyone is on GitHub meanwhile, in the project's <g1>pull requests</g1> and <g2>issues</g2>.",
    "text": "이 페이지를 만들 때 GitHub에서 목록을 읽을 수 없었습니다. 모든 기여자는 프로젝트의 <g1>풀 리퀘스트</g1> 및 <g2>이슈</g2>에서 GitHub에 있습니다."
@@ -8870,10 +8918,6 @@
    "source": "Download acceleration and crash-safe resume — Mister Download Manager",
    "text": "다운로드 가속 및 충돌 방지 다시 시작 — Mister Download Manager"
   },
-  "7691b6b987bd0ca0": {
-   "source": "It stays out of the way: it shows only while you move the pointer over a video (or the player has the keyboard's focus; <g1>Tab</g1> then moves to the button), turns faint 1.5 seconds after the pointer stops, or a moment after it leaves the video, and goes 3 seconds later; faint, it is still there to find, and pointing at it brings it back whole. It never fades while its menu is open, and with the system's reduced motion it changes without the fade. It leaves out small videos and short muted loops (animated pictures, backgrounds). It doesn't cover the page's own buttons: when one lies under any part of its corner (a player's feedback or settings button, a thumbnail's watch-later button), it takes the next free corner and keeps it while the player shows and hides its buttons, so it stays put as you reach for it. Over a preview that plays while the pointer is on a thumbnail (YouTube's home page, a search, a channel), the page stops the preview as the pointer reaches the button; the button stays where it was while the pointer is on it, and a click downloads that preview's video. Playing or pausing the video doesn't bring it back. As installed (<g2>Button size: Automatic</g2> in Options, below), it is only its logo, its arrow and <g3>✕</g3> over a video in a feed (Facebook, X, LinkedIn, Instagram, Reddit, YouTube's home and the like) and over a small player, and the whole button, with its words, over a big player such as a watch page's; on a video under 360 pixels wide, or where its words wouldn't fit, it is always that round button. <g4>Full</g4> keeps its words wherever they fit; <g5>Compact</g5> makes it the round button on every video. In fullscreen it follows the video when the player allows it, and entering full screen leaves it out of the way until you move the pointer again.",
-   "text": "이 버튼은 방해가 되지 않습니다. 포인터를 비디오 위로 이동할 때만 표시되고(또는 플레이어에 키보드 초점이 있을 때; <g1>Tab</g1>을 누르면 버튼으로 이동), 포인터가 멈춘 후 1.5초 또는 비디오를 벗어난 직후 희미해졌다가 3초 후에 사라집니다. 희미한 상태에서도 찾을 수 있으며, 포인터를 가져가면 다시 온전하게 나타납니다. 메뉴가 열려 있는 동안에는 절대 희미해지지 않으며, 시스템의 동작 줄이기 설정에서는 희미해지는 효과 없이 변경됩니다. 작은 비디오나 짧은 음소거 루프(애니메이션 사진, 배경)에는 표시되지 않습니다. 페이지 자체의 버튼을 가리지 않습니다. 버튼의 모서리 아래에 다른 버튼(플레이어의 피드백 또는 설정 버튼, 썸네일의 나중에 볼 동영상 버튼)이 있는 경우, 다음 빈 모서리로 이동하여 플레이어가 버튼을 표시하고 숨기는 동안 그 자리를 유지하므로, 사용자가 버튼을 찾을 때 제자리에 있습니다. 썸네일에 포인터를 올리면 재생되는 미리보기(YouTube 홈 페이지, 검색, 채널) 위에서는 포인터가 버튼에 닿으면 페이지가 미리보기를 중지합니다. 포인터가 버튼 위에 있는 동안 버튼은 제자리에 있으며, 클릭하면 해당 미리보기 비디오를 다운로드합니다. 비디오를 재생하거나 일시 중지해도 다시 나타나지 않습니다. 설치 시(아래 옵션에서 <g2>단추 크기: 자동</g2>), 피드(Facebook, X, LinkedIn, Instagram, Reddit, YouTube 홈 등)의 비디오와 작은 플레이어 위에서는 로고, 화살표 및 <g3>✕</g3>만 표시되며, 시청 페이지와 같은 큰 플레이어 위에서는 단어가 포함된 전체 버튼이 표시됩니다. 너비가 360픽셀 미만이거나 단어가 들어갈 공간이 없는 비디오에서는 항상 둥근 버튼으로 표시됩니다. <g4>크게</g4>는 단어가 들어갈 수 있는 모든 곳에 단어를 유지하고, <g5>작게</g5>는 모든 비디오에서 둥근 버튼으로 만듭니다. 전체 화면에서는 플레이어가 허용하는 경우 비디오를 따라가며, 전체 화면으로 전환하면 포인터를 다시 움직일 때까지 방해가 되지 않습니다."
-  },
   "76996fdfd38c41df": {
    "source": "<g1>The browser.</g1> Right-click a page for <g2>Download all links with Mister Download Manager</g2>, or select part of it for <g3>Download selected links with Mister Download Manager</g3>. The page's referrer and cookies go with each link. Both also send the pictures located on the page (or in the selection), hidden at first (see <g4>Hide images located on this web page</g4> below).",
    "text": "<g1>브라우저.</g1> 페이지를 마우스 오른쪽 버튼으로 클릭하여 <g2>Mister Download Manager으로 모든 링크 다운로드</g2>를 선택하거나, 페이지의 일부를 선택하여 <g3>Mister Download Manager으로 선택한 링크 다운로드</g3>를 선택합니다. 페이지의 리퍼러와 쿠키는 각 링크와 함께 전송됩니다. 두 경우 모두 페이지(또는 선택 영역)에 있는 그림도 함께 전송되며, 처음에는 숨겨져 있습니다(아래 <g4>이 웹 페이지에 있는 이미지 숨기기</g4> 참조)."
@@ -8973,6 +9017,10 @@
   "77e3a7999ea3e995": {
    "source": "The tree's chevrons, where the variant draws them",
    "text": "트리의 셰브론 (변형이 그리는 경우)"
+  },
+  "7808c5fac823345b": {
+   "source": "A handover's id is the same for the same file from the same device, so one cut off goes on after a restart of either side; one left a week is removed with its part file.",
+   "text": "핸드오버 ID는 동일한 장치에서 온 동일한 파일에 대해 동일하므로, 중단된 핸드오버는 양쪽 중 하나가 다시 시작된 후에도 계속됩니다. 일주일 동안 남겨진 핸드오버는 해당 부분 파일과 함께 제거됩니다."
   },
   "7814441e459d9368": {
    "source": "Answer",
@@ -9250,6 +9298,10 @@
    "source": "Torrents",
    "text": "토렌트"
   },
+  "7c066710376cf26f": {
+   "source": "<g1>A finished download</g1> goes as its file: handed over in pieces, so a connection that drops goes on where it stopped when you send it again, and checked at the end against its SHA-256. It lands in the category's folder there, under a name of its own (never over another file), and joins its list as finished, <g2>Received from</g2> this computer. It is marked as coming from the internet, naming the address it was downloaded from, as every download is (<g3>Options → Save to</g3>'s \"Mark downloaded files as coming from the internet\").",
+   "text": "<g1>완료된 다운로드</g1>는 파일로 전송됩니다. 조각으로 나뉘어 전송되므로 연결이 끊어져도 다시 보내면 중단된 지점부터 이어받을 수 있으며, 마지막에 SHA-256으로 확인됩니다. 해당 장치의 카테고리 폴더에 고유한 이름으로 저장되며(다른 파일을 덮어쓰지 않음), 완료된 다운로드 목록에 <g2>다음에서 받음</g2>으로 표시됩니다. 모든 다운로드와 마찬가지로 다운로드된 주소를 명시하여 인터넷에서 온 것으로 표시됩니다(<g3>옵션 → 저장 위치</g3>의 \"다운로드한 파일을 인터넷에서 온 것으로 표시\")."
+  },
   "7c13b99aeb6bd7c5": {
    "source": "A playlist is listed whole, as its videos come in: the line above the list says how far it is (\"Listing the videos: 1,200 of 6,000\"). <g1>Stop listing</g1> keeps the ones listed so far, and <g2>List the rest</g2> carries on from there. If the site stops answering part-way (YouTube may, when it's asked too often), the window says after how many videos and why, and <g3>List the rest</g3> tries again from there.",
    "text": "재생 목록의 비디오는 가져오는 대로 목록에 표시됩니다. 목록 위의 줄에 진행 상황이 표시됩니다(\"동영상 나열 중: 1,200개/6,000개\"). <g1>나열 중지</g1>를 클릭하면 지금까지 나열된 항목이 유지되고, <g2>나머지 나열</g2>을 클릭하면 이어서 진행됩니다. 사이트가 중간에 응답을 멈추면(YouTube는 요청이 너무 많을 때 그럴 수 있습니다) 창에 몇 개의 비디오를 나열한 후 중단되었는지와 이유가 표시됩니다. <g3>나머지 나열</g3>을 클릭하면 이어서 다시 시도합니다."
@@ -9261,10 +9313,6 @@
   "7c20476510c27bb9": {
    "source": "<g1></g1>Open (GPL-3.0)",
    "text": "<g1></g1>오픈 소스 (GPL-3.0)"
-  },
-  "7c262f198bfdda86": {
-   "source": "Point at a video on a web page and a small tab appears at its top corner: MDM's logo and a green <g1>Download video</g1> part, an arrow for its list and <g2>✕</g2> to hide it on this video. It follows Windows' light or dark mode. As it appears, MDM looks the video up (when MDM is running), and the button then names the best quality it found (<g3>1080p</g3>, <g4>4K</g4>). Click it and that quality downloads at once, with only its progress window; MDM's main window stays where it is (with <g5>Do not start downloading, only add files to the queue</g5> on in Options, it goes in the queue instead). Clicking while MDM is still looking works too: it takes the best quality as soon as it is known. A video that plays a plain file (not a stream) needs no look-up: the button shows its picture size and downloads the file itself. When nothing could be looked up (MDM wasn't running, yt-dlp isn't installed, the page is a playlist, or you send downloads to another MDM), a click opens the <g6>Download video from a page</g6> window, which says why and offers what to do.",
-   "text": "웹 페이지의 비디오에 포인터를 가져가면 상단 모서리에 작은 탭이 나타납니다. MDM 로고와 녹색 <g1>비디오 다운로드</g1> 부분, 목록을 위한 화살표, 그리고 이 비디오에서 숨기기 위한 <g2>✕</g2>가 있습니다. Windows의 밝은 모드 또는 어두운 모드를 따릅니다. 탭이 나타나면 MDM은 비디오를 찾아보고(MDM이 실행 중일 때), 버튼은 찾은 최고 품질(<g3>1080p</g3>, <g4>4K</g4>)을 표시합니다. 클릭하면 해당 품질이 즉시 다운로드되며, 진행 상황 창만 나타나고 MDM의 기본 창은 그대로 유지됩니다(옵션에서 <g5>다운로드를 시작하지 않고 파일만 대기열에 추가</g5>가 켜져 있으면 대신 대기열에 추가됩니다). MDM이 아직 찾는 중일 때 클릭해도 작동합니다. 최고 품질이 알려지는 즉시 다운로드를 시작합니다. 일반 파일(스트림 아님)을 재생하는 비디오는 찾아볼 필요가 없습니다. 버튼은 비디오의 그림 크기를 표시하고 파일을 직접 다운로드합니다. 아무것도 찾을 수 없는 경우(MDM이 실행 중이 아니거나, yt-dlp가 설치되지 않았거나, 페이지가 재생 목록이거나, 다른 MDM으로 다운로드를 보내는 경우), 클릭하면 <g6>페이지에서 비디오 다운로드</g6> 창이 열리고 이유를 설명하고 수행할 작업을 제안합니다."
   },
   "7c4ecfb6f966c30e": {
    "source": "Emerald",
@@ -9325,6 +9373,10 @@
   "7d17735716f7550b": {
    "source": "Height of a focused text box's accent line",
    "text": "포커스된 텍스트 상자 강조선 높이"
+  },
+  "7d1cf4bc30823b7e": {
+   "source": "Another MDM pairs with SPAKE2 (Ed25519 group, RustCrypto's <x1/>) over the code:",
+   "text": "다른 MDM은 코드에 대해 SPAKE2(Ed25519 그룹, RustCrypto의 <x1/>)로 페어링합니다."
   },
   "7d2368183a8b4aea": {
    "source": "How many times faster MDM finished, from command to finished file. The whisker is the 95% interval of the ratio; the scale is logarithmic.",
@@ -10130,6 +10182,10 @@
    "source": "Zoom out",
    "text": "축소"
   },
+  "8665c8c8a77c6ae1": {
+   "source": "For developers: the Send to device protocol",
+   "text": "개발자용: 장치로 보내기 프로토콜"
+  },
   "868240440e25a7a4": {
    "source": "<g1>Far more file types taken from the browser by default</g1> (<g2>#382</g2>): AI models and datasets (GGUF, SAFETENSORS, CKPT, PT, ONNX, PARQUET...), 3D and CAD (GLB, FBX, OBJ, STL, BLEND, STEP...), design and camera RAW files, ebooks, Office files, DAT, disk images and split archives. A list you never edited gains them; one you edited stays yours.",
    "text": "<g1>기본적으로 브라우저에서 가져오는 파일 형식 대폭 증가</g1> (<g2>#382</g2>): AI 모델 및 데이터셋 (GGUF, SAFETENSORS, CKPT, PT, ONNX, PARQUET...), 3D 및 CAD (GLB, FBX, OBJ, STL, BLEND, STEP...), 디자인 및 카메라 RAW 파일, 전자책, Office 파일, DAT, 디스크 이미지 및 분할 압축 파일. 편집하지 않은 목록에는 이들이 추가되며, 편집한 목록은 그대로 유지됩니다."
@@ -10193,6 +10249,10 @@
   "872f2b25f5963081": {
    "source": "<g1><x2/><x3/></g1><g4>3 stars:</g4><g5><g6></g6></g5><g7><x8/></g7><g9>Yours</g9>",
    "text": "<g1><x2/><x3/></g1><g4>별 3개:</g4><g5><g6></g6></g5><g7><x8/></g7><g9>내 평점</g9>"
+  },
+  "8737712c8c6ef5c4": {
+   "source": "Point at a video and a small <g1>Download video</g1> button appears just above it (or under it, when the page has no room above), so it never covers the picture. It opens MDM's <g2>Download video from a page</g2> window with the qualities on offer (see <g3>video downloads</g3>). On many pages it finds the video before it plays, from the stream address the page wrote for its player. It wears the page's own look, dark on a dark site and light on a light one, and switches when the site does. You can hide it on one video or one site, or turn it off in <g4>Options</g4>.",
+   "text": "비디오에 마우스를 가져가면 작은 <g1>비디오 다운로드</g1> 버튼이 바로 위에 나타납니다(페이지에 위 공간이 없으면 아래에 나타남). 따라서 그림을 가리지 않습니다. 이 버튼은 MDM의 <g2>페이지에서 비디오 다운로드</g2> 창을 열어 제공되는 품질을 보여줍니다(<g3>비디오 다운로드</g3> 참조). 많은 페이지에서 비디오가 재생되기 전에 페이지가 플레이어에 작성한 스트림 주소에서 비디오를 찾습니다. 페이지의 자체 모양을 따르며, 어두운 사이트에서는 어둡게, 밝은 사이트에서는 밝게 표시되고, 사이트가 전환되면 함께 전환됩니다. 특정 비디오나 사이트에서 숨기거나 <g4>옵션</g4>에서 끌 수 있습니다."
   },
   "874b7331989b01ca": {
    "source": "Can I bring my download list over from IDM? — Mister Download Manager",
@@ -10269,6 +10329,10 @@
   "8854151459f022ea": {
    "source": "The Scheduler: the queues on the left with Download limits, the selected queue's Schedule tab on the right",
    "text": "예약 관리자: 왼쪽에 다운로드 제한이 있는 대기열, 오른쪽에 선택한 대기열의 예약 탭"
+  },
+  "886265d0b60e8070": {
+   "source": "<g1>How pairing proves who's who.</g1> The code is never sent over the network. Both MDMs run SPAKE2, a password-authenticated key exchange, over it: each side gets the same key only if it used the same code, and each proves it holds that key with a check over the whole exchange, which names the certificate the receiving MDM serves and the one the sending MDM saw. So someone else on the network who doesn't know the code gets one guess per try (and the tries are limited as for a typed code), and someone relaying between the two, with a certificate of its own, is found out: the check names the wrong certificate, and nothing is paired. Once paired, the sending MDM keeps the other's certificate and checks it on every connection: if it ever changes, nothing is sent and MDM says so; pair again only if you trust it. A device that moved to another address (a new DHCP lease) is found again on the network by itself, recognised by that certificate.",
+   "text": "<g1>페어링이 신원을 확인하는 방법.</g1> 코드는 네트워크를 통해 전송되지 않습니다. 양쪽 MDM은 SPAKE2(비밀번호 인증 키 교환)를 실행합니다. 양쪽이 동일한 코드를 사용해야만 동일한 키를 얻을 수 있으며, 각 MDM은 전체 교환에 대한 확인을 통해 해당 키를 보유하고 있음을 증명합니다. 이 확인은 수신 MDM이 제공하는 인증서와 전송 MDM이 본 인증서를 명시합니다. 따라서 코드를 모르는 네트워크상의 다른 사람은 시도당 한 번의 추측 기회만 얻으며(시도 횟수는 입력된 코드와 마찬가지로 제한됨), 자체 인증서를 사용하여 두 장치 사이에서 중계하는 사람은 발각됩니다. 확인 시 잘못된 인증서가 명시되어 페어링되지 않습니다. 일단 페어링되면 전송 MDM은 상대방의 인증서를 보관하고 모든 연결에서 확인합니다. 인증서가 변경되면 아무것도 전송되지 않으며 MDM이 이를 알립니다. 신뢰하는 경우에만 다시 페어링하세요. 다른 주소로 이동한 장치(새 DHCP 임대)는 해당 인증서로 인식되어 네트워크에서 자동으로 다시 발견됩니다."
   },
   "887417a3d46d42f9": {
    "source": "The same list is in MDM under <g1>Help → Keyboard shortcuts</g1>, and the menus show each command's keys beside it. On a Mac, <g2>⌘</g2> (Command) takes the place of <g3>Ctrl</g3>: <g4>⌘N</g4> adds a download.",
@@ -10838,6 +10902,10 @@
    "source": "Mister Download Manager (MDM) is a free download manager for Windows and Linux (and, still experimental, macOS). It is laid out the way Internet Download Manager users expect: a toolbar, categories on the left, one list of downloads and a browser extension that hands downloads to it.",
    "text": "Mister Download Manager(MDM)는 Windows 및 Linux용 무료 다운로드 관리자이며, macOS 버전은 아직 실험 단계입니다. 이 프로그램은 Internet Download Manager 사용자들이 기대하는 방식대로 구성되어 있습니다. 즉, 도구 모음, 왼쪽에 카테고리, 하나의 다운로드 목록, 그리고 다운로드를 MDM으로 넘겨주는 브라우저 확장 프로그램으로 이루어져 있습니다."
   },
+  "90428b566bb68fff": {
+   "source": "A pairing link's <x1/> (the QR code) gives the pin before the first connection. A token from this pairing is another MDM's: <x2/>, <x3/>, <x4/> and <x5/> only (<x6/> elsewhere); a browser's token (<x7/>) keeps the page's routes and adds an address alone.",
+   "text": "페어링 링크의 <x1/>(QR 코드)는 첫 연결 전에 핀을 제공합니다. 이 페어링의 토큰은 다른 MDM의 토큰입니다. <x2/>, <x3/>, <x4/> 및 <x5/>만 해당(<x6/>는 다른 곳); 브라우저의 토큰(<x7/>)은 페이지의 경로를 유지하고 주소만 추가합니다."
+  },
   "9043acfd376ea96d": {
    "source": "Corner radius of egui's own widgets",
    "text": "egui 자체 위젯의 모서리 곡률"
@@ -11094,6 +11162,10 @@
    "source": "Don't open it to the internet through your router. To reach it while you're away, use a VPN to your home network, such as WireGuard or Tailscale; with Tailscale, choose its address under <g1>Listen on</g1>. The first time, Windows may ask whether MDM may use the network: allow it on private networks, or the phone can't reach MDM.",
    "text": "라우터를 통해 인터넷에 공개하지 마세요. 집을 비웠을 때 접근하려면 WireGuard 또는 Tailscale과 같은 VPN을 사용하여 홈 네트워크에 연결하세요. Tailscale을 사용하는 경우 <g1>수신 대기</g1>에서 해당 주소를 선택하세요. 처음에는 Windows에서 MDM이 네트워크를 사용할 수 있는지 물을 수 있습니다. 사설 네트워크에서 허용해야 휴대폰이 MDM에 연결할 수 있습니다."
   },
+  "93662f671c411c39": {
+   "source": "On the other device, turn on its remote control (as above) and choose <g1>Pair a device...</g1>: it shows a code.",
+   "text": "다른 장치에서 원격 제어 기능을 켜고(위와 동일) <g1>장치 페어링...</g1>을 선택하면 코드가 표시됩니다."
+  },
   "93733437b7badc86": {
    "source": "Our benchmark: IDM 6.42 (licensed copy) and MDM on the same PC, downloading from a test server on that PC (loopback, no internet in between), in alternating runs; medians, Mann-Whitney p &lt; 0.001 · <g1>charts, report and raw data</g1>",
    "text": "벤치마크: IDM 6.42(라이선스 사본)와 MDM을 동일한 PC에서 번갈아 실행하며 테스트 서버(루프백, 인터넷 연결 없음)에서 다운로드; 중앙값, Mann-Whitney p &lt; 0.001 · <g1>차트, 보고서 및 원본 데이터</g1>"
@@ -11274,6 +11346,10 @@
    "source": "The proxy's password moves to the system's keychain: Windows Credential Manager, the keyring on Linux, the macOS keychain.",
    "text": "프록시 암호는 시스템 키체인(Windows 자격 증명 관리자, Linux의 키링, macOS 키체인)으로 이동합니다."
   },
+  "95c236e7f6a2de15": {
+   "source": "Point at a video on a web page and a small tab appears just outside it, above its top right corner (top left in a right-to-left language), so it never covers the picture: MDM's logo and a green <g1>Download video</g1> part, an arrow for its list and <g2>✕</g2> to hide it on this video. It wears the page's own look: dark on a dark site and light on a light one, whatever the system's setting (from what the page declares, else the colour behind the video; the system's light or dark mode only when the page says nothing), and it switches with the site's own theme switch. Its menu follows it. As it appears, MDM looks the video up (when MDM is running), and the button then names the best quality it found (<g3>1080p</g3>, <g4>4K</g4>). Click it and that quality downloads at once, with only its progress window; MDM's main window stays where it is (with <g5>Do not start downloading, only add files to the queue</g5> on in Options, it goes in the queue instead). Clicking while MDM is still looking works too: it takes the best quality as soon as it is known. A video that plays a plain file (not a stream) needs no look-up: the button shows its picture size and downloads the file itself. When nothing could be looked up (MDM wasn't running, yt-dlp isn't installed, the page is a playlist, or you send downloads to another MDM), a click opens the <g6>Download video from a page</g6> window, which says why and offers what to do.",
+   "text": "웹 페이지의 동영상에 포인터를 가져가면 동영상 바로 바깥, 오른쪽 상단 모서리 위(오른쪽에서 왼쪽으로 쓰는 언어에서는 왼쪽 상단)에 작은 탭이 나타나 그림을 가리지 않습니다. 이 탭에는 MDM 로고와 녹색 <g1>비디오 다운로드</g1> 부분, 목록을 위한 화살표, 그리고 이 동영상에서 탭을 숨기는 <g2>✕</g2>가 있습니다. 이 탭은 페이지 자체의 모양을 따릅니다. 즉, 어두운 사이트에서는 어둡게, 밝은 사이트에서는 밝게 표시되며, 시스템 설정(페이지에서 선언한 내용, 그렇지 않으면 동영상 뒤의 색상; 페이지에서 아무것도 지정하지 않은 경우에만 시스템의 밝거나 어두운 모드)과 관계없이 사이트 자체의 테마 전환에 따라 바뀝니다. 메뉴도 이를 따릅니다. 탭이 나타나면 MDM은 동영상을 조회하고(MDM이 실행 중일 때), 버튼은 찾은 최고 품질(예: <g3>1080p</g3>, <g4>4K</g4>)을 표시합니다. 클릭하면 해당 품질이 즉시 다운로드되며, 진행 상황 창만 나타나고 MDM의 기본 창은 그대로 유지됩니다(옵션에서 <g5>다운로드를 시작하지 않고 파일만 대기열에 추가</g5>가 켜져 있으면 대신 대기열에 추가됩니다). MDM이 아직 조회 중일 때 클릭해도 작동합니다. 최고 품질이 확인되는 즉시 다운로드가 시작됩니다. 일반 파일(스트림이 아닌)을 재생하는 동영상은 조회할 필요가 없습니다. 버튼은 그림 크기를 표시하고 파일 자체를 다운로드합니다. 아무것도 조회할 수 없는 경우(MDM이 실행 중이 아니거나, yt-dlp가 설치되지 않았거나, 페이지가 재생 목록이거나, 다른 MDM으로 다운로드를 보내는 경우) 클릭하면 <g6>페이지에서 비디오 다운로드</g6> 창이 열리고, 이유를 설명하고 수행할 작업을 제안합니다."
+  },
   "95cd68fe730a5e09": {
    "source": "And on the other desktops it was checked on:",
    "text": "그리고 확인된 다른 데스크톱에서는 다음과 같습니다."
@@ -11385,6 +11461,10 @@
   "96b088ea6d0f9419": {
    "source": "AllDebrid sometimes needs a while to prepare a link. MDM waits for it, up to 10 minutes, and the list says so.",
    "text": "AllDebrid는 링크를 준비하는 데 시간이 걸릴 수 있습니다. MDM은 최대 10분까지 기다리며, 목록에 그렇게 표시됩니다."
+  },
+  "96bd80fde39b1ea5": {
+   "source": "<g1>The Play edition</g1> answers <x2/> and refuses YouTube's addresses at <x3/>, as the app's own gate does for addresses typed or shared on the phone; files handed over are what it receives instead.",
+   "text": "<g1>Play 에디션</g1>은 <x2/>에 응답하고 <x3/>에서 YouTube 주소를 거부합니다. 이는 앱 자체의 게이트가 휴대폰에 입력되거나 공유된 주소에 대해 작동하는 방식과 같습니다. 대신 핸드오버된 파일이 수신됩니다."
   },
   "96ceaf273cda2fb2": {
    "source": "The official places to get it:",
@@ -11734,6 +11814,10 @@
    "source": "Mister Download Manager on GitHub",
    "text": "GitHub의 Mister Download Manager"
   },
+  "9a917f2ca96476da": {
+   "source": "Editions",
+   "text": "에디션"
+  },
   "9a946958fe91d2d6": {
    "source": "Right-click and choose <g1>Add to queue → Main download queue</g1>.",
    "text": "마우스 오른쪽 버튼을 클릭하고 <g1>대기열에 추가 → 기본 다운로드 대기열</g1>을 선택합니다."
@@ -11905,10 +11989,6 @@
   "9d5b2429780e94aa": {
    "source": "Latest",
    "text": "최신"
-  },
-  "9d68b46f0b3fadeb": {
-   "source": "<g1>Move it</g1>: drag it by its dots to any spot over the video, to another corner or edge, or outside the player, above, under or beside it (for a site that covers its player or draws its own controls where the button would be); near an edge or outside, the edge and the spots it snaps to (the corners and the middle) show. Outside the player it stays inside on that edge when the window has no room there (a player at the top of the window, full screen). It stays where you put it on that site; the menu's <g2>Put the button back in its corner</g2> brings it back, and the add-on's popup has <g3>Settings → Download button over videos → Reset</g3> for every site (its filters too).",
-   "text": "<g1>이동</g1>: 점을 드래그하여 비디오 위의 아무 곳, 다른 모서리나 가장자리, 또는 플레이어 바깥(위, 아래 또는 옆)으로 이동할 수 있습니다(플레이어를 가리거나 버튼이 있을 자리에 자체 컨트롤을 그리는 사이트의 경우). 가장자리 근처나 바깥으로 이동하면, 가장자리와 스냅되는 지점(모서리와 중앙)이 표시됩니다. 플레이어 바깥으로 이동해도 창에 공간이 없을 때(창 상단의 플레이어, 전체 화면) 해당 가장자리 안쪽에 머무릅니다. 설정한 위치는 해당 사이트에 저장됩니다. 메뉴의 <g2>버튼을 제자리로 되돌리기</g2>를 클릭하면 원래 위치로 돌아오고, 애드온 팝업의 <g3>설정 → 동영상 위 다운로드 버튼 → 다시 설정</g3>은 모든 사이트에 적용됩니다(필터도 마찬가지)."
   },
   "9d98aff073986aca": {
    "source": "Options → Archives",
@@ -12346,6 +12426,10 @@
    "source": "A button's border",
    "text": "버튼 테두리"
   },
+  "a2b068e202a6701d": {
+   "source": "<g1>Only downloads</g1>: a paired device lists, adds, pauses, starts and removes downloads, hands over finished files (into the category's folder, under a name of their own, never over another file), and starts and stops queues. It can't change settings, open windows on the computer, or see folders (the list it gets has no paths).",
+   "text": "<g1>다운로드만 가능</g1>: 페어링된 장치는 다운로드 목록을 보고, 추가하고, 일시 중지하고, 시작하고, 제거하며, 완료된 파일을 넘겨주고(카테고리 폴더에 고유한 이름으로, 다른 파일을 덮어쓰지 않음), 대기열을 시작하고 중지할 수 있습니다. 설정 변경, 컴퓨터에 창 열기, 폴더 보기(받는 목록에는 경로가 없음)는 할 수 없습니다."
+  },
   "a2bc0741291e5a76": {
    "source": "A freeze report will say whether MDM's window ran all along (a loop), waited (on a lock, the disk or the network), or hardly ran at all. That last kind usually means a computer too busy to run MDM, most likely not a bug in MDM, and those reports share one signature so they find one issue instead of many. macOS doesn't measure this yet. The window's title will be in MDM's language too, and the report will keep its own lines in every language, left to right in Arabic and Persian.",
    "text": "멈춤 보고서는 MDM 창이 계속 실행되었는지(루프), 대기했는지(잠금, 디스크 또는 네트워크), 아니면 거의 실행되지 않았는지 알려줍니다. 마지막 유형은 MDM을 실행하기에는 컴퓨터가 너무 바빴다는 의미이며, MDM의 버그가 아닐 가능성이 높습니다. 이러한 보고서는 하나의 서명을 공유하여 여러 문제가 아닌 하나의 문제를 찾습니다. macOS는 아직 이를 측정하지 않습니다. 창 제목도 MDM의 언어로 표시되며, 보고서는 아랍어와 페르시아어에서는 왼쪽에서 오른쪽으로 모든 언어로 자체 줄을 유지합니다."
@@ -12429,6 +12513,10 @@
   "a3fad5053e035413": {
    "source": "Torrents and your security — Mister Download Manager help",
    "text": "토렌트 및 보안 — Mister Download Manager 도움말"
+  },
+  "a406494affc5416c": {
+   "source": "<g1>Computer → phone:</g1> the phone's remote control listens while the app's download service runs; its <g2>Pair a device...</g2> shows the code, typed on the computer. Android may stop a background app's network: the computer then says the device doesn't answer.",
+   "text": "<g1>컴퓨터 → 휴대폰:</g1> 앱의 다운로드 서비스가 실행되는 동안 휴대폰의 원격 제어가 수신 대기합니다. <g2>장치 페어링...</g2>에서 컴퓨터에 입력할 코드를 표시합니다. Android는 백그라운드 앱의 네트워크를 중지할 수 있습니다. 이 경우 컴퓨터는 장치가 응답하지 않는다고 표시합니다."
   },
   "a40812e719ece398": {
    "source": "Your rating",
@@ -12558,6 +12646,10 @@
    "source": "Under <g1>Replace asterisk to</g1>, choose <g2>Numbers</g2> or <g3>Letters</g3>, then <g4>From</g4> and <g5>To</g5>.",
    "text": "<g1>별표 바꾸기</g1> 아래에서 <g2>숫자</g2> 또는 <g3>문자</g3>를 선택한 다음 <g4>시작</g4> 및 <g5>끝</g5>을 선택합니다."
   },
+  "a55b106a39cbd484": {
+   "source": "<g1>Send to device</g1>: discovery only lists devices, sending needs a pairing, the paired device's certificate is pinned when paired, and only local network addresses (and this computer's) are paired with or sent to, never through a proxy.",
+   "text": "<g1>장치로 보내기</g1>: 검색은 장치만 나열하고, 보내려면 페어링이 필요하며, 페어링된 장치의 인증서는 페어링 시 고정되고, 로컬 네트워크 주소(및 이 컴퓨터의 주소)만 페어링되거나 전송되며, 프록시를 통해서는 절대 전송되지 않습니다."
+  },
   "a55c59b0ebf8abf9": {
    "source": "<g1>Set file creation date as provided by the server</g1> — give finished files the date the server reports, not the date you downloaded them.",
    "text": "<g1>서버에서 제공하는 파일 생성 날짜 설정</g1> — 다운로드한 날짜가 아닌 서버가 보고한 날짜를 완료된 파일에 부여합니다."
@@ -12589,6 +12681,10 @@
   "a5c20256467ea927": {
    "source": "MDM is a tool, like a web browser. You agree to use it lawfully, and in particular:",
    "text": "MDM은 웹 브라우저와 같은 도구입니다. 귀하는 합법적으로 사용해야 하며, 특히 다음 사항에 동의합니다."
+  },
+  "a5c90d8db416439c": {
+   "source": "<g1>A video</g1> (and an image gallery) is downloaded here first, then its file is sent: the other device doesn't need yt-dlp.",
+   "text": "<g1>비디오</g1>(및 이미지 갤러리)는 먼저 현재 장치에서 다운로드된 다음 파일이 전송됩니다. 따라서 다른 장치에는 yt-dlp가 필요하지 않습니다."
   },
   "a5cb66e2ebdfd80c": {
    "source": "Right-click, or the button over a video",
@@ -12865,6 +12961,14 @@
   "a976641acbad772d": {
    "source": "Check the path in the assistant's settings, and restart the assistant. Started by hand, <x1/> says what it is.",
    "text": "어시스턴트 설정에서 경로를 확인하고 어시스턴트를 다시 시작하세요. 수동으로 시작하면 <x1/>이 무엇인지 알려줍니다."
+  },
+  "a9b057138b319d38": {
+   "source": "While its remote control listens on a local network address, MDM announces itself there with DNS-SD (multicast DNS, the service <x1/>), with its name and an id that changes each time MDM starts, so the others can list it without anyone typing an address and nobody can follow it from one day to the next. Looking for devices goes on while <g2>Send to devices...</g2> is open, and stops a minute after; nothing about discovery listens on the network otherwise. <g3>Found on this network</g3> only lists: pairing still needs the code the device shows, and an announcement is never trusted for anything else. Some networks (guest Wi-Fi, some office networks) block multicast: type the address there (<g4>Options → Remote</g4> on the other device shows it).",
+   "text": "원격 제어가 로컬 네트워크 주소에서 수신 대기하는 동안 MDM은 DNS-SD(멀티캐스트 DNS, 서비스 <x1/>)를 사용하여 자신의 이름과 MDM이 시작될 때마다 변경되는 ID로 자신을 알립니다. 따라서 다른 장치들은 주소를 입력하지 않고도 MDM을 목록에 표시할 수 있으며, 아무도 MDM을 매일 추적할 수 없습니다. 장치 찾기는 <g2>장치로 보내기...</g2>가 열려 있는 동안 계속되며, 1분 후에 중지됩니다. 그 외에는 검색과 관련된 어떤 것도 네트워크에서 수신 대기하지 않습니다. <g3>이 네트워크에서 발견됨</g3>은 목록만 표시합니다. 페어링하려면 여전히 장치가 표시하는 코드가 필요하며, 알림은 다른 어떤 용도로도 신뢰되지 않습니다. 일부 네트워크(게스트 Wi-Fi, 일부 사무실 네트워크)는 멀티캐스트를 차단합니다. 이 경우 주소를 직접 입력하세요(다른 장치의 <g4>옵션 → 원격</g4>에 표시됨)."
+  },
+  "a9b764a74de896a3": {
+   "source": "Finding devices on the network",
+   "text": "네트워크에서 장치 찾기"
   },
   "a9bcf619bcfbf758": {
    "source": "<g1>Launch Mister Download Manager on startup</g1> in <g2>Options → General</g2> is greyed: starting with Windows needs the registry.",
@@ -13217,6 +13321,10 @@
   "ae345489ebcd34ac": {
    "source": "<g1>Options → Connection → DNS</g1> chooses who turns the servers' names into addresses: the system's DNS (the default), or an encrypted one (DNS over HTTPS or TLS) such as Cloudflare, Google, Quad9, AdGuard, NextDNS or your own. With a network adapter chosen, MDM asks it through the adapter, so the names stay inside your VPN too. See <g2>Options → Connection</g2>.",
    "text": "<g1>옵션 → 연결 → DNS</g1>에서 서버 이름을 주소로 변환하는 주체를 선택합니다. 시스템 DNS(기본값) 또는 Cloudflare, Google, Quad9, AdGuard, NextDNS 또는 사용자 지정과 같은 암호화된 DNS(HTTPS 또는 TLS를 통한 DNS)를 사용할 수 있습니다. 네트워크 어댑터를 선택하면 MDM이 어댑터를 통해 요청하므로 이름도 VPN 내부에 유지됩니다. <g2>옵션 → 연결</g2>을 참조하세요."
+  },
+  "ae40cabff424dbc3": {
+   "source": "<g1>Unpairing:</g1> select the device in <g2>Send to devices...</g2> and click <g3>Remove</g3>: it is unpaired on both sides (on the other one as soon as it answers). On the other device, removing this computer from its <g4>Paired devices</g4> does the same: the next send says it was unpaired, and it leaves the list.",
+   "text": "<g1>페어링 해제:</g1> <g2>장치로 보내기...</g2>에서 장치를 선택하고 <g3>제거</g3>를 클릭하면 양쪽에서 페어링이 해제됩니다(상대방 장치에서는 응답하는 즉시). 다른 장치에서 이 컴퓨터를 <g4>페어링된 장치</g4> 목록에서 제거해도 동일하게 작동합니다. 다음 전송 시 페어링이 해제되었다고 알리고 목록에서 사라집니다."
   },
   "ae55fbed6cc1702a": {
    "source": "<g1>docker/compose.yml</g1> does the same with Docker Compose.",
@@ -14090,6 +14198,14 @@
    "source": "Click <g1>Apply</g1>.",
    "text": "<g1>적용</g1>을 클릭합니다."
   },
+  "b8eeaf0bdd2d28e3": {
+   "source": "From then on, <g1>Send to ▸</g1> lists it.",
+   "text": "이후부터는 <g1>보내기 ▸</g1> 목록에 해당 장치가 표시됩니다."
+  },
+  "b8f02e407877374a": {
+   "source": "The Android app's side comes next, on the same code: the phone runs this same remote control.",
+   "text": "Android 앱 측은 동일한 코드에서 다음으로 진행됩니다. 휴대폰은 이 동일한 원격 제어를 실행합니다."
+  },
   "b8f523f6d03addc1": {
    "source": "Browser integration is set up by MDM itself at each start (the browsers installed then are found); add the extension as in <g1>Browser integration</g1>. Firefox installed as a Snap (Ubuntu's) reaches MDM once you allow it; other Snap and Flatpak browsers can't (see <g2>Flatpak and Snap browsers</g2>). The tray icon, Dark Mode support and Launch on startup work on GNOME (Ubuntu's), KDE Plasma, Xfce and Cinnamon. Running downloads show their progress on MDM's icon in docks that can show it, such as Ubuntu Dock and KDE Plasma's task manager, as on the Windows taskbar (<g3>more</g3>).",
    "text": "MDM은 시작할 때마다 브라우저 통합을 자동으로 설정합니다(설치된 브라우저를 찾습니다). <g1>브라우저 통합</g1>에 따라 확장 프로그램을 추가하세요. Snap(Ubuntu용)으로 설치된 Firefox는 허용하면 MDM에 연결되지만, 다른 Snap 및 Flatpak 브라우저는 연결할 수 없습니다(<g2>Flatpak 및 Snap 브라우저</g2> 참조). 트레이 아이콘, 다크 모드 지원 및 시작 시 실행 기능은 GNOME(Ubuntu용), KDE Plasma, Xfce 및 Cinnamon에서 작동합니다. 진행 중인 다운로드는 Ubuntu Dock 및 KDE Plasma의 작업 관리자와 같이 진행 상황을 표시할 수 있는 독의 MDM 아이콘에 표시되며, Windows 작업 표시줄에서도 마찬가지입니다(<g3>자세히</g3>)."
@@ -14161,6 +14277,10 @@
   "b9bee71f3466bfea": {
    "source": "Change it at any time, no restart",
    "text": "언제든지 재시작 없이 변경"
+  },
+  "b9ee3daef729bd1e": {
+   "source": "one piece (at most 4 MB) at length <x1/>: <x2/>; <x3/> <x4/> with its own",
+   "text": "길이 <x1/>의 한 조각(최대 4MB): <x2/>; <x3/> <x4/>는 자체적으로."
   },
   "ba0da96d77379606": {
    "source": "All the ways to add a download →",
@@ -14654,6 +14774,10 @@
    "source": "The download button over videos",
    "text": "비디오 위 다운로드 단추"
   },
+  "c19281cf535684c9": {
+   "source": ", <x1/>, <x2/>,",
+   "text": ", <x1/>, <x2/>,"
+  },
   "c19775344147036b": {
    "source": "<g1>Open</g1> — open the file.",
    "text": "<g1>열기</g1> — 파일을 엽니다."
@@ -14982,6 +15106,10 @@
    "source": "How the pictures come down",
    "text": "사진 다운로드 방식"
   },
+  "c5ccdbe0fe1e70d0": {
+   "source": "checked by its SHA-256 and placed: the list's answer (<x1/>); <x2/> <x3/>, <x4/> <x5/> (sent again from the start)",
+   "text": "SHA-256으로 확인 후 배치: 목록의 응답(<x1/>); <x2/> <x3/>, <x4/> <x5/> (처음부터 다시 전송됨)"
+  },
   "c5ddef5d4d228288": {
    "source": "Downloads are smaller: setup.exe 23 → 16 MB, AppImage 36 → 20 MB, .deb 27 → 17 MB.",
    "text": "다운로드 크기가 작아졌습니다: setup.exe 23MB → 16MB, AppImage 36MB → 20MB, .deb 27MB → 17MB."
@@ -15198,6 +15326,10 @@
    "source": "The macOS builds are fresh and still experimental: we haven't tried them on a Mac ourselves yet, so you'd be among the first. Please <g1>tell us how it went</g1>, good or bad.",
    "text": "macOS 빌드는 새로 추가되었으며 아직 실험 단계입니다. 저희는 아직 Mac에서 직접 테스트해보지 않았으므로, 여러분이 처음으로 사용해보는 사용자 중 한 분이 될 것입니다. 좋든 나쁘든 <g1>경험을 알려주세요</g1>."
   },
+  "c8d0975c4268fa20": {
+   "source": "It stays out of the way: it shows only while you move the pointer over a video (or the player has the keyboard's focus; <g1>Tab</g1> then moves to the button), turns faint 1.5 seconds after the pointer stops, or a moment after it leaves the video, and goes 3 seconds later; faint, it is still there to find, and pointing at it brings it back whole. It never fades while its menu is open, and with the system's reduced motion it changes without the fade. It leaves out small videos and short muted loops (animated pictures, backgrounds). Where there's no room above the player (a player at the top of the window) or the page has its own buttons or its header bar there, it goes just under the player's bottom corner instead; only where neither fits (full screen, a player filling the window) or both would cover the page's buttons (a thumbnail between rows of links) does it sit over the video, in its top corner. There it doesn't cover the page's own buttons either: when one lies under any part of that corner (a player's feedback or settings button, a thumbnail's watch-later button), it takes the next free corner and keeps it while the player shows and hides its buttons, so it stays put as you reach for it. Over a preview that plays while the pointer is on a thumbnail (YouTube's home page, a search, a channel), the page stops the preview as the pointer reaches the button; the button stays where it was while the pointer is on it, and a click downloads that preview's video. Playing or pausing the video doesn't bring it back. As installed (<g2>Button size: Automatic</g2> in Options, below), it is only its logo, its arrow and <g3>✕</g3> over a video in a feed (Facebook, X, LinkedIn, Instagram, Reddit, YouTube's home and the like) and over a small player, and the whole button, with its words, over a big player such as a watch page's; on a video under 360 pixels wide, or where its words wouldn't fit, it is always that round button. <g4>Full</g4> keeps its words wherever they fit; <g5>Compact</g5> makes it the round button on every video. In fullscreen it follows the video when the player allows it, and entering full screen leaves it out of the way until you move the pointer again.",
+   "text": "이 버튼은 방해가 되지 않습니다. 포인터를 동영상 위로 이동할 때만 표시되고(또는 플레이어가 키보드 초점을 가질 때; <g1>Tab</g1> 키를 누르면 버튼으로 이동), 포인터가 멈춘 후 1.5초 뒤 또는 동영상에서 벗어난 직후 희미해지며, 3초 뒤 사라집니다. 희미해진 상태에서도 찾을 수 있으며, 포인터를 가져가면 다시 완전히 나타납니다. 메뉴가 열려 있는 동안에는 절대 희미해지지 않으며, 시스템의 움직임 감소 설정이 켜져 있으면 희미해지는 효과 없이 변경됩니다. 작은 동영상과 짧은 음소거 반복(애니메이션 그림, 배경)은 제외합니다. 플레이어 위에 공간이 없거나(창 상단에 있는 플레이어) 페이지에 자체 버튼이나 헤더 바가 있는 경우, 대신 플레이어의 하단 모서리 바로 아래에 나타납니다. 둘 다 맞지 않거나(전체 화면, 창을 채우는 플레이어) 둘 다 페이지의 버튼을 가릴 경우(링크 행 사이의 썸네일)에만 동영상 위에, 상단 모서리에 위치합니다. 이 경우에도 페이지 자체의 버튼을 가리지 않습니다. 해당 모서리의 어떤 부분 아래에 버튼이 있는 경우(플레이어의 피드백 또는 설정 버튼, 썸네일의 나중에 보기 버튼), 다음 사용 가능한 모서리를 차지하고 플레이어가 버튼을 표시하고 숨기는 동안 그 위치를 유지하여, 사용자가 버튼을 찾을 때 제자리에 있도록 합니다. 포인터가 썸네일 위에 있을 때 재생되는 미리보기(YouTube 홈 페이지, 검색, 채널 등) 위에서는 포인터가 버튼에 닿으면 페이지가 미리보기를 중지합니다. 포인터가 버튼 위에 있는 동안 버튼은 제자리에 머무르며, 클릭하면 해당 미리보기 동영상이 다운로드됩니다. 동영상을 재생하거나 일시 중지해도 버튼이 다시 나타나지 않습니다. 설치 시(아래 옵션에서 <g2>단추 크기: 자동</g2>) 피드(Facebook, X, LinkedIn, Instagram, Reddit, YouTube 홈 등)의 동영상과 작은 플레이어 위에는 로고, 화살표, <g3>✕</g3>만 표시되고, 시청 페이지와 같은 큰 플레이어 위에는 단어가 포함된 전체 버튼이 표시됩니다. 너비가 360픽셀 미만이거나 단어가 들어갈 공간이 없는 동영상에는 항상 둥근 버튼이 표시됩니다. <g4>크게</g4>는 단어가 들어갈 수 있는 모든 곳에 단어를 유지하고, <g5>작게</g5>는 모든 동영상에서 둥근 버튼으로 만듭니다. 전체 화면에서는 플레이어가 허용하는 경우 동영상을 따라가며, 전체 화면으로 전환하면 포인터를 다시 움직일 때까지 방해되지 않도록 사라집니다."
+  },
   "c8dea75326c8ffe6": {
    "source": "Report a problem",
    "text": "문제 보고"
@@ -15406,10 +15538,6 @@
    "source": "<g1>Linux: uninstalling the .deb or .rpm leaves no browser files behind</g1> (<g2>#266</g2>): MDM wrote the files that tell each browser where its helper is in every user's home folder, and <x3/> or <x4/> left them there, naming a program that was gone. The packages now install them for everyone, in each browser's own folder (Chrome and Brave, Chromium and Vivaldi, Edge, Firefox, the Snap Firefox included), and remove them with the package; MDM writes none in the home folder for those browsers, and takes away the ones an earlier version wrote. The AppImage and the tar.gz, and Opera, Helium, Thorium and Firefox's forks (which read them only in the home folder), still get them there.",
    "text": "<g1>Linux: .deb 또는 .rpm 제거 시 브라우저 파일이 남지 않습니다</g1> (<g2>#266</g2>): MDM은 각 브라우저에 도우미 위치를 알려주는 파일을 모든 사용자의 홈 폴더에 작성했으며, <x3/> 또는 <x4/>는 프로그램이 사라진 후에도 해당 파일을 남겨두었습니다. 이제 패키지는 모든 사람을 위해 각 브라우저 자체 폴더(Chrome 및 Brave, Chromium 및 Vivaldi, Edge, Firefox, Snap Firefox 포함)에 파일을 설치하고 패키지와 함께 제거합니다. MDM은 해당 브라우저에 대해 홈 폴더에 아무것도 작성하지 않으며, 이전 버전이 작성한 파일을 제거합니다. AppImage 및 tar.gz, 그리고 Opera, Helium, Thorium 및 Firefox의 포크(홈 폴더에서만 읽음)는 여전히 해당 파일을 홈 폴더에 가져옵니다."
   },
-  "cbb1b076308c99c8": {
-   "source": "<g1>Only downloads</g1>: a paired device lists, adds, pauses, starts and removes downloads, and starts and stops queues. It can't change settings, open windows on the computer, or see folders (the list it gets has no paths).",
-   "text": "<g1>다운로드만 가능</g1>: 페어링된 장치는 다운로드를 나열, 추가, 일시 중지, 시작 및 제거하고, 대기열을 시작 및 중지할 수 있습니다. 설정을 변경하거나, 컴퓨터에서 창을 열거나, 폴더를 볼 수 없습니다 (받는 목록에는 경로가 없습니다)."
-  },
   "cbb9f4acc876e0c8": {
    "source": "That button or control",
    "text": "해당 버튼 또는 컨트롤"
@@ -15497,6 +15625,10 @@
   "cca215a39bfa83ba": {
    "source": "<g1>Less memory in the notification area</g1> (<g2>#72</g2>): closed to the tray, or minimized there (on by default), MDM gives the memory it isn't using back to Windows. Task Manager's <g3>Memory</g3> drops from about 50 MB to under 10 MB (with 500 downloads in the list, from 58 to about 14 MB). It gives it back again 2 minutes after hiding, when the clock's ticks and a one-time allocation have brought some back, then every 10 minutes while MDM stays there. After the language list (which needs a font for every script) closes, those fonts are let go: about 70 MB less than before. On Linux the heap's free memory goes back to the system the same way. <g4>MDM uses a lot of memory</g4> explains Task Manager's figures.",
    "text": "<g1>알림 영역에서 메모리 사용량 감소</g1> (<g2>#72</g2>): 트레이로 닫거나(기본값) 최소화하면 MDM은 사용하지 않는 메모리를 Windows에 반환합니다. 작업 관리자의 <g3>메모리</g3>는 약 50MB에서 10MB 미만으로 떨어집니다(목록에 500개의 다운로드가 있는 경우 58MB에서 약 14MB로). 숨긴 후 2분 뒤에 다시 반환하며, 시계 틱과 일회성 할당으로 일부가 돌아온 후 MDM이 그곳에 있는 동안 10분마다 반환합니다. 언어 목록(모든 스크립트에 대한 글꼴이 필요함)이 닫히면 해당 글꼴이 해제되어 이전보다 약 70MB 적게 사용됩니다. Linux에서는 힙의 여유 메모리가 동일한 방식으로 시스템으로 돌아갑니다. <g4>MDM이 많은 메모리를 사용합니다</g4>는 작업 관리자의 수치를 설명합니다."
+  },
+  "cca363d14d078e55": {
+   "source": "On Android (the next step)",
+   "text": "Android에서 (다음 단계)"
   },
   "ccac18041a0a55cb": {
    "source": "In <g1>Download File Info</g1>, click <g2>Download Later</g2>.",
@@ -16269,6 +16401,10 @@
   "d6bc1923b62c0788": {
    "source": "How do I uninstall it? — Mister Download Manager",
    "text": "제거 방법 — Mister Download Manager"
+  },
+  "d6cafe4e7d5d0665": {
+   "source": "Sending needs no remote control of its own: only the device that receives has its remote control on.",
+   "text": "보내기 기능 자체는 원격 제어가 필요하지 않습니다. 수신하는 장치만 원격 제어 기능을 켜면 됩니다."
   },
   "d6cb845d0276e43c": {
    "source": "<g1>Address</g1> — for an unfinished download, you can paste a new address here. See <g2>Resume a broken download</g2>.",
@@ -17070,6 +17206,10 @@
    "source": "A browser fetches a file over one connection. MDM asks the server for several parts of the file at once, up to 32 connections (128 if you allow it), and keeps re-splitting: when a connection finishes its part, it takes over half of the biggest part still left, so no slow connection holds up the end. It also remembers servers that refuse extra connections and stops asking them. See <g1>Connections and speed</g1>.",
    "text": "브라우저는 한 번에 하나의 연결로 파일을 가져옵니다. MDM은 서버에 파일의 여러 부분을 동시에 요청하며, 최대 32개(허용하는 경우 128개)의 연결을 사용하고 계속해서 재분할합니다. 즉, 한 연결이 자신의 부분을 완료하면 아직 남아있는 가장 큰 부분의 절반을 가져가므로 느린 연결이 완료를 지연시키지 않습니다. 또한 추가 연결을 거부하는 서버를 기억하고 더 이상 요청하지 않습니다. <g1>연결 및 속도</g1>를 참조하십시오."
   },
+  "e36a7cf3aaf29b86": {
+   "source": "<g1>A torrent</g1> goes as its magnet link.",
+   "text": "<g1>토렌트</g1>는 마그넷 링크로 전송됩니다."
+  },
   "e3742770bc9a9733": {
    "source": "Press and mentions — Mister Download Manager",
    "text": "언론 보도 및 언급 — Mister Download Manager"
@@ -17426,6 +17566,10 @@
    "source": "Yes. The portable download is a zip: unzip it anywhere, a USB stick included, and run it. Your downloads list and settings stay in its own data folder, so nothing is written to the computer. See Portable mode.",
    "text": "예. 포터블 다운로드는 ZIP 파일입니다. USB 스틱을 포함하여 어디든 압축을 풀고 실행하세요. 다운로드 목록과 설정은 자체 데이터 폴더에 저장되므로 컴퓨터에 아무것도 기록되지 않습니다. 포터블 모드를 참조하세요."
   },
+  "e79f6d1b41354346": {
+   "source": "starts a file handover, or goes on with one: <x1/>, <x2/> the bytes it holds; <x3/> the address it came from, for its mark; <x4/> <x5/>, <x6/> <x7/> (eight at once per device)",
+   "text": "파일 핸드오버를 시작하거나 계속합니다. <x1/>, <x2/>는 보유한 바이트; <x3/>는 출처 주소(표시용); <x4/> <x5/>, <x6/> <x7/>(장치당 한 번에 여덟 개)"
+  },
   "e7a7f415761a49e1": {
    "source": "IDM's layout, your IDM list imported, free and open source. Compared with nine other free download managers.",
    "text": "IDM 레이아웃, IDM 목록 가져오기, 무료 오픈 소스. 다른 무료 다운로드 관리자 9개와 비교."
@@ -17569,6 +17713,10 @@
   "e93a579d3c1901b9": {
    "source": "Video pages (yt-dlp) and image galleries need their helpers, which the image doesn't include.",
    "text": "비디오 페이지(yt-dlp) 및 이미지 갤러리는 도우미가 필요하며, 이미지에는 포함되어 있지 않습니다."
+  },
+  "e96d24f952a3d123": {
+   "source": "; a Play edition answers <x1/> <x2/> (with <x3/>) for YouTube's addresses",
+   "text": "; Play 에디션은 YouTube 주소에 대해 <x1/> <x2/>(와 <x3/>)로 응답합니다."
   },
   "e96fd5ce65ea0012": {
    "source": "Download Mister Download Manager 0.5.2, the free, open-source download manager: Windows installer and portable zip, macOS .dmg and Linux AppImage, .deb and .rpm, plus the browser extension. No ads, no bundled software.",
@@ -18314,6 +18462,10 @@
    "source": "Options → Remote: the address, the certificate's fingerprint and the paired devices.",
    "text": "옵션 → 원격: 주소, 인증서 지문 및 페어링된 장치."
   },
+  "f288e7aea60f58f8": {
+   "source": "<g1>A download that isn't finished</g1> goes as its address, with what its request needs: the page it came from, the browser's cookies for it, its User-Agent and its file name. It starts there at once, in the category its type gives. The cookies go only to the paired device, inside the encrypted connection, and are never written to a log.",
+   "text": "<g1>완료되지 않은 다운로드</g1>는 주소와 요청에 필요한 정보(다운로드 출처 페이지, 브라우저 쿠키, 사용자 에이전트, 파일 이름)와 함께 전송됩니다. 해당 장치에서 즉시 해당 유형의 카테고리로 다운로드가 시작됩니다. 쿠키는 암호화된 연결을 통해 페어링된 장치로만 전송되며, 로그에 기록되지 않습니다."
+  },
   "f29ec92eef928d56": {
    "source": "Community packages",
    "text": "커뮤니티 패키지"
@@ -18581,6 +18733,10 @@
   "f6ab5be4ad52a472": {
    "source": "Trackers",
    "text": "트래커"
+  },
+  "f6e7d3e76b5dcc8e": {
+   "source": "What is sent:",
+   "text": "전송되는 항목:"
   },
   "f6f109ae827d390b": {
    "source": "Control your downloads from your phone",
@@ -18897,6 +19053,10 @@
   "fb0e18326bfc6b12": {
    "source": "Download for Linux",
    "text": "Linux용 다운로드"
+  },
+  "fb0ef0c9f7ac6c6a": {
+   "source": "MDM can also hand a download to another MDM on the same network, a phone's or another computer's, so it downloads there instead of here: right-click a download → <g1>Send to ▸</g1> and the device's name. <g2>Download File Info</g2> and <g3>Download video</g3> have a <g4>Send to</g4> button too.",
+   "text": "MDM은 같은 네트워크에 있는 다른 MDM(휴대폰 또는 다른 컴퓨터)으로 다운로드를 넘겨줄 수 있습니다. 이렇게 하면 현재 장치 대신 해당 장치에서 다운로드됩니다. 다운로드를 마우스 오른쪽 버튼으로 클릭한 다음 <g1>보내기 ▸</g1>를 선택하고 장치 이름을 클릭하세요. <g2>파일 정보 다운로드</g2> 및 <g3>비디오 다운로드</g3>에도 <g4>보내기</g4> 버튼이 있습니다."
   },
   "fb1900915c99672a": {
    "source": "After a cut connection",
@@ -19257,6 +19417,10 @@
   "ff14f69242c927bf": {
    "source": "Videos protected with DRM, as most paid streaming services use, can't be downloaded, and MDM doesn't try. Downloading may be against some sites' terms: checking that is up to you.",
    "text": "대부분의 유료 스트리밍 서비스에서 사용하는 DRM으로 보호된 비디오는 다운로드할 수 없으며, MDM은 이를 시도하지 않습니다. 다운로드가 일부 사이트의 약관에 위배될 수 있으므로, 이를 확인하는 것은 사용자에게 달려 있습니다."
+  },
+  "ff1b99f533ed6ae8": {
+   "source": "Request",
+   "text": "요청"
   },
   "ff20db8e8bec6162": {
    "source": "On the first start MDM asks for the language; see <g1>Languages</g1>.",

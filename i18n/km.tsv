@@ -589,8 +589,9 @@
 #. label in the preview pane: when the download was added to the list
 #, machine
 	Added:	បានបន្ថែម៖
-#. text in the Batch download window; text in a dialog box; label in the Options window; text in a download's progress window
+#. text in the Batch download window; text in a dialog box; label in the Options window; text in the Options window; text in a download's progress window
 #. noun: the web address (URL)
+#. column title: a paired device's network address
 #. column title: the web address (URL)
 #, machine
 	Address	អាសយដ្ឋាន
@@ -1665,6 +1666,10 @@
 #. column title: a paired phone's or computer's name
 #, machine
 	Device	ឧបករណ៍
+#. text in the Options window
+#. Options → Remote → Send to devices: label above the list of devices this MDM sends to
+#, machine
+	Devices this MDM sends to:	ឧបករណ៍ដែល MDM នេះផ្ញើទៅ៖
 #. text in the Add torrent window
 #. the DHT (finding peers without trackers) is turned off in Torrent settings
 #, machine
@@ -2430,6 +2435,10 @@
 #. remote control page (on a phone): question before unpairing this phone
 #, machine
 	Forget this device? It needs a new code to connect again.	បំភ្លេចឧបករណ៍នេះ? វានឹងត្រូវការលេខកូដថ្មីដើម្បីភ្ជាប់ម្ដងទៀត។
+#. text in the Options window
+#. Options → Remote → Send to devices: label above the list of MDMs found on the local network (not paired yet)
+#, machine
+	Found on this network:	បានរកឃើញនៅលើបណ្តាញនេះ៖
 #. text in the Scheduler window
 #. Friday, as short as a calendar's column head (two letters in English)
 #, machine
@@ -2473,6 +2482,7 @@
 	from a page (yt-dlp)	ពីទំព័រ (yt-dlp)
 #. message or event log entry in the main window
 #. where a download came from (its Properties): a phone or computer paired in Options → Remote
+#. where a download came from (its Properties): a file a paired phone or computer handed over
 #, machine
 	from a paired device	ពីឧបករណ៍ដែលបានផ្គូផ្គង
 #. message or event log entry in the main window
@@ -2902,10 +2912,16 @@
 #, machine
 	Issuer: {issuer}	អ្នកចេញវិញ្ញាបនបត្រ៖ {issuer}
 #. text in the Options window
+#, machine
+	It could not be paired.	មិនអាចផ្គូផ្គងបានទេ។
+#. text in the Options window
 #. Options → Remote → Status: it could not start; {error} = the system's reason
 #. {error} = an error message (keep the braces as they are)
 #, machine
 	It could not start: {error}	វាមិនអាចចាប់ផ្ដើមបានទេ៖ {error}
+#. message or event log entry in the main window
+#, machine
+	it does not answer. Check that MDM runs there, on the same network.	វាមិនឆ្លើយតបទេ។ សូមពិនិត្យមើលថា MDM កំពុងដំណើរការនៅទីនោះ នៅលើបណ្តាញតែមួយ។
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
@@ -2918,10 +2934,17 @@
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
 	it is not an archive MDM extracts	វាមិនមែនជាបណ្ណសារដែល MDM ពន្លាបានទេ
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: the address isn't on the local network
+#, machine
+	it is not on the local network.	វាមិននៅលើបណ្តាញមូលដ្ឋានទេ។
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
 	it needs a password	វាត្រូវការពាក្យសម្ងាត់
+#. text in the Options window
+#, machine
+	It shows no code now. Click Pair a device there first.	វាមិនបង្ហាញកូដនៅពេលនេះទេ។ សូមចុច «ផ្គូផ្គងឧបករណ៍» នៅទីនោះជាមុនសិន។
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted in place (after "Couldn't extract {name}: "); {folder} holds the files extracted so far
 #, machine
@@ -2930,6 +2953,10 @@
 #. Torrent settings, under "Find peers on the local network"
 #, machine
 	It tells the computers on your network which torrents you have.	វាប្រាប់កុំព្យូទ័រនៅលើបណ្ដាញរបស់អ្នកថាអ្នកមាន torrent ណាខ្លះ។
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: the device unpaired this computer
+#, machine
+	it unpaired this computer. Pair it again to send to it.	វាបានផ្តាច់ការផ្គូផ្គងកុំព្យូទ័រនេះ។ សូមផ្គូផ្គងវាម្តងទៀតដើម្បីផ្ញើទៅវា។
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
@@ -2951,6 +2978,13 @@
 #. RSS feeds window: in the empty list of articles of a feed not read yet
 #, machine
 	Its articles show here once the feed is read.	អត្ថបទរបស់វាបង្ហាញនៅទីនេះនៅពេលដែលព័ត៌មានត្រូវបានអាន។
+#. message or event log entry in the main window
+#, machine
+	its certificate changed since it was paired. Pair it again if you trust it.	វិញ្ញាបនបត្ររបស់វាបានផ្លាស់ប្តូរចាប់តាំងពីវាត្រូវបានផ្គូផ្គង។ សូមផ្គូផ្គងវាម្តងទៀត ប្រសិនបើអ្នកទុកចិត្តវា។
+#. text in the Options window
+#. Options → Remote → Send to devices: the device's certificate is not the one expected
+#, machine
+	Its certificate is not the one expected. Pair it again from its own code.	វិញ្ញាបនបត្ររបស់វាមិនត្រូវនឹងវិញ្ញាបនបត្រដែលរំពឹងទុកទេ។ សូមផ្គូផ្គងវាម្តងទៀតដោយប្រើកូដរបស់វា។
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted in place (after "Couldn't extract {name}: "); HatchZip took its files out (the archive is gone), but moving them stopped: {to} holds those moved, {left} the others, {error} the system's reason
 #. {error} = an error message (keep the braces as they are)
@@ -4150,6 +4184,10 @@
 #. text in the Options window
 #, machine
 	Note: These settings don't relate to queue processing	ចំណាំ៖ ការកំណត់ទាំងនេះមិនទាក់ទងនឹងដំណើរការជួរទេ។
+#. text in the Options window
+#. Options → Remote → Send to devices: nothing answered at the address
+#, machine
+	Nothing answers there. Check that its remote control is on, on the same network.	គ្មានអ្វីឆ្លើយតបនៅទីនោះទេ។ សូមពិនិត្យមើលថាការបញ្ជាពីចម្ងាយរបស់វាបើក នៅលើបណ្តាញតែមួយ។
 #. message or event log entry in the main window
 #, machine
 	Nothing to download in {item}: drop links, a .torrent file, or a list of addresses (.txt, .ef2).	គ្មានអ្វីត្រូវទាញយកនៅក្នុង {item} ទេ៖ ទម្លាក់តំណ ឯកសារ .torrent ឬបញ្ជីអាសយដ្ឋាន (.txt, .ef2)។
@@ -4397,7 +4435,8 @@
 #. text in gallerydlg.rs; text in the Download video window
 #, machine
 	Page address	អាសយដ្ឋានទំព័រ
-#. text in remote.rs
+#. button in the Options window; text in remote.rs
+#. button: pair with the device whose address and code are typed
 #. remote control page (on a phone): button: pair this phone with MDM
 #, machine
 	Pair	ផ្គូផ្គង
@@ -4422,6 +4461,11 @@
 #. Options → Remote: label above the list of paired phones and computers
 #, machine
 	Paired devices:	ឧបករណ៍ដែលបានផ្គូផ្គង៖
+#. text in the Options window
+#. Options → Remote → Send to devices: pairing is going on
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Pairing...	កំពុងផ្គូផ្គង...
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -4727,6 +4771,10 @@
 #. column title: how much came from the peer
 #, machine
 	Received	បានទទួល
+#. message or event log entry in the main window
+#. a download's event log: its file was handed over by a paired phone or computer; {device} = its name
+#, machine
+	Received from {device}	បានទទួលពី {device}
 #. text in a download's progress window
 #. the trailing ... means it is still going on: keep it
 #, machine
@@ -5056,6 +5104,10 @@
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
 #, machine
 	Selected: {files}, {size}	បានជ្រើសរើស៖ {files}, {size}
+#. text in the Options window
+#. Options → Remote → Send to devices: what the window does; "Remote" and "Pair a device" are MDM's page and button on the other device
+#, machine
+	Send downloads to a phone or another computer with MDM on this network. On it, turn on Remote and click Pair a device, then type its code here.	ផ្ញើការទាញយកទៅទូរស័ព្ទ ឬកុំព្យូទ័រផ្សេងទៀតដែលមាន MDM នៅលើបណ្តាញនេះ។ នៅលើឧបករណ៍នោះ សូមបើក Remote ហើយចុច Pair a device បន្ទាប់មកវាយកូដរបស់វានៅទីនេះ។
 #. text in crashui.rs
 #. crash report window button: open GitHub's crash report form filled in
 #, machine
@@ -5063,6 +5115,24 @@
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Send this to a friend:	ផ្ញើនេះទៅមិត្តភក្តិ៖
+#. text in a dialog box; text in the Download video window
+#. Download File Info's button: a menu of the paired phones and computers to send this download to
+#. Download video's button: a menu of the paired phones and computers to send the video to (it is downloaded here first, then its file is sent)
+#, machine
+	Send to	ផ្ញើទៅ
+#. message or event log entry in the main window
+#. title of the message saying what Send to device did
+#, machine
+	Send to device	ផ្ញើទៅឧបករណ៍
+#. window title in the Options window
+#. window title: Options → Remote → Send to devices...
+#, machine
+	Send to devices	ផ្ញើទៅឧបករណ៍
+#. button in the Options window
+#. Options → Remote button: opens the window that pairs MDM with a phone or another computer it sends downloads to
+#. the trailing ... means it opens a window: keep it
+#, machine
+	Send to devices...	ផ្ញើទៅឧបករណ៍...
 #. text in the Options window
 #. Options → Accounts: checkbox: magnet links and .torrent files go to the first account's service, which downloads them; MDM then downloads the files from it (no connections to peers)
 #, machine
@@ -5888,6 +5958,10 @@
 #, machine
 	the code expired: sign in again	កូដ​បាន​ផុត​កំណត់៖ សូម​ចូល​ម្ដង​ទៀត
 #. message or event log entry in the main window
+#. Send to device: why it was not sent: the pairing code was refused
+#, machine
+	the code was refused.	កូដត្រូវបានបដិសេធ។
+#. message or event log entry in the main window
 #. in the empty download list, under its title
 #, machine
 	The column filters hide every download in this view.	តម្រងជួរឈរលាក់រាល់ការទាញយកនៅក្នុងទិដ្ឋភាពនេះ។
@@ -5998,6 +6072,10 @@
 #. text in extension.rs
 #, machine
 	The extension is already in this app. Apple hasn't notarized this build, so Safari needs these steps to allow it.	ផ្នែកបន្ថែមស្ថិតនៅក្នុងកម្មវិធីនេះរួចហើយ។ Apple មិនបានផ្ទៀងផ្ទាត់កំណែបង្កើតនេះទេ ដូច្នេះ Safari ត្រូវការជំហានទាំងនេះដើម្បីអនុញ្ញាតវា។
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: the file arrived damaged (its checksum differs)
+#, machine
+	the file arrived damaged. Send it again.	ឯកសារមកដល់ក្នុងសភាពខូច។ សូមផ្ញើវាម្តងទៀត។
 #. text in errors.rs
 #, machine
 	the file changed on the server	ឯកសារនៅលើម៉ាស៊ីនមេបានផ្លាស់ប្តូរ
@@ -6335,6 +6413,10 @@
 #. why OK is greyed when naming a new queue
 #, machine
 	There is already a queue with this name	មានជួរមួយដែលមានឈ្មោះនេះរួចហើយ
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: not enough free space on the device
+#, machine
+	there is not enough free space on it.	មិនមានទំហំទំនេរគ្រប់គ្រាន់នៅលើឧបករណ៍នេះទេ។
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: "); HatchZip is a program's name
 #, machine
@@ -6805,6 +6887,9 @@
 #. Site rule: OK with no site, or one with a space in it
 #, machine
 	Type a site, such as example.com or *.example.com	វាយគេហទំព័រ ដូចជា example.com ឬ *.example.com
+#. text in the Options window
+#, machine
+	Type an address of the local network, such as 192.168.1.20.	វាយអាសយដ្ឋាននៃបណ្តាញមូលដ្ឋាន ដូចជា 192.168.1.20។
 #. text in the settings
 #. Options → DNS: no server address was typed
 #, machine
@@ -7169,7 +7254,8 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 	volume {n} of it is missing	វ៉ុល {n} របស់វាបាត់
-#. text in remote.rs
+#. text in the Options window; text in remote.rs
+#. Options → Remote → Send to devices: codes were tried too fast
 #. remote control page (on a phone): codes were tried too fast
 #, machine
 	Wait a moment, then try again.	រង់ចាំមួយភ្លែត រួចព្យាយាមម្ដងទៀត។
@@ -7304,7 +7390,8 @@
 #. remote control page (on a phone): pairing failed and the code is void now
 #, machine
 	Wrong code. Show a new code in MDM and try again.	លេខកូដខុស។ បង្ហាញលេខកូដថ្មីក្នុង MDM ហើយព្យាយាមម្ដងទៀត។
-#. text in remote.rs
+#. text in the Options window; text in remote.rs
+#. Options → Remote → Send to devices: the code typed is wrong; {n} = how many more codes may be tried
 #. remote control page (on a phone): pairing failed; {n} = how many more codes may be tried
 #. {n} = a number (keep the braces as they are)
 #, machine
@@ -7507,6 +7594,10 @@
 #. Options → Remote → Pair a device: done; {device} = the name it was given
 #, machine
 	{device} is paired. It can control MDM now.	{device} ត្រូវបានផ្គូផ្គង។ ឥឡូវនេះវាអាចគ្រប់គ្រង MDM បានហើយ។
+#. text in the Options window
+#. Options → Remote → Send to devices: paired; {device} = its name
+#, machine
+	{device} is paired. Right-click a download, then Send to.	{device} ត្រូវបានផ្គូផ្គង។ ចុចកណ្ដុរស្ដាំលើការទាញយក បន្ទាប់មកជ្រើស «ផ្ញើទៅ»។
 #. text in phone.rs; text in remote.rs; text in traypanel.rs
 #. how much of a download (or of several) is in: "5.6 GB of 10.7 GB"
 #. remote control page (on a phone): progress; {done} and {size} are sizes ("1.2 MB of 7.5 MB")
@@ -7661,6 +7752,16 @@
 #. {name} = a file name; {error} = an error message (keep the braces as they are)
 #, machine
 	{name} could not be downloaded: {error}	{name} មិនអាចទាញយកបានទេ៖ {error}
+#. message or event log entry in the main window
+#. Send to device: a download could not be sent; {name} = its file name or address, {device} = the paired device's name, {why} = the reason
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	{name} could not be sent to {device}: {why}	{name} មិនអាចផ្ញើទៅ {device} បានទេ៖ {why}
+#. message or event log entry in the main window
+#. Send to device: the download failed here, so its file can't be sent; {name} = its file name
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	{name} failed here, so it was not sent.	{name} បានបរាជ័យនៅទីនេះ ដូច្នេះវាមិនត្រូវបានផ្ញើទេ។
 #. text in extracting archives (a download's log, the Archive password window)
 #. in the "7-Zip needed" window: {name} is the archive's file name; 7-Zip is a program's name
 #. {name} = a file name (keep the braces as they are)
@@ -7691,6 +7792,11 @@
 #. {name} = a file name (keep the braces as they are)
 #, machine
 	{name} isn't offered as {how}.	មិនមាន {name} ជា {how} ទេ។
+#. message or event log entry in the main window
+#. Send to device: a download was sent; {name} = its file name or address, {device} = the paired phone's or computer's name
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	{name} was sent to {device}.	{name} ត្រូវបានផ្ញើទៅ {device}។
 #. message or event log entry in the main window
 #. a video's or gallery's log: a newer yt-dlp (or gallery-dl) is in, and the download starts again with it; {name} = yt-dlp or gallery-dl, {version} = the new version
 #. {name} = a file name; {version} = a version number (keep the braces as they are)
@@ -9496,6 +9602,11 @@ menu	OpenGL's first frame didn't show within 10 seconds	ស៊ុមដំបូ
 #. View → Draw with: a greyed note; why MDM no longer draws with OpenGL: MDM crashed or was closed while starting with it
 #, machine
 menu	OpenGL's last start ended before its first frame	ការចាប់ផ្តើមចុងក្រោយរបស់ OpenGL បានបញ្ចប់មុនស៊ុមដំបូងរបស់វា
+#. menu command in the main window
+#. right-click → Send to: opens the window that pairs MDM with a phone or another computer to send downloads to
+#. the trailing ... means it opens a window: keep it
+#, machine
+menu	Pair a device...	ផ្គូផ្គងឧបករណ៍...
 #. menu command in the main window; menu command in a download's progress window
 #. what double-clicking a download does — noun: show its properties
 #. noun: opens the download's Properties window
@@ -9563,6 +9674,10 @@ menu	Schedule	កាលវិភាគ
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 menu	Select &all	ជ្រើសរើសទាំ&ងអស់
+#. menu command in the main window
+#. right-click menu: the submenu of the paired MDMs (a phone, another computer) a download can be sent to
+#, machine
+menu	Send to	ផ្ញើទៅ
 #. menu command in the main window
 #. verb: sends the downloaded file to another app (Android's share sheet)
 #. the trailing ... means it opens a window: keep it

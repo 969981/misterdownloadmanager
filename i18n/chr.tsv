@@ -513,8 +513,9 @@
 #. remote control page (on a phone): a magnet link or .torrent file was added; MDM reads the torrent's files first
 #, machine
 	Added. MDM is reading the torrent: it joins the list in a moment.	ᏃᎮᏛ. MDM ᏓᎪᎵᏰᎠ ᎤᏃᎴᎢ: ᏂᎪᎯᎸᎾ ᏓᎪᏢᏂ.
-#. text in the Batch download window; text in a dialog box; label in the Options window; text in a download's progress window
+#. text in the Batch download window; text in a dialog box; label in the Options window; text in the Options window; text in a download's progress window
 #. noun: the web address (URL)
+#. column title: a paired device's network address
 #. column title: the web address (URL)
 #, machine
 	Address	ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ
@@ -2336,6 +2337,7 @@
 	from a page (yt-dlp)	ᏗᏓᎴᏂᏍᏗ ᏗᏓᎴᏂᏍᏗ (yt-dlp)
 #. message or event log entry in the main window
 #. where a download came from (its Properties): a phone or computer paired in Options → Remote
+#. where a download came from (its Properties): a file a paired phone or computer handed over
 #, machine
 	from a paired device	ᎢᏗᏢ ᏗᏓᏚᎪᏗ
 #. message or event log entry in the main window
@@ -2781,10 +2783,17 @@
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
 	it is not an archive MDM extracts	ᎥᏝ ᎢᏗᎦᎴᏴᏔᏅᎯ ᎢᏗᎦᎴᏴᏔᏅᎯ MDM ᎢᏗᎦᎴᏴᏔᏅᎯ
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: the address isn't on the local network
+#, machine
+	it is not on the local network.	ᎯᎠ ᎥᏝ ᎿᏉ ᎢᎬᎾᏕᎾ ᎦᏅᏅ ᏱᎩ.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
 	it needs a password	ᎢᏗᎦᎴᏴᏔᏅᎯ ᎤᎾᏕᎳᎰᏒ
+#. text in the Options window
+#, machine
+	It shows no code now. Click Pair a device there first.	ᎾᏍᎩ ᎥᏝ ᎪᏪᎵ ᎪᎯ ᎨᏒ ᏱᎬᏂᏏ. ᎢᎬᏱ ᎾᎿ ᎦᏙᏱ ᏗᏟᏍᏔᏅᎯ ᏗᏙᏓᎸᎢ ᎯᎪᎵᏯ.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted in place (after "Couldn't extract {name}: "); {folder} holds the files extracted so far
 #, machine
@@ -2793,6 +2802,10 @@
 #. Torrent settings, under "Find peers on the local network"
 #, machine
 	It tells the computers on your network which torrents you have.	ᎠᏂᏃᎮᎭ ᏗᏓᏚᎪᏗ ᎯᎠ ᎦᏚᎩ ᏚᎾᏓᏚᎪᏗ ᎾᏍᎩ ᏂᎯ ᎯᎾᏄᎪᏫᏒᎢ.
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: the device unpaired this computer
+#, machine
+	it unpaired this computer. Pair it again to send to it.	ᎯᎠ ᎤᎾᏓᏟᏍᏔᏅᎯ ᎨᏒ ᎯᎠ ᎢᏗᏙᏓᎸᎢ. ᏔᎵᏁ ᎯᎪᎵᏯ ᎾᏍᎩ ᎯᏅᏂᏍᏗᏱ.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
@@ -2814,6 +2827,13 @@
 #. RSS feeds window: in the empty list of articles of a feed not read yet
 #, machine
 	Its articles show here once the feed is read.	ᎾᏍᎩ ᎤᏃᏪᎳᏅᎯ ᎨᏒᎢ ᎠᏂ ᎬᏂᎨᏒ ᎢᎬᏁᏗ ᎿᏉ ᎯᎠ ᎠᏓᏁᏗ ᎤᎾᏕᎳᎰᎯᏍᏗ ᎨᏒᎢ.
+#. message or event log entry in the main window
+#, machine
+	its certificate changed since it was paired. Pair it again if you trust it.	ᎾᏍᎩ ᎤᏤᎵ ᎪᏪᎵ ᎤᏓᏁᏟᏴᏒ ᎾᏍᎩ ᎤᎾᏓᏟᏍᏔᏅᎯ ᎨᏒᎢ. ᏔᎵᏁ ᎯᎪᎵᏯ ᎢᏳᏃ ᎯᏲᎢᏳᎲᏍᎨᏍᏗ.
+#. text in the Options window
+#. Options → Remote → Send to devices: the device's certificate is not the one expected
+#, machine
+	Its certificate is not the one expected. Pair it again from its own code.	ᎾᏍᎩ ᎤᏤᎵ ᎪᏪᎵ ᎥᏝ ᎾᏍᎩ ᎢᏳᏍᏗ ᏱᎩ. ᏔᎵᏁ ᎯᎪᎵᏯ ᎾᏍᎩ ᎤᏤᎵ ᎪᏪᎵ ᎨᏒᎢ.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted in place (after "Couldn't extract {name}: "); HatchZip took its files out (the archive is gone), but moving them stopped: {to} holds those moved, {left} the others, {error} the system's reason
 #. {error} = an error message (keep the braces as they are)
@@ -4013,6 +4033,10 @@
 #. text in the Options window
 #, machine
 	Note: These settings don't relate to queue processing	ᎧᏁᎢᏍᏗ: ᎯᎠ ᎢᏗᏢᏅᎢ ᎥᏝ ᎤᎾᏓᏚᏓᎴᏅᎢ ᏗᎦᏅᏅᎢ ᏚᏂᎸᏫᏍᏓᏁᎲᎢ.
+#. text in the Options window
+#. Options → Remote → Send to devices: nothing answered at the address
+#, machine
+	Nothing answers there. Check that its remote control is on, on the same network.	ᎥᏝ ᎪᎱᏍᏗ ᎾᎿ ᏱᎦᏁᎦ. ᎯᎪᎵᏯ ᎾᏍᎩ ᎢᏅᎯᏓ ᏗᏟᏍᏔᏅᎯ ᎨᏒ ᎾᎿ ᎢᎬᎾᏕᎾ ᎦᏅᏅ ᎢᎬᎾᏕᎾ ᎨᏒᎢ.
 #. message or event log entry in the main window
 #, machine
 	Nothing to download in {item}: drop links, a .torrent file, or a list of addresses (.txt, .ef2).	ᎤᏃᎴ ᏂᎨᏒᎾ {item} ᏗᏰᏍᏗ: ᏗᎦᏛᏗ, .torrent ᏗᏓᏟᎶᏍᏗ, ᎠᎴ ᏗᎦᏛᏗ ᏗᏓᏟᎶᏍᏗ (.txt, .ef2) ᏫᎦᎾᏄᎪᎢ.
@@ -4260,7 +4284,8 @@
 #. text in gallerydlg.rs; text in the Download video window
 #, machine
 	Page address	ᎦᏃᎴᏍᏗ ᎤᏤᎵᎦ ᏗᎦᏛᏗ
-#. text in remote.rs
+#. button in the Options window; text in remote.rs
+#. button: pair with the device whose address and code are typed
 #. remote control page (on a phone): button: pair this phone with MDM
 #, machine
 	Pair	ᎢᏗᏢ
@@ -4285,6 +4310,11 @@
 #. Options → Remote: label above the list of paired phones and computers
 #, machine
 	Paired devices:	ᎤᎾᏓᏟᏍᏔᏅᎯ ᏗᏟᎶᏍᏔᏅᎯ:
+#. text in the Options window
+#. Options → Remote → Send to devices: pairing is going on
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Pairing...	ᏗᏙᏓᎸᎢ...
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -4496,6 +4526,10 @@
 #. Site rule: label before the proxy's user name (its login), under the proxy's address
 #, machine
 	Proxy user:	ᏗᏟᏍᏔᏅᎢ ᎤᎾᏙᏢᏒᎢ ᏚᏙᎥᎢ:
+#. text in requestedit.rs
+#. Site rule / a download's Connection settings: label before the proxy choice
+#, machine
+	Proxy:	ᏗᏙᏓᎸᎢ:
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -4586,6 +4620,10 @@
 #. column title: how much came from the peer
 #, machine
 	Received	ᏗᏓᏁᏟᏴᏗ
+#. message or event log entry in the main window
+#. a download's event log: its file was handed over by a paired phone or computer; {device} = its name
+#, machine
+	Received from {device}	{device} ᎨᏒ ᏗᏓᏂᎸᏨᎯ
 #. text in a download's progress window
 #. the trailing ... means it is still going on: keep it
 #, machine
@@ -4922,6 +4960,24 @@
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Send this to a friend:	ᎯᎠ ᎯᏅᎦᎸᏓ ᎢᎦᎵᎢ:
+#. text in a dialog box; text in the Download video window
+#. Download File Info's button: a menu of the paired phones and computers to send this download to
+#. Download video's button: a menu of the paired phones and computers to send the video to (it is downloaded here first, then its file is sent)
+#, machine
+	Send to	ᎯᏅᏂᏍᏗ
+#. message or event log entry in the main window
+#. title of the message saying what Send to device did
+#, machine
+	Send to device	ᎯᏅᏂᏍᏗ ᏗᏟᏍᏔᏅᎯ
+#. window title in the Options window
+#. window title: Options → Remote → Send to devices...
+#, machine
+	Send to devices	ᎯᏅᏂᏍᏗ ᏗᏟᏍᏔᏅᎯ
+#. button in the Options window
+#. Options → Remote button: opens the window that pairs MDM with a phone or another computer it sends downloads to
+#. the trailing ... means it opens a window: keep it
+#, machine
+	Send to devices...	ᎯᏅᏂᏍᏗ ᏗᏟᏍᏔᏅᎯ...
 #. text in the Options window
 #. Options → Accounts: checkbox: magnet links and .torrent files go to the first account's service, which downloads them; MDM then downloads the files from it (no connections to peers)
 #, machine
@@ -5204,6 +5260,11 @@
 #. Site rule: label before the site pattern box (example.com, *.example.com)
 #, machine
 	Site:	ᎤᎾᏕᎳᎰᎯᏍᏗ:
+#. text in a dialog box
+#. Certificate warning: the site whose certificate was refused; {site} = host or host:port
+#. {site} = a web site's name such as "example.com" (keep the braces as they are)
+#, machine
+	Site: {site}	ᎦᏅᏅ: {site}
 #. text in the Options window
 #. tab title: user names and passwords for sites
 #, machine
@@ -5668,6 +5729,10 @@
 #. text in a download's Properties window
 #, machine
 	The address must be an http(s) or ftp(s) address	ᎤᎾᏙᏢᏒ ᎢᏳᎵᏍᏙᏗᏱ http(s) ᎠᎴ ftp(s) ᎤᎾᏙᏢᏒ
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. {author}: the name of the person who made the Android app (shown as a link)
+#, machine
+	The Android app: {author}	Android ᏗᏟᏍᏔᏅᎯ: {author}
 #. text in extracting archives (a download's log, the Archive password window)
 #, machine
 	The archive could not be moved to the Recycle Bin: it was kept	ᎤᏓᎨᏛ ᏗᎪᏢᏒᎢ ᎥᏝ ᏰᎵ ᎤᎾᏗᏒᎢ ᏗᎦᎴᏴᏔᏅᎢ ᏗᎪᏢᏒᎢ ᏗᎦᎶᏗᏱ: ᎤᏕᎳᎰᏒᎢ
@@ -5702,6 +5767,10 @@
 #. in Download video, on macOS and Linux (no button: the system installs it)
 #, machine
 	The best qualities, MP3, Opus and FLAC need ffmpeg: install it with your system's package manager (or Homebrew).	ᎣᏍᏛᎢ, MP3, Opus ᎠᎴ FLAC ᎤᏚᎳ ffmpeg: ᏗᎧᏃᎩᏍᏗ ᎾᎿ ᏗᏟᎶᏍᏔᏅᎯ ᏗᏟᎶᏍᏔᏅᎯ (ᎠᎴ Homebrew).
+#. text in phone.rs
+#. the phone's Browser page, until the app's own browser comes
+#, machine
+	The browser is coming soon	ᏗᏟᏍᏔᏅᎯ ᏂᎨᏒᎾ ᎨᏒ ᏂᎪᎯᎸᎾ ᎨᏒ ᏓᎦᎷᏥ
 #. text in the settings
 #. an error: the browser's VPN or proxy extension logs in to its proxy itself, and MDM can't; Options → Proxy / Socks → Network adapter is where an adapter can be chosen
 #, machine
@@ -5733,6 +5802,10 @@
 #. Options → Accounts: the sign-in code ran out before it was used
 #, machine
 	the code expired: sign in again	ᏗᎪᏪᎶᏗ ᎤᎵᏍᏆᏗᏒ: ᏔᎵᏁ ᏗᎪᏪᏪᎶᏗ
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: the pairing code was refused
+#, machine
+	the code was refused.	ᎾᏍᎩ ᎪᏪᎵ ᎥᏝ ᏱᏓᏓᏂᎸᏨᎢ.
 #. message or event log entry in the main window
 #. in the empty download list, under its title
 #, machine
@@ -5826,6 +5899,10 @@
 #. text in errors.rs
 #, machine
 	the downloaded program doesn't match its signed checksum	ᎦᎶᎥᏔᏅ ᏗᎪᏢᏙᏗ ᎥᏝ ᎤᏠᏱ ᏱᎩ ᎤᏤᎵ ᎪᏪᎳᏅ checksum
+#. text in errors.rs
+#. error installing Mesa's software renderer: a file downloaded isn't the one named in the list of builds MDM accepts (its checksum differs), so it was thrown away
+#, machine
+	the downloaded software renderer isn't the build MDM's list of checked builds names, so it wasn't installed	ᎾᏍᎩ ᏗᎦᏁᏟᏴᏍᏗ ᏗᏟᏍᏔᏅᎯ ᎥᏝ ᎾᏍᎩ ᎢᏳᏍᏗ ᏱᎩ ᎾᏍᎩ MDM ᎤᏤᎵ ᎪᏪᎵ ᎨᏒᎢ, ᎾᏍᎩ ᎢᏳᏍᏗ ᎥᏝ ᏱᏓᏓᏁᏟᏴᏍᏔᏅᎢ.
 #. message or event log entry in the main window
 #. in the empty download list, under its title
 #, machine
@@ -5840,6 +5917,10 @@
 #. text in extension.rs
 #, machine
 	The extension is already in this app. Apple hasn't notarized this build, so Safari needs these steps to allow it.	ᎤᏁᏉᏤᏗ ᎠᏂ ᎠᏰᎵ ᏄᏍᏛ ᎠᏓᏁᎸ ᎦᎸᎳᏗ. Apple ᏄᏍᏛ ᎥᏝ ᎤᏙᎯᏳᎯ ᏱᏚᎵᏍᏔᏁ ᎾᏍᎩ ᎠᏓᏁᎸ, ᎾᏍᎩᎾ Safari ᎠᎴ ᎯᎠ ᏗᏟᏍᏗ ᏱᏚᏚᎵᏍᎦ ᎤᏁᎳᏅᏗ.
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: the file arrived damaged (its checksum differs)
+#, machine
+	the file arrived damaged. Send it again.	ᎾᏍᎩ ᏗᎦᏁᏟᏴᏍᏗ ᏗᏟᏍᏔᏅᎯ ᎤᏲᏨᎯ ᎨᏒᎢ. ᏔᎵᏁ ᎯᏅᏂᏍᏗ.
 #. text in errors.rs
 #, machine
 	the file changed on the server	ᎢᎬᎾᏕᏏᏗ ᎤᎵᏓᏍᏔᏅ ᎢᎬᎾᏕᏏᏗ ᎢᎬᎾᏕᏏᏗ ᎢᎬᎾᏕᏏᏗ
@@ -6057,6 +6138,9 @@
 #, machine
 	The site's certificate isn't trusted, by yt-dlp nor by this computer: an antivirus's web filter or a proxy that reads HTTPS may be in the way. Turn its HTTPS scanning off, or add its certificate to the computer's, then look the page up again.	ᏗᎦᏛᏗ ᎤᎾᎦᏎᏍᏔᏅᎯ ᎥᏝ ᏱᏚᎭ, yt-dlp ᎠᎴ ᎯᎠ ᏗᏟᎶᏍᏔᏅᎯ ᎥᏝ ᏱᏚᎭ: ᎢᎦᏘᏍᏗ ᎤᏃᎴ ᏗᏟᎶᏍᏔᏅᎯ ᎠᎴ ᎢᏗᎬᏔᏅᎯ ᎾᏍᎩ HTTPS ᎤᎾᎦᏎᏍᏔᏅᎯ ᎢᏳᏍᏗ. ᎯᏍᏚᎢᏓ HTTPS ᏗᎪᎵᏰᏗ, ᎠᎴ ᎯᎪᏍᏓ ᎤᎾᎦᏎᏍᏔᏅᎯ ᏗᏟᎶᏍᏔᏅᎯ, ᎠᎴ ᏔᎵᏁ ᎯᎪᎵᏰᏓ ᏗᏟᎶᏍᏔᏅᎯ.
 #. text in errors.rs
+#, machine
+	the site's security certificate expired on {date}, so MDM can't be sure it's the real site (your browser warns about it too)	ᎾᏍᎩ ᎦᏅᏅ ᎤᏤᎵ ᎪᏪᎵ ᎤᎵᏍᏆᏛᎯ ᎨᏒ {date}, ᎾᏍᎩ ᎢᏳᏍᏗ MDM ᎥᏝ ᏱᎦᎵᏍᏙᏗ ᎾᏍᎩ ᎾᎿ ᎦᏅᏅ ᎨᏒᎢ (ᎾᏍᎩ ᎯᏤᎵ ᏗᏟᏍᏔᏅᎯ ᎾᏍᏉ ᏓᎦᏁᎦ)
+#. text in errors.rs
 #. why a download failed: the site's security certificate (what proves a secure, HTTPS, site is the one it says) is past its end date. Browsers warn about the same site
 #, machine
 	the site's security certificate has expired, so MDM can't be sure it's the real site (your browser warns about it too)	ᎯᎠ ᎢᎬᎾᏗ ᎤსᏓᎵᎩ ᎤᏚᏓᎴᏍᏗ ᎨᏒ ᎤᏍᏆᏛ, so MDM can't be sure it's the real site (your browser warns about it too)
@@ -6064,6 +6148,10 @@
 #. why a download failed: the site's security certificate was made for other site names than the one in the address
 #, machine
 	the site's security certificate is for another site name, so MDM can't be sure it's the real site (your browser warns about it too)	ᎯᎠ ᎢᎬᎾᏗ ᎤსᏓᎵᎩ ᎤᏚᏓᎴᏍᏗ ᎨᏒ ᎤᏓᏁᎸ ᏅᏩᏓᎴ ᎢᎬᎾᏗ ᏚᏙᎥ, so MDM can't be sure it's the real site (your browser warns about it too)
+#. text in errors.rs
+#. why a download failed: the site's security certificate is self-signed
+#, machine
+	the site's security certificate is self-signed, so MDM can't be sure it's the real site (your browser warns about it too)	ᎾᏍᎩ ᎦᏅᏅ ᎤᏤᎵ ᎪᏪᎵ ᎤᏩᏒ ᎤᏤᎵ ᎪᏪᎵ ᎨᏒᎢ, ᎾᏍᎩ ᎢᏳᏍᏗ MDM ᎥᏝ ᏱᎦᎵᏍᏙᏗ ᎾᏍᎩ ᎾᎿ ᎦᏅᏅ ᎨᏒᎢ (ᎾᏍᎩ ᎯᏤᎵ ᏗᏟᏍᏔᏅᎯ ᎾᏍᏉ ᏓᎦᏁᎦ)
 #. text in errors.rs
 #. why a download failed: the site's security certificate is made for other uses than a website (its "extended key usage" leaves out web servers)
 #, machine
@@ -6170,6 +6258,10 @@
 #. why OK is greyed when naming a new queue
 #, machine
 	There is already a queue with this name	ᎠᏏᏴᏫ ᎤᎾᏓᏟᏌᏅᎯ ᎾᏍᎩ ᏚᏙᎥ ᎪᏪᎸᎢ
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: not enough free space on the device
+#, machine
+	there is not enough free space on it.	ᎥᏝ ᏰᎵ ᎢᎬᎾᏕᎾ ᎨᏒ ᏱᎩ ᎾᎿ.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: "); HatchZip is a program's name
 #, machine
@@ -6277,6 +6369,10 @@
 #. a download's error: a Google Drive file that isn't shared with everyone
 #, machine
 	this Google Drive file needs you to sign in: sign in to Google in your browser, then download it from there	ᎯᎠ Google Drive ᎢᏗᏟᏴᏔᏅᎯ ᏫᎬᎾᏄᎪᏫᏍᎦ ᎾᏍᎩ ᎢᏣᏴᏍᏗᏱ: ᏫᏣᏴᎾ Google ᎨᏒ ᎢᏣᏙᎴᎰᎯᏍᏙᏗᏱ, ᎿᏉᏃ ᎾᎿ ᏫᏣᏗᏴᏔᏅᎭ
+#. text in the Link grabber window
+#. Link grabber, the hover tip of a Google Drive folder's status: the folder isn't shared with everyone; how to send it with the browser's sign-in (the browser's right-click command, keep its name as the browser extension shows it)
+#, machine
+	This Google Drive folder needs you to sign in: sign in to Google in your browser, then right-click the folder's link there and choose Download with Mister Download Manager.	ᎯᎠ Google Drive ᏗᏟᏍᏔᏅᎯ ᎯᎪᎵᏯ ᎯᏴᏔᏂ: ᎯᎪᎵᏯ Google ᎯᏤᎵ ᏗᏟᏍᏔᏅᎯ, ᎿᏉ ᎯᎪᎵᏯ ᎾᎿ ᏗᏟᏍᏔᏅᎯ ᎤᏤᎵ ᎪᏪᎵ ᎠᎴ ᎯᎪᎵᏯ Mister Download Manager ᎯᏴᏔᏂ.
 #. text in errors.rs
 #. a download's error: the address is a Google Drive folder, which isn't one file
 #, machine
@@ -6370,6 +6466,14 @@
 #. shown when Move or Rename is refused: a torrent saved straight in Save to shares that folder with other files
 #, machine
 	This torrent shares its destination folder	ᎯᎠ ᏗᎦᎴᏴᏔᏅᎯ ᏗᎦᎴᏴᏔᏅᎯ ᏗᎦᎴᏴᏔᏅᎯ ᏗᎦᎴᏴᏔᏅᎯ
+#. text in edition.rs
+#. why the Google Play version of MDM doesn't download an address; {site} = the site ("youtube.com")
+#. {site} = a web site's name such as "example.com" (keep the braces as they are)
+#, machine
+	This version of Mister Download Manager, from Google Play, doesn't download from {site}.	ᎯᎠ Mister Download Manager ᎨᏒ, Google Play ᎨᏒᎢ, ᎥᏝ {site} ᏱᏓᎦᏁᏟᏴᏍᏔᏂ.
+#. text in errors.rs
+#, machine
+	this version's helpers come with the app and are updated with it	ᎯᎠ ᎢᏳᏍᏗ ᏗᏟᏍᏔᏅᎯ ᏗᏟᏍᏔᏅᎯ ᎨᏒ ᏓᎦᎷᏥ ᎠᎴ ᏓᎦᏁᏟᏴᏍᏔᏂ.
 #. text in the Download video window
 #. the Download video window: the page's video is copy-protected
 #, machine
@@ -6528,6 +6632,10 @@
 #. {name} = a file name (keep the braces as they are)
 #, machine
 	Try again in an hour, or download {name} yourself and choose it in {helpers} → {other}.	ᏔᎵᏁ ᎯᎪᎵᏰᏓ ᏑᏟᎶᏓ ᎭᏫᏂᏗᏢ, ᎠᎴ ᎯᎦᏁᏟᏴᏍᏓ {name} ᏣᏤᎵ ᎢᏳᎢ ᎠᎴ ᎯᏯᏑᏰᏍᏓ {helpers} → {other}.
+#. text in the Link grabber window
+#. Link grabber, a link's status: the remedy from the failure's sentence, for a site (Hugging Face, GitHub) whose limit of requests without an account is reached. The sentence is the cell's hover tip
+#, machine
+	Try again later	ᏔᎵᏁ ᎯᎪᎵᏯ ᏂᎪᎯᎸᎾ ᎨᏒ
 #. text in errors.rs
 #. {name} = a file name (keep the braces as they are)
 #, machine
@@ -6624,6 +6732,9 @@
 #. Site rule: OK with no site, or one with a space in it
 #, machine
 	Type a site, such as example.com or *.example.com	ᎪᏪᎵᏍᎩ ᎢᏗᎬᏁᏗ, ᎾᏍᎩᏯ example.com ᎢᏳᏍᏗ ᎠᎴ *.example.com
+#. text in the Options window
+#, machine
+	Type an address of the local network, such as 192.168.1.20.	ᎯᎪᏪᎸᎢ ᎢᎬᎾᏕᎾ ᎦᏅᏅ ᎤᏤᎵ ᎪᏪᎵ, ᎾᏍᎩ 192.168.1.20 ᎢᏳᏍᏗ.
 #. text in the settings
 #. Options → DNS: no server address was typed
 #, machine
@@ -6719,6 +6830,10 @@
 #. Snooze menu of the Download complete window: show no Download complete window until MDM is started again
 #, machine
 	Until MDM restarts	MDM ᏔᎵᏁ ᎤᎴᏅᎲᎩ
+#. text in phone.rs
+#. the phone's Browser page, under "The browser is coming soon"
+#, machine
+	Until then, share a link from any browser to Mister Download Manager, or copy it and tap Add link.	ᎾᏍᎩ ᎢᏳᏍᏗ, ᎯᎪᎵᏯ ᎪᏪᎵ ᏗᏟᏍᏔᏅᎯ ᎨᏒ Mister Download Manager, ᎠᎴ ᎯᎪᎵᏯ ᎯᎪᏪᎸᎢ ᎯᎪᎵᏯ.
 #. button in the Options window
 #. button (short): move the account up the list (accounts are asked in the list's order)
 #, machine
@@ -6934,10 +7049,18 @@
 #. what a screen reader calls the list of a playlist's videos
 #, machine
 	Videos	ᏗᏟᎶᏍᏔᏅᎯ
+#. group box title in the Options window
+#. Options → Regional: group box title: the language of a video's sound, for videos that come with several (dubbed ones)
+#, machine
+	Videos' sound	ᏗᏟᏍᏔᏅᎯ ᎤᏤᎵ ᎦᏬᏂᎯᏍᏗ
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
 	Vietnam	ᏫᎡᏘᎾᎻ
+#. text in phone.rs
+#. the phone's Settings page: the group of how the app looks
+#, machine
+	View	ᎯᎪᎵᏯ
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -6959,7 +7082,8 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 	volume {n} of it is missing	ᎤᎾᏗᏒᎢ {n} ᎤᎵᎪᏒᎢ
-#. text in remote.rs
+#. text in the Options window; text in remote.rs
+#. Options → Remote → Send to devices: codes were tried too fast
 #. remote control page (on a phone): codes were tried too fast
 #, machine
 	Wait a moment, then try again.	ᎣᏍᏛ ᎢᏯᏛᏁᏗ, ᎿᏉᏃ ᏔᎵᏁ ᎭᏛᏁᏗ.
@@ -7094,11 +7218,16 @@
 #. remote control page (on a phone): pairing failed and the code is void now
 #, machine
 	Wrong code. Show a new code in MDM and try again.	ᎤᏅᏔᏅᎯ ᏗᎪᏪᎵ. ᎢᏤ ᏗᎪᏪᎵ ᎭᎾᏄᎪᏫᏏ MDM ᎭᏛᏁᏗ.
-#. text in remote.rs
+#. text in the Options window; text in remote.rs
+#. Options → Remote → Send to devices: the code typed is wrong; {n} = how many more codes may be tried
 #. remote control page (on a phone): pairing failed; {n} = how many more codes may be tried
 #. {n} = a number (keep the braces as they are)
 #, machine
 	Wrong code. Tries left: {n}	ᎤᏅᏔᏅᎯ ᏗᎪᏪᎵ. ᎢᏳᎾᏓᏟᏍᏗ ᎤᎾᏓᏟᏍᏔᏅ: {n}
+#. text in the Options window
+#. Allowed certificates table: short reason label
+#, machine
+	Wrong name	ᎤᏓᎷᎸᎯ ᎥᏝ ᏱᎩ
 #. text in extracting archives (a download's log, the Archive password window)
 #. in Archive password: {name} is the archive's file name
 #. {name} = a file name (keep the braces as they are)
@@ -7293,6 +7422,10 @@
 #. Options → Remote → Pair a device: done; {device} = the name it was given
 #, machine
 	{device} is paired. It can control MDM now.	{device} ᎤᎾᏓᏟᏍᏔᏅ. ᎢᏗᏢᏗᏍᏗ MDM ᎪᎯ ᎨᏒ.
+#. text in the Options window
+#. Options → Remote → Send to devices: paired; {device} = its name
+#, machine
+	{device} is paired. Right-click a download, then Send to.	{device} ᎨᏒ ᏗᏙᏓᎸᎢ. ᎯᎪᎵᏯ ᏗᎦᏁᏟᏴᏍᏗ, ᎿᏉ ᎯᏅᏂᏍᏗ.
 #. text in phone.rs; text in remote.rs; text in traypanel.rs
 #. how much of a download (or of several) is in: "5.6 GB of 10.7 GB"
 #. remote control page (on a phone): progress; {done} and {size} are sizes ("1.2 MB of 7.5 MB")

@@ -589,8 +589,9 @@
 #. label in the preview pane: when the download was added to the list
 #, machine
 	Added:	जोडले:
-#. text in the Batch download window; text in a dialog box; label in the Options window; text in a download's progress window
+#. text in the Batch download window; text in a dialog box; label in the Options window; text in the Options window; text in a download's progress window
 #. noun: the web address (URL)
+#. column title: a paired device's network address
 #. column title: the web address (URL)
 #, machine
 	Address	पत्ता
@@ -1670,6 +1671,10 @@
 #. column title: a paired phone's or computer's name
 #, machine
 	Device	डिव्हाइस
+#. text in the Options window
+#. Options → Remote → Send to devices: label above the list of devices this MDM sends to
+#, machine
+	Devices this MDM sends to:	हे MDM ज्या डिव्हाइसेसना पाठवते:
 #. text in the Add torrent window
 #. the DHT (finding peers without trackers) is turned off in Torrent settings
 #, machine
@@ -2435,6 +2440,10 @@
 #. remote control page (on a phone): question before unpairing this phone
 #, machine
 	Forget this device? It needs a new code to connect again.	हे डिव्हाइस विसरावे? पुन्हा कनेक्ट करण्यासाठी नवीन कोड लागेल.
+#. text in the Options window
+#. Options → Remote → Send to devices: label above the list of MDMs found on the local network (not paired yet)
+#, machine
+	Found on this network:	या नेटवर्कवर सापडले:
 #. text in the Scheduler window
 #. Friday, as short as a calendar's column head (two letters in English)
 #, machine
@@ -2478,6 +2487,7 @@
 	from a page (yt-dlp)	एका पृष्ठावरून (yt-dlp)
 #. message or event log entry in the main window
 #. where a download came from (its Properties): a phone or computer paired in Options → Remote
+#. where a download came from (its Properties): a file a paired phone or computer handed over
 #, machine
 	from a paired device	जोडलेल्या डिव्हाइसवरून
 #. message or event log entry in the main window
@@ -2907,10 +2917,16 @@
 #, machine
 	Issuer: {issuer}	जारीकर्ता: {issuer}
 #. text in the Options window
+#, machine
+	It could not be paired.	ते जोडले जाऊ शकले नाही.
+#. text in the Options window
 #. Options → Remote → Status: it could not start; {error} = the system's reason
 #. {error} = an error message (keep the braces as they are)
 #, machine
 	It could not start: {error}	ते सुरू होऊ शकले नाही: {error}
+#. message or event log entry in the main window
+#, machine
+	it does not answer. Check that MDM runs there, on the same network.	ते उत्तर देत नाही. MDM तिथे, त्याच नेटवर्कवर चालू आहे का ते तपासा.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
@@ -2923,10 +2939,17 @@
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
 	it is not an archive MDM extracts	ते MDM काढू शकणारे आर्काइव्ह नाही
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: the address isn't on the local network
+#, machine
+	it is not on the local network.	ते स्थानिक नेटवर्कवर नाही.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
 	it needs a password	त्याला पासवर्ड हवा आहे
+#. text in the Options window
+#, machine
+	It shows no code now. Click Pair a device there first.	ते आता कोणताही कोड दाखवत नाही. आधी तिथे ‘डिव्हाइस जोडा’ वर क्लिक करा.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted in place (after "Couldn't extract {name}: "); {folder} holds the files extracted so far
 #, machine
@@ -2935,6 +2958,10 @@
 #. Torrent settings, under "Find peers on the local network"
 #, machine
 	It tells the computers on your network which torrents you have.	हे तुमच्या नेटवर्कवरील संगणकांना तुमच्याकडे कोणते टोरेंट आहेत हे सांगते.
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: the device unpaired this computer
+#, machine
+	it unpaired this computer. Pair it again to send to it.	त्याने या संगणकाची जोडणी रद्द केली आहे. त्याला पाठवण्यासाठी पुन्हा जोडणी करा.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
@@ -2956,6 +2983,13 @@
 #. RSS feeds window: in the empty list of articles of a feed not read yet
 #, machine
 	Its articles show here once the feed is read.	फीड वाचल्यावर त्याचे लेख येथे दिसतात.
+#. message or event log entry in the main window
+#, machine
+	its certificate changed since it was paired. Pair it again if you trust it.	ते जोडले गेल्यापासून त्याचे प्रमाणपत्र बदलले आहे. तुम्हाला त्यावर विश्वास असल्यास ते पुन्हा जोडा.
+#. text in the Options window
+#. Options → Remote → Send to devices: the device's certificate is not the one expected
+#, machine
+	Its certificate is not the one expected. Pair it again from its own code.	त्याचे प्रमाणपत्र अपेक्षित प्रमाणपत्रासारखे नाही. त्याच्या स्वतःच्या कोडमधून ते पुन्हा जोडा.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted in place (after "Couldn't extract {name}: "); HatchZip took its files out (the archive is gone), but moving them stopped: {to} holds those moved, {left} the others, {error} the system's reason
 #. {error} = an error message (keep the braces as they are)
@@ -4155,6 +4189,10 @@
 #. text in the Options window
 #, machine
 	Note: These settings don't relate to queue processing	टीप: या सेटिंग्जचा रांग प्रक्रियेशी संबंध नाही
+#. text in the Options window
+#. Options → Remote → Send to devices: nothing answered at the address
+#, machine
+	Nothing answers there. Check that its remote control is on, on the same network.	तिथे काहीही उत्तर देत नाही. त्याचे रिमोट कंट्रोल चालू आहे का, त्याच नेटवर्कवर, ते तपासा.
 #. message or event log entry in the main window
 #, machine
 	Nothing to download in {item}: drop links, a .torrent file, or a list of addresses (.txt, .ef2).	{item} मध्ये डाउनलोड करण्यासाठी काहीही नाही: लिंक्स, .torrent फाइल किंवा पत्त्यांची यादी (.txt, .ef2) ड्रॉप करा.
@@ -4402,7 +4440,8 @@
 #. text in gallerydlg.rs; text in the Download video window
 #, machine
 	Page address	पृष्ठाचा पत्ता
-#. text in remote.rs
+#. button in the Options window; text in remote.rs
+#. button: pair with the device whose address and code are typed
 #. remote control page (on a phone): button: pair this phone with MDM
 #, machine
 	Pair	जोडा
@@ -4427,6 +4466,11 @@
 #. Options → Remote: label above the list of paired phones and computers
 #, machine
 	Paired devices:	जोडलेली उपकरणे:
+#. text in the Options window
+#. Options → Remote → Send to devices: pairing is going on
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Pairing...	जोडणी करत आहे...
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -4732,6 +4776,10 @@
 #. column title: how much came from the peer
 #, machine
 	Received	प्राप्त झाले
+#. message or event log entry in the main window
+#. a download's event log: its file was handed over by a paired phone or computer; {device} = its name
+#, machine
+	Received from {device}	{device} कडून मिळाले
 #. text in a download's progress window
 #. the trailing ... means it is still going on: keep it
 #, machine
@@ -5061,6 +5109,10 @@
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
 #, machine
 	Selected: {files}, {size}	निवडलेले: {files}, {size}
+#. text in the Options window
+#. Options → Remote → Send to devices: what the window does; "Remote" and "Pair a device" are MDM's page and button on the other device
+#, machine
+	Send downloads to a phone or another computer with MDM on this network. On it, turn on Remote and click Pair a device, then type its code here.	या नेटवर्कवरील MDM असलेल्या फोन किंवा दुसऱ्या संगणकावर डाउनलोड पाठवा. त्यावर, रिमोट चालू करा आणि ‘डिव्हाइस जोडा’ वर क्लिक करा, नंतर त्याचा कोड येथे टाइप करा.
 #. text in crashui.rs
 #. crash report window button: open GitHub's crash report form filled in
 #, machine
@@ -5068,6 +5120,24 @@
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Send this to a friend:	हे मित्राला पाठवा:
+#. text in a dialog box; text in the Download video window
+#. Download File Info's button: a menu of the paired phones and computers to send this download to
+#. Download video's button: a menu of the paired phones and computers to send the video to (it is downloaded here first, then its file is sent)
+#, machine
+	Send to	पाठवा
+#. message or event log entry in the main window
+#. title of the message saying what Send to device did
+#, machine
+	Send to device	डिव्हाइसला पाठवा
+#. window title in the Options window
+#. window title: Options → Remote → Send to devices...
+#, machine
+	Send to devices	डिव्हाइसेसना पाठवा
+#. button in the Options window
+#. Options → Remote button: opens the window that pairs MDM with a phone or another computer it sends downloads to
+#. the trailing ... means it opens a window: keep it
+#, machine
+	Send to devices...	डिव्हाइसेसना पाठवा...
 #. text in the Options window
 #. Options → Accounts: checkbox: magnet links and .torrent files go to the first account's service, which downloads them; MDM then downloads the files from it (no connections to peers)
 #, machine
@@ -5893,6 +5963,10 @@
 #, machine
 	the code expired: sign in again	कोडची मुदत संपली: पुन्हा साइन इन करा
 #. message or event log entry in the main window
+#. Send to device: why it was not sent: the pairing code was refused
+#, machine
+	the code was refused.	कोड नाकारला गेला.
+#. message or event log entry in the main window
 #. in the empty download list, under its title
 #, machine
 	The column filters hide every download in this view.	स्तंभ फिल्टर या दृश्यातील प्रत्येक डाउनलोड लपवतात.
@@ -6003,6 +6077,10 @@
 #. text in extension.rs
 #, machine
 	The extension is already in this app. Apple hasn't notarized this build, so Safari needs these steps to allow it.	एक्सटेंशन आधीपासून या अॅपमध्ये आहे. Apple ने हा बिल्ड नोटराइझ केलेला नाही, म्हणून Safari ला परवानगी देण्यासाठी या चरणांची गरज आहे।
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: the file arrived damaged (its checksum differs)
+#, machine
+	the file arrived damaged. Send it again.	फाइल खराब झाली आहे. ती पुन्हा पाठवा.
 #. text in errors.rs
 #, machine
 	the file changed on the server	सर्व्हरवरील फाइल बदलली
@@ -6340,6 +6418,10 @@
 #. why OK is greyed when naming a new queue
 #, machine
 	There is already a queue with this name	या नावाची रांग आधीच अस्तित्वात आहे
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: not enough free space on the device
+#, machine
+	there is not enough free space on it.	त्यावर पुरेशी मोकळी जागा नाही.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: "); HatchZip is a program's name
 #, machine
@@ -6810,6 +6892,9 @@
 #. Site rule: OK with no site, or one with a space in it
 #, machine
 	Type a site, such as example.com or *.example.com	example.com किंवा *.example.com सारखी साइट टाइप करा
+#. text in the Options window
+#, machine
+	Type an address of the local network, such as 192.168.1.20.	स्थानिक नेटवर्कचा पत्ता टाइप करा, जसे की 192.168.1.20.
 #. text in the settings
 #. Options → DNS: no server address was typed
 #, machine
@@ -7182,7 +7267,8 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 	volume {n} of it is missing	त्याचा व्हॉल्यूम {n} गहाळ आहे
-#. text in remote.rs
+#. text in the Options window; text in remote.rs
+#. Options → Remote → Send to devices: codes were tried too fast
 #. remote control page (on a phone): codes were tried too fast
 #, machine
 	Wait a moment, then try again.	थोडा वेळ थांबा, नंतर पुन्हा प्रयत्न करा.
@@ -7317,7 +7403,8 @@
 #. remote control page (on a phone): pairing failed and the code is void now
 #, machine
 	Wrong code. Show a new code in MDM and try again.	चुकीचा कोड. MDM मध्ये नवीन कोड दाखवा आणि पुन्हा प्रयत्न करा.
-#. text in remote.rs
+#. text in the Options window; text in remote.rs
+#. Options → Remote → Send to devices: the code typed is wrong; {n} = how many more codes may be tried
 #. remote control page (on a phone): pairing failed; {n} = how many more codes may be tried
 #. {n} = a number (keep the braces as they are)
 #, machine
@@ -7520,6 +7607,10 @@
 #. Options → Remote → Pair a device: done; {device} = the name it was given
 #, machine
 	{device} is paired. It can control MDM now.	{device} जोडले आहे. ते आता MDM नियंत्रित करू शकते.
+#. text in the Options window
+#. Options → Remote → Send to devices: paired; {device} = its name
+#, machine
+	{device} is paired. Right-click a download, then Send to.	{device} जोडले आहे. डाउनलोडवर उजवे-क्लिक करा, नंतर याला पाठवा.
 #. text in phone.rs; text in remote.rs; text in traypanel.rs
 #. how much of a download (or of several) is in: "5.6 GB of 10.7 GB"
 #. remote control page (on a phone): progress; {done} and {size} are sizes ("1.2 MB of 7.5 MB")
@@ -7674,6 +7765,16 @@
 #. {name} = a file name; {error} = an error message (keep the braces as they are)
 #, machine
 	{name} could not be downloaded: {error}	{name} डाउनलोड करता आले नाही: {error}
+#. message or event log entry in the main window
+#. Send to device: a download could not be sent; {name} = its file name or address, {device} = the paired device's name, {why} = the reason
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	{name} could not be sent to {device}: {why}	{name} {device} कडे पाठवता आले नाही: {why}
+#. message or event log entry in the main window
+#. Send to device: the download failed here, so its file can't be sent; {name} = its file name
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	{name} failed here, so it was not sent.	{name} येथे अयशस्वी झाले, त्यामुळे ते पाठवले नाही.
 #. text in extracting archives (a download's log, the Archive password window)
 #. in the "7-Zip needed" window: {name} is the archive's file name; 7-Zip is a program's name
 #. {name} = a file name (keep the braces as they are)
@@ -7704,6 +7805,11 @@
 #. {name} = a file name (keep the braces as they are)
 #, machine
 	{name} isn't offered as {how}.	{name} {how} स्वरूपात उपलब्ध नाही.
+#. message or event log entry in the main window
+#. Send to device: a download was sent; {name} = its file name or address, {device} = the paired phone's or computer's name
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	{name} was sent to {device}.	{name} {device} कडे पाठवले.
 #. message or event log entry in the main window
 #. a video's or gallery's log: a newer yt-dlp (or gallery-dl) is in, and the download starts again with it; {name} = yt-dlp or gallery-dl, {version} = the new version
 #. {name} = a file name; {version} = a version number (keep the braces as they are)
@@ -9518,6 +9624,11 @@ menu	OpenGL's first frame didn't show within 10 seconds	OpenGL ची पहि�
 #. View → Draw with: a greyed note; why MDM no longer draws with OpenGL: MDM crashed or was closed while starting with it
 #, machine
 menu	OpenGL's last start ended before its first frame	OpenGL सुरू करण्याचा शेवटचा प्रयत्न पहिली फ्रेम दिसण्यापूर्वीच थांबला
+#. menu command in the main window
+#. right-click → Send to: opens the window that pairs MDM with a phone or another computer to send downloads to
+#. the trailing ... means it opens a window: keep it
+#, machine
+menu	Pair a device...	डिव्हाइस जोडा...
 #. menu command in the main window; menu command in a download's progress window
 #. what double-clicking a download does — noun: show its properties
 #. noun: opens the download's Properties window
@@ -9585,6 +9696,10 @@ menu	Schedule	शेड्यूल
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 menu	Select &all	सर्व निवडा(&A)
+#. menu command in the main window
+#. right-click menu: the submenu of the paired MDMs (a phone, another computer) a download can be sent to
+#, machine
+menu	Send to	पाठवा
 #. menu command in the main window
 #. verb: sends the downloaded file to another app (Android's share sheet)
 #. the trailing ... means it opens a window: keep it

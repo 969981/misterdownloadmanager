@@ -589,8 +589,9 @@
 #. label in the preview pane: when the download was added to the list
 #, machine
 	Added:	ಸೇರಿಸಲಾಗಿದೆ:
-#. text in the Batch download window; text in a dialog box; label in the Options window; text in a download's progress window
+#. text in the Batch download window; text in a dialog box; label in the Options window; text in the Options window; text in a download's progress window
 #. noun: the web address (URL)
+#. column title: a paired device's network address
 #. column title: the web address (URL)
 #, machine
 	Address	ವಿಳಾಸ
@@ -1670,6 +1671,10 @@
 #. column title: a paired phone's or computer's name
 #, machine
 	Device	ಸಾಧನ
+#. text in the Options window
+#. Options → Remote → Send to devices: label above the list of devices this MDM sends to
+#, machine
+	Devices this MDM sends to:	ಈ MDM ಕಳುಹಿಸುವ ಸಾಧನಗಳು:
 #. text in the Add torrent window
 #. the DHT (finding peers without trackers) is turned off in Torrent settings
 #, machine
@@ -2435,6 +2440,10 @@
 #. remote control page (on a phone): question before unpairing this phone
 #, machine
 	Forget this device? It needs a new code to connect again.	ಈ ಸಾಧನವನ್ನು ಮರೆತುಬಿಡಬೇಕೆ? ಮತ್ತೆ ಸಂಪರ್ಕಿಸಲು ಇದಕ್ಕೆ ಹೊಸ ಕೋಡ್ ಬೇಕು.
+#. text in the Options window
+#. Options → Remote → Send to devices: label above the list of MDMs found on the local network (not paired yet)
+#, machine
+	Found on this network:	ಈ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿ ಕಂಡುಬಂದಿದೆ:
 #. text in the Scheduler window
 #. Friday, as short as a calendar's column head (two letters in English)
 #, machine
@@ -2478,6 +2487,7 @@
 	from a page (yt-dlp)	ಪುಟದಿಂದ (yt-dlp)
 #. message or event log entry in the main window
 #. where a download came from (its Properties): a phone or computer paired in Options → Remote
+#. where a download came from (its Properties): a file a paired phone or computer handed over
 #, machine
 	from a paired device	ಜೋಡಿಸಿದ ಸಾಧನದಿಂದ
 #. message or event log entry in the main window
@@ -2907,10 +2917,16 @@
 #, machine
 	Issuer: {issuer}	ನೀಡಿದವರು: {issuer}
 #. text in the Options window
+#, machine
+	It could not be paired.	ಅದನ್ನು ಜೋಡಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.
+#. text in the Options window
 #. Options → Remote → Status: it could not start; {error} = the system's reason
 #. {error} = an error message (keep the braces as they are)
 #, machine
 	It could not start: {error}	ಅದು ಪ್ರಾರಂಭವಾಗಲಿಲ್ಲ: {error}
+#. message or event log entry in the main window
+#, machine
+	it does not answer. Check that MDM runs there, on the same network.	ಅದು ಪ್ರತಿಕ್ರಿಯಿಸುತ್ತಿಲ್ಲ. MDM ಅಲ್ಲಿ, ಅದೇ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿ ಚಾಲನೆಯಲ್ಲಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
@@ -2923,10 +2939,17 @@
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
 	it is not an archive MDM extracts	ಅದು MDM ಹೊರತೆಗೆಯುವ ಆರ್ಕೈವ್ ಅಲ್ಲ
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: the address isn't on the local network
+#, machine
+	it is not on the local network.	ಅದು ಸ್ಥಳೀಯ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿಲ್ಲ.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
 	it needs a password	ಅದಕ್ಕೆ ಪಾಸ್‌ವರ್ಡ್ ಬೇಕು
+#. text in the Options window
+#, machine
+	It shows no code now. Click Pair a device there first.	ಅದು ಈಗ ಯಾವುದೇ ಕೋಡ್ ತೋರಿಸುತ್ತಿಲ್ಲ. ಮೊದಲು ಅಲ್ಲಿ “ಸಾಧನವನ್ನು ಜೋಡಿಸಿ” ಕ್ಲಿಕ್ ಮಾಡಿ.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted in place (after "Couldn't extract {name}: "); {folder} holds the files extracted so far
 #, machine
@@ -2935,6 +2958,10 @@
 #. Torrent settings, under "Find peers on the local network"
 #, machine
 	It tells the computers on your network which torrents you have.	ನಿಮ್ಮ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿರುವ ಕಂಪ್ಯೂಟರ್‌ಗಳಿಗೆ ನೀವು ಯಾವ ಟೊರೆಂಟ್‌ಗಳನ್ನು ಹೊಂದಿದ್ದೀರಿ ಎಂದು ಇದು ಹೇಳುತ್ತದೆ.
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: the device unpaired this computer
+#, machine
+	it unpaired this computer. Pair it again to send to it.	ಅದು ಈ ಕಂಪ್ಯೂಟರ್ ಅನ್ನು ಜೋಡಿಸಿಲ್ಲ. ಅದಕ್ಕೆ ಕಳುಹಿಸಲು ಅದನ್ನು ಮತ್ತೆ ಜೋಡಿಸಿ.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
@@ -2956,6 +2983,13 @@
 #. RSS feeds window: in the empty list of articles of a feed not read yet
 #, machine
 	Its articles show here once the feed is read.	ಫೀಡ್ ಓದಿದ ನಂತರ ಅದರ ಲೇಖನಗಳು ಇಲ್ಲಿ ತೋರಿಸುತ್ತವೆ.
+#. message or event log entry in the main window
+#, machine
+	its certificate changed since it was paired. Pair it again if you trust it.	ಅದನ್ನು ಜೋಡಿಸಿದಾಗಿನಿಂದ ಅದರ ಪ್ರಮಾಣಪತ್ರ ಬದಲಾಗಿದೆ. ನೀವು ಅದನ್ನು ನಂಬಿದರೆ ಅದನ್ನು ಮತ್ತೆ ಜೋಡಿಸಿ.
+#. text in the Options window
+#. Options → Remote → Send to devices: the device's certificate is not the one expected
+#, machine
+	Its certificate is not the one expected. Pair it again from its own code.	ಅದರ ಪ್ರಮಾಣಪತ್ರ ನಿರೀಕ್ಷಿತ ಪ್ರಮಾಣಪತ್ರವಲ್ಲ. ಅದರದೇ ಕೋಡ್‌ನಿಂದ ಅದನ್ನು ಮತ್ತೆ ಜೋಡಿಸಿ.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted in place (after "Couldn't extract {name}: "); HatchZip took its files out (the archive is gone), but moving them stopped: {to} holds those moved, {left} the others, {error} the system's reason
 #. {error} = an error message (keep the braces as they are)
@@ -4155,6 +4189,10 @@
 #. text in the Options window
 #, machine
 	Note: These settings don't relate to queue processing	ಗಮನಿಸಿ: ಈ ಸೆಟ್ಟಿಂಗ್‌ಗಳು ಕ್ಯೂ ಪ್ರಕ್ರಿಯೆಗೆ ಸಂಬಂಧಿಸಿಲ್ಲ
+#. text in the Options window
+#. Options → Remote → Send to devices: nothing answered at the address
+#, machine
+	Nothing answers there. Check that its remote control is on, on the same network.	ಅಲ್ಲಿ ಏನೂ ಪ್ರತಿಕ್ರಿಯಿಸುತ್ತಿಲ್ಲ. ಅದರ ರಿಮೋಟ್ ಕಂಟ್ರೋಲ್ ಆನ್ ಆಗಿದೆಯೇ, ಅದೇ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿ ಇದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ.
 #. message or event log entry in the main window
 #, machine
 	Nothing to download in {item}: drop links, a .torrent file, or a list of addresses (.txt, .ef2).	{item} ನಲ್ಲಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಏನೂ ಇಲ್ಲ: ಲಿಂಕ್‌ಗಳು, .torrent ಫೈಲ್ ಅಥವಾ ವಿಳಾಸಗಳ ಪಟ್ಟಿಯನ್ನು (.txt, .ef2) ಬಿಡಿ.
@@ -4402,7 +4440,8 @@
 #. text in gallerydlg.rs; text in the Download video window
 #, machine
 	Page address	ಪುಟ ವಿಳಾಸ
-#. text in remote.rs
+#. button in the Options window; text in remote.rs
+#. button: pair with the device whose address and code are typed
 #. remote control page (on a phone): button: pair this phone with MDM
 #, machine
 	Pair	ಜೋಡಿಸಿ
@@ -4427,6 +4466,11 @@
 #. Options → Remote: label above the list of paired phones and computers
 #, machine
 	Paired devices:	ಜೋಡಿಸಲಾದ ಸಾಧನಗಳು:
+#. text in the Options window
+#. Options → Remote → Send to devices: pairing is going on
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Pairing...	ಜೋಡಿಸಲಾಗುತ್ತಿದೆ...
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -4732,6 +4776,10 @@
 #. column title: how much came from the peer
 #, machine
 	Received	ಸ್ವೀಕರಿಸಲಾಗಿದೆ
+#. message or event log entry in the main window
+#. a download's event log: its file was handed over by a paired phone or computer; {device} = its name
+#, machine
+	Received from {device}	{device} ನಿಂದ ಸ್ವೀಕರಿಸಲಾಗಿದೆ
 #. text in a download's progress window
 #. the trailing ... means it is still going on: keep it
 #, machine
@@ -5061,6 +5109,10 @@
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
 #, machine
 	Selected: {files}, {size}	ಆಯ್ಕೆಮಾಡಲಾಗಿದೆ: {files}, {size}
+#. text in the Options window
+#. Options → Remote → Send to devices: what the window does; "Remote" and "Pair a device" are MDM's page and button on the other device
+#, machine
+	Send downloads to a phone or another computer with MDM on this network. On it, turn on Remote and click Pair a device, then type its code here.	ಈ ನೆಟ್‌ವರ್ಕ್‌ನಲ್ಲಿ MDM ಇರುವ ಫೋನ್ ಅಥವಾ ಇನ್ನೊಂದು ಕಂಪ್ಯೂಟರ್‌ಗೆ ಡೌನ್‌ಲೋಡ್‌ಗಳನ್ನು ಕಳುಹಿಸಿ. ಅದರಲ್ಲಿ, ರಿಮೋಟ್ ಆನ್ ಮಾಡಿ ಮತ್ತು ಸಾಧನವನ್ನು ಜೋಡಿಸಿ ಕ್ಲಿಕ್ ಮಾಡಿ, ನಂತರ ಅದರ ಕೋಡ್ ಅನ್ನು ಇಲ್ಲಿ ಟೈಪ್ ಮಾಡಿ.
 #. text in crashui.rs
 #. crash report window button: open GitHub's crash report form filled in
 #, machine
@@ -5068,6 +5120,24 @@
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Send this to a friend:	ಇದನ್ನು ಸ್ನೇಹಿತರಿಗೆ ಕಳುಹಿಸಿ:
+#. text in a dialog box; text in the Download video window
+#. Download File Info's button: a menu of the paired phones and computers to send this download to
+#. Download video's button: a menu of the paired phones and computers to send the video to (it is downloaded here first, then its file is sent)
+#, machine
+	Send to	ಕಳುಹಿಸಿ
+#. message or event log entry in the main window
+#. title of the message saying what Send to device did
+#, machine
+	Send to device	ಸಾಧನಕ್ಕೆ ಕಳುಹಿಸಿ
+#. window title in the Options window
+#. window title: Options → Remote → Send to devices...
+#, machine
+	Send to devices	ಸಾಧನಗಳಿಗೆ ಕಳುಹಿಸಿ
+#. button in the Options window
+#. Options → Remote button: opens the window that pairs MDM with a phone or another computer it sends downloads to
+#. the trailing ... means it opens a window: keep it
+#, machine
+	Send to devices...	ಸಾಧನಗಳಿಗೆ ಕಳುಹಿಸಿ...
 #. text in the Options window
 #. Options → Accounts: checkbox: magnet links and .torrent files go to the first account's service, which downloads them; MDM then downloads the files from it (no connections to peers)
 #, machine
@@ -5893,6 +5963,10 @@
 #, machine
 	the code expired: sign in again	ಕೋಡ್ ಅವಧಿ ಮೀರಿದೆ: ಮತ್ತೆ ಸೈನ್ ಇನ್ ಮಾಡಿ
 #. message or event log entry in the main window
+#. Send to device: why it was not sent: the pairing code was refused
+#, machine
+	the code was refused.	ಕೋಡ್ ಅನ್ನು ನಿರಾಕರಿಸಲಾಗಿದೆ.
+#. message or event log entry in the main window
 #. in the empty download list, under its title
 #, machine
 	The column filters hide every download in this view.	ಈ ವೀಕ್ಷಣೆಯಲ್ಲಿ ಕಾಲಮ್ ಫಿಲ್ಟರ್‌ಗಳು ಪ್ರತಿ ಡೌನ್‌ಲೋಡ್ ಅನ್ನು ಮರೆಮಾಡುತ್ತವೆ.
@@ -6003,6 +6077,10 @@
 #. text in extension.rs
 #, machine
 	The extension is already in this app. Apple hasn't notarized this build, so Safari needs these steps to allow it.	ವಿಸ್ತರಣೆ ಈಗಾಗಲೇ ಈ ಅಪ್ಲಿಕೇಶನ್‌ನಲ್ಲಿದೆ. Apple ಈ ಬಿಲ್ಡ್ ಅನ್ನು ನೋಟರೈಸ್ ಮಾಡಿಲ್ಲ, ಆದ್ದರಿಂದ ಅದನ್ನು ಅನುಮತಿಸಲು Safari ಗೆ ಈ ಹಂತಗಳು ಬೇಕು.
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: the file arrived damaged (its checksum differs)
+#, machine
+	the file arrived damaged. Send it again.	ಫೈಲ್ ಹಾನಿಗೊಳಗಾಗಿದೆ. ಅದನ್ನು ಮತ್ತೆ ಕಳುಹಿಸಿ.
 #. text in errors.rs
 #, machine
 	the file changed on the server	ಸರ್ವರ್‌ನಲ್ಲಿ ಫೈಲ್ ಬದಲಾಗಿದೆ
@@ -6340,6 +6418,10 @@
 #. why OK is greyed when naming a new queue
 #, machine
 	There is already a queue with this name	ಈ ಹೆಸರಿನೊಂದಿಗೆ ಈಗಾಗಲೇ ಒಂದು ಕ್ಯೂ ಇದೆ
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: not enough free space on the device
+#, machine
+	there is not enough free space on it.	ಅದರಲ್ಲಿ ಸಾಕಷ್ಟು ಉಚಿತ ಸ್ಥಳವಿಲ್ಲ.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: "); HatchZip is a program's name
 #, machine
@@ -6810,6 +6892,9 @@
 #. Site rule: OK with no site, or one with a space in it
 #, machine
 	Type a site, such as example.com or *.example.com	example.com ಅಥವಾ *.example.com ನಂತಹ ಸೈಟ್ ಅನ್ನು ಟೈಪ್ ಮಾಡಿ
+#. text in the Options window
+#, machine
+	Type an address of the local network, such as 192.168.1.20.	ಸ್ಥಳೀಯ ನೆಟ್‌ವರ್ಕ್‌ನ ವಿಳಾಸವನ್ನು ಟೈಪ್ ಮಾಡಿ, ಉದಾಹರಣೆಗೆ 192.168.1.20.
 #. text in the settings
 #. Options → DNS: no server address was typed
 #, machine
@@ -7182,7 +7267,8 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 	volume {n} of it is missing	ಅದರ ಸಂಪುಟ {n} ಕಾಣೆಯಾಗಿದೆ
-#. text in remote.rs
+#. text in the Options window; text in remote.rs
+#. Options → Remote → Send to devices: codes were tried too fast
 #. remote control page (on a phone): codes were tried too fast
 #, machine
 	Wait a moment, then try again.	ಒಂದು ಕ್ಷಣ ಕಾಯಿರಿ, ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.
@@ -7317,7 +7403,8 @@
 #. remote control page (on a phone): pairing failed and the code is void now
 #, machine
 	Wrong code. Show a new code in MDM and try again.	ತಪ್ಪಾದ ಕೋಡ್. MDM ನಲ್ಲಿ ಹೊಸ ಕೋಡ್ ತೋರಿಸಿ ಮತ್ತು ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.
-#. text in remote.rs
+#. text in the Options window; text in remote.rs
+#. Options → Remote → Send to devices: the code typed is wrong; {n} = how many more codes may be tried
 #. remote control page (on a phone): pairing failed; {n} = how many more codes may be tried
 #. {n} = a number (keep the braces as they are)
 #, machine
@@ -7520,6 +7607,10 @@
 #. Options → Remote → Pair a device: done; {device} = the name it was given
 #, machine
 	{device} is paired. It can control MDM now.	{device} ಜೋಡಿಸಲಾಗಿದೆ. ಇದು ಈಗ MDM ಅನ್ನು ನಿಯಂತ್ರಿಸಬಹುದು.
+#. text in the Options window
+#. Options → Remote → Send to devices: paired; {device} = its name
+#, machine
+	{device} is paired. Right-click a download, then Send to.	{device} ಜೋಡಿಸಲಾಗಿದೆ. ಡೌನ್‌ಲೋಡ್ ಅನ್ನು ರೈಟ್-ಕ್ಲಿಕ್ ಮಾಡಿ, ನಂತರ ಕಳುಹಿಸಿ.
 #. text in phone.rs; text in remote.rs; text in traypanel.rs
 #. how much of a download (or of several) is in: "5.6 GB of 10.7 GB"
 #. remote control page (on a phone): progress; {done} and {size} are sizes ("1.2 MB of 7.5 MB")
@@ -7674,6 +7765,16 @@
 #. {name} = a file name; {error} = an error message (keep the braces as they are)
 #, machine
 	{name} could not be downloaded: {error}	{name} ಅನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: {error}
+#. message or event log entry in the main window
+#. Send to device: a download could not be sent; {name} = its file name or address, {device} = the paired device's name, {why} = the reason
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	{name} could not be sent to {device}: {why}	{name} ಅನ್ನು {device} ಗೆ ಕಳುಹಿಸಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ: {why}
+#. message or event log entry in the main window
+#. Send to device: the download failed here, so its file can't be sent; {name} = its file name
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	{name} failed here, so it was not sent.	{name} ಇಲ್ಲಿ ವಿಫಲವಾಗಿದೆ, ಆದ್ದರಿಂದ ಅದನ್ನು ಕಳುಹಿಸಲಾಗಿಲ್ಲ.
 #. text in extracting archives (a download's log, the Archive password window)
 #. in the "7-Zip needed" window: {name} is the archive's file name; 7-Zip is a program's name
 #. {name} = a file name (keep the braces as they are)
@@ -7704,6 +7805,11 @@
 #. {name} = a file name (keep the braces as they are)
 #, machine
 	{name} isn't offered as {how}.	{name} ಅನ್ನು {how} ರೂಪದಲ್ಲಿ ನೀಡಲಾಗುವುದಿಲ್ಲ.
+#. message or event log entry in the main window
+#. Send to device: a download was sent; {name} = its file name or address, {device} = the paired phone's or computer's name
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	{name} was sent to {device}.	{name} ಅನ್ನು {device} ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ.
 #. message or event log entry in the main window
 #. a video's or gallery's log: a newer yt-dlp (or gallery-dl) is in, and the download starts again with it; {name} = yt-dlp or gallery-dl, {version} = the new version
 #. {name} = a file name; {version} = a version number (keep the braces as they are)
@@ -9518,6 +9624,11 @@ menu	OpenGL's first frame didn't show within 10 seconds	OpenGL ನ ಮೊದಲ 
 #. View → Draw with: a greyed note; why MDM no longer draws with OpenGL: MDM crashed or was closed while starting with it
 #, machine
 menu	OpenGL's last start ended before its first frame	OpenGL ನ ಕೊನೆಯ ಪ್ರಾರಂಭವು ಅದರ ಮೊದಲ ಫ್ರೇಮ್‌ಗೂ ಮುನ್ನ ಕೊನೆಗೊಂಡಿತು
+#. menu command in the main window
+#. right-click → Send to: opens the window that pairs MDM with a phone or another computer to send downloads to
+#. the trailing ... means it opens a window: keep it
+#, machine
+menu	Pair a device...	ಸಾಧನವನ್ನು ಜೋಡಿಸಿ...
 #. menu command in the main window; menu command in a download's progress window
 #. what double-clicking a download does — noun: show its properties
 #. noun: opens the download's Properties window
@@ -9585,6 +9696,10 @@ menu	Schedule	ಶೆಡ್ಯೂಲ್
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 menu	Select &all	ಎಲ್ಲವನ್ನೂ ಆ&ಯ್ಕೆಮಾಡಿ
+#. menu command in the main window
+#. right-click menu: the submenu of the paired MDMs (a phone, another computer) a download can be sent to
+#, machine
+menu	Send to	ಕಳುಹಿಸಿ
 #. menu command in the main window
 #. verb: sends the downloaded file to another app (Android's share sheet)
 #. the trailing ... means it opens a window: keep it

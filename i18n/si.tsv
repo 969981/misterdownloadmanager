@@ -589,8 +589,9 @@
 #. label in the preview pane: when the download was added to the list
 #, machine
 	Added:	එක් කළේ:
-#. text in the Batch download window; text in a dialog box; label in the Options window; text in a download's progress window
+#. text in the Batch download window; text in a dialog box; label in the Options window; text in the Options window; text in a download's progress window
 #. noun: the web address (URL)
+#. column title: a paired device's network address
 #. column title: the web address (URL)
 #, machine
 	Address	ලිපිනය
@@ -1670,6 +1671,10 @@
 #. column title: a paired phone's or computer's name
 #, machine
 	Device	උපාංගය
+#. text in the Options window
+#. Options → Remote → Send to devices: label above the list of devices this MDM sends to
+#, machine
+	Devices this MDM sends to:	මෙම MDM මඟින් යවන උපාංග:
 #. text in the Add torrent window
 #. the DHT (finding peers without trackers) is turned off in Torrent settings
 #, machine
@@ -2435,6 +2440,10 @@
 #. remote control page (on a phone): question before unpairing this phone
 #, machine
 	Forget this device? It needs a new code to connect again.	මෙම උපාංගය අමතක කරන්නද? නැවත සම්බන්ධ වීමට එයට නව කේතයක් අවශ්‍ය වේ.
+#. text in the Options window
+#. Options → Remote → Send to devices: label above the list of MDMs found on the local network (not paired yet)
+#, machine
+	Found on this network:	මෙම ජාලයේ සොයා ගන්නා ලදී:
 #. text in the Scheduler window
 #. Friday, as short as a calendar's column head (two letters in English)
 #, machine
@@ -2478,6 +2487,7 @@
 	from a page (yt-dlp)	පිටුවකින් (yt-dlp)
 #. message or event log entry in the main window
 #. where a download came from (its Properties): a phone or computer paired in Options → Remote
+#. where a download came from (its Properties): a file a paired phone or computer handed over
 #, machine
 	from a paired device	යුගල කළ උපාංගයකින්
 #. message or event log entry in the main window
@@ -2907,10 +2917,16 @@
 #, machine
 	Issuer: {issuer}	නිකුත් කරන්නා: {issuer}
 #. text in the Options window
+#, machine
+	It could not be paired.	එය යුගල කළ නොහැකි විය.
+#. text in the Options window
 #. Options → Remote → Status: it could not start; {error} = the system's reason
 #. {error} = an error message (keep the braces as they are)
 #, machine
 	It could not start: {error}	එය ආරම්භ කිරීමට නොහැකි විය: {error}
+#. message or event log entry in the main window
+#, machine
+	it does not answer. Check that MDM runs there, on the same network.	එය පිළිතුරු නොදේ. MDM එකම ජාලයේ එහි ක්‍රියාත්මක වන බව පරීක්ෂා කරන්න.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
@@ -2923,10 +2939,17 @@
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
 	it is not an archive MDM extracts	එය MDM මඟින් උපුටා ගන්නා සංරක්ෂිතයක් නොවේ
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: the address isn't on the local network
+#, machine
+	it is not on the local network.	එය දේශීය ජාලයේ නොමැත.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
 	it needs a password	ඒ සඳහා මුරපදයක් අවශ්‍ය වේ
+#. text in the Options window
+#, machine
+	It shows no code now. Click Pair a device there first.	එය දැන් කේතයක් නොපෙන්වයි. පළමුව එහි උපාංගයක් යුගල කරන්න ක්ලික් කරන්න.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted in place (after "Couldn't extract {name}: "); {folder} holds the files extracted so far
 #, machine
@@ -2935,6 +2958,10 @@
 #. Torrent settings, under "Find peers on the local network"
 #, machine
 	It tells the computers on your network which torrents you have.	එය ඔබ සතුව ඇති torrents මොනවාදැයි ඔබගේ ජාලයේ ඇති පරිගණක වෙත දැනුම් දෙයි.
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: the device unpaired this computer
+#, machine
+	it unpaired this computer. Pair it again to send to it.	එය මෙම පරිගණකය යුගලයෙන් ඉවත් කළේය. එයට යැවීමට නැවත යුගල කරන්න.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
@@ -2956,6 +2983,13 @@
 #. RSS feeds window: in the empty list of articles of a feed not read yet
 #, machine
 	Its articles show here once the feed is read.	සංග්‍රහය කියවූ පසු එහි ලිපි මෙහි පෙන්වයි.
+#. message or event log entry in the main window
+#, machine
+	its certificate changed since it was paired. Pair it again if you trust it.	එය යුගල කළ දා සිට එහි සහතිකය වෙනස් වී ඇත. ඔබ එය විශ්වාස කරන්නේ නම් නැවත යුගල කරන්න.
+#. text in the Options window
+#. Options → Remote → Send to devices: the device's certificate is not the one expected
+#, machine
+	Its certificate is not the one expected. Pair it again from its own code.	එහි සහතිකය අපේක්ෂිත එක නොවේ. එහිම කේතයෙන් නැවත යුගල කරන්න.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted in place (after "Couldn't extract {name}: "); HatchZip took its files out (the archive is gone), but moving them stopped: {to} holds those moved, {left} the others, {error} the system's reason
 #. {error} = an error message (keep the braces as they are)
@@ -4155,6 +4189,10 @@
 #. text in the Options window
 #, machine
 	Note: These settings don't relate to queue processing	සටහන: මෙම සැකසුම් පෝලිම් සැකසීමට අදාළ නොවේ
+#. text in the Options window
+#. Options → Remote → Send to devices: nothing answered at the address
+#, machine
+	Nothing answers there. Check that its remote control is on, on the same network.	එහි කිසිවක් ප්‍රතිචාර නොදක්වයි. එහි දුරස්ථ පාලනය ක්‍රියාත්මක කර, එය එකම ජාලයේ ඇති බව පරීක්ෂා කරන්න.
 #. message or event log entry in the main window
 #, machine
 	Nothing to download in {item}: drop links, a .torrent file, or a list of addresses (.txt, .ef2).	{item} හි බාගැනීමට කිසිවක් නොමැත: සබැඳි, .torrent ගොනුවක්, හෝ ලිපින ලැයිස්තුවක් (.txt, .ef2) මෙහි දමන්න.
@@ -4402,7 +4440,8 @@
 #. text in gallerydlg.rs; text in the Download video window
 #, machine
 	Page address	පිටුවේ ලිපිනය
-#. text in remote.rs
+#. button in the Options window; text in remote.rs
+#. button: pair with the device whose address and code are typed
 #. remote control page (on a phone): button: pair this phone with MDM
 #, machine
 	Pair	යුගල කරන්න
@@ -4427,6 +4466,11 @@
 #. Options → Remote: label above the list of paired phones and computers
 #, machine
 	Paired devices:	යුගල කළ උපාංග:
+#. text in the Options window
+#. Options → Remote → Send to devices: pairing is going on
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Pairing...	යුගල කරමින්...
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -4732,6 +4776,10 @@
 #. column title: how much came from the peer
 #, machine
 	Received	ලැබුණු ප්‍රමාණය
+#. message or event log entry in the main window
+#. a download's event log: its file was handed over by a paired phone or computer; {device} = its name
+#, machine
+	Received from {device}	{device} වෙතින් ලැබුණි
 #. text in a download's progress window
 #. the trailing ... means it is still going on: keep it
 #, machine
@@ -5061,6 +5109,10 @@
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
 #, machine
 	Selected: {files}, {size}	තෝරාගත් ප්‍රමාණය: {files}, {size}
+#. text in the Options window
+#. Options → Remote → Send to devices: what the window does; "Remote" and "Pair a device" are MDM's page and button on the other device
+#, machine
+	Send downloads to a phone or another computer with MDM on this network. On it, turn on Remote and click Pair a device, then type its code here.	මෙම ජාලයේ MDM සමඟ දුරකථනයකට හෝ වෙනත් පරිගණකයකට බාගැනීම් යවන්න. එහි, දුරස්ථ පාලනය ක්‍රියාත්මක කර උපාංගයක් යුගල කරන්න ක්ලික් කරන්න, ඉන්පසු එහි කේතය මෙහි ටයිප් කරන්න.
 #. text in crashui.rs
 #. crash report window button: open GitHub's crash report form filled in
 #, machine
@@ -5068,6 +5120,24 @@
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Send this to a friend:	මෙය මිතුරෙකුට යවන්න:
+#. text in a dialog box; text in the Download video window
+#. Download File Info's button: a menu of the paired phones and computers to send this download to
+#. Download video's button: a menu of the paired phones and computers to send the video to (it is downloaded here first, then its file is sent)
+#, machine
+	Send to	වෙත යවන්න
+#. message or event log entry in the main window
+#. title of the message saying what Send to device did
+#, machine
+	Send to device	උපාංගයට යවන්න
+#. window title in the Options window
+#. window title: Options → Remote → Send to devices...
+#, machine
+	Send to devices	උපාංග වෙත යවන්න
+#. button in the Options window
+#. Options → Remote button: opens the window that pairs MDM with a phone or another computer it sends downloads to
+#. the trailing ... means it opens a window: keep it
+#, machine
+	Send to devices...	උපාංග වෙත යවන්න...
 #. text in the Options window
 #. Options → Accounts: checkbox: magnet links and .torrent files go to the first account's service, which downloads them; MDM then downloads the files from it (no connections to peers)
 #, machine
@@ -5893,6 +5963,10 @@
 #, machine
 	the code expired: sign in again	කේතය කල් ඉකුත් වී ඇත: නැවත පුරනය වන්න
 #. message or event log entry in the main window
+#. Send to device: why it was not sent: the pairing code was refused
+#, machine
+	the code was refused.	කේතය ප්‍රතික්ෂේප විය.
+#. message or event log entry in the main window
 #. in the empty download list, under its title
 #, machine
 	The column filters hide every download in this view.	තීරු පෙරහන් මඟින් මෙම දසුනේ ඇති සෑම බාගැනීමක්ම සඟවයි.
@@ -6003,6 +6077,10 @@
 #. text in extension.rs
 #, machine
 	The extension is already in this app. Apple hasn't notarized this build, so Safari needs these steps to allow it.	දිගුව දැනටමත් මෙම යෙදුමේ ඇත. Apple මෙම නිර්මාණය සහතික කර නොමැති බැවින් Safari හට එයට ඉඩ දීමට මෙම පියවර අවශ්‍ය වේ.
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: the file arrived damaged (its checksum differs)
+#, machine
+	the file arrived damaged. Send it again.	ගොනුව හානි වී පැමිණ ඇත. එය නැවත යවන්න.
 #. text in errors.rs
 #, machine
 	the file changed on the server	ගොනුව සේවාදායකය තුළ වෙනස් වී ඇත
@@ -6340,6 +6418,10 @@
 #. why OK is greyed when naming a new queue
 #, machine
 	There is already a queue with this name	මෙම නමින් යුත් පෝලිමක් දැනටමත් පවතී
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: not enough free space on the device
+#, machine
+	there is not enough free space on it.	එහි ප්‍රමාණවත් නිදහස් ඉඩක් නොමැත.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: "); HatchZip is a program's name
 #, machine
@@ -6810,6 +6892,9 @@
 #. Site rule: OK with no site, or one with a space in it
 #, machine
 	Type a site, such as example.com or *.example.com	example.com හෝ *.example.com වැනි අඩවියක් ඇතුළත් කරන්න
+#. text in the Options window
+#, machine
+	Type an address of the local network, such as 192.168.1.20.	192.168.1.20 වැනි දේශීය ජාලයේ ලිපිනයක් ටයිප් කරන්න.
 #. text in the settings
 #. Options → DNS: no server address was typed
 #, machine
@@ -7182,7 +7267,8 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 	volume {n} of it is missing	එහි {n} වන කොටස අස්ථානගත වී ඇත
-#. text in remote.rs
+#. text in the Options window; text in remote.rs
+#. Options → Remote → Send to devices: codes were tried too fast
 #. remote control page (on a phone): codes were tried too fast
 #, machine
 	Wait a moment, then try again.	මොහොතක් රැඳී සිටින්න, ඉන්පසු නැවත උත්සාහ කරන්න.
@@ -7317,7 +7403,8 @@
 #. remote control page (on a phone): pairing failed and the code is void now
 #, machine
 	Wrong code. Show a new code in MDM and try again.	වැරදි කේතයකි. MDM හි නව කේතයක් පෙන්වා නැවත උත්සාහ කරන්න.
-#. text in remote.rs
+#. text in the Options window; text in remote.rs
+#. Options → Remote → Send to devices: the code typed is wrong; {n} = how many more codes may be tried
 #. remote control page (on a phone): pairing failed; {n} = how many more codes may be tried
 #. {n} = a number (keep the braces as they are)
 #, machine
@@ -7520,6 +7607,10 @@
 #. Options → Remote → Pair a device: done; {device} = the name it was given
 #, machine
 	{device} is paired. It can control MDM now.	{device} යුගලනය කරන ලදී. දැන් එයට MDM පාලනය කළ හැක.
+#. text in the Options window
+#. Options → Remote → Send to devices: paired; {device} = its name
+#, machine
+	{device} is paired. Right-click a download, then Send to.	{device} යුගල කර ඇත. බාගැනීමක් මත දකුණු-ක්ලික් කර, ඉන්පසු “වෙත යවන්න” තෝරන්න.
 #. text in phone.rs; text in remote.rs; text in traypanel.rs
 #. how much of a download (or of several) is in: "5.6 GB of 10.7 GB"
 #. remote control page (on a phone): progress; {done} and {size} are sizes ("1.2 MB of 7.5 MB")
@@ -7674,6 +7765,16 @@
 #. {name} = a file name; {error} = an error message (keep the braces as they are)
 #, machine
 	{name} could not be downloaded: {error}	{name} බාගත කිරීමට නොහැකි විය: {error}
+#. message or event log entry in the main window
+#. Send to device: a download could not be sent; {name} = its file name or address, {device} = the paired device's name, {why} = the reason
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	{name} could not be sent to {device}: {why}	{name} {device} වෙත යැවිය නොහැකි විය: {why}
+#. message or event log entry in the main window
+#. Send to device: the download failed here, so its file can't be sent; {name} = its file name
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	{name} failed here, so it was not sent.	{name} මෙහි අසාර්ථක විය, එබැවින් එය යවන ලද්දේ නැත.
 #. text in extracting archives (a download's log, the Archive password window)
 #. in the "7-Zip needed" window: {name} is the archive's file name; 7-Zip is a program's name
 #. {name} = a file name (keep the braces as they are)
@@ -7704,6 +7805,11 @@
 #. {name} = a file name (keep the braces as they are)
 #, machine
 	{name} isn't offered as {how}.	{name} යන්න {how} ලෙස ලබා දී නොමැත.
+#. message or event log entry in the main window
+#. Send to device: a download was sent; {name} = its file name or address, {device} = the paired phone's or computer's name
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	{name} was sent to {device}.	{name} {device} වෙත යවන ලදී.
 #. message or event log entry in the main window
 #. a video's or gallery's log: a newer yt-dlp (or gallery-dl) is in, and the download starts again with it; {name} = yt-dlp or gallery-dl, {version} = the new version
 #. {name} = a file name; {version} = a version number (keep the braces as they are)
@@ -9523,6 +9629,11 @@ menu	OpenGL's first frame didn't show within 10 seconds	OpenGL හි පළම�
 #. View → Draw with: a greyed note; why MDM no longer draws with OpenGL: MDM crashed or was closed while starting with it
 #, machine
 menu	OpenGL's last start ended before its first frame	OpenGL සමඟ අවසන් වරට ආරම්භ කිරීම පළමු රාමුව පෙන්වීමට පෙර අවසන් විය
+#. menu command in the main window
+#. right-click → Send to: opens the window that pairs MDM with a phone or another computer to send downloads to
+#. the trailing ... means it opens a window: keep it
+#, machine
+menu	Pair a device...	උපාංගයක් යුගල කරන්න...
 #. menu command in the main window; menu command in a download's progress window
 #. what double-clicking a download does — noun: show its properties
 #. noun: opens the download's Properties window
@@ -9590,6 +9701,10 @@ menu	Schedule	කාලසටහන
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 menu	Select &all	සියල්ල &තෝරන්න
+#. menu command in the main window
+#. right-click menu: the submenu of the paired MDMs (a phone, another computer) a download can be sent to
+#, machine
+menu	Send to	වෙත යවන්න
 #. menu command in the main window
 #. verb: sends the downloaded file to another app (Android's share sheet)
 #. the trailing ... means it opens a window: keep it
