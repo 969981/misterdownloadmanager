@@ -63,7 +63,7 @@ the overlap check, the digest; a file that changed on the server fails as `FileC
 
 A download's first request (`get`) follows redirects and the pages that lead on to a file by
 themselves (a waiting page's refresh). Sites whose links aren't the file's address have a module
-in `sites/` (Google Drive: `sites/gdrive.rs`; MediaFire: `sites/mediafire.rs`; Rapidgator:
+in `sites/` (Google Drive: `sites/gdrive.rs`, its shared folders' pages read there and listed by `hub.rs`; MediaFire: `sites/mediafire.rs`; Rapidgator:
 `sites/rapidgator.rs`; LuluStream: `sites/lulustream.rs`): it turns the link into the file's
 address, reads the site's own pages (a confirmation form, a download button, an error page),
 names its refusals (`Error::Refused`) and,
@@ -193,6 +193,10 @@ can't start within 10 minutes of a lost card isn't remembered: its driver may st
 a window eframe can't paint (its context can't be made current on it, its frame can't be shown)
 is skipped and painted again 100 ms later; one whose paints keep failing for seconds is a lost
 device too (MDM starts again; twice in 10 minutes, OpenGL is remembered as failing on Windows).
+wgpu-core unwraps some of the driver's results instead of calling the device-lost callback
+(#2128: `PendingWrites::activate` on Direct3D 12's DXGI_ERROR_DEVICE_REMOVED): the panic hook
+(`crash.rs`) hands such a panic, from wgpu's own code, to the same loss handling
+(`renderer::lost_panic`), so it starts MDM again rather than end it with a report.
 On Windows, a freeze or a crash whose report shows the window's or the crashed thread inside
 OpenGL's driver is remembered too, by the crash report's window (`crashui.rs`), from the stack's
 modules (#847, #1659).
