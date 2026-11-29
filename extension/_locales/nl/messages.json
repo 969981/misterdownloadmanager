@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "Server niet bereikt"
+  },
+  "popup_ask_target": {
+    "message": "Vragen waar elke download naartoe moet"
+  },
+  "popup_pending_title": {
+    "message": "Kies waar te downloaden"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ links",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "Negeren"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ download(s) wacht(en) — klik om bestemming te kiezen",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

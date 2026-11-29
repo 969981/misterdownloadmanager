@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "Fikk ikke kontakt med serveren"
+  },
+  "popup_ask_target": {
+    "message": "Spør hvor hver nedlasting skal sendes"
+  },
+  "popup_pending_title": {
+    "message": "Velg hvor det skal lastes ned"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ lenker",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "Avvis"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ nedlasting(er) venter — klikk for å velge mål",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

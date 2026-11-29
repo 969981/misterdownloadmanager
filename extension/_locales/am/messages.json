@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "አገልጋይ አልተደረሰበትም"
+  },
+  "popup_ask_target": {
+    "message": "እያንዳንዱን ውርድ የት መላክ እንዳለበት ጠይቅ"
+  },
+  "popup_pending_title": {
+    "message": "የት ማውረድ እንዳለበት ይምረጡ"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ አገናኞች",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "አሰናብት"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ ውርድ(ዎች) እየጠበቁ ነው — የት መላክ እንዳለበት ለመምረጥ ጠቅ ያድርጉ",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

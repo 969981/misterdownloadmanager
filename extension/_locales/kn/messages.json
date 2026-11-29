@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "ಸರ್ವರ್ ತಲುಪಿಲ್ಲ"
+  },
+  "popup_ask_target": {
+    "message": "ಪ್ರತಿ ಡೌನ್‌ಲೋಡ್ ಅನ್ನು ಎಲ್ಲಿಗೆ ಕಳುಹಿಸಬೇಕೆಂದು ಕೇಳಿ"
+  },
+  "popup_pending_title": {
+    "message": "ಎಲ್ಲಿಗೆ ಡೌನ್‌ಲೋಡ್ ಮಾಡಬೇಕೆಂದು ಆಯ್ಕೆಮಾಡಿ"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ ಲಿಂಕ್‌ಗಳು",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "ವಜಾಗೊಳಿಸಿ"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ ಡೌನ್‌ಲೋಡ್‌ಗಳು ಕಾಯುತ್ತಿವೆ — ಎಲ್ಲಿಗೆ ಕಳುಹಿಸಬೇಕೆಂದು ಆಯ್ಕೆಮಾಡಲು ಕ್ಲಿಕ್ ಮಾಡಿ",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

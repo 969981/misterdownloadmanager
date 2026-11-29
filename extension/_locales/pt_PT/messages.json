@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "Servidor não alcançado"
+  },
+  "popup_ask_target": {
+    "message": "Perguntar para onde enviar cada transferência"
+  },
+  "popup_pending_title": {
+    "message": "Escolha onde transferir"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ ligações",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "Dispensar"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ transferência(s) em espera — clique para escolher o destino",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

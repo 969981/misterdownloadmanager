@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "Não foi possível acessar o servidor"
+  },
+  "popup_ask_target": {
+    "message": "Perguntar para onde enviar cada download"
+  },
+  "popup_pending_title": {
+    "message": "Escolha onde baixar"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ links",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "Dispensar"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ download(s) aguardando — clique para escolher onde enviar",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

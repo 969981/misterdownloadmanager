@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "No se pudo conectar con el servidor"
+  },
+  "popup_ask_target": {
+    "message": "Preguntar dónde enviar cada descarga"
+  },
+  "popup_pending_title": {
+    "message": "Elige dónde descargar"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ enlaces",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "Descartar"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ descarga(s) en espera — haz clic para elegir dónde enviar",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "Servern kunde inte nås"
+  },
+  "popup_ask_target": {
+    "message": "Fråga vart varje hämtning ska skickas"
+  },
+  "popup_pending_title": {
+    "message": "Välj vart du vill hämta"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ länkar",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "Avvisa"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ hämtning(ar) väntar — klicka för att välja destination",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

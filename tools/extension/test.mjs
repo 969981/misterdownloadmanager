@@ -5380,6 +5380,47 @@ ok("#1345 Chromium: Telegram Web's service-worker downloads stay in the browser"
 
   ok("another MDM: multiple servers, migration, switching, forget, and 401 pruning");
 }
+// Ask where to send each download: caught downloads queue, blink the icon, and deliver only when chosen.
+{
+  const { api, calls, listeners, store } = fakeApi({ firefox: false });
+  store.remotes = [{ url: "https://server-a.test:8463/", token: "token-a" }];
+  served["https://server-a.test:8463/api/add"] = { status: 200, body: JSON.stringify({ ok: true }) };
+  load(api, false);
+  const send = (m) => new Promise((r) => listeners.message(m, { id: "ours" }, (v) => r(JSON.parse(JSON.stringify(v)))));
+  const beforeFetches = fetched.length;
+
+  assert.deepEqual(await send({ type: "ask-target", askTarget: true }), { ok: true });
+  listeners.determining({ id: 91, url: "https://dl.test/one.zip", filename: "one.zip" }, () => {});
+  await settle();
+
+  assert.equal(natives(calls).length, 0, "not sent locally yet");
+  assert.equal(fetched.slice(beforeFetches).filter(([u]) => u.includes("api/add")).length, 0, "not sent to remote yet");
+  assert.equal(store.pendingDownloads.length, 1);
+  assert.equal(store.pendingDownloads[0].file, "one.zip");
+  const s1 = await send({ type: "state" });
+  assert.equal(s1.askTarget, true);
+  assert.equal(s1.pending.length, 1);
+  const badgeTexts = calls.filter((c) => c[0] === "badge").map((c) => c[1]);
+  assert.ok(badgeTexts.includes("1"), "blinking badge shows pending count");
+
+  // Send to paired remote server A.
+  assert.deepEqual(await send({ type: "pending-send", id: s1.pending[0].id, target: "https://server-a.test:8463/" }), { ok: true });
+  assert.equal(store.pendingDownloads.length, 0);
+  assert.equal(fetched.slice(beforeFetches).filter(([u]) => u === "https://server-a.test:8463/api/add").length, 1);
+
+  // Catch another and send locally.
+  listeners.determining({ id: 92, url: "https://dl.test/two.zip", filename: "two.zip" }, () => {});
+  await settle();
+  const s2 = await send({ type: "state" });
+  assert.equal(s2.pending.length, 1);
+  assert.deepEqual(await send({ type: "pending-send", id: s2.pending[0].id, target: "local" }), { ok: true });
+  assert.equal(store.pendingDownloads.length, 0);
+  assert.equal(natives(calls).length, 1);
+  assert.equal(natives(calls)[0].url, "https://dl.test/two.zip");
+  delete served["https://server-a.test:8463/api/add"];
+
+  ok("ask where to send: caught downloads queue, blink the icon, and deliver to chosen target");
+}
 // Another MDM chosen (#157): only a download becomes one there (its api/add), each once; every
 // other message is this computer's MDM's or nobody's, and no remote call. The video button's
 // "may it show here" went to api/add too: pointing at videos added the page to the other MDM's

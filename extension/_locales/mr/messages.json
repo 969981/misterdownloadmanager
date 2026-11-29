@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "सर्व्हरपर्यंत पोहोचले नाही"
+  },
+  "popup_ask_target": {
+    "message": "प्रत्येक डाउनलोड कुठे पाठवायचे ते विचारा"
+  },
+  "popup_pending_title": {
+    "message": "कुठे डाउनलोड करायचे ते निवडा"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ दुवे",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "दुर्लक्ष करा"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ डाउनलोड प्रतीक्षेत — कुठे पाठवायचे ते निवडण्यासाठी क्लिक करा",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

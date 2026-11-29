@@ -301,6 +301,36 @@
     "message": "Send downloads to",
     "description": "heading in the toolbar button's popup, above the choice of where downloads go"
   },
+  "popup_ask_target": {
+    "message": "Ask where to send each download",
+    "description": "switch under Send downloads to: instead of sending immediately, queue caught downloads and blink the toolbar icon until the user clicks to pick a target"
+  },
+  "popup_pending_title": {
+    "message": "Choose where to download",
+    "description": "heading of the card shown when downloads were caught while Ask where to send each download is on"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ links",
+    "description": "summary for a batch of caught links waiting for a destination",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "Dismiss",
+    "description": "button to discard a pending caught download without sending it"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ download(s) waiting — click to choose where to send",
+    "description": "toolbar button tooltip while caught downloads are waiting for the user to pick a target",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
   "popup_send_here": {
     "message": "This computer",
     "description": "choice under Send downloads to: the Mister Download Manager on this computer"

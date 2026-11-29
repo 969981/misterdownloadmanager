@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "සේවාදායකයට ළඟා විය නොහැක"
+  },
+  "popup_ask_target": {
+    "message": "සෑම බාගත කිරීමක්ම කොතැනට යැවිය යුතුදැයි විමසන්න"
+  },
+  "popup_pending_title": {
+    "message": "බාගත කළ යුතු ස්ථානය තෝරන්න"
+  },
+  "popup_pending_links": {
+    "message": "සබැඳි $COUNT$",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "ඉවත් කරන්න"
+  },
+  "status_ask_target": {
+    "message": "බාගත කිරීම් $COUNT$ ක් රැඳී සිටී — යැවිය යුතු ස්ථානය තේරීමට ක්ලික් කරන්න",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

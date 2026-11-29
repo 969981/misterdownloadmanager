@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "Сервер није доступан"
+  },
+  "popup_ask_target": {
+    "message": "Питај где да се пошаље свако преузимање"
+  },
+  "popup_pending_title": {
+    "message": "Изаберите где да преузмете"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ веза",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "Одбаци"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ преузимање(а) чека — кликните да изаберете одредиште",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

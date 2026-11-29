@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "Сервер недоступен"
+  },
+  "popup_ask_target": {
+    "message": "Спрашивать, куда отправлять каждую загрузку"
+  },
+  "popup_pending_title": {
+    "message": "Выберите, куда загрузить"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ ссылок",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "Отклонить"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ загруз. ожидает — нажмите, чтобы выбрать место",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

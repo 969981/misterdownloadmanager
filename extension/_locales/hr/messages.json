@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "Poslužitelj nije dostupan"
+  },
+  "popup_ask_target": {
+    "message": "Pitaj kamo poslati svako preuzimanje"
+  },
+  "popup_pending_title": {
+    "message": "Odaberite kamo preuzeti"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ poveznica",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "Odbaci"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ preuzimanje(a) čeka — kliknite za odabir odredišta",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

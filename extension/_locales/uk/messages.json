@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "Сервер недоступний"
+  },
+  "popup_ask_target": {
+    "message": "Запитувати, куди надсилати кожне завантаження"
+  },
+  "popup_pending_title": {
+    "message": "Виберіть, куди завантажити"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ посилань",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "Відхилити"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ завантаження очікує — натисніть, щоб вибрати місце призначення",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

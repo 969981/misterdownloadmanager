@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "Server tidak terjangkau"
+  },
+  "popup_ask_target": {
+    "message": "Tanyakan ke mana setiap unduhan dikirim"
+  },
+  "popup_pending_title": {
+    "message": "Pilih tujuan unduhan"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ tautan",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "Abaikan"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ unduhan menunggu — klik untuk memilih tujuan",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "Ο διακομιστής δεν είναι προσβάσιμος"
+  },
+  "popup_ask_target": {
+    "message": "Ερώτηση πού θα σταλεί κάθε λήψη"
+  },
+  "popup_pending_title": {
+    "message": "Επιλέξτε πού θα γίνει η λήψη"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ σύνδεσμοι",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "Απόρριψη"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ λήψη(-εις) σε αναμονή — κάντε κλικ για επιλογή προορισμού",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

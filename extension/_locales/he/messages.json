@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "השרת לא נגיש"
+  },
+  "popup_ask_target": {
+    "message": "שאל לאן לשלוח כל הורדה"
+  },
+  "popup_pending_title": {
+    "message": "בחר לאן להוריד"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ קישורים",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "התעלם"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ הורדות ממתינות — לחץ לבחירת יעד",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

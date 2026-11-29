@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "سرور در دسترس نیست"
+  },
+  "popup_ask_target": {
+    "message": "پرسش درباره محل ارسال هر بارگیری"
+  },
+  "popup_pending_title": {
+    "message": "محل بارگیری را انتخاب کنید"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ پیوند",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "رد کردن"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ بارگیری در انتظار است — برای انتخاب مقصد کلیک کنید",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

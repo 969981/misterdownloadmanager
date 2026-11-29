@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "સર્વર પહોંચી શકાયું નથી"
+  },
+  "popup_ask_target": {
+    "message": "દરેક ડાઉનલોડ ક્યાં મોકલવું તે પૂછો"
+  },
+  "popup_pending_title": {
+    "message": "ક્યાં ડાઉનલોડ કરવું તે પસંદ કરો"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ લિંક્સ",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "રદ કરો"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ ડાઉનલોડ પ્રતીક્ષામાં — ક્યાં મોકલવું તે પસંદ કરવા ક્લિક કરો",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

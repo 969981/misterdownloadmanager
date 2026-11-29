@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "Server pole kättesaadav"
+  },
+  "popup_ask_target": {
+    "message": "Küsi, kuhu iga allalaadimine saata"
+  },
+  "popup_pending_title": {
+    "message": "Vali allalaadimise sihtkoht"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ linki",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "Loobu"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ allalaadimist ootel — klõpsa sihtkoha valimiseks",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

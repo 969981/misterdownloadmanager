@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "సర్వర్ చేరుకోబడలేదు"
+  },
+  "popup_ask_target": {
+    "message": "ప్రతి డౌన్‌లోడ్ ఎక్కడికి పంపాలో అడగండి"
+  },
+  "popup_pending_title": {
+    "message": "ఎక్కడ డౌన్‌లోడ్ చేయాలో ఎంచుకోండి"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ లింక్‌లు",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "విస్మరించు"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ డౌన్‌లోడ్‌లు వేచి ఉన్నాయి — ఎక్కడికి పంపాలో ఎంచుకోవడానికి క్లిక్ చేయండి",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

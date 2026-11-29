@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "সার্ভারে পৌঁছানো যায়নি"
+  },
+  "popup_ask_target": {
+    "message": "প্রতিটি ডাউনলোড কোথায় পাঠানো হবে তা জিজ্ঞাসা করুন"
+  },
+  "popup_pending_title": {
+    "message": "কোথায় ডাউনলোড করবেন তা নির্বাচন করুন"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$টি লিঙ্ক",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "বাদ দিন"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$টি ডাউনলোড অপেক্ষমান — কোথায় পাঠাবেন তা বেছে নিতে ক্লিক করুন",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

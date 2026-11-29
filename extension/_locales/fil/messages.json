@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "Hindi maabot ang server"
+  },
+  "popup_ask_target": {
+    "message": "Itanong kung saan ipapadala ang bawat download"
+  },
+  "popup_pending_title": {
+    "message": "Piliin kung saan ida-download"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ na link",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "I-dismiss"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ download ang naghihintay — i-click upang pumili ng patutunguhan",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }
