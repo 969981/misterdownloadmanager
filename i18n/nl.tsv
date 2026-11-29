@@ -373,6 +373,11 @@
 #. Site rules window: in the empty list of rules, under its title
 #, machine
 	A rule sets the connections, User-Agent, headers or proxy for one site.	Een regel stelt de verbindingen, User-Agent, headers of proxy in voor één site.
+#. text in the Options window
+#. Options → Remote → aria2 RPC: the secret typed is too short or has spaces; {n} = the least number of characters
+#. {n} = a number (keep the braces as they are)
+#, machine
+	A secret needs at least {n} characters and no spaces: the one before stays.	Een geheim moet minstens {n} tekens lang zijn en mag geen spaties bevatten: het vorige blijft behouden.
 #. text in errors.rs
 #. an error: a server on this computer redirected the download to the internet, which would not go through the chosen network adapter; {adapter} its name
 #, machine
@@ -664,6 +669,10 @@
 #. text in a dialog box
 #, machine
 	Also delete the file from disk	Ook het bestand van schijf verwijderen
+#. text in the Options window
+#. Options → Remote → aria2 RPC check box: also take calls from other devices, on the addresses chosen in Remote's "Listen on"
+#, machine
+	Also from the local network (Remote's Listen on)	Ook vanuit het lokale netwerk (Luisteren op van Extern)
 #. checkbox in the Options window
 #, machine
 	Also take files the browser would open (PDF, music, video)	Ook bestanden downloaden die de browser zou openen (PDF, muziek, video)
@@ -738,6 +747,10 @@
 #. Site rule: OK with a site another rule already has
 #, machine
 	Another rule is for this site already: change that one	Er is al een andere regel voor deze site: wijzig die
+#. checkbox in the Options window
+#. Options → Remote → aria2 RPC check box (off by default)
+#, machine
+	Answer aria2 RPC calls	aria2 RPC-aanroepen beantwoorden
 #. text in the Options window
 #. Options → Proxy / Socks: Test's answer; {ms} milliseconds; {ip} the internet address the site saw (the proxy's, or this computer's without one)
 #, machine
@@ -796,6 +809,15 @@
 #. a country's name (where a download's server is)
 #, machine
 	Argentina	Argentinië
+#. window title in the Options window
+#. window title: Options → Remote → aria2 RPC... (aria2 is a program's name: keep it)
+#, machine
+	aria2 RPC	aria2 RPC
+#. button in the Options window
+#. Options → Remote button: opens the settings of the aria2-compatible RPC server (AriaNg, browser add-ons made for aria2)
+#. the trailing ... means it opens a window: keep it
+#, machine
+	aria2 RPC...	aria2 RPC...
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1430,6 +1452,10 @@
 #. crash report window button: copy the report's text
 #, machine
 	Copy report	Rapport kopiëren
+#. button in the Options window
+#. Options → Remote → aria2 RPC button: copy the secret
+#, machine
+	Copy secret	Geheim kopiëren
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -2054,6 +2080,10 @@
 #, machine
 	Event	Gebeurtenis
 #. text in the Options window
+#. Options → Remote → aria2 RPC, at the bottom: what programs can and can't do
+#, machine
+	Every call needs the secret. Programs can add, pause and remove downloads and see the list; they never run anything on this computer.	Elke aanroep vereist het geheim. Programma's kunnen downloads toevoegen, pauzeren en verwijderen en de lijst bekijken; ze voeren nooit iets uit op deze computer.
+#. text in the Options window
 #. Options → Network adapter: every connection goes out through the chosen adapter, from this address (none goes another way); {ip} its address
 #, machine
 	Every connection goes through it, from {ip}.	Elke verbinding gaat erdoorheen, vanaf {ip}.
@@ -2434,6 +2464,10 @@
 #. message or event log entry in the main window
 #, machine
 	from a torrent file	via een torrentbestand
+#. text in aria2.rs
+#. where a download came from (its Properties): a program that speaks aria2's RPC (AriaNg, a browser add-on, a script)
+#, machine
+	from an aria2 program	van een aria2-programma
 #. option (radio button) in the Options window
 #. Options → Sites Logins → Cookies for video sites: read the cookies of the browser chosen in the list after it
 #, machine
@@ -2853,6 +2887,10 @@
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
 	it needs a password	het heeft een wachtwoord nodig
+#. text in the Options window
+#. Options → Remote → aria2 RPC: on, but it has no secret yet
+#, machine
+	It needs a secret first.	Er is eerst een geheim nodig.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted in place (after "Couldn't extract {name}: "); {folder} holds the files extracted so far
 #, machine
@@ -3052,6 +3090,10 @@
 #. Options → Remote check box (off by default)
 #, machine
 	Let phones and computers on the local network control MDM	Telefoons en computers op het lokale netwerk MDM laten beheren
+#. checkbox in the Options window
+#. Options → Remote → aria2 RPC check box: web pages of other sites may call it (AriaNg opened in a browser tab); they still need the secret
+#, machine
+	Let web pages use it (AriaNg in a browser tab)	Webpagina's laten gebruiken (AriaNg in een browsertabblad)
 #. text in helpers.rs
 #. Video helpers: what the JavaScript runtime is for, after its name (yt-dlp is a program's name)
 #, machine
@@ -3769,6 +3811,10 @@
 #. RSS feeds window, Download rules: make a new rule
 #, machine
 	New rule	Nieuwe regel
+#. button in the Options window
+#. Options → Remote → aria2 RPC button: make a new random secret (programs need the new one)
+#, machine
+	New secret	Nieuw geheim
 #. text in the Options window
 #. window title: adding a site rule
 #, machine
@@ -4107,6 +4153,10 @@
 #, machine
 	Off: a finished torrent stops, like any download.	Uit: een voltooide torrent stopt, zoals elke download.
 #. text in the Options window
+#. Options → Remote → aria2 RPC: it is off (the default)
+#, machine
+	Off: no program can send downloads this way.	Uit: geen enkel programma kan op deze manier downloads verzenden.
+#. text in the Options window
 #. Options → Remote → Status: the remote control is off
 #, machine
 	Off: nothing on the network can reach MDM.	Uit: niets op het netwerk kan MDM bereiken.
@@ -4128,6 +4178,10 @@
 #. a country's name (where a download's server is)
 #, machine
 	Oman	Oman
+#. text in the Options window
+#. Options → Remote → aria2 RPC: on; {address} = the address programs are given (http://127.0.0.1:6800/jsonrpc)
+#, machine
+	On at {address}	Aan op {address}
 #. text in the Scheduler window
 #. the Scheduler, under "Wake the computer to run this queue" (Windows): its power option "Allow wake timers" is off, on battery
 #, machine
@@ -4509,6 +4563,10 @@
 #. category name: programs and installers (exe, msi)
 #, machine
 	Programs	Programma's
+#. text in the Options window
+#. Options → Remote → aria2 RPC: what it does; AriaNg and aria2 are programs' names
+#, machine
+	Programs made for aria2 (AriaNg, browser add-ons that send downloads to aria2, scripts) can send their downloads to MDM. Give them the address and the secret below.	Programma's die voor aria2 zijn gemaakt (AriaNg, browser-add-ons die downloads naar aria2 sturen, scripts) kunnen hun downloads naar MDM sturen. Geef ze het onderstaande adres en geheim.
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Properties of the selected download	Eigenschappen van de geselecteerde download
@@ -4898,6 +4956,10 @@
 #. text in the Batch download window
 #, machine
 	Second file:	Tweede bestand:
+#. text in the Options window
+#. Options → Remote → aria2 RPC: label before the secret box (aria2's "RPC secret token")
+#, machine
+	Secret:	Geheim:
 #. text in a dialog box
 #. window title when a server's HTTPS certificate is refused
 #, machine

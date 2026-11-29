@@ -352,6 +352,11 @@
 #. Site rules window: in the empty list of rules, under its title
 #, machine
 	A rule sets the connections, User-Agent, headers or proxy for one site.	একটি নিয়ম একটি সাইটের জন্য সংযোগ, ইউজার-এজেন্ট, হেডার বা প্রক্সি সেট করে।
+#. text in the Options window
+#. Options → Remote → aria2 RPC: the secret typed is too short or has spaces; {n} = the least number of characters
+#. {n} = a number (keep the braces as they are)
+#, machine
+	A secret needs at least {n} characters and no spaces: the one before stays.	একটি গোপনীয়তার জন্য কমপক্ষে {n}টি অক্ষর প্রয়োজন এবং কোনো স্পেস থাকা যাবে না: আগেরটি থাকবে।
 #. text in errors.rs
 #. an error: a server on this computer redirected the download to the internet, which would not go through the chosen network adapter; {adapter} its name
 #, machine
@@ -629,6 +634,10 @@
 	Also attach the crash data (.dmp): it may hold addresses, cookies and passwords	ক্র্যাশ ডেটা (.dmp) সংযুক্ত করুন: এতে ঠিকানা, কুকি এবং পাসওয়ার্ড থাকতে পারে
 #. text in a dialog box
 	Also delete the file from disk	ডিস্ক থেকে ফাইলটিও মুছুন
+#. text in the Options window
+#. Options → Remote → aria2 RPC check box: also take calls from other devices, on the addresses chosen in Remote's "Listen on"
+#, machine
+	Also from the local network (Remote's Listen on)	স্থানীয় নেটওয়ার্ক থেকেও (রিমোটের “শুনুন”)
 #. checkbox in the Options window
 	Also take files the browser would open (PDF, music, video)	ব্রাউজার যে ফাইলগুলো খুলবে সেগুলোও নিন (PDF, সংগীত, ভিডিও)
 #. text in the Link grabber window
@@ -702,6 +711,10 @@
 #. Site rule: OK with a site another rule already has
 #, machine
 	Another rule is for this site already: change that one	এই সাইটের জন্য ইতোমধ্যে অন্য একটি নিয়ম আছে: সেটি পরিবর্তন করুন
+#. checkbox in the Options window
+#. Options → Remote → aria2 RPC check box (off by default)
+#, machine
+	Answer aria2 RPC calls	aria2 RPC কলের জবাব দিন
 #. text in the Options window
 #. Options → Proxy / Socks: Test's answer; {ms} milliseconds; {ip} the internet address the site saw (the proxy's, or this computer's without one)
 #, machine
@@ -1359,6 +1372,10 @@
 #. crash report window button: copy the report's text
 #, machine
 	Copy report	প্রতিবেদন কপি করুন
+#. button in the Options window
+#. Options → Remote → aria2 RPC button: copy the secret
+#, machine
+	Copy secret	সিক্রেট কপি করুন
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1940,6 +1957,10 @@
 #, machine
 	Event	ইভেন্ট
 #. text in the Options window
+#. Options → Remote → aria2 RPC, at the bottom: what programs can and can't do
+#, machine
+	Every call needs the secret. Programs can add, pause and remove downloads and see the list; they never run anything on this computer.	প্রতিটি কলের জন্য সিক্রেট প্রয়োজন। প্রোগ্রামগুলো ডাউনলোড যোগ করতে, বিরতি দিতে এবং বাদ দিতে পারে, আর তালিকা দেখতে পারে; তারা এই কম্পিউটারে কখনোই কিছু চালায় না।
+#. text in the Options window
 #. Options → Network adapter: every connection goes out through the chosen adapter, from this address (none goes another way); {ip} its address
 #, machine
 	Every connection goes through it, from {ip}.	প্রতিটি সংযোগ এই অ্যাডাপ্টারের মাধ্যমে {ip} ঠিকানা থেকে যায়।
@@ -2297,6 +2318,10 @@
 #. message or event log entry in the main window
 #, machine
 	from a torrent file	একটি টরেন্ট ফাইল থেকে
+#. text in aria2.rs
+#. where a download came from (its Properties): a program that speaks aria2's RPC (AriaNg, a browser add-on, a script)
+#, machine
+	from an aria2 program	একটি aria2 প্রোগ্রাম থেকে
 #. option (radio button) in the Options window
 #. Options → Sites Logins → Cookies for video sites: read the cookies of the browser chosen in the list after it
 #, machine
@@ -2698,6 +2723,10 @@
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
 	it needs a password	এটির একটি পাসওয়ার্ড প্রয়োজন
+#. text in the Options window
+#. Options → Remote → aria2 RPC: on, but it has no secret yet
+#, machine
+	It needs a secret first.	এটির প্রথমে একটি গোপনীয়তা প্রয়োজন।
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted in place (after "Couldn't extract {name}: "); {folder} holds the files extracted so far
 #, machine
@@ -2889,6 +2918,10 @@
 #. checkbox in the Options window
 #. Options → Remote check box (off by default)
 	Let phones and computers on the local network control MDM	স্থানীয় নেটওয়ার্কে থাকা ফোন এবং কম্পিউটারগুলোকে MDM নিয়ন্ত্রণ করতে দিন
+#. checkbox in the Options window
+#. Options → Remote → aria2 RPC check box: web pages of other sites may call it (AriaNg opened in a browser tab); they still need the secret
+#, machine
+	Let web pages use it (AriaNg in a browser tab)	ওয়েব পেজগুলোকে এটি ব্যবহার করতে দিন (একটি ব্রাউজার ট্যাবে AriaNg)
 #. text in helpers.rs
 #. Video helpers: what the JavaScript runtime is for, after its name (yt-dlp is a program's name)
 #, machine
@@ -3581,6 +3614,10 @@
 #. RSS feeds window, Download rules: make a new rule
 #, machine
 	New rule	নতুন নিয়ম
+#. button in the Options window
+#. Options → Remote → aria2 RPC button: make a new random secret (programs need the new one)
+#, machine
+	New secret	নতুন গোপনীয়তা
 #. text in the Options window
 #. window title: adding a site rule
 #, machine
@@ -3906,6 +3943,10 @@
 #, machine
 	Off: a finished torrent stops, like any download.	বন্ধ: একটি সম্পূর্ণ টরেন্ট বন্ধ হয়ে যায়, যেকোনো ডাউনলোডের মতো।
 #. text in the Options window
+#. Options → Remote → aria2 RPC: it is off (the default)
+#, machine
+	Off: no program can send downloads this way.	বন্ধ: কোনো প্রোগ্রাম এই উপায়ে ডাউনলোড পাঠাতে পারবে না।
+#. text in the Options window
 #. Options → Remote → Status: the remote control is off
 #, machine
 	Off: nothing on the network can reach MDM.	বন্ধ: নেটওয়ার্কে কিছুই MDM-এ পৌঁছাতে পারে না।
@@ -3926,6 +3967,10 @@
 #. a country's name (where a download's server is)
 #, machine
 	Oman	ওমান
+#. text in the Options window
+#. Options → Remote → aria2 RPC: on; {address} = the address programs are given (http://127.0.0.1:6800/jsonrpc)
+#, machine
+	On at {address}	{address}-এ চালু আছে
 #. text in the Scheduler window
 #. the Scheduler, under "Wake the computer to run this queue" (Windows): its power option "Allow wake timers" is off, on battery
 	On battery, Windows' power options don't allow wake timers	ব্যাটারিতে, Windows-এর পাওয়ার বিকল্প ওয়েক টাইমার অনুমোদন করে না
@@ -4282,6 +4327,10 @@
 #. text in the download list (sizes, speeds, status)
 #. category name: programs and installers (exe, msi)
 	Programs	প্রোগ্রাম
+#. text in the Options window
+#. Options → Remote → aria2 RPC: what it does; AriaNg and aria2 are programs' names
+#, machine
+	Programs made for aria2 (AriaNg, browser add-ons that send downloads to aria2, scripts) can send their downloads to MDM. Give them the address and the secret below.	aria2-এর জন্য তৈরি প্রোগ্রামগুলো (AriaNg, ব্রাউজার অ্যাড-অন যা aria2-এ ডাউনলোড পাঠায়, স্ক্রিপ্ট) তাদের ডাউনলোড MDM-এ পাঠাতে পারে। সেগুলোকে নিচের ঠিকানা ও গোপন কোড দিন।
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Properties of the selected download	নির্বাচিত ডাউনলোডের বৈশিষ্ট্য
@@ -4649,6 +4698,10 @@
 #. text in the Batch download window
 #, machine
 	Second file:	দ্বিতীয় ফাইল:
+#. text in the Options window
+#. Options → Remote → aria2 RPC: label before the secret box (aria2's "RPC secret token")
+#, machine
+	Secret:	গোপন টোকেন:
 #. text in a dialog box
 #. window title when a server's HTTPS certificate is refused
 #, machine

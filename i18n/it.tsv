@@ -327,6 +327,11 @@
 #. Site rules window: in the empty list of rules, under its title
 #, machine
 	A rule sets the connections, User-Agent, headers or proxy for one site.	Una regola imposta le connessioni, lo User-Agent, le intestazioni o il proxy per un sito.
+#. text in the Options window
+#. Options → Remote → aria2 RPC: the secret typed is too short or has spaces; {n} = the least number of characters
+#. {n} = a number (keep the braces as they are)
+#, machine
+	A secret needs at least {n} characters and no spaces: the one before stays.	Serve una chiave segreta di almeno {n} caratteri e senza spazi: resta quella precedente.
 #. text in errors.rs
 #. an error: a server on this computer redirected the download to the internet, which would not go through the chosen network adapter; {adapter} its name
 	a server on this computer sent the download elsewhere, which would not go through {adapter}	un server su questo computer ha reindirizzato il download altrove, dove non passerebbe tramite {adapter}
@@ -562,6 +567,10 @@
 	Also attach the crash data (.dmp): it may hold addresses, cookies and passwords	Allega anche i dati dell'arresto anomalo (.dmp): possono contenere indirizzi, cookie e password
 #. text in a dialog box
 	Also delete the file from disk	Elimina anche il file dal disco
+#. text in the Options window
+#. Options → Remote → aria2 RPC check box: also take calls from other devices, on the addresses chosen in Remote's "Listen on"
+#, machine
+	Also from the local network (Remote's Listen on)	Anche dalla rete locale (Ascolta su di Remoto)
 #. checkbox in the Options window
 	Also take files the browser would open (PDF, music, video)	Acquisisci anche i file che il browser aprirebbe (PDF, musica, video)
 #. text in the Link grabber window
@@ -625,6 +634,10 @@
 #. Site rule: OK with a site another rule already has
 #, machine
 	Another rule is for this site already: change that one	Esiste già un'altra regola per questo sito: modifica quella
+#. checkbox in the Options window
+#. Options → Remote → aria2 RPC check box (off by default)
+#, machine
+	Answer aria2 RPC calls	Rispondi alle chiamate RPC di aria2
 #. text in the Options window
 #. Options → Proxy / Socks: Test's answer; {ms} milliseconds; {ip} the internet address the site saw (the proxy's, or this computer's without one)
 #, machine
@@ -673,6 +686,15 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Argentina	Argentina
+#. window title in the Options window
+#. window title: Options → Remote → aria2 RPC... (aria2 is a program's name: keep it)
+#, machine
+	aria2 RPC	aria2 RPC
+#. button in the Options window
+#. Options → Remote button: opens the settings of the aria2-compatible RPC server (AriaNg, browser add-ons made for aria2)
+#. the trailing ... means it opens a window: keep it
+#, machine
+	aria2 RPC...	aria2 RPC...
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Armenia	Armenia
@@ -1184,6 +1206,10 @@
 #. button in crashui.rs
 #. crash report window button: copy the report's text
 	Copy report	Copia rapporto
+#. button in the Options window
+#. Options → Remote → aria2 RPC button: copy the secret
+#, machine
+	Copy secret	Copia chiave segreta
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Costa Rica	Costa Rica
@@ -1682,6 +1708,10 @@
 #. text in the Options window
 	Event	Evento
 #. text in the Options window
+#. Options → Remote → aria2 RPC, at the bottom: what programs can and can't do
+#, machine
+	Every call needs the secret. Programs can add, pause and remove downloads and see the list; they never run anything on this computer.	Ogni chiamata richiede la chiave segreta. I programmi possono aggiungere, mettere in pausa e rimuovere i download e vedere l'elenco; non eseguono mai nulla su questo computer.
+#. text in the Options window
 #. Options → Network adapter: every connection goes out through the chosen adapter, from this address (none goes another way); {ip} its address
 	Every connection goes through it, from {ip}.	Ogni connessione passa da questa scheda, con indirizzo {ip}.
 #. text in the Options window
@@ -1987,6 +2017,10 @@
 	From a private window: kept in the list	Da una finestra privata: mantenuto nell'elenco
 #. message or event log entry in the main window
 	from a torrent file	da un file torrent
+#. text in aria2.rs
+#. where a download came from (its Properties): a program that speaks aria2's RPC (AriaNg, a browser add-on, a script)
+#, machine
+	from an aria2 program	da un programma aria2
 #. option (radio button) in the Options window
 #. Options → Sites Logins → Cookies for video sites: read the cookies of the browser chosen in the list after it
 	From browser:	Dal browser:
@@ -2317,6 +2351,10 @@
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 	it needs a password	richiede una password
+#. text in the Options window
+#. Options → Remote → aria2 RPC: on, but it has no secret yet
+#, machine
+	It needs a secret first.	Serve prima una chiave segreta.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted in place (after "Couldn't extract {name}: "); {folder} holds the files extracted so far
 #, machine
@@ -2476,6 +2514,10 @@
 #. checkbox in the Options window
 #. Options → Remote check box (off by default)
 	Let phones and computers on the local network control MDM	Consenti a telefoni e computer sulla rete locale di controllare MDM
+#. checkbox in the Options window
+#. Options → Remote → aria2 RPC check box: web pages of other sites may call it (AriaNg opened in a browser tab); they still need the secret
+#, machine
+	Let web pages use it (AriaNg in a browser tab)	Consenti alle pagine web di usarlo (AriaNg in una scheda del browser)
 #. text in helpers.rs
 #. Video helpers: what the JavaScript runtime is for, after its name (yt-dlp is a program's name)
 #, machine
@@ -3064,6 +3106,10 @@
 #. RSS feeds window: the name a new download rule starts with
 #. RSS feeds window, Download rules: make a new rule
 	New rule	Nuova regola
+#. button in the Options window
+#. Options → Remote → aria2 RPC button: make a new random secret (programs need the new one)
+#, machine
+	New secret	Nuova chiave segreta
 #. text in the Options window
 #. window title: adding a site rule
 #, machine
@@ -3339,6 +3385,10 @@
 #. text in the Add torrent window
 	Off: a finished torrent stops, like any download.	Disattivato: un torrent completato si ferma, come qualsiasi download.
 #. text in the Options window
+#. Options → Remote → aria2 RPC: it is off (the default)
+#, machine
+	Off: no program can send downloads this way.	Disattivato: nessun programma può inviare download in questo modo.
+#. text in the Options window
 #. Options → Remote → Status: the remote control is off
 	Off: nothing on the network can reach MDM.	Disattivato: nulla sulla rete può raggiungere MDM.
 #. text in rssdlg.rs
@@ -3355,6 +3405,10 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Oman	Oman
+#. text in the Options window
+#. Options → Remote → aria2 RPC: on; {address} = the address programs are given (http://127.0.0.1:6800/jsonrpc)
+#, machine
+	On at {address}	Attivo all'indirizzo {address}
 #. text in the Scheduler window
 #. the Scheduler, under "Wake the computer to run this queue" (Windows): its power option "Allow wake timers" is off, on battery
 	On battery, Windows' power options don't allow wake timers	Con l'alimentazione a batteria, le Opzioni risparmio energia di Windows non consentono i timer di riattivazione
@@ -3659,6 +3713,10 @@
 #. text in the download list (sizes, speeds, status)
 #. category name: programs and installers (exe, msi)
 	Programs	Programmi
+#. text in the Options window
+#. Options → Remote → aria2 RPC: what it does; AriaNg and aria2 are programs' names
+#, machine
+	Programs made for aria2 (AriaNg, browser add-ons that send downloads to aria2, scripts) can send their downloads to MDM. Give them the address and the secret below.	I programmi creati per aria2 (AriaNg, componenti aggiuntivi del browser che inviano download ad aria2, script) possono inviare i loro download a MDM. Fornisci loro l'indirizzo e il segreto qui sotto.
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 	Properties of the selected download	Proprietà del download selezionato
 #. text in a download's progress window
@@ -3972,6 +4030,10 @@
 	Search:	Cerca:
 #. text in the Batch download window
 	Second file:	Secondo file:
+#. text in the Options window
+#. Options → Remote → aria2 RPC: label before the secret box (aria2's "RPC secret token")
+#, machine
+	Secret:	Segreto:
 #. text in a dialog box
 #. window title when a server's HTTPS certificate is refused
 #, machine

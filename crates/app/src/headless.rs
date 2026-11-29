@@ -15,6 +15,11 @@
 //! | `--hosts <names>` | `MDM_REMOTE_HOSTS` | names besides addresses it answers to (a NAS's) |
 //! | | `MDM_REMOTE_URL` | the page's address as people open it (a container's isn't) |
 //! | `--categories <list>` | `MDM_CATEGORIES` | comma-separated custom categories (`Name` or `Name:EXT1 EXT2` or `Name:EXT1:/dir`) |
+//! | `--aria2 on` | `MDM_ARIA2` | the aria2 RPC (#2171): `on` (off by default) |
+//! | `--aria2-port <n>` | `MDM_ARIA2_PORT` | its port (6800) |
+//! | | `MDM_ARIA2_SECRET` | its secret (else the one saved, else a new one, printed) |
+//! | `--aria2-network on` | `MDM_ARIA2_NETWORK` | it takes calls from the local network too |
+//! | `--aria2-pages on` | `MDM_ARIA2_PAGES` | web pages of other sites may call it (AriaNg) |
 //!
 //! The remote control is on (that is the point); `MDM_REMOTE=off` turns it off. With no device
 //! paired yet, a pairing code is printed at start; `misterdownloadmanager-cli pair` prints
@@ -120,6 +125,37 @@ pub fn main(args: Vec<String>) -> ExitCode {
     if let Some(cats) = setting(&args, "categories", "MDM_CATEGORIES") {
         apply_categories(s, &cats);
     }
+    // The aria2 RPC (#2171): a NAS's AriaNg or a script hands downloads to MDM.
+    let on = |name, var| setting(&args, name, var).map(|v| v.trim().eq_ignore_ascii_case("on"));
+    if let Some(v) = on("aria2", "MDM_ARIA2") {
+        s.aria2_on = v;
+    }
+    if let Some(v) = on("aria2-network", "MDM_ARIA2_NETWORK") {
+        s.aria2_network = v;
+    }
+    if let Some(v) = on("aria2-pages", "MDM_ARIA2_PAGES") {
+        s.aria2_pages = v;
+    }
+    if let Some(p) = setting(&args, "aria2-port", "MDM_ARIA2_PORT") {
+        match p.trim().parse::<u16>() {
+            Ok(p) if p > 0 => s.aria2_port = p,
+            _ => {
+                eprintln!("Not a port: {p}");
+                return ExitCode::FAILURE;
+            }
+        }
+    }
+    if let Ok(secret) = std::env::var("MDM_ARIA2_SECRET") {
+        let secret = secret.trim();
+        if secret.len() < crate::app::aria2::MIN_SECRET || secret.contains(char::is_whitespace) {
+            eprintln!(
+                "MDM_ARIA2_SECRET needs at least {} characters and no spaces",
+                crate::app::aria2::MIN_SECRET
+            );
+            return ExitCode::FAILURE;
+        }
+        s.aria2_secret = secret.to_owned();
+    }
     let downloads = setting(&args, "downloads", "MDM_DOWNLOADS").map(PathBuf::from);
     if let Some(d) = &downloads
         && let Err(e) = writable(d)
@@ -201,9 +237,45 @@ fn not_ours(e: &std::io::Error) -> &'static str {
     }
 }
 
+/// Say where the remote control listens (and the aria2 RPC, when on); true once said.
+fn tell(app: &mut crate::app::App) -> bool {
+    let said = tell_remote(app);
+    if said {
+        tell_aria2(app);
+    }
+    said
+}
+
+/// Say where the aria2 RPC listens (#2171), and its secret unless the environment gave it.
+fn tell_aria2(app: &crate::app::App) {
+    let Some(server) = &app.aria2_server else {
+        return;
+    };
+    match server.status() {
+        mdm_aria2::Status::Off => {}
+        mdm_aria2::Status::Listening(addrs) => {
+            let list: Vec<String> = addrs
+                .iter()
+                .map(|a| format!("http://{a}/jsonrpc"))
+                .collect();
+            println!("The aria2 RPC listens at: {}", list.join("  "));
+            if std::env::var("MDM_ARIA2_SECRET").is_err() {
+                println!(
+                    "Its secret (aria2's RPC secret token): {}",
+                    app.aria2_secret()
+                );
+            }
+        }
+        mdm_aria2::Status::PortInUse(p) => {
+            println!("The port {p} is used by another program: choose another with --aria2-port.");
+        }
+        other => println!("The aria2 RPC could not start: {other:?}"),
+    }
+}
+
 /// Say where the remote control listens, with a pairing code while no device is paired; true
 /// once said (or when it is off).
-fn tell(app: &mut crate::app::App) -> bool {
+fn tell_remote(app: &mut crate::app::App) -> bool {
     let Some(remote) = app.remote.clone() else {
         println!("The remote control is off (MDM_REMOTE=off).");
         return true;

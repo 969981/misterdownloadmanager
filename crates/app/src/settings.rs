@@ -513,6 +513,18 @@ pub struct Settings {
     /// Where it listens: "" every local network address, `127.0.0.1` this computer only, or
     /// one address (`mdm_remote::addrs::chosen`).
     pub remote_listen: String,
+    /// Options → Remote → aria2 RPC... (#2171, beyond IDM): programs that speak aria2's RPC
+    /// (AriaNg, browser add-ons that send to aria2, scripts) hand downloads to MDM
+    /// (crates/aria2). Off by default.
+    pub aria2_on: bool,
+    /// Its port (aria2's own, 6800, by default).
+    pub aria2_port: u16,
+    /// The secret every call carries (`token:<secret>`): made the first time it is turned on.
+    pub aria2_secret: String,
+    /// Calls from the local network too, on Remote's Listen on addresses (else 127.0.0.1 only).
+    pub aria2_network: bool,
+    /// Web pages of other sites may call it (AriaNg in a browser tab), with the secret.
+    pub aria2_pages: bool,
     /// Torrents keep sharing after they finish (D-018: off; a finished torrent stops, like any
     /// download).
     pub torrent_keep_sharing: bool,
@@ -794,6 +806,11 @@ impl Default for Settings {
             remote_on: false,
             remote_port: mdm_remote::PORT,
             remote_listen: String::new(),
+            aria2_on: false,
+            aria2_port: mdm_aria2::PORT,
+            aria2_secret: String::new(),
+            aria2_network: false,
+            aria2_pages: false,
             torrent_keep_sharing: false,
             torrent_associations: None,
             torrent_associations_before: false,

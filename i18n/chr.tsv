@@ -345,6 +345,11 @@
 #. Site rules window: in the empty list of rules, under its title
 #, machine
 	A rule sets the connections, User-Agent, headers or proxy for one site.	ᎪᎯ ᏗᎧᎿᏩᏛᏍᏗ ᏚᏓᏂᎸᎦ ᏗᏓᏚᎪᏛᎢ, User-Agent, ᏗᏟᏍᏔᏅᎢ ᎠᎴ ᏗᏟᏍᏔᏅᎢ ᎤᎾᏙᏢᏒᎢ ᏌᏉ ᎢᏗᏢ.
+#. text in the Options window
+#. Options → Remote → aria2 RPC: the secret typed is too short or has spaces; {n} = the least number of characters
+#. {n} = a number (keep the braces as they are)
+#, machine
+	A secret needs at least {n} characters and no spaces: the one before stays.	ᎤᏕᎵᏛ ᎢᎬᏱ ᎤᏓᏂᏝᎢ {n} ᏗᎪᏪᎵ ᎠᎴ ᎥᏝ ᏂᏓᏓᎴᏂᏍᎬᎾ ᏱᎨᏎᎢ: ᎢᎬᏱ ᎤᏓᏂᏝᎢ.
 #. text in errors.rs
 #. an error: a server on this computer redirected the download to the internet, which would not go through the chosen network adapter; {adapter} its name
 #, machine
@@ -581,6 +586,10 @@
 #. text in a dialog box
 #, machine
 	Also delete the file from disk	ᎠᏍᏉᏯ ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ ᎦᎶᏁᏛ ᏗᏟᎶᏍᏔᏅᎯ ᎦᎸᎠᏗ
+#. text in the Options window
+#. Options → Remote → aria2 RPC check box: also take calls from other devices, on the addresses chosen in Remote's "Listen on"
+#, machine
+	Also from the local network (Remote's Listen on)	ᎾᏍᏉ ᎾᎿ ᎤᎾᏙᏢᏒᎢ ᏗᏓᏟᏍᏔᏅᎯ (Remote's Listen on)
 #. checkbox in the Options window
 #, machine
 	Also take files the browser would open (PDF, music, video)	ᎠᎴ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ (PDF, ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ, ᏗᏓᏂᏴᏗ ᏗᏕᎬᏔᏅᎢ)
@@ -624,6 +633,10 @@
 #. the Scheduler, under "Wake the computer to run this queue" (Linux): the computer's one wake alarm is already set by something else
 #, machine
 	Another program has set the computer's wake alarm	ᏅᏩᏓᎴ ᎢᏗᏓᏛᏁᎯ ᏚᏓᏱᏓᏁᎸ ᎤᎾᎴᏗᏱ ᎤᏓᎾᏅᏓᏗᏍᏗ
+#. checkbox in the Options window
+#. Options → Remote → aria2 RPC check box (off by default)
+#, machine
+	Answer aria2 RPC calls	ᏕᎦᏓᏂᎸᎩ aria2 RPC ᏗᏓᏟᏍᏔᏅᎯ
 #. text in the Options window
 #. Options → DNS settings: the test's answer; {ms} milliseconds, {ip} the address found
 #, machine
@@ -1223,6 +1236,10 @@
 #. crash report window button: copy the report's text
 #, machine
 	Copy report	ᏗᏟᎶᏍᏔᏅᎯ ᏗᎪᏪᎵ ᏗᎦᎴᏴᏍᏗ
+#. button in the Options window
+#. Options → Remote → aria2 RPC button: copy the secret
+#, machine
+	Copy secret	ᎯᏯᏕᎶᎰᎯ ᎤᏕᎵᏛ
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1831,6 +1848,10 @@
 #, machine
 	Event	ᏄᎵᏍᏔᏅᎢ
 #. text in the Options window
+#. Options → Remote → aria2 RPC, at the bottom: what programs can and can't do
+#, machine
+	Every call needs the secret. Programs can add, pause and remove downloads and see the list; they never run anything on this computer.	ᏂᎦᏛ ᏗᏓᎴᏂᏍᏗ ᎤᎾᏙᏢᏒ ᎤᏕᎵᏛ ᎨᏐᎢ. ᏗᎪᏪᎵ ᏗᏓᎴᏂᏍᏗ, ᏗᏓᎴᏂᏍᏗ, ᎠᎴ ᏗᏓᎴᏂᏍᏗ ᏗᎪᏪᎵ ᏗᏓᎴᏂᏍᏗ ᎨᏐᎢ; ᎥᏝ ᎢᎸᎯᏳ ᏗᏓᎴᏂᏍᏗ ᏱᎨᏐᎢ ᎾᎿ ᎯᎠ ᏗᎪᏪᎵ.
+#. text in the Options window
 #. Options → Network adapter: every connection goes out through the chosen adapter, from this address (none goes another way); {ip} its address
 #, machine
 	Every connection goes through it, from {ip}.	ᏂᎦᏓ ᎠᏓමුᏍᏙᏗ ᎾᎿ ᎠᎶᎠ, {ip} ᏅᏓᏳᏓᎴᏅᏓ.
@@ -2203,6 +2224,10 @@
 #. message or event log entry in the main window
 #, machine
 	from a torrent file	ᏗᏓᎴᏂᏍᏗ ᏗᏓᎴᏂᏍᏗ
+#. text in aria2.rs
+#. where a download came from (its Properties): a program that speaks aria2's RPC (AriaNg, a browser add-on, a script)
+#, machine
+	from an aria2 program	ᎾᎿ aria2 ᏗᎪᏪᎵ
 #. option (radio button) in the Options window
 #. Options → Sites Logins → Cookies for video sites: read the cookies of the browser chosen in the list after it
 #, machine
