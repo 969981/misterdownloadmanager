@@ -474,6 +474,7 @@ enum Cmd {
     /// Help → a page of the website (`""` = home).
     HelpPage(&'static str),
     Shortcuts,
+    BrowserExtension,
     ReportProblem,
     CheckUpdates,
     About,
@@ -6854,19 +6855,33 @@ impl App {
     /// Download video from a page, opened for a page (looked up at once) or from the menu: Save
     /// to is the Video category's folder, the Music category's while a sound-only choice is
     /// chosen (#611; not when the user deleted Music).
-    fn video_dialog(&self, page: Option<(&str, mdm_ipc::Command)>) -> crate::videodlg::VideoDialog {
+    fn video_dialog(
+        &mut self,
+        page: Option<(&str, mdm_ipc::Command)>,
+    ) -> crate::videodlg::VideoDialog {
         let dir = self.settings.save_dir(Category::Video, &self.downloads);
         let music = (!Category::Music.deleted())
             .then(|| self.settings.save_dir(Category::Music, &self.downloads));
-        match page {
-            Some((page, cmd)) => crate::videodlg::VideoDialog::for_page(dir, page, cmd),
-            None => crate::videodlg::VideoDialog::new(dir),
-        }
-        .with_subs(self.settings.video_subs.clone())
-        .with_chapters(self.settings.video_chapters)
-        .with_split_chapters(self.settings.video_split_chapters)
-        .with_cover(self.settings.video_cover)
-        .with_music_folder(music)
+        let merge = mdm_tools::tools_dir()
+            .as_deref()
+            .and_then(mdm_tools::ffmpeg::installed)
+            .is_some();
+        let (dlg, shared) = match page {
+            Some((page, cmd)) => {
+                let shared = self.lookups.for_dialog(page, &cmd, merge, Instant::now());
+                (
+                    crate::videodlg::VideoDialog::for_page(dir, page, cmd),
+                    shared,
+                )
+            }
+            None => (crate::videodlg::VideoDialog::new(dir), None),
+        };
+        dlg.with_subs(self.settings.video_subs.clone())
+            .with_chapters(self.settings.video_chapters)
+            .with_split_chapters(self.settings.video_split_chapters)
+            .with_cover(self.settings.video_cover)
+            .with_music_folder(music)
+            .with_shared_lookup(shared)
     }
 
     /// Download video from a page → Download Now / Later; or the browser's quality menu's
@@ -6889,6 +6904,7 @@ impl App {
         // kept as typed (#1102). The folder is read beside the window (`video_place`): the row
         // shows the name as given until then, and a start waits for it.
         let dest = mdm_engine::naming::stem_guess(&folder, &name, add.named);
+        let external_subs = add.context.external_subs.clone();
         let id = self.push_item(
             add.page,
             dest,
@@ -6904,6 +6920,7 @@ impl App {
             item.video = Some(model::VideoSpec {
                 selector: add.selector,
                 subs: add.subs,
+                external_subs,
                 parts: Vec::new(),
                 named: add.named,
                 chapter_files: Vec::new(),
@@ -6958,6 +6975,7 @@ impl App {
         if menu_needs_window(cmd, self.headless) {
             return VideoLookupAnswer::of(lookup::USE_WINDOW);
         }
+        self.lookups.set_sub_pref(self.settings.video_subs.clone());
         let now = Instant::now();
         if let Some(ask) = &cmd.video_lookup {
             let Some(tool) = mdm_tools::tools_dir()
@@ -7041,6 +7059,7 @@ impl App {
                 item.video = Some(model::VideoSpec {
                     selector: add.selector.clone(),
                     subs: Default::default(),
+                    external_subs: Vec::new(),
                     parts: Vec::new(),
                     named: false,
                     chapter_files: Vec::new(),
@@ -7161,6 +7180,7 @@ impl App {
             item.size,
             &crate::videodlg::from_item(item),
             &spec.subs,
+            spec.external_subs.clone(),
             preloaded,
             engine,
             Some(mark_hook(&item.url, item.context.referer.as_deref())),
@@ -9748,6 +9768,7 @@ impl App {
             Cmd::AddMagnet => self.open_torrent_dialog(None, ctx),
             Cmd::HelpPage(page) => crate::help::open_page(page),
             Cmd::Shortcuts => self.shortcuts = Some(crate::help::Shortcuts),
+            Cmd::BrowserExtension => self.extension = Some(crate::extension::Extension::new()),
             Cmd::ReportProblem => crate::help::report_problem(),
             Cmd::CheckUpdates => {
                 if self.updates.is_none() {
@@ -10766,6 +10787,7 @@ impl App {
                 ),
                 I("&Video downloads", Cmd::HelpPage("video.md"), true, false),
                 I("&Keyboard shortcuts", Cmd::Shortcuts, true, false),
+                I("&Browser extension...", Cmd::BrowserExtension, true, false),
                 Sep,
                 I(
                     "Mister Download Manager &Home Page",
@@ -16288,6 +16310,7 @@ mod same_name_tests {
         video.video = Some(crate::model::VideoSpec {
             selector: "b".into(),
             subs: Default::default(),
+            external_subs: Vec::new(),
             parts: Vec::new(),
             named: false,
             chapter_files: Vec::new(),
@@ -16629,6 +16652,7 @@ mod duplicate_tests {
         item.video = Some(model::VideoSpec {
             selector: SELECTOR.into(),
             subs: Default::default(),
+            external_subs: Vec::new(),
             parts: Vec::new(),
             named: false,
             chapter_files: Vec::new(),
@@ -16659,6 +16683,7 @@ mod duplicate_tests {
         item.video = Some(model::VideoSpec {
             selector: SELECTOR.into(),
             subs: Default::default(),
+            external_subs: Vec::new(),
             parts: Vec::new(),
             named: false,
             chapter_files: Vec::new(),
@@ -16778,6 +16803,7 @@ mod duplicate_tests {
         item.video = Some(model::VideoSpec {
             selector: SELECTOR.into(),
             subs: Default::default(),
+            external_subs: Vec::new(),
             parts: Vec::new(),
             named: false,
             chapter_files: Vec::new(),
@@ -16856,6 +16882,7 @@ mod duplicate_tests {
         item.video = Some(model::VideoSpec {
             selector: SELECTOR.into(),
             subs: Default::default(),
+            external_subs: Vec::new(),
             parts: Vec::new(),
             named: false,
             chapter_files: Vec::new(),
@@ -17027,6 +17054,7 @@ mod duplicate_tests {
         i.video = Some(model::VideoSpec {
             selector: SELECTOR.into(),
             subs: Default::default(),
+            external_subs: Vec::new(),
             parts: Vec::new(),
             named: false,
             chapter_files: Vec::new(),
@@ -18604,6 +18632,7 @@ mod start_disk_tests {
         video.video = Some(model::VideoSpec {
             selector: "b".into(),
             subs: Default::default(),
+            external_subs: Vec::new(),
             parts: Vec::new(),
             named: false,
             chapter_files: Vec::new(),
@@ -18720,6 +18749,7 @@ mod start_disk_tests {
         gone.video = Some(model::VideoSpec {
             selector: pick("x").selector,
             subs: Default::default(),
+            external_subs: Vec::new(),
             parts: Vec::new(),
             named: false,
             chapter_files: Vec::new(),
@@ -20386,6 +20416,7 @@ mod delete_tests {
         item.video = Some(crate::model::VideoSpec {
             selector: "best".into(),
             subs: Default::default(),
+            external_subs: Vec::new(),
             parts: Vec::new(),
             named: false,
             chapter_files: vec![chapter_1.clone()],
@@ -20522,6 +20553,7 @@ mod move_unfinished_tests {
         video.video = Some(model::VideoSpec {
             selector: "b".into(),
             subs: Default::default(),
+            external_subs: Vec::new(),
             parts: Vec::new(),
             named: false,
             chapter_files: Vec::new(),

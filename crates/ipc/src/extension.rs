@@ -85,6 +85,30 @@ pub fn mark_seen(browser: &str, version: &str) {
     let _ = std::fs::write(file, text);
 }
 
+/// Removes `browser` from `extension-seen` so re-adding its extension resets its status until the
+/// browser reconnects.
+pub fn clear_seen_browser(browser: &str) {
+    let Some(dir) = crate::data_dir() else {
+        return;
+    };
+    let file = dir.join(SEEN);
+    let Ok(known) = std::fs::read_to_string(&file) else {
+        return;
+    };
+    let mut lines = parse_seen(&known);
+    let before = lines.len();
+    lines.retain(|(b, _)| b != browser);
+    if lines.len() == before {
+        return;
+    }
+    if lines.is_empty() {
+        let _ = std::fs::remove_file(file);
+    } else {
+        let text: String = lines.iter().map(|(b, v)| format!("{b}\t{v}\n")).collect();
+        let _ = std::fs::write(file, text);
+    }
+}
+
 /// The lines of `extension-seen`: (browser, extension version). An older file holds only a
 /// browser's name.
 fn parse_seen(text: &str) -> Vec<(String, String)> {
@@ -100,6 +124,11 @@ fn parse_seen(text: &str) -> Vec<(String, String)> {
 /// Has any browser's extension reached the app?
 pub fn seen() -> bool {
     crate::data_dir().is_some_and(|d| d.join(SEEN).exists())
+}
+
+/// Has any browser connected with extension version `version`?
+pub fn seen_current(version: &str) -> bool {
+    seen_browsers().iter().any(|(_, v)| v == version)
 }
 
 /// The browsers whose extension has reached the app, with its version (empty when unknown).
@@ -150,9 +179,9 @@ mod tests {
             parse_seen("Google Chrome\n"),
             vec![("Google Chrome".into(), String::new())]
         );
-        assert_eq!(
-            parse_seen("Google Chrome\t0.2.5\nMozilla Firefox\t0.2.5\n").len(),
-            2
-        );
+        let parsed = parse_seen("Google Chrome\t0.2.5\nMozilla Firefox\t0.5.3\n");
+        assert_eq!(parsed.len(), 2);
+        assert!(parsed.iter().any(|(_, v)| v == "0.5.3"));
+        assert!(!parsed.iter().any(|(_, v)| v == "0.5.4"));
     }
 }

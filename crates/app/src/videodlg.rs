@@ -98,6 +98,12 @@ pub struct VideoDialog {
     sound: bool,
     name: String,
     lookup: Option<Slot<(Looked, Option<Declared>)>>,
+    /// In-flight or completed browser hover lookup shared into this dialog.
+    shared: Option<crate::videolookup::Shared>,
+    /// Fast manifest preview slot running alongside yt-dlp when opening a stream directly.
+    fast: Option<Arc<Mutex<Option<Video>>>>,
+    /// Keeps yt-dlp JSON from this dialog's lookup so "Download Now" skips a second yt-dlp -J.
+    info_slot: Option<mdm_tools::video::InfoSlot>,
     /// The video the page looked up declares its own (#1076): what the download is added with
     /// (its address, the page as its Referer), while the address is still the one looked up.
     declared: Option<Declared>,
@@ -247,6 +253,9 @@ impl VideoDialog {
             folder,
             name: String::new(),
             lookup: None,
+            shared: None,
+            fast: None,
+            info_slot: None,
             declared: None,
             looking: None,
             list: None,
@@ -315,6 +324,40 @@ impl VideoDialog {
         self
     }
 
+    /// Reuses a browser hover lookup (ready or still running) so opening the dialog doesn't wait
+    /// on another yt-dlp process or run yt-dlp -J twice.
+    pub fn with_shared_lookup(
+        mut self,
+        shared: Option<(crate::videolookup::Shared, mdm_tools::video::InfoSlot)>,
+    ) -> Self {
+        let Some((s, slot)) = shared else {
+            return self;
+        };
+        self.info_slot = Some(slot);
+        let ready = {
+            let guard = s.lock().unwrap_or_else(|e| e.into_inner());
+            match &*guard {
+                crate::videolookup::Found::Video(v, _) => Some(Some(v.clone())),
+                crate::videolookup::Found::Looking => Some(None),
+                _ => None,
+            }
+        };
+        match ready {
+            Some(Some(v)) => {
+                self.auto_look = false;
+                self.looked_up = self.page.clone();
+                self.set_video(v);
+            }
+            Some(None) => {
+                self.auto_look = false;
+                self.looked_up = self.page.clone();
+                self.shared = Some(s);
+            }
+            None => {}
+        }
+        self
+    }
+
     /// Opened for `page` (Add URL was given a video's page, or the browser's button was
     /// clicked with `context`): looks it up at once.
     pub fn for_page(folder: PathBuf, page: &str, mut context: mdm_ipc::Command) -> Self {
@@ -348,6 +391,7 @@ impl VideoDialog {
 
     /// The choices for a looked-up video: merged qualities when ffmpeg is there.
     fn set_video(&mut self, mut v: Video) {
+        crate::videolookup::merge_external_subs(&mut v, &self.context.external_subs);
         // No page reader for this site: the page's own title rather than a hash (#345).
         if self.page.trim() == self.from_browser
             && let Some(title) = page_title(&self.context, &v, &self.page)
@@ -574,15 +618,59 @@ impl VideoDialog {
         if let Some(clip) = self.clip.take() {
             self.fill_from_clipboard(&clip);
         }
+        if let Some(s) = &self.shared {
+            enum Action {
+                Wait,
+                Video(Video),
+                Retry,
+            }
+            let act = match &*s.lock().unwrap_or_else(|e| e.into_inner()) {
+                crate::videolookup::Found::Looking => Action::Wait,
+                crate::videolookup::Found::Video(v, _) => Action::Video(v.clone()),
+                _ => Action::Retry,
+            };
+            match act {
+                Action::Wait => {
+                    ctx.request_repaint_after(std::time::Duration::from_millis(50));
+                }
+                Action::Video(v) => {
+                    self.shared = None;
+                    self.set_video(v);
+                }
+                Action::Retry => {
+                    self.shared = None;
+                    self.auto_look = true;
+                }
+            }
+        }
+        if let Some(fast_v) = self
+            .fast
+            .as_ref()
+            .and_then(|s| s.lock().unwrap_or_else(|e| e.into_inner()).take())
+        {
+            self.fast = None;
+            if self.video.is_none() {
+                self.set_video(fast_v);
+            }
+        }
         // Results from the background work.
         let looked = self.lookup.as_ref().and_then(|s| s.lock().unwrap().take());
         if let Some(res) = looked {
             self.lookup = None;
+            self.fast = None;
             self.declared = None;
             match res {
                 Ok((Looked::Video(v), declared)) => {
+                    let should_apply = self.video.is_none() || declared.is_some();
                     self.declared = declared;
-                    self.set_video(v);
+                    if should_apply {
+                        self.set_video(v);
+                    } else if let Some((existing, _)) = &mut self.video {
+                        crate::videolookup::merge_external_subs(
+                            existing,
+                            &self.context.external_subs,
+                        );
+                    }
                 }
                 Ok((Looked::List(l), _)) => {
                     if let Some((exe, browser)) = self.looking.take() {
@@ -595,13 +683,15 @@ impl VideoDialog {
                     }
                 }
                 Err(e) => {
-                    let browser = self
-                        .looking
-                        .as_ref()
-                        .map(|(_, b)| b)
-                        .cloned()
-                        .unwrap_or_default();
-                    self.error = Some(request_error(&e, &browser));
+                    if self.video.is_none() {
+                        let browser = self
+                            .looking
+                            .as_ref()
+                            .map(|(_, b)| b)
+                            .cloned()
+                            .unwrap_or_default();
+                        self.error = Some(request_error(&e, &browser));
+                    }
                 }
             }
         }
@@ -730,6 +820,7 @@ impl VideoDialog {
             .as_ref()
             .filter(|_| self.looked_up == self.page.trim())
             .and_then(|d| Some((url::Url::parse(&d.address).ok()?, d)));
+        let is_declared = declared.is_some();
         let (page, context) = match declared {
             Some((address, d)) => (address, declared_context(&self.context(), d)),
             None => (page, self.context()),
@@ -752,7 +843,16 @@ impl VideoDialog {
                 subs_for_choice(c, &chosen)
             },
             remember: (!self.subs.is_empty()).then_some(chosen),
-            preloaded: None,
+            preloaded: self
+                .info_slot
+                .as_ref()
+                .filter(|_| !is_declared && self.looked_up == self.page.trim())
+                .map(|slot| mdm_tools::video::Preloaded {
+                    slot: slot.clone(),
+                    selector: c.selector.clone(),
+                    label: c.label.clone(),
+                    merge: self.tools.as_ref().is_some_and(|t| t.2.is_some()),
+                }),
             named,
             duration: whole_seconds(duration),
             part,
@@ -889,7 +989,7 @@ impl VideoDialog {
             edit.request_focus();
             self.focused = true;
         }
-        let busy = self.lookup.is_some() || self.install.is_some();
+        let busy = self.lookup.is_some() || self.shared.is_some() || self.install.is_some();
         let page_ok =
             url::Url::parse(self.page.trim()).is_ok_and(|u| matches!(u.scheme(), "http" | "https"));
         let can_look = page_ok && !busy && ytdlp.is_some();
@@ -919,6 +1019,9 @@ impl VideoDialog {
             // A typed or pasted address too (#359); the box shows what is looked up.
             self.page = mdm_tools::pages::video_address(self.page.trim());
             let slot: Slot<(Looked, Option<Declared>)> = Arc::new(Mutex::new(None));
+            let info_slot = mdm_tools::video::InfoSlot::new(std::time::Instant::now());
+            self.info_slot = Some(info_slot.clone());
+            self.shared = None;
             let (out, exe, page, ctx, rt) = (
                 slot.clone(),
                 tool.exe.clone(),
@@ -928,8 +1031,38 @@ impl VideoDialog {
             );
             let browser = from_browser(&self.context());
             self.looking = Some((exe.clone(), browser.clone()));
+            let is_manifest = url::Url::parse(&page).ok().is_some_and(|u| {
+                let p = u.path().to_ascii_lowercase();
+                p.ends_with(".m3u8") || p.ends_with(".mpd")
+            });
+            self.fast = if is_manifest {
+                let fast_slot: Arc<Mutex<Option<Video>>> = Arc::new(Mutex::new(None));
+                let (fs, fp, fb, fc) = (
+                    fast_slot.clone(),
+                    page.clone(),
+                    browser.clone(),
+                    ctx.clone(),
+                );
+                let mut opts = crate::settings::own_net();
+                if let Some(proxy) = url::Url::parse(&fp)
+                    .ok()
+                    .as_ref()
+                    .and_then(mdm_tools::proc::site_proxy)
+                {
+                    opts.proxy = proxy;
+                }
+                rt.spawn(async move {
+                    if let Some(v) = mdm_tools::manifest::fetch(&fp, &fb, &opts).await {
+                        *fs.lock().unwrap_or_else(|e| e.into_inner()) = Some(v);
+                        fc.request_repaint();
+                    }
+                });
+                Some(fast_slot)
+            } else {
+                None
+            };
             std::thread::spawn(move || {
-                let res = look_up(&exe, &page, &browser, &rt);
+                let res = look_up_with_slot(&exe, &page, &browser, &rt, Some(&info_slot));
                 *out.lock().unwrap() = Some(res);
                 ctx.request_repaint();
             });
@@ -2512,22 +2645,40 @@ pub(crate) fn file_name(title: &str, c: &Choice) -> String {
 /// `mdm_tools::declared`, the page read as Options says MDM's own requests go), which the
 /// download then keeps as its address. A plain file's size is asked of its server, as yt-dlp
 /// doesn't say it (#320).
-pub(crate) fn look_up(
+fn look_up_with_slot(
     exe: &std::path::Path,
     page: &str,
     browser: &mdm_tools::proc::FromBrowser,
     rt: &tokio::runtime::Handle,
+    info_slot: Option<&mdm_tools::video::InfoSlot>,
 ) -> Result<(Looked, Option<Declared>), String> {
     // A site this edition doesn't download from (edition.rs): not asked at all.
     if let Some(why) = crate::edition::refused(page) {
+        if let Some(slot) = info_slot {
+            slot.fail();
+        }
         return Err(why);
     }
     let reader = mdm_tools::streams::Engine {
         handle: rt.clone(),
         opts: crate::settings::own_net(),
     };
-    let (mut looked, _, declared) =
-        mdm_tools::declared::look_up(exe, page, browser, &reader).map_err(|e| e.to_string())?;
+    let (mut looked, out, declared) =
+        match mdm_tools::declared::look_up(exe, page, browser, &reader) {
+            Ok(res) => res,
+            Err(e) => {
+                if let Some(slot) = info_slot {
+                    slot.fail();
+                }
+                return Err(e.to_string());
+            }
+        };
+    if let Some(slot) = info_slot {
+        match (&looked, &declared) {
+            (Looked::Video(_), None) => slot.fill(out.json, out.without_cookies),
+            _ => slot.fail(),
+        }
+    }
     if let Looked::Video(v) = &mut looked
         && v.needs_size()
     {
@@ -2927,6 +3078,7 @@ mod tests {
             item.video = Some(crate::model::VideoSpec {
                 selector: "best".into(),
                 subs: Default::default(),
+                external_subs: Vec::new(),
                 parts: vec![],
                 named: false,
                 chapter_files: vec![],

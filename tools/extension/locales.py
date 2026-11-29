@@ -61,9 +61,8 @@ def main():
         for key, m in english.items():
             # The catalogs write Chrome's $name$ placeholders as {name}.
             source = re.sub(r"\$(\w+)\$", r"{\1}", m["message"])
-            if source not in have:
-                continue
-            entry = {"message": re.sub(r"\{(\w+)\}", r"$\1$", have[source])}
+            msg = re.sub(r"\{(\w+)\}", r"$\1$", have[source]) if source in have else m["message"]
+            entry = {"message": msg}
             if "placeholders" in m:
                 entry["placeholders"] = m["placeholders"]
             messages[key] = entry

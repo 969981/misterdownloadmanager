@@ -923,5 +923,14 @@
   },
   "status_unreachable": {
     "message": "Sunucuya ulaşılamadı"
+  },
+  "video_subs": {
+    "message": "Altyazılar"
+  },
+  "video_sub_none": {
+    "message": "Yok"
+  },
+  "video_preview_note": {
+    "message": "MDM kapalı — açmak için bir kaliteye tıklayın"
   }
 }

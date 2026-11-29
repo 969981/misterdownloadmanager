@@ -53,7 +53,12 @@ for (const kind of ["chromium", "chrome-store", "firefox", "safari"]) {
     assert.ok(m.permissions.includes("nativeMessaging"), "Safari: the app extension is reached by native messaging");
   }
 }
-for (const zip of ["mdm-chromium.zip", "mdm-firefox.xpi", "mdm-chrome-store.zip"]) {
+for (const zip of ["mdm-chromium.zip", "mdm-chromium.crx", "mdm-chromium.id", "mdm-firefox.xpi", "mdm-chrome-store.zip"]) {
   assert.ok(existsSync(new URL(zip, out)), zip);
 }
-console.log(`packages ok (version ${version}, unpacked ID ${unpackedId})`);
+const crx = readFileSync(new URL("mdm-chromium.crx", out));
+assert.equal(crx.subarray(0, 4).toString("ascii"), "Cr24", "CRX3 magic");
+assert.equal(crx.readUInt32LE(4), 3, "CRX3 version");
+const crxId = readFileSync(new URL("mdm-chromium.id", out), "utf8").trim();
+assert.match(crxId, /^[a-p]{32}$/, "CRX3 extension ID");
+console.log(`packages ok (version ${version}, unpacked ID ${unpackedId}, crx ID ${crxId})`);

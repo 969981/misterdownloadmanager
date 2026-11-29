@@ -9596,3 +9596,22 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/sn
+#, machine
+extension	Subtitles	Altyazılar
+#, machine
+extension	None	Yok
+#, machine
+extension	MDM is closed — click any quality to open it	MDM kapalı — açmak için bir kaliteye tıklayın
+	&Browser extension...	&Tarayıcı uzantısı...
+	Add the extension...	Uzantıyı ekle...
+	Update the extension	Uzantıyı güncelle
+	Open extension folder	Uzantı klasörünü aç
+	Add the extension to your browser	Uzantıyı tarayıcınıza ekleyin
+	The updated extension is bundled with Mister Download Manager	Güncel uzantı Mister Download Manager içinde hazırdır
+	Its folder was opened and copied to the clipboard. Follow these steps in {browser}:	Uzantı klasörü açıldı ve panoya kopyalandı. {browser} içinde şu adımları izleyin:
+	Copy "{url}" (press Copy address below) and open it in {browser}'s address bar.	"{url}" adresini kopyalayın (aşağıdaki Adresi kopyala düğmesi) ve {browser} adres çubuğunda açın.
+	Turn on "Developer mode" (and turn off any older store copy of Mister Download Manager).	"Geliştirici modu"nu açın (varsa eski mağaza sürümü Mister Download Manager uzantısını kapatın).
+	Drag the highlighted "chromium" folder onto that page, or click "Load unpacked" and paste (Ctrl+V).	Açılan penceredeki seçili "chromium" klasörünü sayfaya sürükleyin veya "Paketlenmemiş öğe yükle"ye tıklayıp yapıştırın (Ctrl+V).
+	Connected: the updated extension is active in {browser}.	Bağlandı: güncel uzantı {browser} içinde etkin.
+	Copy address	Adresi kopyala
+	Automatic setup is ready: restart Helium and enable "Mister Download Manager" from the top-right menu (⋮), or load its folder below:	Otomatik kurulum hazır: Helium'u yeniden başlatıp sağ üst menüden (⋮) "Mister Download Manager" uzantısını etkinleştirin veya aşağıdaki klasörü yükleyin:

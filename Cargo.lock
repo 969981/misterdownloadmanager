@@ -4736,7 +4736,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-android"
-version = "0.5.2"
+version = "0.5.3"
 dependencies = [
  "android_logger",
  "eframe",
@@ -4752,7 +4752,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-app"
-version = "0.5.2"
+version = "0.5.3"
 dependencies = [
  "arboard",
  "base64 0.23.1",
@@ -4821,7 +4821,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-cli"
-version = "0.5.2"
+version = "0.5.3"
 dependencies = [
  "anyhow",
  "clap",
@@ -4840,7 +4840,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-cnl"
-version = "0.5.2"
+version = "0.5.3"
 dependencies = [
  "aes",
  "axum",
@@ -4853,7 +4853,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-crash"
-version = "0.5.2"
+version = "0.5.3"
 dependencies = [
  "async-trait",
  "breakpad-symbols",
@@ -4879,7 +4879,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-debrid"
-version = "0.5.2"
+version = "0.5.3"
 dependencies = [
  "bytes",
  "chrono",
@@ -4899,7 +4899,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-engine"
-version = "0.5.2"
+version = "0.5.3"
 dependencies = [
  "base64 0.23.1",
  "bytes",
@@ -4953,7 +4953,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-extract"
-version = "0.5.2"
+version = "0.5.3"
 dependencies = [
  "crc32fast",
  "flate2",
@@ -4967,14 +4967,14 @@ dependencies = [
 
 [[package]]
 name = "mdm-filedialog"
-version = "0.5.2"
+version = "0.5.3"
 dependencies = [
  "rfd",
 ]
 
 [[package]]
 name = "mdm-geo"
-version = "0.5.2"
+version = "0.5.3"
 dependencies = [
  "lzma-rust2",
  "png 0.18.1",
@@ -4983,7 +4983,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-ipc"
-version = "0.5.2"
+version = "0.5.3"
 dependencies = [
  "craft-atomic",
  "dirs 7.0.0",
@@ -4996,7 +4996,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-labserver"
-version = "0.5.2"
+version = "0.5.3"
 dependencies = [
  "anyhow",
  "aws-lc-rs",
@@ -5027,7 +5027,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-mcp"
-version = "0.5.2"
+version = "0.5.3"
 dependencies = [
  "mdm-ipc",
  "rmcp",
@@ -5041,7 +5041,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-nmhost"
-version = "0.5.2"
+version = "0.5.3"
 dependencies = [
  "chrono",
  "mdm-ipc",
@@ -5052,7 +5052,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-remote"
-version = "0.5.2"
+version = "0.5.3"
 dependencies = [
  "aws-lc-rs",
  "axum",
@@ -5073,7 +5073,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-tools"
-version = "0.5.2"
+version = "0.5.3"
 dependencies = [
  "aws-lc-rs",
  "base64 0.23.1",
@@ -5106,7 +5106,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-torrent"
-version = "0.5.2"
+version = "0.5.3"
 dependencies = [
  "anyhow",
  "flate2",

@@ -78,6 +78,8 @@ enum Sub {
     /// General → Test browser integration...: the checks, read beside the window (#1218) when it
     /// opened, and again once a Set it up finished.
     Test(crate::extension::Tester),
+    /// General → Add the extension...: the bundled browser extension installer.
+    Extension(crate::extension::Extension),
     /// File types → "Don't start downloading automatically from the following addresses" →
     /// Edit list...: one address pattern per line.
     Addresses(String),
@@ -1162,7 +1164,7 @@ impl OptionsDialog {
             &p,
             &[
                 ("Test browser integration...", 30.0, 180.0),
-                ("Add browser...", 286.0, 106.0),
+                ("Add the extension...", 286.0, 106.0),
             ],
             8.0,
             30.0,
@@ -1170,11 +1172,17 @@ impl OptionsDialog {
         )[..] else {
             unreachable!("two buttons")
         };
-        off(
+        if winui::button_light(
             ui,
             r(o, add_at.0, 337.0, add_at.1, 21.0),
-            crate::i18n::mark("Add browser..."),
-        );
+            "Add the extension...",
+            ButtonKind::Normal,
+            false,
+        )
+        .clicked()
+        {
+            self.sub = Some(Sub::Extension(crate::extension::Extension::new()));
+        }
         // MDM's: what stands between a browser and MDM, checked in order.
         if winui::button_light(
             ui,
@@ -5369,6 +5377,11 @@ impl OptionsDialog {
                     Outcome::Closed => {}
                 }
             }
+            Sub::Extension(mut ext) => match ext.show(ctx) {
+                Outcome::Open => self.sub = Some(Sub::Extension(ext)),
+                Outcome::Done(()) => self.s.extension_never_ask = true,
+                Outcome::Closed => {}
+            },
             Sub::Test(tester) => {
                 // Read beside the window (#1218): the last checks while new ones are read (Set it
                 // up finished), "Checking..." before the first.

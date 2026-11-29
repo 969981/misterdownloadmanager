@@ -923,5 +923,14 @@
   },
   "status_unreachable": {
     "message": "సర్వర్ చేరుకోబడలేదు"
+  },
+  "video_subs": {
+    "message": "Subtitles"
+  },
+  "video_sub_none": {
+    "message": "None"
+  },
+  "video_preview_note": {
+    "message": "MDM is closed — click any quality to open it"
   }
 }

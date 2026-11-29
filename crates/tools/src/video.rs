@@ -199,14 +199,20 @@ const SUB_EXTS: [&str; 4] = ["srt", "vtt", "ass", "ttml"];
 /// own format, usually WebVTT), or embedded into the video with ffmpeg (yt-dlp removes the
 /// separate files then).
 fn subtitle_args(subs: &Subs, ffmpeg: bool) -> Vec<String> {
-    if subs.langs.is_empty() {
+    let native: Vec<&str> = subs
+        .langs
+        .iter()
+        .map(String::as_str)
+        .filter(|l| !l.starts_with("ext:"))
+        .collect();
+    if native.is_empty() {
         return Vec::new();
     }
-    let langs = if subs.langs.len() == 1 && subs.langs[0] == ALL_UPLOADERS {
+    let langs = if native.len() == 1 && native[0] == ALL_UPLOADERS {
         // Not the chat replay of a live stream, which yt-dlp lists with them.
         "all,-live_chat".to_owned()
     } else {
-        subs.langs.join(",")
+        native.join(",")
     };
     let embed = subs.embed && ffmpeg;
     let mut out: Vec<String> = Vec::new();
@@ -236,6 +242,328 @@ fn subtitle_args(subs: &Subs, ffmpeg: bool) -> Vec<String> {
     // on its own (`attempt`).
     out.push("--ignore-errors".into());
     out
+}
+
+#[derive(Clone)]
+struct ExternalSubsRun {
+    browser: proc::FromBrowser,
+    subs: Subs,
+    external: Vec<mdm_ipc::ExternalSub>,
+    enabled: bool,
+}
+
+fn wanted_external_subs<'a>(
+    subs: &Subs,
+    external: &'a [mdm_ipc::ExternalSub],
+) -> Vec<(usize, &'a mdm_ipc::ExternalSub)> {
+    if subs.langs.iter().any(|l| l == ALL_UPLOADERS) {
+        return external.iter().enumerate().collect();
+    }
+    let mut picked = Vec::new();
+    for lang in &subs.langs {
+        let Some(idx) = lang
+            .strip_prefix("ext:")
+            .and_then(|s| s.parse::<usize>().ok())
+        else {
+            continue;
+        };
+        if let Some(sub) = external.get(idx)
+            && !picked.iter().any(|(i, _)| *i == idx)
+        {
+            picked.push((idx, sub));
+        }
+    }
+    picked
+}
+
+fn normalized_sub_ext(raw: &str) -> &'static str {
+    match raw.trim().to_ascii_lowercase().as_str() {
+        "srt" => "srt",
+        "ass" | "ssa" => "ass",
+        "ttml" | "dfxp" => "ttml",
+        _ => "vtt",
+    }
+}
+
+fn sanitize_sub_tag(sub: &mdm_ipc::ExternalSub, idx: usize) -> String {
+    let raw = sub
+        .lang
+        .as_deref()
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .or_else(|| sub.name.as_deref().map(str::trim).filter(|s| !s.is_empty()))
+        .unwrap_or("");
+    let clean: String = raw
+        .chars()
+        .map(|c| {
+            if c.is_ascii_alphanumeric() || matches!(c, '-' | '_') {
+                c
+            } else {
+                '_'
+            }
+        })
+        .collect();
+    let trimmed = clean.trim_matches('_');
+    if trimmed.is_empty() {
+        format!("sub{}", idx + 1)
+    } else {
+        trimmed.chars().take(24).collect()
+    }
+}
+
+fn is_sprite_or_html(body: &[u8]) -> bool {
+    let s = String::from_utf8_lossy(&body[..body.len().min(65536)]);
+    let lower = s.to_ascii_lowercase();
+    lower.contains("<html")
+        || lower.contains("<!doctype html")
+        || (s.contains("WEBVTT") && s.contains("#xywh="))
+}
+
+fn sub_cookie_header(url: &reqwest::Url, browser: &proc::FromBrowser) -> Option<String> {
+    let host = url.host_str()?.to_ascii_lowercase();
+    let https = url.scheme() == "https";
+    let req_path = url.path();
+    let mut pairs = Vec::new();
+    for c in &browser.jar {
+        if c.secure && !https {
+            continue;
+        }
+        let dom = c.domain.trim_start_matches('.').to_ascii_lowercase();
+        if dom.is_empty() {
+            continue;
+        }
+        let host_ok = if c.host_only {
+            host == dom
+        } else {
+            host == dom || host.ends_with(&format!(".{dom}"))
+        };
+        if !host_ok {
+            continue;
+        }
+        let cpath = if c.path.is_empty() {
+            "/"
+        } else {
+            c.path.as_str()
+        };
+        if !req_path.starts_with(cpath) {
+            continue;
+        }
+        pairs.push(format!("{}={}", c.name, c.value));
+    }
+    (!pairs.is_empty()).then(|| pairs.join("; "))
+}
+
+fn ff_sub_file(p: &Path) -> std::ffi::OsString {
+    let mut s = std::ffi::OsString::from("file:");
+    s.push(p);
+    s
+}
+
+async fn fetch_external_sub_bytes(
+    sub: &mdm_ipc::ExternalSub,
+    browser: &proc::FromBrowser,
+    opts: &mdm_engine::Options,
+) -> Option<Vec<u8>> {
+    use reqwest::header::{COOKIE, ORIGIN, REFERER};
+    let url = reqwest::Url::parse(&sub.url).ok()?;
+    if !matches!(url.scheme(), "http" | "https") {
+        return None;
+    }
+    let mut o = opts.clone();
+    if let Some(ua) = browser
+        .user_agent
+        .as_deref()
+        .filter(|u| !u.trim().is_empty())
+    {
+        o.user_agent = ua.to_owned();
+    }
+    let client = mdm_engine::hop_client(&o, &url).ok()?;
+    let mut req = client.get(url.clone());
+    if let Some(r) = sub
+        .referer
+        .as_deref()
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .or_else(|| {
+            browser
+                .referer
+                .as_deref()
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+        })
+    {
+        req = req.header(REFERER, r);
+    }
+    if let Some(or) = sub
+        .origin
+        .as_deref()
+        .map(str::trim)
+        .filter(|s| !s.is_empty())
+        .or_else(|| {
+            browser
+                .origin
+                .as_deref()
+                .map(str::trim)
+                .filter(|s| !s.is_empty())
+        })
+    {
+        req = req.header(ORIGIN, or);
+    }
+    if let Some(c) = sub_cookie_header(&url, browser) {
+        req = req.header(COOKIE, c);
+    }
+    let mut resp = tokio::time::timeout(Duration::from_secs(15), req.send())
+        .await
+        .ok()?
+        .ok()?;
+    if !resp.status().is_success() {
+        return None;
+    }
+    let mut out = Vec::new();
+    const MAX_SUB_BYTES: usize = 10 * 1024 * 1024;
+    while let Some(chunk) = tokio::time::timeout(Duration::from_secs(15), resp.chunk())
+        .await
+        .ok()?
+        .ok()?
+    {
+        if out.len() + chunk.len() > MAX_SUB_BYTES {
+            return None;
+        }
+        out.extend_from_slice(&chunk);
+    }
+    (!out.is_empty() && !is_sprite_or_html(&out)).then_some(out)
+}
+
+fn finish_external_subs(
+    f: PathBuf,
+    ext_subs: &ExternalSubsRun,
+    ffmpeg: Option<&Path>,
+    engine: Option<&ByEngine>,
+    progress: &Mutex<Progress>,
+) -> PathBuf {
+    let selected = wanted_external_subs(&ext_subs.subs, &ext_subs.external);
+    if selected.is_empty() {
+        return f;
+    }
+    let Some(by) = engine else {
+        return f;
+    };
+    let dir = f.parent().unwrap_or_else(|| Path::new("."));
+    let stem = f
+        .file_stem()
+        .map(|s| s.to_string_lossy().into_owned())
+        .unwrap_or_else(|| "video".into());
+
+    let mut sidecars: Vec<(PathBuf, String)> = Vec::new();
+    for (idx, sub) in selected {
+        let Some(bytes) = by.engine.handle.block_on(fetch_external_sub_bytes(
+            sub,
+            &ext_subs.browser,
+            &by.engine.opts,
+        )) else {
+            continue;
+        };
+        let tag = sanitize_sub_tag(sub, idx);
+        let ext = normalized_sub_ext(sub.ext.as_deref().unwrap_or(""));
+        let raw_path = (0..100u32)
+            .map(|n| {
+                if n == 0 {
+                    dir.join(format!("{stem}.{tag}.{ext}"))
+                } else {
+                    dir.join(format!("{stem}.{tag}-{n}.{ext}"))
+                }
+            })
+            .find(|p| !p.exists())
+            .unwrap_or_else(|| dir.join(format!("{stem}.{tag}-{idx}.{ext}")));
+        if std::fs::write(&raw_path, &bytes).is_err() {
+            continue;
+        }
+        let final_path = if ext != "srt"
+            && let Some(ff) = ffmpeg
+        {
+            let srt_path = raw_path.with_extension("srt");
+            let mut cmd = crate::proc::program(ff);
+            cmd.args(["-nostdin", "-y", "-v", "error", "-i"])
+                .arg(ff_sub_file(&raw_path))
+                .arg(ff_sub_file(&srt_path));
+            if crate::proc::output(cmd, "ffmpeg", Duration::from_secs(60)).is_ok()
+                && std::fs::metadata(&srt_path).is_ok_and(|m| m.len() > 0)
+            {
+                let _ = std::fs::remove_file(&raw_path);
+                srt_path
+            } else {
+                let _ = std::fs::remove_file(&srt_path);
+                raw_path
+            }
+        } else {
+            raw_path
+        };
+        sidecars.push((
+            final_path,
+            sub.lang.as_deref().map(str::trim).unwrap_or("").to_owned(),
+        ));
+    }
+
+    if sidecars.is_empty() {
+        return f;
+    }
+    note(
+        progress,
+        format!("Saved {} subtitle file(s)", sidecars.len()),
+    );
+    let vext = f
+        .extension()
+        .map(|e| e.to_string_lossy().to_ascii_lowercase())
+        .unwrap_or_default();
+    let sub_codec = match vext.as_str() {
+        "mp4" | "m4v" | "mov" => Some("mov_text"),
+        "mkv" => Some("srt"),
+        "webm" => Some("webvtt"),
+        _ => None,
+    };
+    if ext_subs.subs.embed
+        && let (Some(ff), Some(codec)) = (ffmpeg, sub_codec)
+    {
+        let temp = dir.join(format!("{stem}.temp.{vext}"));
+        let mut cmd = crate::proc::program(ff);
+        cmd.args(["-nostdin", "-y", "-v", "error", "-i"])
+            .arg(ff_sub_file(&f));
+        for (p, _) in &sidecars {
+            cmd.arg("-i").arg(ff_sub_file(p));
+        }
+        cmd.args(["-map", "0"]);
+        for i in 0..sidecars.len() {
+            cmd.args(["-map", &format!("{}", i + 1)]);
+        }
+        cmd.args(["-c", "copy", "-c:s", codec]);
+        for (i, (_, lang)) in sidecars.iter().enumerate() {
+            if !lang.is_empty() {
+                let l: String = lang.chars().take(16).collect();
+                cmd.args([&format!("-metadata:s:s:{i}"), &format!("language={l}")]);
+            }
+        }
+        cmd.arg(ff_sub_file(&temp));
+        let ok = crate::proc::output(cmd, "ffmpeg", Duration::from_secs(120)).is_ok()
+            && std::fs::metadata(&temp).is_ok_and(|m| m.len() > 0);
+        if ok {
+            let replaced = {
+                #[cfg(windows)]
+                {
+                    let _ = std::fs::remove_file(&f);
+                }
+                std::fs::rename(&temp, &f).is_ok()
+            };
+            if replaced {
+                for (p, _) in &sidecars {
+                    let _ = std::fs::remove_file(p);
+                }
+                note(progress, "Embedded subtitles into the video".into());
+                return f;
+            }
+        }
+        let _ = std::fs::remove_file(&temp);
+    }
+    f
 }
 
 /// Download video's Embed chapters (#827): on unless the app says otherwise ([`set_chapters`]).
@@ -1961,6 +2289,7 @@ fn supervise(
     recorder: &Recorder,
     part: Option<&PartRun>,
     cover: bool,
+    ext_subs: &ExternalSubsRun,
 ) {
     // The first run only: a run after it looks the page up afresh (links expire).
     let mut preloaded = preloaded;
@@ -2051,6 +2380,11 @@ fn supervise(
                 if cover && live.is_none() {
                     add_cover(&f, &thumbs, recorder.ffmpeg.as_deref(), engine, progress);
                 }
+                let f = if live.is_none() && ext_subs.enabled && !ext_subs.external.is_empty() {
+                    finish_external_subs(f, ext_subs, recorder.ffmpeg.as_deref(), engine, progress)
+                } else {
+                    f
+                };
                 done(progress, saved, f, problems, chapter_files);
                 return;
             }
@@ -3798,8 +4132,21 @@ impl VideoJob {
         engine: Option<crate::streams::Engine>,
     ) -> Result<VideoJob, ProcError> {
         Self::start_with(
-            exe, url, selector, dir, stem, rate, ffmpeg, expected, browser, subs, None, engine,
-            None, None,
+            exe,
+            url,
+            selector,
+            dir,
+            stem,
+            rate,
+            ffmpeg,
+            expected,
+            browser,
+            subs,
+            Vec::new(),
+            None,
+            engine,
+            None,
+            None,
         )
     }
 
@@ -3822,6 +4169,7 @@ impl VideoJob {
         expected: Option<u64>,
         browser: &proc::FromBrowser,
         subs: &Subs,
+        external_subs: Vec<mdm_ipc::ExternalSub>,
         preloaded: Option<Preloaded>,
         engine: Option<crate::streams::Engine>,
         saved: Option<mdm_engine::FileHook>,
@@ -3854,7 +4202,9 @@ impl VideoJob {
         let expected = if convert.is_some() { None } else { expected };
         // Subtitles go with a picture only (none for a sound), and with the whole video only: a
         // part's would be the whole's, their times out of step with it (#1662).
-        let with_subs = convert.is_none() && !subs.langs.is_empty() && part.is_none();
+        let with_subs = convert.is_none()
+            && part.is_none()
+            && subs.langs.iter().any(|l| !l.starts_with("ext:"));
         // How yt-dlp chooses the formats for the engine (#769): the same choice, merge and
         // conversion as the download's run, without downloading.
         let mut choose: Vec<String> = vec![
@@ -4036,6 +4386,12 @@ impl VideoJob {
                 .into_iter()
                 .flatten(),
         );
+        let ext_subs = ExternalSubsRun {
+            browser: browser.clone(),
+            subs: subs.clone(),
+            external: external_subs,
+            enabled: !converted && part.is_none(),
+        };
         {
             let (progress, child, recorder) = (progress.clone(), child.clone(), recorder.clone());
             let (exe, url) = (exe.to_owned(), url.to_owned());
@@ -4060,6 +4416,7 @@ impl VideoJob {
                         &recorder,
                         part.as_ref(),
                         cover,
+                        &ext_subs,
                     )
                 });
                 if std::panic::catch_unwind(run).is_err() {
@@ -4884,6 +5241,18 @@ mod tests {
             s(subtitle_args(&subs(&["de", "fr"], false, true), false)),
             "--write-subs --sub-langs de,fr --sub-format srt/vtt/best --ignore-errors"
         );
+        // External ext:* codes stay out of yt-dlp --sub-langs.
+        assert!(subtitle_args(&subs(&["ext:0"], false, false), true).is_empty());
+        assert_eq!(
+            s(subtitle_args(&subs(&["ext:0", "fr"], false, false), true)),
+            "--write-subs --sub-langs fr --sub-format srt/best --convert-subs srt --ignore-errors"
+        );
+        assert!(is_sprite_or_html(
+            b"WEBVTT\n\n00:00:01.000 --> 00:00:05.000\nsprite.jpg#xywh=0,0,160,90"
+        ));
+        assert!(!is_sprite_or_html(
+            b"WEBVTT\n\n00:00:01.000 --> 00:00:03.000\nMerhaba!"
+        ));
     }
 
     /// Embed chapters (#827): `--embed-chapters` for a video or the sound as the site has it,

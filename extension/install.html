@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mister Download Manager — Extension</title>
+<style>
+  :root {
+    --bg: #f6f7f9;
+    --card: #ffffff;
+    --ink: #171a1f;
+    --muted: #5a6370;
+    --border: #dfe3ea;
+    --accent: #0f62fe;
+    --accent-hover: #0353e9;
+    --ok: #198038;
+    --ok-bg: #defbe6;
+    --code-bg: #eef1f6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111318;
+      --card: #1a1d24;
+      --ink: #f2f4f8;
+      --muted: #a2a9b5;
+      --border: #2c313c;
+      --accent: #4589ff;
+      --accent-hover: #78a9ff;
+      --ok: #42be65;
+      --ok-bg: #122b1b;
+      --code-bg: #232732;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    padding: 32px 16px;
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+  }
+  .head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .logo { width: 42px; height: 42px; flex: 0 0 auto; border-radius: 10px; }
+  h1 { margin: 0; font-size: 20px; line-height: 1.25; }
+  .sub { margin: 4px 0 0; color: var(--muted); font-size: 13.5px; }
+  .badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--code-bg);
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  .steps { margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 14px; }
+  .step {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+  }
+  .step-title { font-weight: 600; margin-bottom: 6px; }
+  .step-desc { color: var(--muted); margin: 0; font-size: 14px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 10px; }
+  code.box {
+    flex: 1 1 260px;
+    background: var(--code-bg);
+    padding: 8px 11px;
+    border-radius: 8px;
+    font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+    font-size: 13px;
+    word-break: break-all;
+    user-select: all;
+  }
+  button {
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font: 600 13.5px/1.2 inherit;
+    background: var(--accent);
+    color: #fff;
+    transition: background .15s ease;
+  }
+  button:hover { background: var(--accent-hover); }
+  button.secondary {
+    background: var(--code-bg);
+    color: var(--ink);
+    border-color: var(--border);
+  }
+  .status {
+    margin-top: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ok);
+    background: var(--ok-bg);
+    padding: 6px 10px;
+    border-radius: 7px;
+    display: none;
+  }
+  .status.show { display: block; }
+  .note {
+    margin-top: 16px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="head">
+      <img class="logo" src="./chromium/icons/icon-128.png" alt="MDM" onerror="this.style.display='none'">
+      <div>
+        <h1 id="title">Mister Download Manager</h1>
+        <p class="sub" id="subtitle"></p>
+      </div>
+    </div>
+
+    <div class="status" id="autoTip" style="margin-bottom: 14px; font-weight: 500; line-height: 1.45;"></div>
+
+    <ol class="steps">
+      <li class="step">
+        <div class="step-title" id="s1t"></div>
+        <p class="step-desc" id="s1d"></p>
+        <div class="row">
+          <code class="box" id="extUrl"></code>
+          <button type="button" id="copyUrlBtn"></button>
+        </div>
+        <div class="status" id="urlStatus"></div>
+      </li>
+
+      <li class="step">
+        <div class="step-title" id="s2t"></div>
+        <p class="step-desc" id="s2d"></p>
+      </li>
+
+      <li class="step">
+        <div class="step-title" id="s3t"></div>
+        <p class="step-desc" id="s3d"></p>
+        <div class="row">
+          <code class="box" id="folderPath"></code>
+          <button type="button" class="secondary" id="copyFolderBtn"></button>
+        </div>
+        <div class="status" id="folderStatus"></div>
+      </li>
+    </ol>
+
+    <p class="note" id="noteText"></p>
+  </div>
+</div>
+
+<script>
+(() => {
+  const params = new URLSearchParams(window.location.search);
+  const browser = (params.get("browser") || "chrome").toLowerCase();
+  const ver = params.get("ver") || "0.5.3";
+  const langParam = (params.get("lang") || navigator.language || "en").toLowerCase();
+  const isTr = langParam.startsWith("tr");
+
+  const urls = {
+    edge: "edge://extensions",
+    brave: "brave://extensions",
+    vivaldi: "vivaldi://extensions",
+    opera: "opera://extensions",
+    helium: "chrome://extensions",
+    chrome: "chrome://extensions"
+  };
+  const names = {
+    edge: "Microsoft Edge",
+    helium: "Helium",
+    brave: "Brave",
+    vivaldi: "Vivaldi",
+    opera: "Opera",
+    chrome: "Chrome / Chromium"
+  };
+
+  const extUrl = urls[browser] || "chrome://extensions";
+  const browserName = names[browser] || "Chromium";
+
+  let folder = "";
+  try {
+    const resolved = new URL("./chromium", window.location.href);
+    if (resolved.protocol === "file:") {
+      folder = decodeURIComponent(resolved.pathname);
+      if (/^\/[A-Za-z]:\//.test(folder)) folder = folder.slice(1);
+      if (/^[A-Za-z]:\//.test(folder)) folder = folder.replace(/\//g, "\\");
+    } else {
+      folder = resolved.href;
+    }
+  } catch (_) {
+    folder = "extension\\chromium";
+  }
+
+  const strings = isTr ? {
+    title: `Mister Download Manager Uzantısı`,
+    subtitle: `${browserName} için yerleşik güncel uzantı (v${ver}) kurulumu`,
+    s1t: `1. ${browserName} uzantılar sayfasını açın`,
+    s1d: `Güvenlik gereği tarayıcılar bu sayfayı harici linkle açmaz. Adresi kopyalayıp adres çubuğuna yapıştırın (Ctrl+L, Ctrl+V, Enter):`,
+    copyUrlBtn: `1. ${extUrl} adresini kopyala`,
+    urlCopied: `Kopyalandı! Yukarıdaki adres çubuğuna yapıştırıp (Ctrl+L, Ctrl+V) Enter'a basın.`,
+    s2t: `2. Geliştirici modunu açın`,
+    s2d: `Uzantılar sayfasında "Geliştirici modu"nu açın. Çakışma olmaması için varsa daha önce mağazadan kurduğunuz eski 0.5.2 Mister Download Manager uzantısını kapatın veya kaldırın.`,
+    s3t: `3. Hazır uzantı klasörünü yükleyin`,
+    s3d: `Açılan Dosya Gezgini penceresinde vurgulanan "chromium" klasörünü doğrudan uzantılar sayfasının içine sürükleyip bırakın — veya "Paketlenmemiş öğe yükle" butonuna tıklayıp aşağıdaki klasör yolunu yapıştırın (Ctrl+V):`,
+    copyFolderBtn: `Klasör yolunu kopyala`,
+    folderCopied: `Klasör yolu panoya kopyalandı (Ctrl+V ile yapıştırabilirsiniz).`,
+    note: `Uzantıyı etkinleştirdiğiniz anda Mister Download Manager penceresinde durum otomatik olarak "Bağlandı" olarak güncellenir.`,
+    heliumAuto: `Otomatik ekleme hazır: Helium'u kapatıp yeniden açtığınızda sağ üstteki menüde (⋮) "Yeni uzantı eklendi (Mister Download Manager)" uyarısı çıkar; tıklayıp "Uzantıyı etkinleştir" diyerek tek tıkla kurabilirsiniz. İsterseniz yeniden başlatmadan aşağıdaki adımlarla da yükleyebilirsiniz.`
+  } : {
+    title: `Mister Download Manager Extension`,
+    subtitle: `Bundled updated extension setup for ${browserName} (v${ver})`,
+    s1t: `1. Open the ${browserName} extensions page`,
+    s1d: `Browsers block external links to internal extensions pages. Copy this address and paste it into the address bar (Ctrl+L, Ctrl+V, Enter):`,
+    copyUrlBtn: `1. Copy ${extUrl}`,
+    urlCopied: `Copied! Paste it into the address bar above (Ctrl+L, Ctrl+V) and press Enter.`,
+    s2t: `2. Enable Developer mode`,
+    s2d: `Turn on "Developer mode". If an older 0.5.2 store copy of Mister Download Manager is installed, turn it off or remove it so there is no conflict.`,
+    s3t: `3. Load the bundled extension folder`,
+    s3d: `Drag and drop the highlighted "chromium" folder from Explorer onto the extensions page — or click "Load unpacked" and paste (Ctrl+V) this folder path:`,
+    copyFolderBtn: `Copy folder path`,
+    folderCopied: `Folder path copied to the clipboard.`,
+    note: `Once enabled, Mister Download Manager updates the connection status automatically.`,
+    heliumAuto: `Automatic install registered: close and reopen Helium, then click "New extension added (Mister Download Manager)" in the top-right menu (⋮) to enable it in one click — or load the unpacked folder below without restarting.`
+  };
+
+  if (browser === "helium") {
+    const tipEl = document.getElementById("autoTip");
+    tipEl.textContent = strings.heliumAuto;
+    tipEl.classList.add("show");
+  }
+
+  document.documentElement.lang = isTr ? "tr" : "en";
+  document.title = `${strings.title} v${ver}`;
+  const titleEl = document.getElementById("title");
+  titleEl.textContent = strings.title + " ";
+  const badge = document.createElement("span");
+  badge.className = "badge";
+  badge.textContent = `v${ver}`;
+  titleEl.appendChild(badge);
+  document.getElementById("subtitle").textContent = strings.subtitle;
+  document.getElementById("s1t").textContent = strings.s1t;
+  document.getElementById("s1d").textContent = strings.s1d;
+  document.getElementById("extUrl").textContent = extUrl;
+  document.getElementById("copyUrlBtn").textContent = strings.copyUrlBtn;
+  document.getElementById("s2t").textContent = strings.s2t;
+  document.getElementById("s2d").textContent = strings.s2d;
+  document.getElementById("s3t").textContent = strings.s3t;
+  document.getElementById("s3d").textContent = strings.s3d;
+  document.getElementById("folderPath").textContent = folder;
+  document.getElementById("copyFolderBtn").textContent = strings.copyFolderBtn;
+  document.getElementById("noteText").textContent = strings.note;
+
+  async function copyText(text, statusEl, message) {
+    let ok = false;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      try {
+        await navigator.clipboard.writeText(text);
+        ok = true;
+      } catch (_) {}
+    }
+    if (!ok) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        ok = document.execCommand("copy");
+      } catch (_) {}
+      ta.remove();
+    }
+    if (ok) {
+      statusEl.textContent = message;
+      statusEl.classList.add("show");
+    }
+  }
+
+  document.getElementById("copyUrlBtn").addEventListener("click", () => {
+    copyText(extUrl, document.getElementById("urlStatus"), strings.urlCopied);
+  });
+  document.getElementById("copyFolderBtn").addEventListener("click", () => {
+    copyText(folder, document.getElementById("folderStatus"), strings.folderCopied);
+  });
+})();
+</script>
+</body>
+</html>

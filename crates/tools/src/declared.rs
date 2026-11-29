@@ -112,6 +112,15 @@ pub fn look_up(
     reader: &crate::streams::Engine,
 ) -> Result<(Looked, LookedUp, Option<Declared>), ProcError> {
     let first = resolve::look_up_kept(exe, page, browser);
+    let direct_stream = Url::parse(page).ok().is_some_and(|u| {
+        let p = u.path().to_ascii_lowercase();
+        p.ends_with(".m3u8") || p.ends_with(".mpd")
+    });
+    if matches!(&first, Ok((Looked::Video(v), _)) if v.formats.iter().any(|f| f.hls))
+        || (direct_stream && first.is_ok())
+    {
+        return first.map(|(l, o)| (l, o, None));
+    }
     let Some(url) = Url::parse(page)
         .ok()
         .filter(|u| matches!(u.scheme(), "http" | "https"))

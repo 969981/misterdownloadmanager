@@ -39,7 +39,7 @@ pub fn worth_asking(settings: &crate::settings::Settings) -> bool {
         && !settings.extension_never_ask
         && settings.advanced_integration
         && mdm_ipc::portable_dir().is_none()
-        && !mdm_ipc::extension::seen()
+        && !mdm_ipc::extension::seen_current(env!("CARGO_PKG_VERSION"))
 }
 
 pub struct Extension {
@@ -54,6 +54,8 @@ pub struct Extension {
     read: fn() -> Status,
     /// The steps that add Safari's extension, while that window is open.
     steps: Option<SafariSteps>,
+    /// The steps that add the bundled Chromium extension, while that window is open.
+    local_steps: Option<LocalChromiumSteps>,
     /// The browsers installed, looked for beside the window's thread (#1292: each is a program
     /// on the disk), when they didn't come within [`FIRST_WAIT`]: one row for the system's
     /// browser until then.
@@ -77,6 +79,8 @@ struct Status {
     connected: bool,
     /// The browsers whose extension has (Options' names, mdm_ipc::extension::seen_browsers).
     seen: Vec<String>,
+    /// Browser and extension version pairs from `extension-seen`.
+    seen_versions: Vec<(String, String)>,
     /// The browsers can find the app (the native host is registered).
     registered: bool,
     /// macOS kept MDM out of a browser's folder, when reading it or setting it up.
@@ -89,9 +93,12 @@ impl Status {
     fn read() -> Status {
         let registration = registration();
         let registered = registration == Registration::Ready;
+        let seen_versions = mdm_ipc::extension::seen_browsers();
+        let seen = seen_versions.iter().map(|(b, _)| b.clone()).collect();
         Status {
             connected: mdm_ipc::extension::seen(),
-            seen: seen_names(),
+            seen,
+            seen_versions,
             registered,
             refused: if registered {
                 None
@@ -102,17 +109,31 @@ impl Status {
     }
 }
 
+/// Options' name for a browser row as `extension-seen` records it.
+fn browser_seen_name(row: &str) -> &str {
+    match row {
+        "Brave" => "Brave Browser",
+        "Vivaldi" | "Chromium" | "Helium" | "Thorium" | "Arc" => "Google Chrome",
+        other => other,
+    }
+}
+
 /// Whether `row` (a browser as the window lists it) is among the browsers seen (as Options
 /// names them). Vivaldi, Chromium, Helium, Thorium and Arc say they are Chrome (no brand of
 /// their own, or Chrome's on purpose): they share Chrome's status. Firefox's forks give their
 /// own name (`capture::browser_named`).
 fn is_seen(seen: &[String], row: &str) -> bool {
-    let named = match row {
-        "Brave" => "Brave Browser",
-        "Vivaldi" | "Chromium" | "Helium" | "Thorium" | "Arc" => "Google Chrome",
-        other => other,
-    };
+    let named = browser_seen_name(row);
     seen.iter().any(|b| b == named)
+}
+
+/// Latest extension version seen for `row` in `extension-seen`.
+fn seen_version<'a>(versions: &'a [(String, String)], row: &str) -> Option<&'a str> {
+    let named = browser_seen_name(row);
+    versions
+        .iter()
+        .find(|(b, _)| b == named)
+        .map(|(_, v)| v.as_str())
 }
 
 /// A row for a browser of Firefox's family (Firefox, Zen, LibreWolf …): it gets the add-on's
@@ -189,6 +210,7 @@ impl Extension {
             shown: None,
             read,
             steps: None,
+            local_steps: None,
             finding: None,
         }
     }
@@ -231,6 +253,7 @@ impl Extension {
         let extra = crate::dialogs::grow_extra(ctx, "extension-banner");
         let mut answer = None;
         let mut open_steps = false;
+        let mut open_local = None;
         let outcome = window(
             ctx,
             "extension",
@@ -240,12 +263,17 @@ impl Extension {
             false,
             winui::BG(),
             |ui, o| {
-                self.body(ui, o, h, &mut answer, &mut open_steps);
+                self.body(ui, o, h, &mut answer, &mut open_steps, &mut open_local);
                 match answer.take() {
                     Some(true) => Outcome::Done(()),
                     Some(false) => Outcome::Closed,
                     // Escape closes the steps first, when they are open.
-                    None if self.steps.is_none() && winui::escape_pressed(ui) => Outcome::Closed,
+                    None if self.steps.is_none()
+                        && self.local_steps.is_none()
+                        && winui::escape_pressed(ui) =>
+                    {
+                        Outcome::Closed
+                    }
                     None => Outcome::Open,
                 }
             },
@@ -253,10 +281,24 @@ impl Extension {
         if open_steps && self.steps.is_none() {
             self.steps = Some(SafariSteps);
         }
+        if let Some(local) = open_local
+            && self.local_steps.is_none()
+        {
+            self.local_steps = Some(local);
+        }
         if let Some(steps) = &mut self.steps
             && !matches!(steps.show(ctx), Outcome::Open)
         {
             self.steps = None;
+        }
+        if let Some(local) = &mut self.local_steps {
+            let connected_current = self.shown.as_ref().is_some_and(|s| {
+                seen_version(&s.seen_versions, &local.browser_raw)
+                    == Some(env!("CARGO_PKG_VERSION"))
+            });
+            if !matches!(local.show(ctx, connected_current), Outcome::Open) {
+                self.local_steps = None;
+            }
         }
         outcome
     }
@@ -268,13 +310,14 @@ impl Extension {
         h: f32,
         answer: &mut Option<bool>,
         open_steps: &mut bool,
+        open_local: &mut Option<LocalChromiumSteps>,
     ) {
         let p = ui.painter().clone();
         // The banner: the logo, what the extension does, in one line, and how.
         let extra = winui::banner(ui, &p, o, W, "extension-banner", headline(), subline());
         // Everything below it moves down with a taller banner.
         let o = o + egui::vec2(0.0, extra);
-        let (connected, lines) = self.content(ui, o, W, BANNER + 16.0, open_steps);
+        let (connected, lines) = self.content(ui, o, W, BANNER + 16.0, open_steps, open_local);
         crate::dialogs::grow_px(
             ui.ctx(),
             "extension-status",
@@ -329,9 +372,15 @@ impl Extension {
         self.follow(Some(ui.ctx()));
         ui.ctx().request_repaint_after(LOOK_EVERY);
         let mut open_steps = false;
-        let (_, lines) = self.content(ui, o, w, PAGE_TOP, &mut open_steps);
+        let mut open_local = None;
+        let (_, lines) = self.content(ui, o, w, PAGE_TOP, &mut open_steps, &mut open_local);
         if open_steps && self.steps.is_none() {
             self.steps = Some(SafariSteps);
+        }
+        if let Some(local) = open_local
+            && self.local_steps.is_none()
+        {
+            self.local_steps = Some(local);
         }
         let p = ui.painter().clone();
         let y = PAGE_TOP + self.browsers.len() as f32 * ROW + 20.0 + 14.0 * lines.max(1) as f32;
@@ -346,6 +395,15 @@ impl Extension {
         {
             self.steps = None;
         }
+        if let Some(local) = &mut self.local_steps {
+            let connected_current = self.shown.as_ref().is_some_and(|s| {
+                seen_version(&s.seen_versions, &local.browser_raw)
+                    == Some(env!("CARGO_PKG_VERSION"))
+            });
+            if !matches!(local.show(ctx, connected_current), Outcome::Open) {
+                self.local_steps = None;
+            }
+        }
     }
 
     /// A row per browser with the button that adds the extension to it, from English `top`, and
@@ -359,6 +417,7 @@ impl Extension {
         w: f32,
         top: f32,
         open_steps: &mut bool,
+        open_local: &mut Option<LocalChromiumSteps>,
     ) -> (bool, usize) {
         let p = ui.painter().clone();
         let (ink, muted) = (winui::TEXT(), winui::MUTED());
@@ -368,20 +427,24 @@ impl Extension {
         let Status {
             connected,
             seen,
+            seen_versions,
             registered,
             refused,
         } = status.unwrap_or(Status {
             registered: true,
             ..Status::default()
         });
+        let local_dir = local_chromium_dir();
+        let current_ver = env!("CARGO_PKG_VERSION");
 
-        // One row per browser: its name, and the button that opens the extension's page in it:
-        // Firefox's on addons.mozilla.org, the Chrome Web Store's for the others (the tutorial
-        // while STORE_ID is a placeholder, as in a build of its own).
+        // One row per browser: its name, and the button that adds the extension to it.
+        // Chromium browsers use the bundled local extension when shipped alongside the exe;
+        // Firefox's family opens addons.mozilla.org.
         let store = mdm_ipc::extension::store_page();
         for (k, (name, program)) in self.browsers.iter().enumerate() {
             let y = top + k as f32 * ROW;
-            let page = if is_gecko(name) {
+            let gecko = is_gecko(name);
+            let page = if gecko {
                 Some(mdm_ipc::extension::FIREFOX_PAGE.to_owned())
             } else {
                 store.clone()
@@ -416,9 +479,23 @@ impl Extension {
             // Painted text a screen reader couldn't see before (#1407).
             winui::readable(ui, name_rc, ("extension", "name", k), shown_name);
             let safari = name == SAFARI;
+            let use_local = !safari && !gecko && local_dir.is_some();
+            let seen_ver = seen_version(&seen_versions, name);
+            let connected_current =
+                seen_ver == Some(current_ver) || (seen_versions.is_empty() && is_seen(&seen, name));
+            let older_seen = seen_ver.filter(|v| !v.is_empty() && *v != current_ver);
+
             let label = if safari {
                 // i18n: button in the browser extension's window, on Safari's row: open the steps that turn the extension on
                 "How to Add"
+            } else if use_local {
+                if older_seen.is_some() {
+                    // i18n: button in the browser extension's window when an older extension version is connected
+                    "Update the extension"
+                } else {
+                    // i18n: button in the browser extension's window: open the extension's page in that browser
+                    "Add the extension"
+                }
             } else if page.is_none() {
                 // i18n: button in the browser extension's window: open the tutorial that adds the extension
                 "Show me how"
@@ -430,7 +507,7 @@ impl Extension {
             let (add_x, add_w) =
                 winui::buttons_to_right(&p, w - 18.0, 8.0, &[(label, 150.0)], 220.0)[0];
             // This browser's extension is there already: said, before its button.
-            if is_seen(&seen, name) {
+            if connected_current {
                 // i18n: in the browser extension's window, beside a browser whose extension reached MDM
                 let conn = crate::i18n::t("Connected");
                 // A drawn check before it (#2008), the same on every system.
@@ -444,6 +521,11 @@ impl Extension {
                     winui::SUCCESS(),
                 );
                 winui::readable(ui, conn_rc, ("extension", "connected", k), conn);
+            } else if let Some(old) = older_seen {
+                let badge = format!("{old} → {current_ver}");
+                let (rc, _) =
+                    winui::text_right(&p, o.x + add_x - 10.0, o.y + y + 16.0, &badge, muted);
+                winui::readable(ui, rc, ("extension", "outdated", k), &badge);
             }
             let add = winui::button(
                 ui,
@@ -467,7 +549,7 @@ impl Extension {
                         crate::i18n::t("How to Add the extension to {name}"),
                         &[("name", name.as_str())],
                     )
-                } else if page.is_none() {
+                } else if !use_local && page.is_none() {
                     crate::i18n::fmt(
                         // i18n: the "Show me how" button's name for a screen reader; {name} = the browser
                         crate::i18n::t("Show me how to add the extension to {name}"),
@@ -484,21 +566,35 @@ impl Extension {
             }
             if add.clicked() && safari {
                 *open_steps = true;
+            } else if add.clicked()
+                && use_local
+                && let Some(ext_dir) = local_dir.as_ref()
+            {
+                mdm_ipc::extension::clear_seen_browser(browser_seen_name(name));
+                set_up(ui.ctx());
+                crate::copy_text(ui.ctx(), ext_dir.display().to_string());
+                crate::dialogs::show_in_folder(ext_dir);
+                if let Some(html) = local_installer_html() {
+                    let query = format!(
+                        "browser={}&lang={}&ver={current_ver}",
+                        browser_slug(name),
+                        crate::i18n::code(),
+                    );
+                    let url = file_url_with_query(&html, &query);
+                    open_in_browser(program.as_ref(), &url);
+                }
+                *open_local = Some(LocalChromiumSteps {
+                    browser: shown_name.to_owned(),
+                    browser_raw: name.to_owned(),
+                    ext_url: extensions_url_for(name),
+                    ext_dir: ext_dir.clone(),
+                });
             } else if add.clicked() {
                 // No store page: the tutorial on the website, in the interface language.
                 let url = page.clone().unwrap_or_else(|| {
                     crate::help::page_url(mdm_ipc::extension::GUIDE_DOC, crate::i18n::code())
                 });
-                let url = url.as_str();
-                match program {
-                    #[cfg(windows)]
-                    Some(program) => crate::win32::open_in(program, url),
-                    #[cfg(unix)]
-                    Some(program) => crate::unix::open_in(program, url),
-                    None => {
-                        crate::launch::open(url);
-                    }
-                }
+                open_in_browser(program.as_ref(), &url);
             }
         }
 
@@ -544,12 +640,14 @@ impl Extension {
                 set_up(ui.ctx());
             }
         }
+        let any_current = seen_versions.iter().any(|(_, v)| v == current_ver)
+            || (seen_versions.is_empty() && connected);
         let (line, color) = if !registered {
             (String::new(), muted)
         } else if !known {
             // i18n: in the browser extension's window, while it reads whether the browsers can reach MDM (a moment, usually)
             (crate::i18n::t("Checking...").to_owned(), muted)
-        } else if connected {
+        } else if any_current {
             (
                 crate::i18n::t("Connected: downloads from your browser now come here.").to_owned(),
                 winui::SUCCESS(),
@@ -576,7 +674,7 @@ impl Extension {
                 ("extension", "status"),
             );
         }
-        (connected, lines)
+        (any_current, lines)
     }
 }
 
@@ -599,7 +697,20 @@ const PAGE_TOP: f32 = 12.0;
 /// The fallback, when a store can't be used (a managed browser, a store turned off): the link to
 /// the tutorial that adds it by hand, at English `x` and `baseline`.
 fn by_hand(ui: &Ui, p: &egui::Painter, x: f32, baseline: f32) {
-    if mdm_ipc::extension::store_page().is_some()
+    if let Some(ext_dir) = local_chromium_dir() {
+        if winui::link(
+            ui,
+            p,
+            x,
+            baseline,
+            // i18n: link in the browser extension's window: open the bundled extension folder
+            "Open extension folder",
+            "by-hand",
+        ) {
+            crate::copy_text(ui.ctx(), ext_dir.display().to_string());
+            crate::dialogs::show_in_folder(&ext_dir);
+        }
+    } else if mdm_ipc::extension::store_page().is_some()
         && winui::link(
             ui,
             p,
@@ -611,6 +722,229 @@ fn by_hand(ui: &Ui, p: &egui::Painter, x: f32, baseline: f32) {
         )
     {
         crate::help::open_page(mdm_ipc::extension::GUIDE_DOC);
+    }
+}
+
+fn open_in_browser(program: Option<&PathBuf>, url: &str) {
+    match program {
+        #[cfg(windows)]
+        Some(program) => crate::win32::open_in(program, url),
+        #[cfg(unix)]
+        Some(program) => crate::unix::open_in(program, url),
+        None => crate::launch::open(url),
+    }
+}
+
+/// Bundled unpacked Chromium extension directory next to the running executable.
+fn local_chromium_dir() -> Option<PathBuf> {
+    let exe = std::env::current_exe().ok()?;
+    let dir = exe.parent()?.join("extension").join("chromium");
+    dir.join("manifest.json").is_file().then_some(dir)
+}
+
+/// Bundled offline helper page explaining how to load `chromium` into Chromium browsers.
+fn local_installer_html() -> Option<PathBuf> {
+    let exe = std::env::current_exe().ok()?;
+    let html = exe.parent()?.join("extension").join("install.html");
+    html.is_file().then_some(html)
+}
+
+fn extensions_url_for(browser: &str) -> &'static str {
+    match browser {
+        "Microsoft Edge" => "edge://extensions",
+        "Brave" => "brave://extensions",
+        "Vivaldi" => "vivaldi://extensions",
+        "Opera" => "opera://extensions",
+        _ => "chrome://extensions",
+    }
+}
+
+fn browser_slug(browser: &str) -> &'static str {
+    match browser {
+        "Microsoft Edge" => "edge",
+        "Helium" => "helium",
+        "Brave" => "brave",
+        "Vivaldi" => "vivaldi",
+        "Opera" => "opera",
+        _ => "chrome",
+    }
+}
+
+fn file_url_with_query(path: &std::path::Path, query: &str) -> String {
+    let raw = path.to_string_lossy();
+    let stripped = raw.strip_prefix(r"\\?\").unwrap_or(&raw);
+    let normalized = stripped.replace('\\', "/");
+    let mut encoded = String::with_capacity(normalized.len() + 16);
+    for b in normalized.as_bytes() {
+        match b {
+            b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'.' | b'_' | b'~' | b'/' | b':' => {
+                encoded.push(*b as char);
+            }
+            _ => {
+                use std::fmt::Write as _;
+                let _ = write!(encoded, "%{b:02X}");
+            }
+        }
+    }
+    let slash = if encoded.starts_with('/') { "" } else { "/" };
+    if query.is_empty() {
+        format!("file://{slash}{encoded}")
+    } else {
+        format!("file://{slash}{encoded}?{query}")
+    }
+}
+
+/// Guided steps for loading the bundled unpacked Chromium extension into Chrome/Edge/Helium.
+pub struct LocalChromiumSteps {
+    browser: String,
+    browser_raw: String,
+    ext_url: &'static str,
+    ext_dir: PathBuf,
+}
+
+impl LocalChromiumSteps {
+    pub fn show(&mut self, ctx: &egui::Context, connected_current: bool) -> Outcome<()> {
+        let extra = crate::dialogs::grow_extra(ctx, "chromium-banner")
+            + crate::dialogs::grow_extra(ctx, "chromium-steps");
+        let h = BANNER + 18.0 + 3.0 * 44.0 + 34.0 + 56.0;
+        let step_texts = [
+            crate::i18n::fmt(
+                crate::i18n::t("Copy \"{url}\" (press Copy address below) and open it in {browser}'s address bar."),
+                &[("url", self.ext_url), ("browser", &self.browser)],
+            ),
+            crate::i18n::t("Turn on \"Developer mode\" (and turn off any older store copy of Mister Download Manager).").to_owned(),
+            crate::i18n::t("Drag the highlighted \"chromium\" folder onto that page, or click \"Load unpacked\" and paste (Ctrl+V).").to_owned(),
+        ];
+        let sub = if self.browser_raw == "Helium" {
+            crate::i18n::t("Automatic setup is ready: restart Helium and enable \"Mister Download Manager\" from the top-right menu (⋮), or load its folder below:").to_owned()
+        } else {
+            crate::i18n::fmt(
+                crate::i18n::t(
+                    "Its folder was opened and copied to the clipboard. Follow these steps in {browser}:",
+                ),
+                &[("browser", &self.browser)],
+            )
+        };
+        window(
+            ctx,
+            "chromium-steps",
+            // i18n: title of the window that shows how to add the bundled Chromium extension
+            "Add the extension to your browser",
+            [W, h + extra],
+            false,
+            winui::BG(),
+            |ui, o| {
+                let h = h + extra;
+                let p = ui.painter().clone();
+                let banner_extra = winui::banner(
+                    ui,
+                    &p,
+                    o,
+                    W,
+                    "chromium-banner",
+                    crate::i18n::t("The updated extension is bundled with Mister Download Manager"),
+                    &sub,
+                );
+                let o = o + egui::vec2(0.0, banner_extra);
+                let (ink, muted) = (winui::TEXT(), winui::MUTED());
+                let mut y = BANNER + 18.0;
+                let mut lines_extra = 0.0;
+                for (k, step) in step_texts.iter().enumerate() {
+                    winui::text(
+                        &p,
+                        o.x + 22.0,
+                        o.y + y + 12.0,
+                        &format!("{}.", k + 1),
+                        muted,
+                    );
+                    let lines = winui::paragraph(
+                        &p,
+                        o.x + 48.0,
+                        o.y + y + 12.0,
+                        step,
+                        ink,
+                        o.x + W - 18.0,
+                        14.0,
+                    );
+                    let more = 14.0 * (lines.max(1) as f32 - 1.0);
+                    y += 40.0 + more;
+                    lines_extra += more;
+                }
+                let status_line = if connected_current {
+                    crate::i18n::fmt(
+                        crate::i18n::t("Connected: the updated extension is active in {browser}."),
+                        &[("browser", &self.browser)],
+                    )
+                } else {
+                    self.ext_dir.display().to_string()
+                };
+                let status_color = if connected_current {
+                    winui::SUCCESS()
+                } else {
+                    muted
+                };
+                let note = winui::readable_paragraph(
+                    ui,
+                    &p,
+                    o.x + 22.0,
+                    o.y + y + 10.0,
+                    &status_line,
+                    status_color,
+                    o.x + W - 18.0,
+                    14.0,
+                    ("chromium-steps", "note"),
+                );
+                lines_extra += 14.0 * (note.max(1) as f32 - 1.0);
+                crate::dialogs::grow_px(ui.ctx(), "chromium-steps", lines_extra);
+
+                winui::etched_h(&p, o.x + 16.0, o.y + h - 46.0 - banner_extra, W - 32.0);
+                let row = [
+                    ("Copy address", 110.0),
+                    ("Open folder", 110.0),
+                    ("Close", 90.0),
+                ];
+                let placed = winui::buttons_to_right(&p, W - 18.0, 8.0, &row, 200.0);
+                let btn_y = h - 36.0 - banner_extra;
+                if winui::button(
+                    ui,
+                    r(o, placed[0].0, btn_y, placed[0].1, 25.0),
+                    "Copy address",
+                    ButtonKind::Accent,
+                    false,
+                    None,
+                )
+                .clicked()
+                {
+                    crate::copy_text(ui.ctx(), self.ext_url.to_owned());
+                }
+                if winui::button(
+                    ui,
+                    r(o, placed[1].0, btn_y, placed[1].1, 25.0),
+                    "Open folder",
+                    ButtonKind::Normal,
+                    false,
+                    None,
+                )
+                .clicked()
+                {
+                    crate::copy_text(ui.ctx(), self.ext_dir.display().to_string());
+                    crate::dialogs::show_in_folder(&self.ext_dir);
+                }
+                let close = winui::button(
+                    ui,
+                    r(o, placed[2].0, btn_y, placed[2].1, 25.0),
+                    "Close",
+                    ButtonKind::Default,
+                    false,
+                    None,
+                );
+                if close.clicked() || winui::enter_pressed(ui) || winui::escape_pressed(ui) {
+                    Outcome::Closed
+                } else {
+                    Outcome::Open
+                }
+            },
+        )
     }
 }
 
@@ -760,14 +1094,6 @@ const STEPS: [&str; 8] = [
     // i18n: step 8 of turning on the Safari extension
     "Turn on \"Mister Download Manager\" and allow it on all websites.",
 ];
-
-/// The browsers whose extension reached the app, by Options' names.
-fn seen_names() -> Vec<String> {
-    mdm_ipc::extension::seen_browsers()
-        .into_iter()
-        .map(|(b, _)| b)
-        .collect()
-}
 
 /// Where browser integration's registration stands on this computer.
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -1359,6 +1685,7 @@ mod tests {
         Status {
             connected: true,
             seen: vec!["Google Chrome".into()],
+            seen_versions: vec![("Google Chrome".into(), env!("CARGO_PKG_VERSION").into())],
             registered: true,
             refused: None,
         }
@@ -1534,6 +1861,30 @@ mod tests {
         assert_eq!(
             check.detail.as_deref(),
             Some(chrome.folder.to_str().unwrap())
+        );
+    }
+
+    #[test]
+    fn bundled_extension_helpers_match_browsers() {
+        assert_eq!(extensions_url_for("Microsoft Edge"), "edge://extensions");
+        assert_eq!(extensions_url_for("Helium"), "chrome://extensions");
+        assert_eq!(extensions_url_for("Google Chrome"), "chrome://extensions");
+        let versions = vec![
+            ("Google Chrome".to_owned(), "0.5.2".to_owned()),
+            ("Microsoft Edge".to_owned(), "0.5.3".to_owned()),
+        ];
+        assert_eq!(seen_version(&versions, "Helium"), Some("0.5.2"));
+        assert_eq!(seen_version(&versions, "Microsoft Edge"), Some("0.5.3"));
+        assert_eq!(seen_version(&versions, "Brave"), None);
+        let url = file_url_with_query(
+            std::path::Path::new(
+                r"C:\Program Files\Mister Download Manager\extension\install.html",
+            ),
+            "browser=edge&lang=tr",
+        );
+        assert_eq!(
+            url,
+            "file:///C:/Program%20Files/Mister%20Download%20Manager/extension/install.html?browser=edge&lang=tr"
         );
     }
 }

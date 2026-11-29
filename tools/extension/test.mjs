@@ -1750,7 +1750,10 @@ const MPD = (protect) => `<?xml version="1.0"?>
   // The popup's tag is the saved file's type (popup.js tagOf), its name the saved one (nameOf).
   const popup = readText("../../extension/popup.js");
   const part = (name) => popup.slice(popup.indexOf(`function ${name}(`), popup.indexOf("\n}\n", popup.indexOf(`function ${name}(`)) + 2);
-  const shown = new Function(`const TYPES = {}; ${part("tagOf")}\n${part("nameOf")}\nreturn [tagOf, nameOf];`)();
+  const popupSrc = readText("../../extension/popup.js");
+  const tagOfSrc = popupSrc.slice(popupSrc.indexOf("function tagOf("), popupSrc.indexOf("\n}\n", popupSrc.indexOf("function tagOf(")) + 3);
+  const nameOfSrc = popupSrc.slice(popupSrc.indexOf("function nameOf("), popupSrc.indexOf("\n}\n", popupSrc.indexOf("function nameOf(")) + 3);
+  const shown = new Function(`const TYPES = {}; ${tagOfSrc}\n${nameOfSrc}\nreturn [tagOf, nameOf];`)();
   const [tagOf, nameOf] = shown;
   const listed = (await popupAsk(listeners, { type: "media", tab: 9 })).media;
   assert.deepEqual(listed.map((m) => `${nameOf(m)} · ${tagOf(m)}`), [
@@ -3093,52 +3096,23 @@ function videoButton({ stored = {}, location, iframes, videos, subframe = false,
   };
 }
 {
-  // Off, as installed: the button shows in full screen once the pointer moves, and entering full
-  // screen leaves it out of the way until then.
-  const b = videoButton();
-  b.setFullscreen(true);
-  await b.move();
-  assert.equal(b.display(), "block", "off: the button shows in full screen");
-  b.setFullscreen(false);
-  await b.fullscreenchange();
-  await b.move();
-  assert.equal(b.display(), "block", "off, not fullscreen: the button shows");
-  b.setFullscreen(true);
-  await b.fullscreenchange();
-  assert.equal(b.display(), "none", "off: entering full screen hides it");
-  await b.move();
-  assert.equal(b.display(), "block", "off: the pointer's next move brings it back");
-  ok("#670: with the option off, the button shows in full screen once the pointer moves");
-}
-{
-  // On: it never shows while the page is in full screen: entering it hides a placed button,
-  // leaving it shows the button again.
-  const b = videoButton({ stored: { hideVideoFullscreen: true } });
-  await b.move();
-  assert.equal(b.display(), "block", "on, not fullscreen: the button shows");
-  b.setFullscreen(true);
-  await b.fullscreenchange();
-  assert.equal(b.display(), "none", "on: entering full screen hides it");
-  await b.move();
-  assert.equal(b.display(), "none", "on: it stays hidden while fullscreen");
-  b.setFullscreen(false);
-  await b.fullscreenchange();
-  assert.equal(b.display(), "block", "on: leaving full screen shows it again");
-  ok("#670: with the option on, the button hides in full screen");
-}
-{
-  // The setting changed while the video was already in full screen: it hides at once, and comes
-  // back at once when turned off again, without waiting for the page to leave full screen.
-  const b = videoButton();
-  b.setFullscreen(true);
-  await b.move();
-  assert.equal(b.display(), "block", "off in full screen: the button shows");
-  await b.setting(true);
-  assert.equal(b.display(), "none", "turned on in full screen: the button hides at once");
-  await b.setting(false);
-  await b.move();
-  assert.equal(b.display(), "block", "turned off in full screen: the button comes back");
-  ok("#670: turning the option on and off while in full screen");
+  // Always hidden in full screen, regardless of storage settings: entering DOM full screen hides
+  // a placed button, pointer moves while in full screen keep it hidden, and leaving full screen
+  // shows it again.
+  for (const stored of [{}, { hideVideoFullscreen: false }, { hideVideoFullscreen: true }]) {
+    const b = videoButton({ stored });
+    await b.move();
+    assert.equal(b.display(), "block", "not fullscreen: the button shows");
+    b.setFullscreen(true);
+    await b.fullscreenchange();
+    assert.equal(b.display(), "none", "entering full screen hides it");
+    await b.move();
+    assert.equal(b.display(), "none", "it stays hidden while fullscreen");
+    b.setFullscreen(false);
+    await b.fullscreenchange();
+    assert.equal(b.display(), "block", "leaving full screen shows it again");
+  }
+  ok("#670: the button always hides in full screen and returns on exit");
 }
 {
   // #1923: cross-origin embedded player frame obeys real DOM full screen relayed from the top
@@ -6719,6 +6693,139 @@ const until = async (what, ms, check) => {
     ],
   );
   ok("#1540: the cookies the browser sent where the download ended go too, for that host only");
+}
+
+// Subtitles & offline stream preview: external .vtt/.srt sniffing (rejecting sprites & YouTube
+// timedtext), DOM <track> + network subs merge on videoLookup/video, subLang/subAuto forwarding on
+// videoPick, and state:"preview" fallback when MDM is closed.
+{
+  const askMsg = (listeners, m, sender) => new Promise((r) => listeners.message(m, sender, (x) => r(JSON.parse(JSON.stringify(x)))));
+  // 1. Sniffing .vtt/.srt, rejecting sprites/thumbnails & YouTube /api/timedtext, plus popup tag/meta.
+  const tab = { id: 91, url: "https://watch.example/ep1", title: "Episode 1", incognito: false };
+  const { api, listeners } = fakeApi({ firefox: false, rules: { videoLookup: true }, tabs: { 91: tab } });
+  load(api, false);
+  listeners.tabUpdated(91, { url: tab.url });
+  await settle();
+  listeners.responseStarted({
+    tabId: 91,
+    frameId: 0,
+    type: "xmlhttprequest",
+    url: "https://cdn.example/subs/turkish.tr.vtt",
+    statusCode: 200,
+    responseHeaders: [{ name: "Content-Type", value: "text/vtt; charset=utf-8" }],
+  });
+  listeners.responseStarted({
+    tabId: 91,
+    frameId: 0,
+    type: "xmlhttprequest",
+    url: "https://cdn.example/subs/thumbnails_sprite.vtt",
+    statusCode: 200,
+    responseHeaders: [{ name: "Content-Type", value: "text/vtt" }],
+  });
+  listeners.responseStarted({
+    tabId: 91,
+    frameId: 0,
+    type: "xmlhttprequest",
+    url: "https://www.youtube.com/api/timedtext?v=abc&lang=en",
+    statusCode: 200,
+    responseHeaders: [{ name: "Content-Type", value: "text/vtt" }],
+  });
+  await settle();
+  const { media: listed } = await popupAsk(listeners, { type: "media", tab: 91 });
+  assert.equal(listed.length, 1, "sprite VTT and YouTube timedtext are ignored");
+  assert.deepEqual([listed[0].kind, listed[0].ext, listed[0].lang], ["sub", "vtt", "tr"]);
+  const popupSrc = readText("../../extension/popup.js");
+  const tagOfSrc = popupSrc.slice(popupSrc.indexOf("function tagOf("), popupSrc.indexOf("\n}\n", popupSrc.indexOf("function tagOf(")) + 3);
+  const nameOfSrc = popupSrc.slice(popupSrc.indexOf("function nameOf("), popupSrc.indexOf("\n}\n", popupSrc.indexOf("function nameOf(")) + 3);
+  const shown = new Function(`const TYPES = {}; ${tagOfSrc}\n${nameOfSrc}\nreturn [tagOf, nameOf];`)();
+  assert.equal(shown[0]({ kind: "sub", url: listed[0].url }), "VTT");
+  assert.equal(shown[0]({ kind: "sub", url: "https://cdn.example/sub?id=1" }), "SUB");
+}
+{
+  const askMsg = (listeners, m, sender) => new Promise((r) => listeners.message(m, sender, (x) => r(JSON.parse(JSON.stringify(x)))));
+  // 2. DOM <track> + network subtitle merge on videoLookup & video, plus subLang on videoPick.
+  const ready = { state: "ready", token: "t-sub", choices: [{ label: "720p MP4", ext: "mp4" }], subtitles: [{ code: "ext:0", label: "Turkish" }] };
+  const tab = { id: 92, url: "https://watch.example/ep2", title: "Episode 2", incognito: false };
+  const { api, calls, listeners } = fakeApi({
+    firefox: false,
+    rules: { videoLookup: true },
+    tabs: { 92: tab },
+    lookup: (m) => (m.videoPick ? { ok: true, lookup: { state: "started" } } : { ok: true, lookup: ready }),
+  });
+  load(api, false);
+  listeners.tabUpdated(92, { url: tab.url });
+  await settle();
+  const from = { id: "ours", url: tab.url, frameId: 0, tab };
+  listeners.responseStarted({
+    tabId: 92,
+    frameId: 0,
+    type: "xmlhttprequest",
+    url: "https://cdn.example/subs/en.srt",
+    statusCode: 200,
+    responseHeaders: [{ name: "Content-Type", value: "application/x-subrip" }],
+  });
+  await settle();
+  await askMsg(listeners, {
+    type: "video-lookup",
+    src: "https://cdn.example/video.m3u8",
+    url: tab.url,
+    title: "Episode 2",
+    subs: [{ url: "https://cdn.example/subs/tr.vtt", ext: "vtt", lang: "tr", label: "Turkish" }],
+  }, from);
+  const lk = natives(calls).find((x) => x.videoLookup);
+  assert.equal(lk.subs.length, 2, "merges DOM <track> and network subtitles");
+  assert.deepEqual(lk.subs.map((s) => s.url), ["https://cdn.example/subs/tr.vtt", "https://cdn.example/subs/en.srt"]);
+  assert.equal("subs" in lk.videoLookup, false, "subs stays top-level, not inside videoLookup");
+
+  await askMsg(listeners, { type: "video-pick", token: "t-sub", choice: 0, subLang: "ext:0", subAuto: true }, from);
+  const pk = natives(calls).find((x) => x.videoPick);
+  assert.deepEqual(pk.videoPick, { token: "t-sub", choice: 0, subLang: "ext:0", subAuto: true });
+}
+{
+  const askMsg = (listeners, m, sender) => new Promise((r) => listeners.message(m, sender, (x) => r(JSON.parse(JSON.stringify(x)))));
+  // 3. Offline preview fallback when native host says state: "use-window" on a parsed HLS tab.
+  const hlsMaster = [
+    "#EXTM3U",
+    '#EXT-X-MEDIA:TYPE=SUBTITLES,GROUP-ID="s",NAME="Turkish",LANGUAGE="tr",URI="sub_tr.m3u8"',
+    '#EXT-X-STREAM-INF:BANDWIDTH=3200000,RESOLUTION=1920x1080,CODECS="avc1.640028,mp4a.40.2"',
+    "1080.m3u8",
+  ].join("\n");
+  served = { "https://cdn.example/hls/master.m3u8": { body: hlsMaster } };
+  try {
+    const tab = { id: 93, url: "https://watch.example/ep3", title: "Episode 3", incognito: false };
+    const { api, listeners } = fakeApi({
+      firefox: false,
+      rules: { videoLookup: true },
+      tabs: { 93: tab },
+      lookup: () => ({ ok: true, lookup: { state: "use-window" } }),
+    });
+    load(api, false);
+    listeners.tabUpdated(93, { url: tab.url });
+    await settle();
+    const from = { id: "ours", url: tab.url, frameId: 0, tab };
+    listeners.responseStarted({
+      tabId: 93,
+      frameId: 0,
+      type: "xmlhttprequest",
+      url: "https://cdn.example/hls/master.m3u8",
+      statusCode: 200,
+      responseHeaders: [{ name: "Content-Type", value: "application/vnd.apple.mpegurl" }],
+    });
+    await settle();
+    await popupAsk(listeners, { type: "media", tab: 93 });
+    const r = await askMsg(listeners, {
+      type: "video-lookup",
+      src: "https://cdn.example/hls/master.m3u8",
+      url: tab.url,
+      title: "Episode 3",
+    }, from);
+    assert.equal(r.lookup.state, "preview");
+    assert.equal(r.lookup.choices[0].height, 1080);
+    assert.equal(r.lookup.subtitles[0].code, "tr");
+    ok("subtitles sniffing, DOM merge, pick forwarding, and offline stream preview");
+  } finally {
+    served = {};
+  }
 }
 assert.deepEqual(complaints, [], "nothing written to the console as an error or warning");
 

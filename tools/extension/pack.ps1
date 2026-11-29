@@ -1,4 +1,4 @@
-# Builds the browser extension for each browser family from extension/ (one background.js):
+﻿# Builds the browser extension for each browser family from extension/ (one background.js):
 #   target/extension/chromium/  - manifest.json (Chrome, Edge, Brave, Opera, Vivaldi; load unpacked)
 #   target/extension/firefox/   - manifest.firefox.json as manifest.json
 #   target/extension/safari/    - manifest.safari.json as manifest.json (a folder only: tools/safari
@@ -70,4 +70,7 @@ foreach ($pair in @(@("chromium", "mdm-chromium.zip"), @("firefox", "mdm-firefox
     }
   } finally { $archive.Dispose() }
 }
-"built $out (chromium, firefox, safari, chrome-store, mdm-chromium.zip, mdm-firefox.xpi, mdm-chrome-store.zip; version $version)"
+Copy-Item (Join-Path $src "install.html") (Join-Path $out "install.html") -Force
+& node (Join-Path $PSScriptRoot "pack-crx.mjs")
+if ($LASTEXITCODE) { throw "pack-crx.mjs failed" }
+"built $out (chromium, firefox, safari, chrome-store, mdm-chromium.zip, mdm-chromium.crx, mdm-firefox.xpi, mdm-chrome-store.zip; version $version)"

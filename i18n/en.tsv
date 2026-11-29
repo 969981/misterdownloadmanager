@@ -370,9 +370,6 @@
 #. message or event log entry in the main window; text in the tray icon's menu
 #. title of the note when Tasks → Add batch download from clipboard finds nothing to download
 	Add batch download from clipboard	Add batch download from clipboard
-#. text in the Options window
-#. the trailing ... means it is still going on: keep it
-	Add browser...	Add browser...
 #. text in categories.rs; text in a dialog box
 	Add category	Add category
 #. button in rssdlg.rs
@@ -403,10 +400,16 @@
 #. window title in extension.rs
 #. title of the window that shows how to turn on the Safari extension
 	Add the extension to Safari	Add the extension to Safari
+#. window title in extension.rs
+#. title of the window that shows how to add the bundled Chromium extension
+	Add the extension to your browser	Add the extension to your browser
 #. text in extension.rs
 #. the "Add the extension" button's name for a screen reader; {name} = the browser
 #. {name} = a file name (keep the braces as they are)
 	Add the extension to {name}	Add the extension to {name}
+#. button in the Options window
+#. the trailing ... means it opens a window: keep it
+	Add the extension...	Add the extension...
 #. text in extension.rs
 	Add the free extension: files you download in your browser come here, and videos get a Download button.	Add the free extension: files you download in your browser come here, and videos get a Download button.
 #. text in the Add torrent window
@@ -684,6 +687,8 @@
 #. text in remote.rs
 #. remote control page (on a phone): category choice: the category follows the file's type
 	Automatic (by file type)	Automatic (by file type)
+#. text in extension.rs
+	Automatic setup is ready: restart Helium and enable "Mister Download Manager" from the top-right menu (⋮), or load its folder below:	Automatic setup is ready: restart Helium and enable "Mister Download Manager" from the top-right menu (⋮), or load its folder below:
 #. text in the Options window
 #. {category} = a category name such as "Music" (keep the braces as they are)
 	Automatically put in "{category}" category the following file types:	Automatically put in "{category}" category the following file types:
@@ -1060,6 +1065,8 @@
 	Connected	Connected
 #. text in extension.rs
 	Connected: downloads from your browser now come here.	Connected: downloads from your browser now come here.
+#. text in extension.rs
+	Connected: the updated extension is active in {browser}.	Connected: the updated extension is active in {browser}.
 #. text in a download's progress window
 #. the trailing ... means it is still going on: keep it
 	Connecting...	Connecting...
@@ -1106,6 +1113,10 @@
 	Copied to the clipboard.	Copied to the clipboard.
 #. button in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 	Copy	Copy
+#. text in extension.rs
+	Copy "{url}" (press Copy address below) and open it in {browser}'s address bar.	Copy "{url}" (press Copy address below) and open it in {browser}'s address bar.
+#. button in extension.rs
+	Copy address	Copy address
 #. button in the Options window
 #. button: copy the sign-in code
 	Copy code	Copy code
@@ -1472,6 +1483,8 @@
 #. text in a dialog box
 #. tooltip of the handle in Download complete: drag it to drop the downloaded file somewhere
 	Drag the file into a folder or an app	Drag the file into a folder or an app
+#. text in extension.rs
+	Drag the highlighted "chromium" folder onto that page, or click "Load unpacked" and paste (Ctrl+V).	Drag the highlighted "chromium" folder onto that page, or click "Load unpacked" and paste (Ctrl+V).
 #. message or event log entry in the main window
 	Dragged out of Download complete and moved to a place MDM couldn't learn	Dragged out of Download complete and moved to a place MDM couldn't learn
 #. message or event log entry in the main window
@@ -2210,6 +2223,8 @@
 #. text in preview.rs
 #. the preview pane: neither the file nor its folder can be found now (an unplugged drive, a network folder away)
 	Its folder can't be reached now	Its folder can't be reached now
+#. text in extension.rs
+	Its folder was opened and copied to the clipboard. Follow these steps in {browser}:	Its folder was opened and copied to the clipboard. Follow these steps in {browser}:
 #. text in relocate.rs
 #. why an unfinished download could not be moved (after "The file could not be moved: "): its folder isn't there now (a drive taken out); {folder} is that folder
 	its folder {folder} can't be reached	its folder {folder} can't be reached
@@ -3199,7 +3214,10 @@
 #. title of the message when a downloaded file can't be opened
 #. verb: opens the file
 	Open	Open
-#. button in crashui.rs; button in a dialog box; text in a dialog box; text in a download's progress window; button in torrentfiles.rs
+#. link (opens a web page) in extension.rs
+#. link in the browser extension's window: open the bundled extension folder
+	Open extension folder	Open extension folder
+#. button in crashui.rs; button in a dialog box; text in a dialog box; button in extension.rs; text in a download's progress window; button in torrentfiles.rs
 #. crash report window button: show the report's file in its folder
 #. title of the message when the folder of a downloaded file can't be shown
 #. button that opens the folder the download is saved in
@@ -4693,6 +4711,8 @@
 	The update couldn't be installed: {error}	The update couldn't be installed: {error}
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 	The update is open in your system's package installer.	The update is open in your system's package installer.
+#. text in extension.rs
+	The updated extension is bundled with Mister Download Manager	The updated extension is bundled with Mister Download Manager
 #. text in requestedit.rs
 #. Site rule / a download's Connection settings: the User-Agent typed holds a control character
 	The User-Agent has a character a header can't hold	The User-Agent has a character a header can't hold
@@ -5032,6 +5052,8 @@
 #. step 6 of turning on the Safari extension; the quoted switch name is what Safari's settings show in this language: use Apple's own words for it, or keep the English name when unsure
 	Turn on "Allow unsigned extensions".	Turn on "Allow unsigned extensions".
 #. text in extension.rs
+	Turn on "Developer mode" (and turn off any older store copy of Mister Download Manager).	Turn on "Developer mode" (and turn off any older store copy of Mister Download Manager).
+#. text in extension.rs
 #. step 8 of turning on the Safari extension
 	Turn on "Mister Download Manager" and allow it on all websites.	Turn on "Mister Download Manager" and allow it on all websites.
 #. text in extension.rs
@@ -5156,6 +5178,9 @@
 #. button in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. button: download and install the new version, then restart
 	Update now	Update now
+#. text in extension.rs
+#. button in the browser extension's window when an older extension version is connected
+	Update the extension	Update the extension
 #. text in helpers.rs
 #. Helpers: the Update button's name for a screen reader; {name} = the helper (yt-dlp, ffmpeg, gallery-dl, Node.js)
 #. {name} = a file name (keep the braces as they are)
@@ -6254,6 +6279,9 @@ extension	Looking up took too long	Looking up took too long
 #. on the download button (red) over a video when the app isn't installed or didn't start; 'Get MDM' and 'Retry' buttons follow; MDM is the app's short name, keep it; short
 extension	MDM didn't answer	MDM didn't answer
 #. text in the browser extension
+#. video overlay menu note shown when stream qualities are previewed locally without the desktop app running
+extension	MDM is closed — click any quality to open it	MDM is closed — click any quality to open it
+#. text in the browser extension
 #. heading in the toolbar button's popup over the list of the videos, sounds and streams the current web page has loaded
 extension	Media on this page	Media on this page
 #. text in the browser extension
@@ -6334,6 +6362,9 @@ extension	No video or sound found on this page yet. Play it, then open this agai
 #. text in the browser extension
 #. in the menu under the download button over a video: the app found no quality of the video it could download
 extension	No video to download here	No video to download here
+#. text in the browser extension
+#. video overlay menu chip to download video without subtitles
+extension	None	None
 #. text in the browser extension
 #. under the extension's name in the toolbar button's popup: the browser can't reach the app (why is said below it); short
 extension	Not connected	Not connected
@@ -6510,6 +6541,9 @@ extension	Start Mister Download Manager	Start Mister Download Manager
 #. a download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when it has just started and nothing has come yet
 #. the trailing ... means it is still going on: keep it
 extension	Starting...	Starting...
+#. text in the browser extension
+#. video overlay menu filter label for subtitle track selection
+extension	Subtitles	Subtitles
 #. text in the browser extension
 #. link at the foot of the toolbar button's popup to the creator's GitHub Sponsors page (MDM is free; this is an optional donation)
 extension	Support MDM	Support MDM
@@ -6738,6 +6772,10 @@ menu	&Add new download	&Add new download
 #. View → Window system: MDM chooses the window system itself at each start
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	&Automatic	&Automatic
+#. menu command in the main window
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#. the trailing ... means it opens a window: keep it
+menu	&Browser extension...	&Browser extension...
 #. menu command in the main window
 #. View → Text: letters drawn the classic way, hinted to whole pixels (crisp, coarse on a dense screen)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation

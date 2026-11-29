@@ -89,6 +89,9 @@
     video_filter_kind: "Show",
     video_filter_type: "File type",
     video_filter_codec: "Codec",
+    video_subs: "Subtitles",
+    video_sub_none: "None",
+    video_preview_note: "MDM is closed — click any quality to open it",
     video_home: "Put the button back in its corner",
     popup_video_hide_fullscreen: "Hide the download button in full screen",
   };
@@ -331,6 +334,7 @@
     if (!picked) {
       if (state === "pending") return { act: "follow" };
       if (state === "ready" && Array.isArray(s.choices) && s.choices.length) return { act: "offer" };
+      if (state === "preview" && Array.isArray(s.choices) && s.choices.length) return { act: "offer", preview: true };
       if (state === "ready" || (state === "failed" && s.reason === "no-choices")) return { act: "say", text: t("video_no_choices") };
       if (state === "failed" && s.reason === "no-ytdlp") return { act: "say", text: t("video_no_ytdlp") };
       if (state === "failed") return { act: "say", text: t("video_failed_lookup"), detail: typeof s.message === "string" ? s.message : "" };
@@ -970,7 +974,7 @@
   function bestOf(look) {
     if (!look || typeof look !== "object") return null;
     if (look.file) return look;
-    if (look.state !== "ready" || !Array.isArray(look.choices) || !look.choices.length) return null;
+    if ((look.state !== "ready" && look.state !== "preview") || !Array.isArray(look.choices) || !look.choices.length) return null;
     return look.choices.find((c) => c && c.audio !== true) || look.choices[0];
   }
 
@@ -1201,23 +1205,10 @@
   // corner is the top's end (the top left), and the others follow from there.
   const rtl = (ext.i18n.getMessage("@@bidi_dir") || "ltr") === "rtl";
   const HOME = { x: rtl ? 0 : 1, y: 0 };
-  // Hidden while the page is fullscreen, when chosen in the popup or menu (#670, #1923).
-  let hideFullscreen = false;
+  // Always hidden while the page is in DOM fullscreen.
+  const hideFullscreen = true;
   try {
-    ext.storage.local.get({ hideVideoFullscreen: false }).then((v) => {
-      hideFullscreen = Boolean(v.hideVideoFullscreen);
-      syncFullscreenItem();
-    }).catch(() => {});
     ext.storage.onChanged.addListener((changes, area) => {
-      if (area === "local" && changes.hideVideoFullscreen) {
-        hideFullscreen = Boolean(changes.hideVideoFullscreen.newValue);
-        syncFullscreenItem();
-        // Either way at once: a video already in full screen follows the box as it is ticked.
-        if (inFullscreen() && video) {
-          if (hideFullscreen) hide(true);
-          else show(video);
-        }
-      }
       // The popup's "Reset the video button" (or another tab's move): this site's spot and filter
       // as they are kept now.
       if (area === "local" && changes.positions) {
@@ -1242,6 +1233,10 @@
   let chosen = false; // the user put it where it is (dragged it, on this site): theirs, never moved for a page's control
   // The menu's filter on this site (#1735; cleanFilter's).
   let filter = cleanFilter(null);
+  // The subtitle chosen in the menu for the current video: undefined = default/none, "" = None.
+  let subKey = "";
+  let subPick = undefined;
+  let subPickAuto = false;
   // When the pointer was last over the video (fadeState).
   let lastOver = 0;
   let auto = { v: null, at: null, t: 0 }; // the spot found for this video, kept for a moment
@@ -1471,6 +1466,78 @@ button:focus-visible { outline: none; }
   .pill { transition: none; transform: none; }
   .spin, .chip.skel, .menu .skrow { animation: none; }
 }
+/* Slim metallic floating bar: compact outer strip, inner bevelled action pill with green play
+   triangle, and two crisp mini square buttons beside it. */
+.pill {
+  --bg: #dce6f3; --bg2: #bacbe1; --bd: #7892b5; --tx: #163b75; --tx2: #3d5272; --hov: #e6eefa;
+  gap: calc(3px * var(--s)); height: calc(23px * var(--s)); padding: calc(2px * var(--s)) calc(3px * var(--s));
+  border-radius: calc(3px * var(--s));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75), 0 1px 4px rgba(0, 0, 0, .42);
+  font-size: calc(11.5px * var(--s));
+}
+.go { gap: calc(5px * var(--s)); padding-inline: calc(6px * var(--s)) calc(9px * var(--s)); border-radius: calc(5px * var(--s)); cursor: pointer; }
+.pill:not(.bare) .go {
+  border: 1px solid #6c88ae;
+  background: linear-gradient(180deg, #eef4fc 0%, #cddbef 52%, #b9cde8 100%);
+  color: var(--tx);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .88);
+}
+.pill:not(.bare) .go:hover {
+  background: linear-gradient(180deg, #f6faff 0%, #dae7f7 52%, #c7d9f1 100%);
+}
+.pill:not(.bare) .go .label { font-weight: 700; color: #163b75; }
+.pill:not(.bare) .go:hover .label { color: #cc2900; }
+.pill.compact:not(.bare) .go { padding-inline: calc(5px * var(--s)); }
+.grip, .pill:not(.bare):hover .grip { display: none; }
+.chip { display: none; }
+.icon, .icon img, .icon svg { width: calc(13px * var(--s)); height: calc(13px * var(--s)); }
+.pill[data-state="ready"] .icon .logo, .pill[data-state="looking"] .icon .logo { display: none; }
+.pill[data-state="ready"] .icon .i-play, .pill[data-state="looking"] .icon .i-play { display: block; }
+.pill[data-state="looking"] .icon .i-play { opacity: .6; }
+.spin { border-color: rgba(22, 59, 117, .25); border-top-color: var(--tx); }
+.more { display: none !important; }
+.x {
+  width: calc(17px * var(--s)); height: calc(17px * var(--s)); align-self: center;
+  border: 1px solid #6c88ae; border-radius: calc(3px * var(--s));
+  background: linear-gradient(180deg, #f2f6fc 0%, #c4d5eb 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85);
+  color: #24406b;
+}
+.x:hover {
+  background: linear-gradient(180deg, #ffffff 0%, #d8e5f6 100%);
+  color: #0e2446;
+}
+.x svg { width: calc(8px * var(--s)); height: calc(8px * var(--s)); }
+.pill.dragging { box-shadow: 0 4px 10px rgba(0, 0, 0, .38); }
+/* Flat dark charcoal dropdown list over the player: qualities, subtitles, and the full window link only. */
+.menu {
+  --bg: #232323; --bd: #484848; --tx: #efefef; --tx2: #b8b8b8; --hov: #353535;
+  --accent: #7cc4ff; --go: #4ec95b;
+  min-width: 320px; width: max-content; max-width: min(500px, calc(100vw - 16px));
+  padding: 4px 0; border-radius: 4px;
+  background: #232323; color: #efefef; border: 1px solid #484848;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, .55);
+}
+.mh, .mh + .hr { display: none; }
+.menu button { height: 26px; border-radius: 0; padding-inline: 12px; }
+.menu button.sel::before { display: none; }
+.menu .n { width: 18px; color: var(--tx2); font-size: 11.5px; }
+.menu .fg:not([data-sub-group]),
+.menu .cap,
+.menu .best,
+.menu .hr.more-sep,
+.menu [data-act="part"],
+.menu [data-act="home"],
+.menu [data-act="hide"],
+.menu [data-act="fullscreen"],
+.menu [data-act="never"],
+.menu [data-act="settings"] { display: none !important; }
+.hr { background: #3c3c3c; margin: 3px 0; }
+.filters { padding: 3px 12px 6px; border-bottom: 1px solid #3c3c3c; }
+.menu .fc { background: #2d2d2d; border-color: #4a4a4a; color: #d8d8d8; height: 21px; padding-inline: 7px; }
+.menu .fc:hover { background: #3b3b3b; color: #fff; }
+.menu .fc[aria-checked="true"] { border-color: #4ec95b; background: rgba(78, 201, 91, .18); color: #fff; }
+.note { padding: 6px 12px; }
 `;
   // A constructed sheet: a page whose Content-Security-Policy refuses inline styles can't strip
   // it (Firefox applies the page's policy to what a content script adds).
@@ -1492,6 +1559,7 @@ button:focus-visible { outline: none; }
     <span class="grip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span>
     <span class="icon">
       <img class="logo" alt="" draggable="false">
+      <svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2.2v11.6L13.6 8z" fill="#2fae3a" stroke="#1d7a25" stroke-width="1" stroke-linejoin="round"/></svg>
       <span class="spin"></span>
       <svg class="i-sent" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="var(--ok)"/><path d="M4.6 8.2 7 10.5l4.4-4.6" stroke="#fff" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <svg class="i-warn" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="var(--warn-dot)"/><path d="M8 4.2v4.6" stroke="#1b1b1b" stroke-width="1.7" stroke-linecap="round"/><circle cx="8" cy="11.4" r="1" fill="#1b1b1b"/></svg>
@@ -1522,7 +1590,7 @@ button:focus-visible { outline: none; }
   <div class="hr"></div>
   <button role="menuitem" data-act="window"><span class="mi"><svg viewBox="0 0 16 16" ${ICON} stroke-width="1.4"><path d="M2.5 4h11M2.5 8h11M2.5 12h7"/></svg></span><span></span></button>
   <button role="menuitem" data-act="part"><span class="mi"><svg viewBox="0 0 16 16" ${ICON} stroke-width="1.4"><path d="M3.5 2.5v11M12.5 2.5v11M3.5 8h9M6 6l-2.5 2L6 10M10 6l2.5 2L10 10"/></svg></span><span></span></button>
-  <div class="hr"></div>
+  <div class="hr more-sep"></div>
   <button role="menuitem" data-act="home" hidden><span class="mi"><svg viewBox="0 0 16 16" ${ICON} stroke-width="1.4"><rect x="2.5" y="2.5" width="11" height="11" rx="1.5"/><path d="M9 5.5h1.5v1.5"/></svg></span><span></span></button>
   <button role="menuitem" data-act="hide"><span class="mi"><svg viewBox="0 0 16 16" ${ICON} stroke-width="1.4"><circle cx="8" cy="8" r="5.5"/><path d="M4.2 11.8l7.6-7.6"/></svg></span><span></span><span class="k">Esc</span></button>
   <button role="menuitemcheckbox" aria-checked="false" data-act="fullscreen"><span class="mi"><svg viewBox="0 0 16 16" ${ICON} stroke-width="1.4"><path d="M3 6V3h3M10 3h3v3M13 10v3h-3M6 13H3v-3"/></svg></span><span></span><span class="k"></span></button>
@@ -1689,6 +1757,42 @@ button:focus-visible { outline: none; }
     }
     return feedSeen.feed;
   }
+  // External <track> subtitles on `<video>` (rejecting sprite/thumbnail/chapter tracks).
+  const SUB_NOISE_TRACK = /(?:thumb|thumbnail|sprite|storyboard|trickplay|preview|chapter)s?(?:[-_.\d]|$)/i;
+  function domSubtitles(v) {
+    if (!v || typeof v.querySelectorAll !== "function") return [];
+    const out = [];
+    const seen = new Set();
+    try {
+      for (const tr of v.querySelectorAll("track")) {
+        const kind = String(tr.kind || tr.getAttribute?.("kind") || "").toLowerCase();
+        if (kind && kind !== "subtitles" && kind !== "captions") continue;
+        const raw = tr.src || tr.getAttribute?.("src") || "";
+        if (!raw) continue;
+        let u;
+        try {
+          u = new URL(raw, location.href);
+        } catch {
+          continue;
+        }
+        if (u.protocol !== "http:" && u.protocol !== "https:") continue;
+        const url = u.href;
+        if (seen.has(url)) continue;
+        const lang = String(tr.srclang || tr.getAttribute?.("srclang") || "").trim().slice(0, 16);
+        const label = String(tr.label || tr.getAttribute?.("label") || "").trim().slice(0, 60);
+        if (SUB_NOISE_TRACK.test(u.pathname) || SUB_NOISE_TRACK.test(label)) continue;
+        seen.add(url);
+        const extMatch = /\.(vtt|srt|ass|ssa|ttml|dfxp|webvtt)(?:[?#]|$)/i.exec(u.pathname);
+        const ext = extMatch ? (extMatch[1].toLowerCase() === "webvtt" ? "vtt" : extMatch[1].toLowerCase()) : "vtt";
+        out.push({ url, ext, lang, label });
+        if (out.length >= 32) break;
+      }
+    } catch {
+      // Unreadable DOM track list.
+    }
+    return out;
+  }
+
   // The look-up for what the button over `c.v` sends: its plain file's own (none asked), the
   // one asked, or null.
   function lookOf(c) {
@@ -1714,11 +1818,13 @@ button:focus-visible { outline: none; }
     const page = c.d.url === null && !c.d.blob && c.d.page ? pageStream() : "";
     if (c.d.url === null && !c.d.blob && !page) return null;
     const og = location.href === landedAt ? document.querySelector('meta[property="og:title"]')?.content : "";
+    const domSubs = typeof domSubtitles === "function" ? domSubtitles(c.v) : [];
     const asked = {
       src: c.d.src || page,
       title: (og || document.title || "").trim(),
       url: c.d.url,
       at: c.d.at,
+      ...(domSubs.length ? { subs: domSubs } : {}),
     };
     const l = { state: "pending", at: Date.now(), href: location.href, asked };
     looks.set(c.key, l);
@@ -2223,7 +2329,7 @@ button:focus-visible { outline: none; }
   // window either way: where neither side has room for it whole, its list of qualities is made
   // shorter (it scrolls) on the side with more room (menuFit).
   function placeMenu(top, left, w) {
-    const gap = (pill.offsetHeight || 30) + 6;
+    const gap = (pill.offsetHeight || 23) + 3;
     const full = Math.min(rows.scrollHeight, 300, innerHeight * 0.45);
     const fit = menuFit(top, menu.offsetHeight, rows.offsetHeight, full, innerHeight, gap);
     const list = fit.list === null ? "" : `${fit.list}px`;
@@ -2234,7 +2340,7 @@ button:focus-visible { outline: none; }
 
   function placeTip(left, w) {
     if (tip.classList.contains("on")) {
-      tip.style.top = `${(pill.offsetHeight || 30) + 6}px`;
+      tip.style.top = `${(pill.offsetHeight || 23) + 4}px`;
       tip.style.left = towardEnd(left, w) ? `${w - tip.offsetWidth}px` : "0";
     }
   }
@@ -2700,7 +2806,8 @@ button:focus-visible { outline: none; }
       if (d.drm) return render();
       const og = location.href === landedAt ? document.querySelector('meta[property="og:title"]')?.content : "";
       const title = (og || document.title || "").trim();
-      const asked = { src: d.src, title, url: d.url, at: d.at, ...(part === null ? {} : { part }) };
+      const domSubs = domSubtitles(video);
+      const asked = { src: d.src, title, url: d.url, at: d.at, ...(part === null ? {} : { part }), ...(domSubs.length ? { subs: domSubs } : {}) };
       const j = { video, src: video.currentSrc || "", href: location.href, asked, row, toWindow };
       const c = { v: video, d, key: lookKey(d) };
       let l = lookOf(c);
@@ -2719,6 +2826,7 @@ button:focus-visible { outline: none; }
       // the post is the user's step ("Open post"; the menu's "All qualities…" still has the window).
       if (a.act !== "offer" && l.post && l.state === "failed") return showFlash({ kind: "warn", text: t("video_open_post") }, l);
       if (a.act !== "offer") return await useWindow(playedJob(j, l));
+      if (a.preview) return await useWindow(playedJob(j, l));
       const choices = l.choices;
       const i = row && Number.isInteger(row.choice) ? row.choice : choices.indexOf(bestOf(l));
       return await pick(j, l, Math.max(0, i));
@@ -2739,7 +2847,11 @@ button:focus-visible { outline: none; }
   async function pick(j, l, i) {
     if (!l.token || l.picked || !(i >= 0 && i < Math.min(l.choices.length, 100))) return useWindow(playedJob(j, l));
     l.picked = true;
-    const s = replyState(await send({ type: "video-pick", token: l.token, choice: i }));
+    const subMsg =
+      Array.isArray(l.subtitles) && l.subtitles.length && subPick !== undefined
+        ? { type: "video-pick", token: l.token, choice: i, subLang: subPick, ...(subPick && subPickAuto ? { subAuto: true } : {}) }
+        : null;
+    const s = replyState(await (subMsg ? send(subMsg) : send({ type: "video-pick", token: l.token, choice: i })));
     if (!s) return endStatus(true);
     // Downloading, queued, or handed to the app ("sent"): green, with "Show". Anything else (the
     // look-up forgotten, another window's, an older app): the window.
@@ -2823,6 +2935,11 @@ button:focus-visible { outline: none; }
   // opens and again when the look-up ends.
   function fillMenu() {
     const c = video ? describeNow(video) : null;
+    if (((c && c.key) || "") !== subKey) {
+      subKey = (c && c.key) || "";
+      subPick = undefined;
+      subPickAuto = false;
+    }
     const look = lookOf(c);
     const site = host.replace(/^www\./, "");
     $(".mh .t").textContent = String((look && look.title) || document.title || "").slice(0, 200);
@@ -2835,29 +2952,38 @@ button:focus-visible { outline: none; }
     note.replaceChildren();
     const best = bestOf(look);
     if (look && look.file) {
-      rows.append(topRow(best, { file: true }));
+      const fileRow = row(best, -1, 1, false);
+      delete fileRow.dataset.choice;
+      fileRow.dataset.row = "file";
+      fileRow.classList.add("sel");
+      rows.append(fileRow);
     } else if (look && look.state === "pending") {
-      // Looking: the best already takes a click; its lines come when it ends.
       say(t("video_looking"));
-      rows.append(topRow(null, {}));
+      const tr = topRow(null, {});
+      tr.hidden = true;
+      rows.append(tr);
       for (let i = 0; i < 3; i += 1) {
         const s = document.createElement("div");
         s.className = "skrow";
         s.setAttribute("aria-hidden", "true");
         rows.append(s);
       }
-    } else if (look && look.state === "ready" && Array.isArray(look.choices) && look.choices.length) {
+    } else if (look && (look.state === "ready" || look.state === "preview") && Array.isArray(look.choices) && look.choices.length) {
       const choices = look.choices.slice(0, 100);
       // The site's filter (#1735): its chips, and only the qualities it keeps; "Download best" the
       // best of those.
       const kept = filterChoices(choices, filter);
-      fillFilters(kept);
+      fillFilters(kept, look);
       const keep = new Set(kept.keep);
       const top = bestOf({ state: "ready", choices: kept.keep.map((i) => choices[i]) }) || best;
       const groups = groupChoices(choices, 100);
-      rows.append(topRow(top, { choice: choices.indexOf(top) }));
+      const bestRow = topRow(top, { choice: choices.indexOf(top) });
+      bestRow.hidden = true;
+      bestRow.classList.remove("sel");
+      rows.append(bestRow);
       let n = 0;
-      for (const [kind, words] of [["video", "video_tab_video"], ["audio", "video_tab_audio"]]) {
+      const kinds = groups.video.length ? [["video", "video_tab_video"]] : [["audio", "video_tab_audio"]];
+      for (const [kind, words] of kinds) {
         const shown = groups[kind].filter((i) => keep.has(i));
         if (!shown.length) continue;
         const cap = document.createElement("div");
@@ -2865,9 +2991,14 @@ button:focus-visible { outline: none; }
         cap.dataset.kind = kind;
         cap.textContent = t(words);
         rows.append(cap);
-        for (const i of shown) rows.append(row(choices[i], i, (n += 1), choices[i] === top));
+        for (const i of shown) {
+          const r = row(choices[i], i, (n += 1), choices[i] === top);
+          if (n === 1) r.classList.add("sel");
+          rows.append(r);
+        }
       }
-      tell(noticeOf(look));
+      if (look.state === "preview") say(t("video_preview_note"));
+      else tell(noticeOf(look));
     } else if (look) {
       // What the look-up came to, in its words; the window does the rest.
       const a = lookupAction(look, t);
@@ -2880,7 +3011,7 @@ button:focus-visible { outline: none; }
   // The filters' chips (#1735) for what filterChoices made of this video's qualities (`f`): what it
   // lists (when it has both kinds), its file types and its codecs (where they differ), each row
   // one part of the site's filter. Words as text only.
-  function fillFilters(f) {
+  function fillFilters(f, look) {
     const group = (dim, label, values, named) => {
       if (!values.length) return null;
       const g = document.createElement("div");
@@ -2908,8 +3039,35 @@ button:focus-visible { outline: none; }
       group("type", t("video_filter_type"), any(f.types), true),
       group("codec", t("video_filter_codec"), any(f.codecs), true),
     ].filter(Boolean);
+    const subs = look && Array.isArray(look.subtitles) ? look.subtitles : [];
+    if (subs.length) {
+      const g = document.createElement("div");
+      g.className = "fg";
+      g.dataset.subGroup = "1";
+      g.setAttribute("role", "group");
+      g.setAttribute("aria-label", t("video_subs"));
+      g.append(span("fl", t("video_subs")));
+      const active = subPick !== undefined ? subPick : (typeof look.defaultSub === "string" ? look.defaultSub : "");
+      const addSub = (code, label, automatic = false) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "fc";
+        b.setAttribute("role", "menuitemradio");
+        b.setAttribute("aria-checked", String(active === code));
+        b.dataset.sub = code;
+        if (automatic) b.dataset.auto = "1";
+        b.textContent = label;
+        g.append(b);
+      };
+      addSub("", t("video_sub_none"), false);
+      for (const s of subs) {
+        if (!s || typeof s.code !== "string" || !s.code) continue;
+        addSub(s.code, String(s.label || s.code), Boolean(s.automatic));
+      }
+      made.push(g);
+    }
     filters.replaceChildren(...made);
-    filters.hidden = !made.length;
+    filters.hidden = !subs.length;
   }
 
   // A filter's chip chosen: kept for the site (forgotten when it lists everything), the list
@@ -3007,7 +3165,7 @@ button:focus-visible { outline: none; }
     const fs = span("f", f);
     if (best) fs.append(span("best", t("video_best")));
     if (c && c.compatible === true) b.title = String(c.label ?? "").slice(0, 200);
-    b.append(span("n", String(n)), span("q", q), fs, span("z", rowText(c, lang).size));
+    b.append(span("n", `${n}.`), span("q", q), fs, span("z", rowText(c, lang).size));
     return b;
   }
 
@@ -3029,13 +3187,14 @@ button:focus-visible { outline: none; }
     menuOpen = true;
     // Back to its corner, once it was moved on this site.
     item("home").hidden = !chosen;
+    for (const act of ["part", "home", "hide", "fullscreen", "never", "settings"]) item(act).hidden = true;
     fillMenu();
     menu.classList.add("open");
     more.setAttribute("aria-expanded", "true");
     lastMove = Date.now();
     position();
-    // On the chosen line ("Download best"), else the first item.
-    focusItem(rows.querySelector("button.sel") || menuItems()[0]);
+    // On the chosen line, else the first item.
+    focusItem(rows.querySelector("button.sel:not([hidden])") || menuItems()[0]);
   }
 
   function closeMenu() {
@@ -3045,12 +3204,20 @@ button:focus-visible { outline: none; }
     menu.classList.remove("open");
     more.setAttribute("aria-expanded", "false");
     // The keyboard's focus back on its button, not lost with the menu.
-    if (back) more.focus();
+    if (back) go.focus();
   }
 
   // An item of the menu, clicked or by key.
   function runItem(b) {
     if (!b) return;
+    if (b.dataset.sub !== undefined) {
+      subPick = b.dataset.sub;
+      subPickAuto = b.dataset.auto === "1";
+      fillMenu();
+      const same = [...filters.querySelectorAll(".fc")].find((x) => x.dataset.sub === String(subPick));
+      focusItem(same || rows.querySelector("button.sel") || menuItems()[0]);
+      return;
+    }
     if (b.dataset.filter !== undefined) return setFilter(b.dataset.filter, b.dataset.value || "");
     if (b.dataset.choice !== undefined) return download({ choice: Number(b.dataset.choice) });
     if (b.dataset.row !== undefined) return download();
@@ -3067,14 +3234,7 @@ button:focus-visible { outline: none; }
     // #1662: the app's window with Part ticked, From where the video is now.
     if (act === "part") return download(null, true, partFrom(video));
     if (act === "fullscreen") {
-      hideFullscreen = !hideFullscreen;
-      syncFullscreenItem();
-      try {
-        ext.storage.local.set({ hideVideoFullscreen: hideFullscreen }).catch(() => {});
-      } catch {
-        // Without storage: kept for this page.
-      }
-      if (hideFullscreen && inFullscreen()) hide(true);
+      if (inFullscreen()) hide(true);
       return;
     }
     closeMenu();
@@ -3139,7 +3299,7 @@ button:focus-visible { outline: none; }
     const inMenu = menuOpen && focused && menu.contains(focused);
     if (e.key === "Escape" && menuOpen) {
       closeMenu();
-      more.focus();
+      go.focus();
       e.preventDefault();
       e.stopPropagation();
     } else if (e.key === "Escape" && focused && pill.contains(focused)) {
@@ -3210,6 +3370,10 @@ button:focus-visible { outline: none; }
       });
     }
   });
+  function activateMain() {
+    menuOpen ? closeMenu() : openMenu();
+  }
+
   const endDrag = (e) => {
     if (!dragging || e.pointerId !== dragging.id) return;
     if (dragging.frame) cancelAnimationFrame(dragging.frame);
@@ -3220,8 +3384,8 @@ button:focus-visible { outline: none; }
     pill.classList.remove("dragging");
     guide.classList.remove("on");
     if (!d.moved) {
-      // A click: the quality one click gets (a status's own buttons do the rest).
-      if (e.type === "pointerup" && !pill.classList.contains("bare")) download();
+      // A click: open the clean stream list (or download a single direct file).
+      if (e.type === "pointerup" && !pill.classList.contains("bare")) activateMain();
       return;
     }
     const { roomX, roomY } = rects();
@@ -3260,7 +3424,7 @@ button:focus-visible { outline: none; }
   go.addEventListener("pointercancel", endDrag);
   // Keyboard: Enter / Space (a real button's click without a pointer).
   go.addEventListener("click", (e) => {
-    if (e.detail === 0 && e.isTrusted && !pill.classList.contains("bare")) download();
+    if (e.detail === 0 && e.isTrusted && !pill.classList.contains("bare")) activateMain();
   });
 
   // ---- wiring -----------------------------------------------------------------------------------
