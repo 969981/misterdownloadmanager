@@ -74,6 +74,10 @@
 #. count in the download list (sizes, speeds, status)
 #. {n} = a number (keep the braces as they are)
 @plural	{n} byte|{n} bytes	{n} byte|{n} bytes
+#. count in the Download video window
+#. the phone's Download video page: how many qualities and sounds the video offers
+#. {n} = a number (keep the braces as they are)
+@plural	{n} choice|{n} choices	{n} choice|{n} choices
 #. count in the main window; count in phone.rs
 #. {n} = a number (keep the braces as they are)
 @plural	{n} download|{n} downloads	{n} download|{n} downloads
@@ -653,6 +657,9 @@
 #. Options → DNS settings: the test is running
 #. the trailing ... means it is still going on: keep it
 	Asking...	Asking...
+#. text in the Download video window
+#. the phone's Download video page: the tab of the choices that are the sound alone
+	Audio only	Audio only
 #. text in the Download video window
 #. a choice in the Download video window: only the sound; {type} is MP3, M4A…
 	Audio only {type}	Audio only {type}
@@ -1367,6 +1374,10 @@
 #. text in helpers.rs
 #. the headline of the first start's helpers window
 	Download videos from YouTube and 1,000+ sites	Download videos from YouTube and 1,000+ sites
+#. text in the Download video window
+#. the phone's Download video page: its go button; {choice} the quality ("1080p") or the sound's kind, {size} its size
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+	Download {choice} · {size}	Download {choice} · {size}
 #. text in the Scheduler window
 #. {files} is a number box (with up/down arrows), drawn where it stands in the translation
 	Download {files} files at the same time	Download {files} files at the same time
@@ -5289,7 +5300,7 @@
 #. Helpers: a newer version is downloaded and checked, and is used as soon as the downloads using this helper end; {version} = its version
 #. {version} = a version number (keep the braces as they are)
 	Version {version} is ready: used once its downloads end	Version {version} is ready: used once its downloads end
-#. text in the download list (sizes, speeds, status)
+#. text in the download list (sizes, speeds, status); text in the Download video window
 #. category name: video files
 	Video	Video
 #. text in setup.rs
@@ -5634,6 +5645,9 @@
 #. Link grabber's Source line, after where the links came from: a folder (an FTP folder, a web server's "Index of" page) held more files or subfolders than Link grabber lists; {folder} is its name, {n} how many of its files are listed (10,000)
 #. {n} = a number (keep the braces as they are)
 	{folder}: only its first {n} files	{folder}: only its first {n} files
+#. text in the Download video window
+#. frames a second of a video's choice, "24 fps"
+	{fps} fps	{fps} fps
 #. text in a download's progress window
 #. {have} and {total} = numbers of pieces; {size} = one piece's size
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)

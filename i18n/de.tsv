@@ -9652,3 +9652,11 @@ unit	{n} MB/sec	{n} MB/s
 	View	Ansicht
 #, machine
 	{theme} · follows the phone's light or dark	{theme} · folgt dem hellen oder dunklen Modus des Telefons
+#, machine
+@plural	{n} choice|{n} choices	{n} Auswahl|{n} Auswahlmöglichkeiten
+#, machine
+	Audio only	Nur Audio
+#, machine
+	Download {choice} · {size}	{choice} herunterladen · {size}
+#, machine
+	{fps} fps	{fps} fps

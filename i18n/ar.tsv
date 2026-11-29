@@ -8078,3 +8078,11 @@ unit	{n} MB/sec	{n} ميغابايت/ثانية
 	View	العرض
 #, machine
 	{theme} · follows the phone's light or dark	{theme} · يتبع الوضع الفاتح أو الداكن للهاتف
+#, machine
+@plural	{n} choice|{n} choices	{n} خيار|{n} خيار|{n} خيار|{n} خيارات|{n} خيارا|{n} خيار
+#, machine
+	Audio only	الصوت فقط
+#, machine
+	Download {choice} · {size}	تنزيل {choice} · {size}
+#, machine
+	{fps} fps	{fps} إطارا في الثانية
