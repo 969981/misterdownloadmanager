@@ -154,15 +154,15 @@ pub fn main(args: Vec<String>) -> ExitCode {
             );
             return ExitCode::FAILURE;
         }
-        s.aria2_secret = secret.to_owned();
+        s.aria2_token = secret.to_owned();
     } else if s.aria2_on {
         // No secret given: the one saved, else a new one, kept in a file only this user can
         // read. It is never printed: a server's output is often kept in logs others can read.
-        if s.aria2_secret.trim().len() < crate::app::aria2::MIN_SECRET {
-            s.aria2_secret = crate::app::aria2::new_secret();
+        if s.aria2_token.trim().len() < crate::app::aria2::MIN_SECRET {
+            s.aria2_token = crate::app::aria2::new_secret();
         }
         let file = data.join(ARIA2_SECRET_FILE);
-        if let Err(e) = mdm_ipc::private_write(&file, s.aria2_secret.as_bytes()) {
+        if let Err(e) = mdm_ipc::private_write(&file, s.aria2_token.as_bytes()) {
             eprintln!(
                 "The aria2 RPC's secret could not be written to {}: {e}",
                 file.display()

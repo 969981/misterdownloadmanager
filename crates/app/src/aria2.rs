@@ -90,7 +90,7 @@ pub fn config(settings: &Settings) -> mdm_aria2::Config {
         port: settings.aria2_port,
         network,
         hosts: remote.hosts,
-        secret: settings.aria2_secret.trim().to_owned(),
+        secret: settings.aria2_token.trim().to_owned(),
         pages: settings.aria2_pages,
     }
 }
@@ -743,8 +743,8 @@ impl App {
 
     /// The aria2 RPC as Options say now (started, stopped, moved or given a new secret).
     pub(super) fn aria2_apply(&mut self) {
-        if self.settings.aria2_on && self.settings.aria2_secret.trim().len() < MIN_SECRET {
-            self.settings.aria2_secret = new_secret();
+        if self.settings.aria2_on && self.settings.aria2_token.trim().len() < MIN_SECRET {
+            self.settings.aria2_token = new_secret();
             self.dirty = true;
         }
         if let Some(s) = &self.aria2_server {

@@ -814,7 +814,7 @@ impl OptionsDialog {
                 s.limits_hours = self.hours.parse().unwrap_or(s.limits_hours).max(1);
                 s.remote_port = self.remote_port();
                 s.aria2_port = self.aria2_port();
-                s.aria2_secret = self.aria2_secret();
+                s.aria2_token = self.aria2_secret();
                 s.test_archives_gb = self
                     .test_gb
                     .trim()
@@ -3960,13 +3960,13 @@ impl OptionsDialog {
     /// aria2 RPC's secret as typed; one too short to be safe keeps the saved one (a new one
     /// when none was: the app makes it as the server starts).
     fn aria2_secret(&self) -> String {
-        let typed = self.s.aria2_secret.trim();
+        let typed = self.s.aria2_token.trim();
         if typed.chars().count() >= crate::app::aria2::MIN_SECRET
             && !typed.contains(char::is_whitespace)
         {
             typed.to_owned()
         } else {
-            self.from.aria2_secret.clone()
+            self.from.aria2_token.clone()
         }
     }
 
@@ -3976,7 +3976,7 @@ impl OptionsDialog {
         let (d, f) = (&self.s, &self.from);
         (d.aria2_on, d.aria2_network, d.aria2_pages) != (f.aria2_on, f.aria2_network, f.aria2_pages)
             || self.aria2_port() != f.aria2_port
-            || self.aria2_secret() != f.aria2_secret
+            || self.aria2_secret() != f.aria2_token
             || (d.aria2_network && d.remote_listen != f.remote_listen)
     }
 
@@ -4392,8 +4392,8 @@ impl OptionsDialog {
                 );
                 let on = self.s.aria2_on;
                 // Turned on without a secret yet: one is made at once, to copy before OK.
-                if on && self.s.aria2_secret.trim().is_empty() {
-                    self.s.aria2_secret = crate::app::aria2::new_secret();
+                if on && self.s.aria2_token.trim().is_empty() {
+                    self.s.aria2_token = crate::app::aria2::new_secret();
                 }
                 let color = if on { LIGHT_TEXT() } else { LIGHT_DISABLED() };
                 text(&p, o.x + 14.0, o.y + 121.0, crate::i18n::t("Port:"), color);
@@ -4433,12 +4433,12 @@ impl OptionsDialog {
                 winui::edit_light(
                     ui,
                     r(o, 130.0, 190.0, 276.0, 21.0),
-                    &mut self.s.aria2_secret,
+                    &mut self.s.aria2_token,
                     on,
                     false,
                 );
                 let secret = self.aria2_secret();
-                let typed = self.s.aria2_secret.trim().to_owned();
+                let typed = self.s.aria2_token.trim().to_owned();
                 // i18n: Options → Remote → aria2 RPC button: copy the secret
                 if winui::button_light(
                     ui,
@@ -4470,7 +4470,7 @@ impl OptionsDialog {
                 )
                 .clicked()
                 {
-                    self.s.aria2_secret = crate::app::aria2::new_secret();
+                    self.s.aria2_token = crate::app::aria2::new_secret();
                 }
                 text(
                     &p,

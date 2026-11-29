@@ -520,7 +520,7 @@ pub struct Settings {
     /// Its port (aria2's own, 6800, by default).
     pub aria2_port: u16,
     /// The secret every call carries (`token:<secret>`): made the first time it is turned on.
-    pub aria2_secret: String,
+    pub aria2_token: String,
     /// Calls from the local network too, on Remote's Listen on addresses (else 127.0.0.1 only).
     pub aria2_network: bool,
     /// Web pages of other sites may call it (AriaNg in a browser tab), with the secret.
@@ -808,7 +808,7 @@ impl Default for Settings {
             remote_listen: String::new(),
             aria2_on: false,
             aria2_port: mdm_aria2::PORT,
-            aria2_secret: String::new(),
+            aria2_token: String::new(),
             aria2_network: false,
             aria2_pages: false,
             torrent_keep_sharing: false,
