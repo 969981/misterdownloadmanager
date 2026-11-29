@@ -569,6 +569,20 @@ Bug fixes from the first days of 0.5.0, a Safari extension, and more file types.
 
 Everything below ships together, in version 0.6.0, the next release.
 
+- ✅ **Send to device**: right-click a download → **Send to ▸** a paired phone or computer (and
+  **Send to** in Download File Info and Download video); devices on the network found with
+  DNS-SD, paired with the code they show; an unfinished download goes as its address with its
+  cookies, a finished one as its file (resumable, checked by its SHA-256); the Google Play
+  edition never takes a YouTube address, it gets the file
+  ([#2141](https://github.com/anefzaoui/misterdownloadmanager/issues/2141)). The phone's side
+  comes with the Android app
+- ✅ A **Download duration** column in the main download list showing active download time (`MM:SS`
+  or `HH:MM:SS`, excluding pauses, app downtime and torrent seeding), hidden by default and
+  sortable by clicking its header (unmeasured items always at the bottom)
+  ([#2116](https://github.com/anefzaoui/misterdownloadmanager/issues/2116), from
+  [discussion #2082](https://github.com/anefzaoui/misterdownloadmanager/discussions/2082))
+- ✅ Headless / Docker server: configure custom download categories via `MDM_CATEGORIES` or
+  `--categories` (comma-separated names, optional file extensions and folders)
 - ✅ Magnet links clicked in the browser reach MDM's **Add torrent** window while Torrent settings take torrents, even without OS protocol association; right-click **Download with Mister Download Manager** sends a magnet link regardless of that setting ([#2025](https://github.com/anefzaoui/misterdownloadmanager/issues/2025))
 - ✅ **Tasks → Torrent settings... → Own trackers...** opens a window for your own trackers (one address a line, `http`,
   `https`, or `udp`), added after a new public torrent's own trackers (never to private torrents,
@@ -2470,8 +2484,10 @@ These ship in a later version, when they're ready.
   APKs for each processor, signed, their version code from git, checked as the stores read
   them, and built unsigned in CI); what the first closed test's start-check found (in review:
   the screen coming back after Android starts it again, Add link's sheet above the keyboard,
-  MDM's folders made without asking, the downloads' progress kept in the app's storage, an
-  emulator run on Android 16 in CI); then its releases
+  MDM's folders made without asking, the downloads' progress kept in the app's storage, a
+  privacy policy link in the app, an emulator run on Android 16 in CI); then its releases. With
+  it, Send to device from and to the phone
+  ([#2141](https://github.com/anefzaoui/misterdownloadmanager/issues/2141))
 
 ### Bugs being looked into
 
