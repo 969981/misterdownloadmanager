@@ -9581,3 +9581,15 @@ unit	{n} MB	{n} Mo
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} Mo/s
+#, machine
+	Download tasks	Tâches de téléchargement
+#, machine
+	Search file names or addresses	Rechercher un nom de fichier ou une adresse
+#, machine
+	Sort by	Trier par
+#, machine
+	Task details	Détails de la tâche
+#, machine
+	Last 60 seconds	60 dernières secondes
+#, machine
+column	Progress	Progression

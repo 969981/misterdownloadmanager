@@ -2,9 +2,8 @@
 
 [← Back to docs index](README.md)
 
-A theme changes how MDM looks and keeps everything where it was: the same windows, menus and
-buttons in the same places, drawn in other colours, shapes and icons. Each theme has a light and
-a dark side.
+A theme changes the colours, shapes and icons in MDM. The workspace themes also change where
+the download list, navigation and settings appear.
 
 ## Pick one
 
@@ -18,6 +17,20 @@ accent colour and contrast), **High contrast**, and the style themes **Metro**, 
 icons, and on Windows its own title bar. [Getting started](getting-started.md#themes) describes
 each one; the website's [Themes page](https://misterdownloadmanager.com/themes.html) shows them
 all, light and dark.
+
+### Workspace themes
+
+Select **A1 Deep Blue**, **A2 Warm Paper**, **A3 Violet Glass**, **A4 Graphite Mint**, or
+**A5 Obsidian** from **View → Theme**. **Classic** remains the default. You can switch back and
+forth at any time from the same menu. Both layouts share your downloads, queues and settings.
+
+Use the search field to filter file names or addresses.
+Select a download to see its details on a wide window. In a smaller window, the details button
+opens the selected download's properties. Open **Settings** from the bottom of the sidebar.
+The version and current download count sit in the status bar.
+
+With the matching browser extension and native host, the download button over videos updates
+its colours to match the selected workspace theme.
 
 ## Where theme files go
 

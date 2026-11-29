@@ -9586,3 +9586,15 @@ unit	{n} MB	{n}MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n}MB/초
+#, machine
+	Download tasks	다운로드 작업
+#, machine
+	Search file names or addresses	파일 이름 또는 주소 검색
+#, machine
+	Sort by	정렬 기준
+#, machine
+	Task details	작업 세부 정보
+#, machine
+	Last 60 seconds	최근 60초
+#, machine
+column	Progress	진행률

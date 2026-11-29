@@ -9586,3 +9586,15 @@ unit	{n} MB	{n} ሜባ
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} ሜባ/ሰከንድ
+#, machine
+	Download tasks	የማውረድ ተግባራት
+#, machine
+	Search file names or addresses	የፋይል ስሞችን ወይም አድራሻዎችን ፈልግ
+#, machine
+	Sort by	ደርድር በ
+#, machine
+	Task details	የተግባር ዝርዝሮች
+#, machine
+	Last 60 seconds	ያለፉት 60 ሰከንዶች
+#, machine
+column	Progress	ሂደት

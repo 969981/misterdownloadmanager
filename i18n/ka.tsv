@@ -9573,3 +9573,15 @@ unit	{n} MB	{n} მბ
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} მბ/წმ
+#, machine
+	Download tasks	ჩამოტვირთვის დავალებები
+#, machine
+	Search file names or addresses	ფაილის სახელების ან მისამართების ძიება
+#, machine
+	Sort by	დალაგება
+#, machine
+	Task details	დავალების დეტალები
+#, machine
+	Last 60 seconds	ბოლო 60 წამი
+#, machine
+column	Progress	პროგრესი

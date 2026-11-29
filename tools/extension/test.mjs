@@ -1057,6 +1057,32 @@ const ok = (what) => {
   );
   assert.equal(await ask({ type: "panel" }, "https://x.test/", { id: "someone-else", url: "https://x.test/", tab: {} }), undefined);
 }
+// An open video page sees the desktop theme on the next panel refresh.
+{
+  const { api, calls, listeners } = fakeApi({ firefox: false });
+  let theme = "workspace-deep-blue";
+  let now = Date.now();
+  class Clock extends Date {
+    static now() { return now; }
+  }
+  const sendNative = api.runtime.sendNativeMessage;
+  api.runtime.sendNativeMessage = async (name, message) => {
+    const reply = await sendNative(name, message);
+    return message.panel ? { ...reply, panelTheme: theme } : reply;
+  };
+  load(api, false, { Date: Clock });
+  const sender = { id: "ours", url: "https://tube.test/video", frameId: 0, tab: {} };
+  const ask = () => new Promise((resolve) => listeners.message(
+    { type: "panel" }, sender, (reply) => resolve(JSON.parse(JSON.stringify(reply))),
+  ));
+  assert.deepEqual(await ask(), { on: true, compact: false, theme });
+  theme = "workspace-violet-glass";
+  assert.equal((await ask()).theme, "workspace-deep-blue");
+  now += 5100;
+  assert.equal((await ask()).theme, theme);
+  assert.equal(natives(calls).filter((message) => message.panel).length, 2);
+  ok("video panel: the next refresh picks up the desktop palette");
+}
 // A player playing a stream (HLS) from a blob: the button sends the manifest its frame loaded
 // first; the tab going elsewhere forgets it.
 {
@@ -2086,7 +2112,10 @@ const MPD = (protect) => `<?xml version="1.0"?>
 {
   const video = readText("../../extension/video.js");
   const icon = readFileSync(new URL("../../extension/icons/icon-48.png", import.meta.url)).toString("base64");
-  assert.ok(video.includes(`"data:image/png;base64,${icon}"`), "video.js's LOGO is extension/icons/icon-48.png");
+  const logo = video.match(/const LOGO = "data:image\/png;base64," \+ \[([\s\S]*?)\]\.join\(""\);/);
+  assert.ok(logo, "video.js has an embedded PNG logo");
+  const encoded = Array.from(logo[1].matchAll(/"([A-Za-z0-9+/=]+)",/g), ([, part]) => part).join("");
+  assert.equal(encoded, icon, "video.js's LOGO is extension/icons/icon-48.png");
   ok("video button logo");
 }
 

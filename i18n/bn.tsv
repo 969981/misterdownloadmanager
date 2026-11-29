@@ -8989,3 +8989,15 @@ unit	{n} MB	{n} এমবি
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} এমবি/সেকেন্ড
+#, machine
+	Download tasks	ডাউনলোডের কাজ
+#, machine
+	Search file names or addresses	ফাইলের নাম বা ঠিকানা খুঁজুন
+#, machine
+	Sort by	যে অনুযায়ী সাজাবেন
+#, machine
+	Task details	কাজের বিবরণ
+#, machine
+	Last 60 seconds	শেষ ৬০ সেকেন্ড
+#, machine
+column	Progress	অগ্রগতি

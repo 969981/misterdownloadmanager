@@ -9403,3 +9403,15 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/s
+#, machine
+	Download tasks	Tugas muat turun
+#, machine
+	Search file names or addresses	Cari nama fail atau alamat
+#, machine
+	Sort by	Isih mengikut
+#, machine
+	Task details	Butiran tugas
+#, machine
+	Last 60 seconds	60 saat terakhir
+#, machine
+column	Progress	Kemajuan

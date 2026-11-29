@@ -1,0 +1,58 @@
+# Fixed appearance for a workspace preset. Both system modes use these colours.
+name = "A3 Violet Glass"
+icons = "mono"
+
+[seeds]
+background = "#191621"
+surface = "#231D30"
+header = "#271E33"
+text = "#F6F0FA"
+accent = "#D7AAF9"
+selection = "#3B2A4B"
+success = "#A1DEBF"
+warning = "#F4CF96"
+error = "#F1A9BE"
+
+[sizes]
+radius = 9
+"radius.part" = 6
+"radius.check" = 4
+"radius.flyout" = 7
+"radius.menu-item" = 5
+"radius.popup" = 6
+"font.ui" = 13
+"font.dialog" = 12
+"list.row" = 58
+"list.header" = 38
+
+[controls]
+caption = "metro"
+field-focus = "border"
+focus = "ring"
+progress = "bar"
+
+[colors]
+caption = "#271E33"
+list = "#191621"
+"list.frame" = "#191621"
+header = "#191621"
+"header.sep" = "#191621"
+"list.grid" = "#392E45"
+tree = "#1C1726"
+"tree.frame" = "#443851"
+"tab.page" = "#231D30"
+"egui.panel" = "#191621"
+"menu.border" = "#443851"
+"field.border" = "#443851"
+"button.border" = "#443851"
+"button.bottom" = "#443851"
+"button.accent" = "#D7AAF9"
+"button.accent.text" = "#281637"
+"button.accent.text.pressed" = "#281637"
+"text.muted" = "#B8A9C8"
+"selection.text" = "#F6F0FA"
+"selection.inactive" = "#3B2A4B"
+"selection.focus" = "#D7AAF9"
+"toolbar.hot.border" = "#8363A1"
+"progress.track" = "#493956"
+"meter.track" = "#493956"

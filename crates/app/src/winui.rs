@@ -247,8 +247,7 @@ pub fn banner(
     // `r` gives the rect where it is on screen (mirrored in RTL): the logo at the start side.
     p.rect_filled(r(o, 0.0, 0.0, w, h), 0.0, FIELD());
     fill_l(p, o.x, o.y + h, o.x + w - 1.0, o.y + h, FIELD_EDGE());
-    egui::Image::new(egui::include_image!("../assets/icons/app/mdm-48.png"))
-        .paint_at(ui, r(o, 18.0, 18.0, 48.0, 48.0));
+    egui::Image::new(crate::app_image()).paint_at(ui, r(o, 18.0, 18.0, 48.0, 48.0));
     // The headline on one line: cut with "..." at the far edge (a long translation), whole on
     // hover.
     let bold = tahoma_title();
@@ -586,7 +585,7 @@ fn fit_audit(p: &Painter, drawn: Rect, text: &str) {
     use std::io::Write;
     use std::sync::{Mutex, OnceLock};
     /// What one window (viewport) has drawn in its current pass: (layer, visible rect, text).
-    type Pass = (u64, Vec<(egui::LayerId, Rect, String)>);
+    type Pass = (&'static str, u64, Vec<(egui::LayerId, Rect, String)>);
     /// The audit file, the lines already in it, and each window's texts this pass.
     type Audit = Mutex<(
         std::fs::File,
@@ -629,15 +628,17 @@ fn fit_audit(p: &Painter, drawn: Rect, text: &str) {
     let ctx = p.ctx();
     let viewport = ctx.viewport_id();
     let pass_nr = ctx.cumulative_pass_nr_for(viewport);
-    let pass = passes.entry(viewport).or_insert((pass_nr, Vec::new()));
-    if pass.0 != pass_nr {
-        *pass = (pass_nr, Vec::new());
+    let pass = passes
+        .entry(viewport)
+        .or_insert((lang, pass_nr, Vec::new()));
+    if (pass.0, pass.1) != (lang, pass_nr) {
+        *pass = (lang, pass_nr, Vec::new());
     }
     let shown = drawn.intersect(clip);
     if shown.width() <= 0.0 || shown.height() <= 0.0 {
         return;
     }
-    for (layer, other, other_text) in &pass.1 {
+    for (layer, other, other_text) in &pass.2 {
         let both = shown.intersect(*other);
         if *layer == p.layer_id()
             && other_text != text
@@ -654,7 +655,7 @@ fn fit_audit(p: &Painter, drawn: Rect, text: &str) {
             }
         }
     }
-    pass.1.push((p.layer_id(), shown, text.to_owned()));
+    pass.2.push((p.layer_id(), shown, text.to_owned()));
 }
 
 /// The screen x range of the `n`-th character of `s` drawn in `drawn` (a mnemonic's underline):
@@ -1048,6 +1049,14 @@ pub fn paragraph(
     right: f32,
     line_h: f32,
 ) -> usize {
+    let lines = paragraph_lines(p, s, right - x);
+    for (i, l) in lines.iter().enumerate() {
+        text(p, x, baseline + line_h * i as f32, l, color);
+    }
+    lines.len()
+}
+
+pub(crate) fn paragraph_lines(p: &Painter, s: &str, width: f32) -> Vec<String> {
     // IDM's English is hard-wrapped; a translation's copy of those breaks is flowed again (a
     // blank line still starts a new paragraph). English keeps its own lines.
     let flowed;
@@ -1057,11 +1066,7 @@ pub fn paragraph(
         flowed = reflow(s);
         flowed.as_str()
     };
-    let lines = wrap_lines(p, s, (right - x).max(1.0));
-    for (i, l) in lines.iter().enumerate() {
-        text(p, x, baseline + line_h * i as f32, l, color);
-    }
-    lines.len()
+    wrap_lines(p, s, width.max(1.0))
 }
 
 /// [`paragraph`] that stays above `bottom`, the last row of the room its page gives it: the lines
@@ -1170,7 +1175,7 @@ fn wrap_lines(p: &Painter, s: &str, room: f32) -> Vec<String> {
 
 /// [`wrap_lines`] in any font (a bold name on several lines: the preview pane's).
 pub fn wrap_lines_font(p: &Painter, font: FontId, s: &str, room: f32) -> Vec<String> {
-    let text_width = |p: &Painter, t: &str| text_width_font(p, font.clone(), t);
+    let width = |text: &str| text_width_font(p, font.clone(), text);
     let mut lines: Vec<String> = Vec::new();
     for given in s.split('\n') {
         // A Windows line end (a report written there) breaks the line too.
@@ -1179,7 +1184,7 @@ pub fn wrap_lines_font(p: &Painter, font: FontId, s: &str, room: f32) -> Vec<Str
         for word in given.split_inclusive(' ') {
             let candidate = format!("{line}{word}");
             if line.is_empty()
-                || text_width(p, candidate.trim_end()) <= room
+                || width(candidate.trim_end()) <= room
                 // Chinese and Japanese fill the line: broken between characters below.
                 || word.chars().next().is_some_and(cjk)
             {
@@ -1190,13 +1195,13 @@ pub fn wrap_lines_font(p: &Painter, font: FontId, s: &str, room: f32) -> Vec<Str
             }
             // Wider than the room (a script without spaces), wherever it stands in the line:
             // break between characters, a letter and its marks kept together.
-            while text_width(p, line.trim_end()) > room {
+            while width(line.trim_end()) > room {
                 let g: Vec<&str> = line.graphemes(true).collect();
                 let mut n = 0;
                 let mut w = String::new();
                 for (k, gr) in g.iter().enumerate() {
                     w.push_str(gr);
-                    if text_width(p, &w) > room {
+                    if width(&w) > room {
                         break;
                     }
                     n = k + 1;
@@ -4753,7 +4758,13 @@ struct Face {
 /// A button's colours for `kind` in `state`, from `c` (a theme's variant). The states are
 /// decided here, once for every button: the pressed one flattens its bottom edge.
 fn button_colors(kind: ButtonKind, state: State, c: &crate::palette::Palette) -> Face {
-    button_colors_in(kind, state, c, crate::theme::current().controls.button)
+    let theme = crate::theme::current();
+    let kind = if theme.workspace && kind == ButtonKind::Default {
+        ButtonKind::Accent
+    } else {
+        kind
+    };
+    button_colors_in(kind, state, c, theme.controls.button)
 }
 
 /// [`button_colors`] in the button style `look`.
@@ -6579,6 +6590,10 @@ pub fn radio_keys(ui: &Ui, group: &[Response]) -> Option<usize> {
 /// Etched horizontal separator in English rect `x, y, w × 2`: `#a0a0a0` over `#ffffff`, the
 /// white line 1 px longer so it covers the far end.
 pub fn etched_h(p: &Painter, x: f32, y: f32, w: f32) {
+    if crate::theme::current().workspace {
+        fill_l(p, x, y, x + w - 1.0, y, crate::theme::colors().tree_frame);
+        return;
+    }
     let x = rect(Rect::from_min_size(pos2(x, y), vec2(w, 2.0))).left();
     hline(p, x, x + w - 2.0, y, ETCH_SHADOW());
     px(p, x + w - 1.0, y, ETCH_LIGHT());
@@ -6587,6 +6602,10 @@ pub fn etched_h(p: &Painter, x: f32, y: f32, w: f32) {
 
 /// Etched vertical separator in English rect `x, y, 2 × h`.
 pub fn etched_v(p: &Painter, x: f32, y: f32, h: f32) {
+    if crate::theme::current().workspace {
+        fill_l(p, x, y, x, y + h - 1.0, crate::theme::colors().tree_frame);
+        return;
+    }
     let x = rect(Rect::from_min_size(pos2(x, y), vec2(2.0, h))).left();
     vline(p, x, y, y + h - 2.0, ETCH_SHADOW());
     px(p, x, y + h - 1.0, ETCH_LIGHT());
@@ -6728,6 +6747,7 @@ pub fn tabs_light(
     let p = ui.painter().clone();
     let border = HEADER_LINE();
     let shadow = TAB_UNSELECTED();
+    let workspace = crate::theme::current().workspace;
     // Pane: x rc.left ..= right − 3, y top + 20 ..= bottom − 2, then a 2 px / 1 px shadow.
     let (l, t, rr, b) = (
         rc.left(),
@@ -6735,13 +6755,24 @@ pub fn tabs_light(
         rc.right() - 3.0,
         rc.bottom() - 2.0,
     );
-    fill(&p, l, t, rr, b, LIGHT_PAGE());
-    hline(&p, l, rr, t, border);
-    hline(&p, l, rr, b, border);
-    vline(&p, l, t, b, border);
-    vline(&p, rr, t, b, border);
-    fill(&p, rr + 1.0, t, rr + 2.0, b + 1.0, shadow);
-    hline(&p, l, rr + 2.0, b + 1.0, shadow);
+    if workspace {
+        let pane = Rect::from_min_max(pos2(l, t + 1.0), pos2(rr + 1.0, b + 1.0));
+        p.rect_filled(pane, crate::theme::metrics().control_radius, LIGHT_PAGE());
+        p.rect_stroke(
+            pane,
+            crate::theme::metrics().control_radius,
+            Stroke::new(1.0, crate::theme::colors().tree_frame),
+            StrokeKind::Inside,
+        );
+    } else {
+        fill(&p, l, t, rr, b, LIGHT_PAGE());
+        hline(&p, l, rr, t, border);
+        hline(&p, l, rr, b, border);
+        vline(&p, l, t, b, border);
+        vline(&p, rr, t, b, border);
+        fill(&p, rr + 1.0, t, rr + 2.0, b + 1.0, shadow);
+        hline(&p, l, rr + 2.0, b + 1.0, shadow);
+    }
     // (selected range, unselected range, label x, label shown), from the client origin.
     type Placed = ((f32, f32), (f32, f32), f32, String);
     let placed: Vec<Placed> = if tabs.iter().all(|t| crate::i18n::t(t.label) == t.label) {
@@ -6780,7 +6811,11 @@ pub fn tabs_light(
         // English pixel columns; the tabs run from the leading edge.
         let (a, b) = (mcol(o.x + x0), mcol(o.x + x1));
         let (x0, x1) = (a.min(b), a.max(b));
-        let y0 = if sel { rc.top() } else { rc.top() + 2.0 };
+        let y0 = if sel || workspace {
+            rc.top()
+        } else {
+            rc.top() + 2.0
+        };
         let hit = Rect::from_min_max(pos2(x0, y0), pos2(x1 + 1.0, t));
         // Keyed by the control's place and the tab's index: its x changes when it is chosen,
         // and the focus must stay on it.
@@ -6826,24 +6861,35 @@ pub fn tabs_light(
                 }
             }
         }
-        let face = if sel {
-            LIGHT_PAGE()
-        } else if resp.hovered() {
-            TAB_HOT()
+        if workspace {
+            let c = crate::theme::colors();
+            if sel || resp.hovered() {
+                p.rect_filled(
+                    hit.shrink2(vec2(1.0, 1.0)),
+                    crate::theme::metrics().control_radius,
+                    if sel { c.selection } else { c.toolbar_hot },
+                );
+            }
         } else {
-            shadow
-        };
-        fill(&p, x0, y0, x1, t, face);
-        hline(&p, x0 + 1.0, x1 - 1.0, y0, border);
-        vline(&p, x0, y0 + 1.0, t, border);
-        vline(&p, x1, y0 + 1.0, t, border);
-        if sel {
-            // Open at the bottom: the pane's top line stops at the tab.
-            hline(&p, x0 + 1.0, x1 - 1.0, t, LIGHT_PAGE());
-        } else {
-            hline(&p, x0, x1, t, border);
+            let face = if sel {
+                LIGHT_PAGE()
+            } else if resp.hovered() {
+                TAB_HOT()
+            } else {
+                shadow
+            };
+            fill(&p, x0, y0, x1, t, face);
+            hline(&p, x0 + 1.0, x1 - 1.0, y0, border);
+            vline(&p, x0, y0 + 1.0, t, border);
+            vline(&p, x1, y0 + 1.0, t, border);
+            if sel {
+                // Open at the bottom: the pane's top line stops at the tab.
+                hline(&p, x0 + 1.0, x1 - 1.0, t, LIGHT_PAGE());
+            } else {
+                hline(&p, x0, x1, t, border);
+            }
         }
-        let base = if sel {
+        let base = if sel || workspace {
             rc.top() + 13.0
         } else {
             rc.top() + 15.0
@@ -7432,6 +7478,7 @@ pub mod caption {
 
     /// A drawn title bar's height and one caption button's width, in points (Windows 11's).
     pub const CAPTION_H: f32 = 32.0;
+    pub const WORKSPACE_CAPTION_H: f32 = 45.0;
     pub const CAPTION_BUTTON_W: f32 = 46.0;
     /// Where the window's icon ends: the system menu's place in the title bar.
     pub const CAPTION_ICON_W: f32 = 32.0;
@@ -8082,6 +8129,7 @@ pub mod caption {
         rect: Rect,
         title: &str,
         buttons: &[(CaptionButton, bool)],
+        title_end: Option<f32>,
     ) -> TitleBar {
         // MDM_TEST_ACTIVE: every bar drawn as the active window's (pictures of windows off the
         // screens, which never have the focus).
@@ -8127,19 +8175,43 @@ pub mod caption {
         }
         // The frame's word on Maximize holds for this bar only.
         FRAME_MAX.with(|c| c.set((false, false)));
+        if crate::theme::current().workspace {
+            let y = rect.bottom() - 1.0;
+            hline(
+                &p,
+                rect.left(),
+                rect.right() - 1.0,
+                y,
+                crate::theme::colors().tree_frame,
+            );
+        }
         let buttons_w = from_end;
         // Without an icon, the title keeps a little room from the bar's start.
-        let icon_w = if st.icon { CAPTION_ICON_W } else { 12.0 };
+        let workspace = crate::theme::current().workspace;
+        let workspace_title = title == crate::MAIN_TITLE && workspace;
+        let icon_w = if !st.icon {
+            12.0
+        } else if workspace {
+            48.0
+        } else {
+            CAPTION_ICON_W
+        };
         if st.icon {
-            let icon_c = if rtl {
-                pos2(rect.right() - 16.0, rect.center().y)
+            let offset = if workspace { 27.0 } else { 16.0 };
+            let x = if rtl {
+                rect.right() - offset
             } else {
-                pos2(rect.left() + 16.0, rect.center().y)
+                rect.left() + offset
             };
-            egui::Image::new(egui::include_image!("../assets/icons/app/mdm-32.png"))
-                .paint_at(ui, Rect::from_center_size(icon_c.round(), vec2(16.0, 16.0)));
+            let size = if workspace { 22.0 } else { 16.0 };
+            egui::Image::new(crate::app_image()).paint_at(
+                ui,
+                Rect::from_center_size(pos2(x, rect.center().y).round(), vec2(size, size)),
+            );
         }
-        let font = if st.era == Some(Shine::Luna) {
+        let font = if workspace {
+            FontId::new(14.0, egui::FontFamily::Name("tahoma-bold".into()))
+        } else if st.era == Some(Shine::Luna) {
             // Windows XP's title: bold and larger than its menus.
             FontId::new(
                 crate::theme::font_size(crate::theme::metrics().font_ui_bold),
@@ -8150,7 +8222,12 @@ pub mod caption {
         } else {
             segoe()
         };
-        let room = rect.width() - icon_w - buttons_w - 12.0;
+        let room = title_end.unwrap_or(rect.width() - buttons_w) - icon_w - 12.0;
+        let title = if workspace_title {
+            crate::i18n::t("Mister Download Manager")
+        } else {
+            title
+        };
         let shown = ellipsize(&p, &font, title, room.max(0.0));
         let ink = if active {
             CAPTION_INK()
@@ -8164,7 +8241,7 @@ pub mod caption {
         };
         // Windows 8 and GNOME centre the title in the bar (kept clear of the icon and the
         // buttons).
-        let (anchor, x) = if st.centred {
+        let (anchor, x) = if st.centred && !workspace {
             let half = text_width_font(&p, font.clone(), &shown) / 2.0;
             let (lo, hi) = if rtl {
                 (rect.left() + buttons_w + half, rect.right() - icon_w - half)
@@ -8223,9 +8300,9 @@ pub mod caption {
         let icon = if !st.icon {
             Rect::from_min_size(rect.min, egui::Vec2::ZERO)
         } else if rtl {
-            Rect::from_min_max(pos2(rect.right() - CAPTION_ICON_W, rect.top()), rect.max)
+            Rect::from_min_max(pos2(rect.right() - icon_w, rect.top()), rect.max)
         } else {
-            Rect::from_min_size(rect.min, vec2(CAPTION_ICON_W, rect.height()))
+            Rect::from_min_size(rect.min, vec2(icon_w, rect.height()))
         };
         TitleBar {
             pressed,

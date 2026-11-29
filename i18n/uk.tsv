@@ -9573,3 +9573,15 @@ unit	{n} MB	{n} МБ
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} МБ/с
+#, machine
+	Download tasks	Завдання завантаження
+#, machine
+	Search file names or addresses	Пошук за назвою файлу або адресою
+#, machine
+	Sort by	Сортувати за
+#, machine
+	Task details	Відомості про завдання
+#, machine
+	Last 60 seconds	Останні 60 секунд
+#, machine
+column	Progress	Перебіг

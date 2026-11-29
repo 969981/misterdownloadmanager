@@ -640,6 +640,8 @@ pub struct Theme {
     pub icon_set: Option<Cow<'static, str>>,
     /// How each kind of control is drawn.
     pub controls: Controls,
+    /// Whether the main window uses the workspace layout.
+    pub workspace: bool,
 }
 
 impl Theme {
@@ -659,13 +661,14 @@ pub static CLASSIC: Theme = Theme {
     icons: IconStyle::Color,
     icon_set: None,
     controls: Controls::CLASSIC,
+    workspace: false,
 };
 
 /// The built-in themes that don't change by themselves, the default first: the classic look
 /// (written out above), then the ones shipped as theme files (`assets/themes/`, in the format
 /// users write, so they double as examples). Native follows the system and is made when chosen
 /// (`crate::native`).
-pub fn builtins() -> [&'static Theme; 9] {
+pub fn builtins() -> [&'static Theme; 14] {
     static HIGH_CONTRAST: std::sync::LazyLock<Theme> = std::sync::LazyLock::new(|| {
         crate::themefile::builtin(
             "high-contrast",
@@ -694,6 +697,34 @@ pub fn builtins() -> [&'static Theme; 9] {
     static EMERALD: std::sync::LazyLock<Theme> = std::sync::LazyLock::new(|| {
         crate::themefile::builtin("emerald", include_str!("../assets/themes/emerald.toml"))
     });
+    static WORKSPACE: std::sync::LazyLock<[Theme; 5]> = std::sync::LazyLock::new(|| {
+        [
+            (
+                "workspace-deep-blue",
+                include_str!("../assets/themes/workspace-deep-blue.toml"),
+            ),
+            (
+                "workspace-warm-paper",
+                include_str!("../assets/themes/workspace-warm-paper.toml"),
+            ),
+            (
+                "workspace-violet-glass",
+                include_str!("../assets/themes/workspace-violet-glass.toml"),
+            ),
+            (
+                "workspace-graphite-mint",
+                include_str!("../assets/themes/workspace-graphite-mint.toml"),
+            ),
+            (
+                "workspace-obsidian",
+                include_str!("../assets/themes/workspace-obsidian.toml"),
+            ),
+        ]
+        .map(|(id, text)| Theme {
+            workspace: true,
+            ..crate::themefile::builtin(id, text)
+        })
+    });
     [
         &CLASSIC,
         &HIGH_CONTRAST,
@@ -704,6 +735,11 @@ pub fn builtins() -> [&'static Theme; 9] {
         &AERO,
         &AQUA,
         &EMERALD,
+        &WORKSPACE[0],
+        &WORKSPACE[1],
+        &WORKSPACE[2],
+        &WORKSPACE[3],
+        &WORKSPACE[4],
     ]
 }
 

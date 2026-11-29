@@ -5,23 +5,23 @@
 :root {
   --popup-w: 400px;
   --popup-h: 548px;
-  --bg: #f9f9f9;
+  --bg: #f1f4f9;
   --surface: #ffffff;
   --hover: rgba(0, 0, 0, 0.042);
   /* A row under the pointer, opaque (the quick buttons fade the text under them into it). */
   --row-hover: #f0f0f0;
   --press: rgba(0, 0, 0, 0.068);
   --field: #ffffff;
-  --text: #1b1b1b;
-  --text-2: #5d5d5d;
+  --text: #19263b;
+  --text-2: #50617c;
   --text-3: #8a8a8a;
-  --line: #e5e5e5;
+  --line: #d7dfeb;
   --control: #d4d4d4;
   --control-under: #a8a8a8;
-  --accent: #0078d4;
-  --accent-hover: #1a86d9;
-  --accent-press: #2b8fdc;
-  --accent-ink: #005fb8;
+  --accent: #2058bd;
+  --accent-hover: #184baf;
+  --accent-press: #164396;
+  --accent-ink: #2058bd;
   --on-accent: #ffffff;
   --accent-soft: rgba(0, 120, 212, 0.1);
   --ok: #0f7b0f;
@@ -31,25 +31,29 @@
   --track: #e1e1e1;
   --focus: #1b1b1b;
   --shadow: 0 8px 16px rgba(0, 0, 0, 0.14), 0 0 2px rgba(0, 0, 0, 0.12);
-  --r: 4px;
-  --r-lg: 8px;
+  --r: 8px;
+  --r-lg: 12px;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #202020;
-    --surface: #2b2b2b;
+    --bg: #131518;
+    --surface: #1d2128;
     --hover: rgba(255, 255, 255, 0.06);
     --row-hover: #2d2d2d;
     --press: rgba(255, 255, 255, 0.04);
-    --field: #2d2d2d;
-    --text: #ffffff;
-    --text-2: #c8c8c8;
+    --field: #181c23;
+    --text: #f1f5fc;
+    --text-2: #b7c2d4;
     --text-3: #9d9d9d;
-    --line: #3a3a3a;
+    --line: #3a4453;
     --control: #454545;
     --control-under: #8a8a8a;
-    --accent-ink: #60cdff;
+    --accent: #adc9ff;
+    --accent-hover: #c7d9ff;
+    --accent-press: #95b7f7;
+    --accent-ink: #adc9ff;
+    --on-accent: #142546;
     --accent-soft: rgba(96, 205, 255, 0.12);
     --ok: #6ccb5f;
     --bad: #ff99a4;
@@ -70,6 +74,7 @@ body {
   /* At the left whatever the direction: a page wider than the popup (the popup opened in a tab)
      doesn't push a right-to-left one out of the picture. */
   margin: 0 auto 0 0;
+  /* The action popup obtains its initial width from the document. */
   width: var(--popup-w);
   background: var(--bg);
   color: var(--text);
@@ -97,13 +102,15 @@ button, input { font: inherit; color: inherit; }
 .dl :focus-visible { outline-offset: -2px; }
 
 /* ---- the header -------------------------------------------------------------------------- */
-.top { display: flex; align-items: center; gap: 10px; padding: 12px 10px 10px 14px; }
+.top { display: flex; align-items: center; gap: 10px; margin: 10px 12px 7px; padding: 9px 11px;
+  border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); }
 .logo { flex: none; }
 .ident { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .ident .name { font-size: 14px; font-weight: 600; line-height: 1.25; letter-spacing: -0.005em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .conn { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-2); min-width: 0; }
-.conn #status-text { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.conn #status-text { overflow-wrap: anywhere; }
 .dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--text-3); }
+.conn.ok { color: var(--ok); }
 .conn.ok .dot { background: var(--ok); }
 .conn.bad .dot { background: var(--bad); }
 .conn.warn .dot { background: var(--warn); }
@@ -123,7 +130,7 @@ button, input { font: inherit; color: inherit; }
 .btn:active { background: color-mix(in srgb, var(--surface) 88%, var(--text)); color: var(--text-2); }
 .btn.accent { background: var(--accent); color: var(--on-accent); border-color: transparent; border-bottom-color: rgba(0, 0, 0, 0.25); }
 .btn.accent:hover { background: var(--accent-hover); }
-.btn.accent:active { background: var(--accent-press); color: rgba(255, 255, 255, 0.8); }
+.btn.accent:active { background: var(--accent-press); color: var(--on-accent); }
 .btn.danger { background: var(--bad); color: #fff; border-color: transparent; }
 .btn.danger:hover { background: color-mix(in srgb, var(--bad) 88%, #000); }
 .btn.subtle { background: transparent; border-color: transparent; color: var(--text); }

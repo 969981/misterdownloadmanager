@@ -1,0 +1,58 @@
+# Fixed appearance for a workspace preset. Both system modes use these colours.
+name = "A1 Deep Blue"
+icons = "mono"
+
+[seeds]
+background = "#111824"
+surface = "#161E2B"
+header = "#161D29"
+text = "#F0F4FA"
+accent = "#83B5FF"
+selection = "#1A2C46"
+success = "#71D6BA"
+warning = "#F1C784"
+error = "#F5A6AC"
+
+[sizes]
+radius = 8
+"radius.part" = 6
+"radius.check" = 4
+"radius.flyout" = 7
+"radius.menu-item" = 5
+"radius.popup" = 6
+"font.ui" = 13
+"font.dialog" = 12
+"list.row" = 58
+"list.header" = 38
+
+[controls]
+caption = "metro"
+field-focus = "border"
+focus = "ring"
+progress = "bar"
+
+[colors]
+caption = "#161D29"
+list = "#111824"
+"list.frame" = "#111824"
+header = "#111824"
+"header.sep" = "#111824"
+"list.grid" = "#222E40"
+tree = "#121925"
+"tree.frame" = "#273346"
+"tab.page" = "#151E2B"
+"egui.panel" = "#111824"
+"menu.border" = "#273346"
+"field.border" = "#273346"
+"button.border" = "#273346"
+"button.bottom" = "#273346"
+"button.accent" = "#86B6FF"
+"button.accent.text" = "#0D2447"
+"button.accent.text.pressed" = "#0D2447"
+"text.muted" = "#9CAFC7"
+"selection.text" = "#F0F4FA"
+"selection.inactive" = "#1A2C46"
+"selection.focus" = "#83B5FF"
+"toolbar.hot.border" = "#2F507C"
+"progress.track" = "#29394D"
+"meter.track" = "#29394D"

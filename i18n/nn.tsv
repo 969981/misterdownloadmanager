@@ -9581,3 +9581,15 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/sek
+#, machine
+	Download tasks	Nedlastingsoppgåver
+#, machine
+	Search file names or addresses	Søk etter filnamn eller adresser
+#, machine
+	Sort by	Sorter etter
+#, machine
+	Task details	Oppgåvedetaljar
+#, machine
+	Last 60 seconds	Siste 60 sekund
+#, machine
+column	Progress	Framdrift

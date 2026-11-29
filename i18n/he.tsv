@@ -9482,3 +9482,15 @@ unit	{n} MB	{n} מ"ב
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} מ"ב/שנייה
+#, machine
+	Download tasks	משימות הורדה
+#, machine
+	Search file names or addresses	חיפוש שמות קבצים או כתובות
+#, machine
+	Sort by	מיון לפי
+#, machine
+	Task details	פרטי המשימה
+#, machine
+	Last 60 seconds	60 השניות האחרונות
+#, machine
+column	Progress	התקדמות

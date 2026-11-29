@@ -9131,3 +9131,21 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} ᎷᏴ/ᎠᏍᏆᎶᎢ
+#. heading above the workspace sidebar's download categories
+#, machine
+	Download tasks	ᎡᎳᏓᎪᏘ ᎦᏢᏍᎬᎢ ᏯᏛᏁᏗ
+#. time span shown on the selected task's transfer-rate chart
+#, machine
+	Last 60 seconds	60 ᎢᏯᏎᏢ ᎤᎶᏐᏅᎯ
+#. workspace search field hint; addresses are download URLs
+#, machine
+	Search file names or addresses	ᎠᏱᏍᏗ ᎠᏍᏆᏂᎪᏙᏗ ᏚᏙᎥᎢ ᎠᎴ URL
+#. control that chooses the download list's sort field and order
+#, machine
+	Sort by	ᏗᎦᏅᏃᏙᏗ ᏕᎦᏅᏃᏛᎢ
+#. heading of the selected download's details pane and button that opens it
+#, machine
+	Task details	ᏯᏛᏁᏗ ᏫᏚᏍᏗᎬ
+#. download list column showing how much of the file has been downloaded
+#, machine
+column	Progress	ᎠᎵᎢᎵᏒ

@@ -8014,3 +8014,15 @@ unit	{n} MB	{n} ميغابايت
 #. unit after a number in the download list (sizes, speeds, status)
 #. {n} = a number (keep the braces as they are)
 unit	{n} MB/sec	{n} ميغابايت/ثانية
+#, machine
+	Download tasks	مهام التنزيل
+#, machine
+	Search file names or addresses	ابحث عن أسماء الملفات أو العناوين
+#, machine
+	Sort by	الفرز حسب
+#, machine
+	Task details	تفاصيل المهمة
+#, machine
+	Last 60 seconds	آخر 60 ثانية
+#, machine
+column	Progress	التقدم

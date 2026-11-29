@@ -9591,3 +9591,15 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/s
+#, machine
+	Download tasks	Uraykachay ruraykuna
+#, machine
+	Search file names or addresses	Willañiqi sutita utaq t'inkita maskay
+#, machine
+	Sort by	Kayman hina ñiqichay
+#, machine
+	Task details	Ruraypa willayninkuna
+#, machine
+	Last 60 seconds	Qhipa 60 segundos
+#, machine
+column	Progress	Ñawpariy

@@ -9596,3 +9596,15 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/hek
+#, machine
+	Download tasks	Ngā mahi tikiake
+#, machine
+	Search file names or addresses	Rapua ngā ingoa kōnae, ngā wāhitau rānei
+#, machine
+	Sort by	Kōmaka mā
+#, machine
+	Task details	Ngā taipitopito mahi
+#, machine
+	Last 60 seconds	Ngā 60 hēkona kua pahure
+#, machine
+column	Progress	Te kauneke

@@ -6,11 +6,13 @@
 - The source's solid areas are ~1 % transparent (alpha 252-253); they are made opaque so
   the taskbar never shows through.
 
-Writes crates/app/assets/icons/app/mdm-<size>.png, MDM.ico (all sizes) and the
-browser extension's icons. Run from the repository root: python -I tools/icon/build_icon.py
+Writes the original desktop assets and builds browser extension icons from the workspace logo.
+Run from the repository root: python -I tools/icon/build_icon.py
 """
 
+from base64 import b64encode
 from pathlib import Path
+import re
 
 from PIL import Image
 
@@ -18,6 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SRC = ROOT / "art" / "Mister Download Manager.png"
 APP = ROOT / "crates" / "app" / "assets" / "icons" / "app"
 EXT = ROOT / "extension" / "icons"
+VIDEO = EXT.parent / "video.js"
 SIZES = [16, 20, 24, 32, 48, 64, 128, 256]
 # The globe + hat + moustache, in source pixels (left, top, right, bottom).
 TIGHT = (330, 60, 1160, 1110)
@@ -37,6 +40,23 @@ def square(im: Image.Image, box, pad: float) -> Image.Image:
     return out
 
 
+def build_extension_icons() -> None:
+    with Image.open(APP / "workspace.png") as workspace:
+        source = workspace.convert("RGBA")
+        for size in (16, 32, 48, 128):
+            source.resize((size, size), Image.Resampling.LANCZOS).save(EXT / f"icon-{size}.png")
+    logo = b64encode((EXT / "icon-48.png").read_bytes()).decode("ascii")
+    lines = [f'    "{logo[i:i + 120]}",' for i in range(0, len(logo), 120)]
+    prefix = '  const LOGO = "data:image/png;base64," + ['
+    suffix = '  ].join("");'
+    replacement = "\n".join([prefix, *lines, suffix])
+    pattern = re.escape(prefix) + r'\n(?:    "[A-Za-z0-9+/=]+",\n)+' + re.escape(suffix)
+    updated, count = re.subn(pattern, replacement, VIDEO.read_text(encoding="utf-8"))
+    if count != 1:
+        raise ValueError("expected one embedded video logo")
+    VIDEO.write_text(updated, encoding="utf-8", newline="\n")
+
+
 def main() -> None:
     src = opaque(Image.open(SRC).convert("RGBA"))
     bbox = src.split()[3].point(lambda v: 255 if v > 16 else 0).getbbox()
@@ -53,8 +73,7 @@ def main() -> None:
         sizes=[(s, s) for s in SIZES],
         append_images=[icons[s] for s in SIZES if s != 256],
     )
-    for size in (16, 32, 48, 128):
-        icons[size].save(EXT / f"icon-{size}.png")
+    build_extension_icons()
     print("wrote", ", ".join(str(s) for s in SIZES), "+ mdm.ico + extension icons")
 
 

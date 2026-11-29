@@ -9577,3 +9577,15 @@ unit	{n} MB	{n} МБ
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} МБ/сек
+#, machine
+	Download tasks	Задаци преузимања
+#, machine
+	Search file names or addresses	Претражи називе датотека или адресе
+#, machine
+	Sort by	Сортирај по
+#, machine
+	Task details	Детаљи задатка
+#, machine
+	Last 60 seconds	Последњих 60 секунди
+#, machine
+column	Progress	Напредак

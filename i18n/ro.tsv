@@ -9595,3 +9595,15 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/s
+#, machine
+	Download tasks	Sarcini de descărcare
+#, machine
+	Search file names or addresses	Caută nume de fișiere sau adrese
+#, machine
+	Sort by	Sortează după
+#, machine
+	Task details	Detalii despre sarcină
+#, machine
+	Last 60 seconds	Ultimele 60 de secunde
+#, machine
+column	Progress	Progres

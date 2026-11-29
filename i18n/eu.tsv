@@ -9596,3 +9596,15 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/s
+#, machine
+	Download tasks	Deskarga-zereginak
+#, machine
+	Search file names or addresses	Bilatu fitxategi-izenak edo helbideak
+#, machine
+	Sort by	Ordenatu honen arabera
+#, machine
+	Task details	Zereginaren xehetasunak
+#, machine
+	Last 60 seconds	Azken 60 segundoak
+#, machine
+column	Progress	Aurrerapena

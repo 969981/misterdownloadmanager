@@ -3854,6 +3854,7 @@ async function panelOn(page, top) {
     return {
       on: kept.on,
       compact: kept.compact,
+      ...(kept.theme ? { theme: kept.theme } : {}),
       ...(kept.full ? { full: true } : {}),
       ...(kept.scale ? { scale: kept.scale } : {}),
     };
@@ -3867,6 +3868,7 @@ async function panelOn(page, top) {
   const answer = {
     on: Boolean(reply.ok),
     compact: Boolean(reply.ok && reply.compact),
+    ...(reply.ok && typeof reply.panelTheme === "string" ? { theme: reply.panelTheme } : {}),
     ...(reply.ok && reply.full === true ? { full: true } : {}),
     ...(scale ? { scale } : {}),
   };

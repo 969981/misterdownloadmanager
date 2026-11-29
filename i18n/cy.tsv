@@ -9596,3 +9596,15 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/eiliad
+#, machine
+	Download tasks	Tasgau lawrlwytho
+#, machine
+	Search file names or addresses	Chwilio am enwau ffeiliau neu gyfeiriadau
+#, machine
+	Sort by	Trefnu yn ôl
+#, machine
+	Task details	Manylion y dasg
+#, machine
+	Last 60 seconds	Y 60 eiliad diwethaf
+#, machine
+column	Progress	Cynnydd

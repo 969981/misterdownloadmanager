@@ -9591,3 +9591,15 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} مى/سېك
+#, machine
+	Download tasks	چۈشۈرۈش ۋەزىپىلىرى
+#, machine
+	Search file names or addresses	ھۆججەت نامى ياكى ئادرېس ئىزدەش
+#, machine
+	Sort by	تەرتىپلەش
+#, machine
+	Task details	ۋەزىپە تەپسىلاتى
+#, machine
+	Last 60 seconds	ئاخىرقى 60 سېكۇنت
+#, machine
+column	Progress	ئىلگىرىلەش

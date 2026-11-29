@@ -1,0 +1,58 @@
+# Fixed appearance for a workspace preset. Both system modes use these colours.
+name = "A2 Warm Paper"
+icons = "mono"
+
+[seeds]
+background = "#FFFCF7"
+surface = "#FFFAF4"
+header = "#F4ECE1"
+text = "#2D241F"
+accent = "#9D432E"
+selection = "#F8E9DF"
+success = "#346450"
+warning = "#84551F"
+error = "#A03246"
+
+[sizes]
+radius = 4
+"radius.part" = 4
+"radius.check" = 4
+"radius.flyout" = 7
+"radius.menu-item" = 5
+"radius.popup" = 6
+"font.ui" = 13
+"font.dialog" = 12
+"list.row" = 58
+"list.header" = 38
+
+[controls]
+caption = "metro"
+field-focus = "border"
+focus = "ring"
+progress = "bar"
+
+[colors]
+caption = "#F4ECE1"
+list = "#FFFCF7"
+"list.frame" = "#FFFCF7"
+header = "#FFFCF7"
+"header.sep" = "#FFFCF7"
+"list.grid" = "#EBDFD2"
+tree = "#F3EADF"
+"tree.frame" = "#DCCBBC"
+"tab.page" = "#FBF4EA"
+"egui.panel" = "#FFFCF7"
+"menu.border" = "#DCCBBC"
+"field.border" = "#DCCBBC"
+"button.border" = "#DCCBBC"
+"button.bottom" = "#DCCBBC"
+"button.accent" = "#9A412D"
+"button.accent.text" = "#FFFFFF"
+"button.accent.text.pressed" = "#FFFFFF"
+"text.muted" = "#6C5B50"
+"selection.text" = "#2D241F"
+"selection.inactive" = "#F8E9DF"
+"selection.focus" = "#9D432E"
+"toolbar.hot.border" = "#DAB8A6"
+"progress.track" = "#E8D9CD"
+"meter.track" = "#E8D9CD"

@@ -9596,3 +9596,15 @@ unit	{n} MB	{n} Mt
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} Mt/s
+#, machine
+	Download tasks	Lataustehtävät
+#, machine
+	Search file names or addresses	Hae tiedostonimiä tai osoitteita
+#, machine
+	Sort by	Lajitteluperuste
+#, machine
+	Task details	Tehtävän tiedot
+#, machine
+	Last 60 seconds	Viimeiset 60 sekuntia
+#, machine
+column	Progress	Edistyminen

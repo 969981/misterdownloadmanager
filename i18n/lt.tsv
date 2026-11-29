@@ -9596,3 +9596,15 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/sek.
+#, machine
+	Download tasks	Atsiuntimo užduotys
+#, machine
+	Search file names or addresses	Ieškoti failų vardų arba adresų
+#, machine
+	Sort by	Rikiuoti pagal
+#, machine
+	Task details	Užduoties informacija
+#, machine
+	Last 60 seconds	Paskutinės 60 sekundžių
+#, machine
+column	Progress	Eiga

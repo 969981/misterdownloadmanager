@@ -1,0 +1,58 @@
+# Fixed appearance for a workspace preset. Both system modes use these colours.
+name = "A5 Obsidian"
+icons = "mono"
+
+[seeds]
+background = "#0C0D0F"
+surface = "#141518"
+header = "#141518"
+text = "#F4F6F8"
+accent = "#A8C7FF"
+selection = "#1B222D"
+success = "#9AD3BD"
+warning = "#E9C288"
+error = "#F4A3AD"
+
+[sizes]
+radius = 5
+"radius.part" = 5
+"radius.check" = 4
+"radius.flyout" = 7
+"radius.menu-item" = 5
+"radius.popup" = 6
+"font.ui" = 13
+"font.dialog" = 12
+"list.row" = 58
+"list.header" = 38
+
+[controls]
+caption = "metro"
+field-focus = "border"
+focus = "ring"
+progress = "bar"
+
+[colors]
+caption = "#141518"
+list = "#0C0D0F"
+"list.frame" = "#0C0D0F"
+header = "#0C0D0F"
+"header.sep" = "#0C0D0F"
+"list.grid" = "#23262C"
+tree = "#101114"
+"tree.frame" = "#30333A"
+"tab.page" = "#121316"
+"egui.panel" = "#0C0D0F"
+"menu.border" = "#30333A"
+"field.border" = "#30333A"
+"button.border" = "#30333A"
+"button.bottom" = "#30333A"
+"button.accent" = "#D6E3F9"
+"button.accent.text" = "#121A29"
+"button.accent.text.pressed" = "#121A29"
+"text.muted" = "#A2A9B5"
+"selection.text" = "#F4F6F8"
+"selection.inactive" = "#1B222D"
+"selection.focus" = "#A8C7FF"
+"toolbar.hot.border" = "#4E5F77"
+"progress.track" = "#292E37"
+"meter.track" = "#292E37"

@@ -9569,3 +9569,15 @@ unit	{n} MB	{n} МБ
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} МБ/сек
+#, machine
+	Download tasks	Жүктеп алу тапсырмалары
+#, machine
+	Search file names or addresses	Файл атауларын немесе мекенжайларын іздеу
+#, machine
+	Sort by	Сұрыптау реті
+#, machine
+	Task details	Тапсырма мәліметтері
+#, machine
+	Last 60 seconds	Соңғы 60 секунд
+#, machine
+column	Progress	Орындалу барысы

@@ -57,6 +57,8 @@ pub struct CaptureRules {
     pub video_panel: bool,
     /// The sites it stays off (space-separated, `*.example.com` takes subdomains too).
     pub video_panel_sites: String,
+    /// View → Theme: the saved desktop theme, used by the video panel.
+    pub theme: Option<String>,
     /// Its size (#1278): Compact, the round form over every video; Full (`video_panel_full`),
     /// its words wherever they fit; neither, Automatic: the round form in a feed and over a small
     /// player, the words over a big one. Told with the answer to `panel`.
@@ -101,6 +103,7 @@ impl Default for CaptureRules {
             excluded_addresses: Vec::new(),
             video_panel: true,
             video_panel_sites: String::new(),
+            theme: None,
             video_panel_compact: false,
             video_panel_full: false,
             video_panel_scale: 100,

@@ -9596,3 +9596,15 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/diog
+#, machine
+	Download tasks	Gnìomhan luchdaidh a-nuas
+#, machine
+	Search file names or addresses	Lorg ainmean fhaidhlichean no seòlaidhean
+#, machine
+	Sort by	Seòrsaich a-rèir
+#, machine
+	Task details	Mion-fhiosrachadh na h-obrach
+#, machine
+	Last 60 seconds	Na 60 diog mu dheireadh
+#, machine
+column	Progress	Adhartas

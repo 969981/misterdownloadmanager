@@ -9596,3 +9596,15 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/sek
+#, machine
+	Download tasks	Detyrat e shkarkimit
+#, machine
+	Search file names or addresses	Kërko emra skedarësh ose adresa
+#, machine
+	Sort by	Rendit sipas
+#, machine
+	Task details	Hollësitë e detyrës
+#, machine
+	Last 60 seconds	60 sekondat e fundit
+#, machine
+column	Progress	Ecuria

@@ -7769,3 +7769,15 @@ unit	{n} MB	{n} MB
 #. unit after a number in the download list (sizes, speeds, status)
 #. {n} = a number (keep the braces as they are)
 unit	{n} MB/sec	{n} MB/dtk
+#, machine
+	Download tasks	Tugas unduhan
+#, machine
+	Search file names or addresses	Cari nama berkas atau alamat
+#, machine
+	Sort by	Urutkan menurut
+#, machine
+	Task details	Detail tugas
+#, machine
+	Last 60 seconds	60 detik terakhir
+#, machine
+column	Progress	Kemajuan

@@ -235,6 +235,8 @@ Everything below ships together, in version 0.5.0.
 - ✅ Themes: Base16 and pywal colour schemes imported as themes (View → Theme → Add a theme
   file…, or the themes folder); **pywal** follows `wal` as it writes new colours, text kept
   readable (4.5:1) ([#45](https://github.com/anefzaoui/misterdownloadmanager/issues/45))
+- ✅ Workspace themes with five palettes for the optional workspace layout, with responsive navigation, search,
+  a download details pane, and matching colours on the browser's video button.
 - ✅ Themes: Emerald (a white canvas, one near-black ink, emerald
   fills carrying near-black text, 6-point corners, Metro's one-colour icons); its theme file
   gives a few seeds per variant and derives every other colour, so a role added later arrives

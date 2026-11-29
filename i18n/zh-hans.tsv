@@ -9115,3 +9115,14 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/秒
+	Download tasks	下载任务
+	Last 60 seconds	最近 60 秒
+	Search file names or addresses	搜索文件名或地址
+	Sort by	排序方式
+	Task details	任务详情
+column	Progress	进度
+menu	A1 Deep Blue	A1 深蓝原版
+menu	A2 Warm Paper	A2 暖白铜橙
+menu	A3 Violet Glass	A3 烟紫玻璃
+menu	A4 Graphite Mint	A4 石墨薄荷
+menu	A5 Obsidian	A5 曜石黑

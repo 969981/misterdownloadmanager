@@ -9582,3 +9582,15 @@ unit	{n} MB	{n} ՄԲ
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} ՄԲ/վրկ
+#, machine
+	Download tasks	Ներբեռնման առաջադրանքներ
+#, machine
+	Search file names or addresses	Որոնել ֆայլերի անուններ կամ հասցեներ
+#, machine
+	Sort by	Դասավորել ըստ
+#, machine
+	Task details	Առաջադրանքի մանրամասներ
+#, machine
+	Last 60 seconds	Վերջին 60 վայրկյանը
+#, machine
+column	Progress	Ընթացք

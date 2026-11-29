@@ -312,6 +312,9 @@ struct Reply {
     /// extension to say (its popup).
     #[serde(skip_serializing_if = "Option::is_none")]
     declined: Option<&'static str>,
+    /// For `panel`: one of the workspace presets, or the button's own default.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    panel_theme: Option<String>,
     /// For `hello` and `rules`: this host and its app have the button's quality menu (they are
     /// installed together); without it the extension never asks for one.
     #[serde(skip_serializing_if = "Option::is_none")]
@@ -474,11 +477,23 @@ fn answer(m: Message, rules: &mdm_ipc::capture::CaptureRules) -> Reply {
     if m.panel {
         let ok = rules.panel_on(&m.url, m.referrer.as_deref(), browser);
         let scale = mdm_ipc::capture::clean_video_panel_scale(rules.video_panel_scale);
+        // A custom theme can be named by its local file path. Only publish built-in IDs.
+        let theme = match rules.theme.as_deref() {
+            Some(
+                id @ ("workspace-deep-blue"
+                | "workspace-warm-paper"
+                | "workspace-violet-glass"
+                | "workspace-graphite-mint"
+                | "workspace-obsidian"),
+            ) if ok => Some(id.to_owned()),
+            _ => None,
+        };
         return Reply {
             ok,
             compact: ok.then_some(rules.video_panel_compact),
             full: ok.then_some(rules.video_panel_full),
             scale: (ok && scale != 100).then_some(scale),
+            panel_theme: theme,
             ..Default::default()
         };
     }
@@ -2180,6 +2195,22 @@ mod tests {
             serde_json::to_value(&r).unwrap(),
             serde_json::json!({ "ok": true, "compact": false, "full": false })
         );
+        rules.theme = Some("workspace-obsidian".into());
+        let r = answer(ask("https://videos.test/watch"), &rules);
+        assert_eq!(
+            serde_json::to_value(&r).unwrap()["panelTheme"],
+            "workspace-obsidian"
+        );
+        assert_eq!(
+            answer(ask("https://www.quiet.test/watch"), &rules).panel_theme,
+            None
+        );
+        rules.theme = Some("custom-theme.toml".into());
+        assert_eq!(
+            answer(ask("https://videos.test/watch"), &rules).panel_theme,
+            None
+        );
+        rules.theme = None;
         rules.video_panel_full = true;
         assert_eq!(
             answer(ask("https://videos.test/watch"), &rules).full,

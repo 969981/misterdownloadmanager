@@ -1,5 +1,4 @@
-//! Options (Downloads → Options, the toolbar's Options): IDM's configuration dialog, nine pages
-//! in a two-row tab control (notes/ui-spec/options-dialog.md). Light in both modes, as IDM's.
+//! Options pages, shared by the classic tabs and the workspace navigation.
 //! It edits a copy of the settings: OK applies it, the close box and Escape discard it.
 
 use egui::{Pos2, Rect, Sense, Ui, pos2, vec2};
@@ -9,6 +8,7 @@ use crate::icons::Icon;
 use crate::model::Category;
 use crate::regional::DateOrder;
 use crate::settings::{self, ProxyKind, Settings};
+use crate::workspace::{self, Glyph};
 // Pages are laid out in English pixels: `fill` makes each one where it is on screen, `text`
 // starts at an English pen, and a widget given a screen rect (from `r`) turns it back into its
 // English rect (`winui::rect` both ways) before laying out its inside.
@@ -169,6 +169,195 @@ fn password_shown(pass: &str) -> String {
         String::new()
     } else {
         PASSWORD_MASK.to_owned()
+    }
+}
+
+const ORDER: [usize; 12] = [0, 1, 2, 3, 4, REMOTE_PAGE, 5, 6, 7, 8, 9, 10];
+const WORKSPACE_SIZE: [f32; 2] = [654.0, 554.0];
+const WORKSPACE_PAGES: [(&str, Glyph); 12] = [
+    ("General", Glyph::Options),
+    ("File types", Glyph::File),
+    ("Save to", Glyph::Folder),
+    ("Downloads", Glyph::Down),
+    ("Connection", Glyph::Queue),
+    ("Proxy / Socks", Glyph::Magnet),
+    ("Sites Logins", Glyph::Program),
+    ("Accounts", Glyph::All),
+    ("Sounds", Glyph::Music),
+    ("Regional", Glyph::Sort),
+    ("Archives", Glyph::Archive),
+    ("Remote", Glyph::Dock),
+];
+
+#[cfg(test)]
+mod workspace_checks {
+    use super::*;
+    use crate::{chrome, i18n, theme};
+    use std::sync::{
+        Arc,
+        atomic::{AtomicUsize, Ordering},
+    };
+
+    #[test]
+    #[ignore = "run alone because it changes the interface language and theme"]
+    fn workspace_layout_in_every_language() {
+        let ctx = egui::Context::default();
+        ctx.set_embed_viewports(false);
+        let painted = Arc::new(AtomicUsize::new(0));
+        let dialog_passes = painted.clone();
+        egui::Context::set_immediate_viewport_renderer(move |ctx, viewport| {
+            let id = viewport.ids.this;
+            let mut callback = viewport.viewport_ui_cb;
+            let size = viewport.builder.inner_size.unwrap_or(vec2(654.0, 586.0));
+            let input = egui::RawInput {
+                viewport_id: id,
+                viewports: std::iter::once((id, egui::ViewportInfo::default())).collect(),
+                screen_rect: Some(Rect::from_min_size(Pos2::ZERO, size)),
+                ..Default::default()
+            };
+            let mut output = ctx.run_ui(input, |ui| callback(ui));
+            assert!(
+                !output.shapes.is_empty(),
+                "dialog viewport in {}",
+                i18n::code()
+            );
+            output.textures_delta.clear();
+            dialog_passes.fetch_add(1, Ordering::Relaxed);
+        });
+        theme::select("workspace-obsidian", &ctx);
+        theme::apply(&ctx);
+        let rt = tokio::runtime::Runtime::new().unwrap();
+        let downloads = std::path::Path::new(".");
+        let settings = Settings::default();
+        let mut locales = 0;
+        for (lang, _, _) in i18n::languages() {
+            let code = i18n::i18n().code(lang);
+            i18n::set_lang(Some(code));
+            theme::interface_fonts(&ctx);
+            let mut options = OptionsDialog::new(&settings, downloads, Vec::new());
+            let queues = [
+                crate::queue::Queue::new("Main download queue", false),
+                crate::queue::Queue::new("Synchronization queue", true),
+            ];
+            let groups = workspace::nav_groups(&queues, |_| 120);
+            for width in [600.0, 1194.0, 1440.0] {
+                let frame = Rect::from_min_size(Pos2::ZERO, vec2(width, 824.0));
+                let mut output = ctx.run_ui(
+                    egui::RawInput {
+                        screen_rect: Some(frame),
+                        ..Default::default()
+                    },
+                    |ui| {
+                        let _surface = winui::Surface::enter(0.0, width);
+                        let titles = chrome::menus(ui.painter(), true);
+                        let total = titles.last().map(|(_, x, w, _)| x + w).unwrap();
+                        let caption = Rect::from_min_size(frame.min, vec2(width, 45.0));
+                        let inline = workspace::caption_menu(caption, total);
+                        assert!(inline.is_some() || width == 600.0, "menu width in {code}");
+                        let menu = inline.unwrap_or_else(|| {
+                            Rect::from_min_size(pos2(0.0, 45.0), vec2(width, chrome::MENU_H))
+                        });
+                        for title in &titles {
+                            let rect = chrome::menu_title_rect(menu, title);
+                            assert!(frame.contains_rect(rect), "{code}: {}", title.0);
+                        }
+                        chrome::menu_bar(ui, menu, &titles, inline.is_some(), None);
+                        let sidebar_width = workspace::sidebar_width(ui.painter(), width, &groups);
+                        workspace::check_sidebar(ui.painter(), sidebar_width, &groups);
+                        let nav = Rect::from_min_max(
+                            pos2(0.0, menu.bottom()),
+                            pos2(sidebar_width, 790.0),
+                        );
+                        workspace::sidebar(ui, nav, &groups, crate::app::View::Queue(0));
+                        let bar = Rect::from_min_size(
+                            pos2(sidebar_width, menu.bottom()),
+                            vec2(width - sidebar_width, workspace::BAR_H),
+                        );
+                        workspace::command_bar(ui, bar, &mut String::new(), false);
+                    },
+                );
+                assert!(!output.shapes.is_empty(), "main workspace in {code}");
+                output.textures_delta.clear();
+            }
+            for page in ORDER {
+                options.page = page;
+                let before = painted.load(Ordering::Relaxed);
+                ctx.run_ui(egui::RawInput::default(), |ui| {
+                    assert!(matches!(options.show(ui.ctx(), downloads), Outcome::Open));
+                })
+                .textures_delta
+                .clear();
+                assert!(
+                    painted.load(Ordering::Relaxed) > before,
+                    "{code}: settings page {page}"
+                );
+            }
+            let before = painted.load(Ordering::Relaxed);
+            ctx.run_ui(egui::RawInput::default(), |ui| {
+                paint_download_flow(ui.ctx(), rt.handle(), downloads);
+            })
+            .textures_delta
+            .clear();
+            assert!(
+                painted.load(Ordering::Relaxed) >= before + 4,
+                "{code}: download dialogs"
+            );
+            locales += 1;
+        }
+        println!(
+            "{locales} languages, {} settings pages and 4 download dialogs per language; every sidebar heading and row checked at 600, 1194 and 1440 points",
+            ORDER.len()
+        );
+    }
+
+    fn paint_download_flow(
+        ctx: &egui::Context,
+        rt: &tokio::runtime::Handle,
+        downloads: &std::path::Path,
+    ) {
+        use crate::dialogs::{AddUrl, Complete, FileInfo, NewUrl};
+        let url = url::Url::parse("https://example.invalid/report.pdf").unwrap();
+        let name = "report.pdf";
+        let path = downloads.join(name);
+        let size = 2_000_000;
+        let request = crate::app::RequestParts {
+            headers: Default::default(),
+            opts: Default::default(),
+        };
+        let mut add = AddUrl::default();
+        let mut info = FileInfo::new(
+            NewUrl {
+                url: url.clone(),
+                login: None,
+            },
+            mdm_ipc::Command {
+                name: Some(name.into()),
+                size: Some(size),
+                ..Default::default()
+            },
+            request,
+            Default::default(),
+            downloads.to_path_buf(),
+            Vec::new(),
+            rt,
+            ctx,
+        );
+        let mut item = crate::model::Item::new(1, url, path, Category::Documents);
+        item.size = Some(size);
+        item.downloaded = size / 2;
+        let mut progress = crate::progress::Progress::new(1, true);
+        let mut complete = Complete::of(&item);
+        complete.seen = true;
+        assert!(matches!(add.show(ctx, |_| None), Outcome::Open));
+        assert!(matches!(
+            info.show(ctx, &mut crate::chrome::ShellIcons),
+            Outcome::Open
+        ));
+        assert!(matches!(
+            progress.show(ctx, &item, None),
+            crate::progress::Action::None
+        ));
+        assert!(matches!(complete.show(ctx), Outcome::Open));
     }
 }
 
@@ -629,67 +818,81 @@ impl OptionsDialog {
         if modal || self.page != 0 {
             self.recording_hotkey = false;
         }
-        let outcome = window(
-            ctx,
-            "options",
-            "Mister Download Manager Configuration",
-            [430.0, 506.0],
-            false,
-            LIGHT_BG(),
-            |ui, o| {
-                // Ctrl+Tab through the pages in the tabs' order (Archives, 10, came last).
-                const ORDER: [usize; 12] = [0, 1, 2, 3, 4, 11, 5, 6, 7, 8, 9, 10];
-                let at = ORDER.iter().position(|p| *p == self.page).unwrap_or(0);
-                let by_key = winui::tab_keys(ui, ORDER.len(), at).map(|i| ORDER[i]);
-                if let Some(p) = tabs(ui, o, self.page).or(by_key) {
-                    self.page = p;
-                }
-                match self.page {
-                    0 => self.general(ui, o),
-                    1 => self.file_types(ui, o),
-                    2 => self.save_to(ui, o, downloads),
-                    3 => self.downloads(ui, o),
-                    4 => self.connection(ui, o),
-                    5 => self.proxy(ui, o),
-                    6 => self.logins(ui, o),
-                    7 => self.accounts(ui, o),
-                    9 => self.regional(ui, o),
-                    10 => self.archives(ui, o),
-                    REMOTE_PAGE => self.remote_page(ui, o),
-                    8 => self.sounds(ui, o),
-                    _ => self.regional(ui, o),
-                }
-                let ok = winui::button_light(
-                    ui,
-                    r(o, 269.0, 477.0, 73.0, 21.0),
-                    "OK",
-                    ButtonKind::Default,
-                    false,
+        let workspace_on = crate::theme::current().workspace;
+        let (title, size) = if workspace_on {
+            (workspace::settings_label(), WORKSPACE_SIZE)
+        } else {
+            ("Mister Download Manager Configuration", [430.0, 506.0])
+        };
+        let outcome = window(ctx, "options", title, size, false, LIGHT_BG(), |ui, o| {
+            let at = ORDER.iter().position(|p| *p == self.page).unwrap_or(0);
+            let by_key = winui::tab_keys(ui, ORDER.len(), at).map(|i| ORDER[i]);
+            let (by_click, page_origin) = if workspace_on {
+                (workspace_tabs(ui, o, self.page), o + vec2(206.0, 24.0))
+            } else {
+                (tabs(ui, o, self.page), o)
+            };
+            if let Some(p) = by_click.or(by_key).filter(|&p| p != self.page) {
+                self.page = p;
+                ui.ctx().request_repaint();
+            }
+            match self.page {
+                0 => self.general(ui, page_origin),
+                1 => self.file_types(ui, page_origin),
+                2 => self.save_to(ui, page_origin, downloads),
+                3 => self.downloads(ui, page_origin),
+                4 => self.connection(ui, page_origin),
+                5 => self.proxy(ui, page_origin),
+                6 => self.logins(ui, page_origin),
+                7 => self.accounts(ui, page_origin),
+                10 => self.archives(ui, page_origin),
+                REMOTE_PAGE => self.remote_page(ui, page_origin),
+                8 => self.sounds(ui, page_origin),
+                _ => self.regional(ui, page_origin),
+            }
+            let (ok_rect, help_rect) = if workspace_on {
+                (
+                    r(o, 530.0, 510.0, 106.0, 30.0),
+                    r(o, 216.0, 510.0, 106.0, 30.0),
                 )
-                .clicked();
-                if winui::button_light(
-                    ui,
+            } else {
+                (
+                    r(o, 269.0, 477.0, 73.0, 21.0),
                     r(o, 350.0, 477.0, 73.0, 21.0),
-                    // i18n: noun: button that opens the help
-                    "Help",
+                )
+            };
+            let ok = winui::button_light(ui, ok_rect, "OK", ButtonKind::Default, false).clicked();
+            if winui::button_light(
+                ui,
+                help_rect,
+                // i18n: noun: button that opens the help
+                "Help",
+                ButtonKind::Normal,
+                false,
+            )
+            .clicked()
+            {
+                crate::help::open_page("options.md");
+            }
+            let cancel = workspace_on
+                && winui::button_light(
+                    ui,
+                    r(o, 414.0, 510.0, 106.0, 30.0),
+                    "Cancel",
                     ButtonKind::Normal,
                     false,
                 )
-                .clicked()
-                {
-                    crate::help::open_page("options.md");
-                }
-                if modal {
-                    Outcome::Open
-                } else if winui::escape_pressed(ui) {
-                    Outcome::Closed
-                } else if ok || winui::enter_pressed(ui) {
-                    Outcome::Done(())
-                } else {
-                    Outcome::Open
-                }
-            },
-        );
+                .clicked();
+            if modal {
+                Outcome::Open
+            } else if cancel || winui::escape_pressed(ui) {
+                Outcome::Closed
+            } else if ok || winui::enter_pressed(ui) {
+                Outcome::Done(())
+            } else {
+                Outcome::Open
+            }
+        });
         if self.sub.is_some() {
             self.sub_dialog(ctx);
         }
@@ -1154,12 +1357,20 @@ impl OptionsDialog {
             self.sub = Some(Sub::Keys(self.s.capture_opened));
         }
         let label = crate::i18n::t("Customize MDM menu items in context menu of browsers");
-        let (rect, cut) = winui::text_right(&p, o.x + 313.0, o.y + 428.0, label, LIGHT_DISABLED());
+        let edit_at = fit_right("Edit...");
+        let (rect, cut) = winui::text_right_within(
+            &p,
+            o.x + edit_at.0 - 6.0,
+            o.y + 428.0,
+            label,
+            LIGHT_DISABLED(),
+            o.x + 22.0,
+        );
         if cut {
-            winui::full_on_hover(ui, rect, ("general-right", 419), label);
+            winui::full_on_hover(ui, rect, ("general-right", 428), label);
         }
         // i18n: verb: edit the item
-        let menu_edit = off(ui, r(o, 289.0, 415.0, 103.0, 21.0), "Edit...");
+        let menu_edit = off(ui, r(o, edit_at.0, 415.0, edit_at.1, 21.0), "Edit...");
         winui::name(&menu_edit, label);
         // The download button over videos in the browsers (our own panel, Sub::Panels).
         let label = crate::i18n::t("Customize MDM Download panels in browsers");
@@ -1206,12 +1417,15 @@ impl OptionsDialog {
             63.0,
             405.0,
         );
-        text(
+        winui::fit(
+            ui,
             &p,
             o.x + 21.0,
             o.y + 103.0,
             crate::i18n::t("Automatically start downloading the following file types:"),
             LIGHT_TEXT(),
+            o.x + 402.0,
+            "options-auto-types",
         );
         multiline(
             ui,
@@ -1234,12 +1448,15 @@ impl OptionsDialog {
         {
             self.s.auto_types = settings::DEFAULT_AUTO_TYPES.into();
         }
-        text(
+        winui::fit(
+            ui,
             &p,
             o.x + 21.0,
             o.y + 222.0,
             crate::i18n::t("Don't start downloading automatically from the following sites:"),
             LIGHT_TEXT(),
+            o.x + 402.0,
+            "options-excluded-sites",
         );
         multiline(
             ui,
@@ -1248,21 +1465,16 @@ impl OptionsDialog {
             "excluded-sites",
             true,
         );
-        let spaces = text(
+        winui::fit(
+            ui,
             &p,
             o.x + 21.0,
             o.y + 293.0,
             crate::i18n::t("(separate names by spaces)"),
             LIGHT_TEXT(),
+            o.x + default_at.0 - 8.0,
+            "options-exclude-spaces",
         );
-        // Short of the note before it.
-        let default_at = winui::button_row(
-            &p,
-            &[("Default", 316.0, 73.0)],
-            0.0,
-            winui::rect(spaces).right() - o.x + 8.0,
-            200.0,
-        )[0];
         if winui::button_light(
             ui,
             r(o, default_at.0, 284.0, default_at.1, 21.0),
@@ -1275,12 +1487,15 @@ impl OptionsDialog {
         {
             self.s.excluded_sites = settings::DEFAULT_EXCLUDED_SITES.into();
         }
-        text(
+        winui::fit(
+            ui,
             &p,
             o.x + 21.0,
             o.y + 327.0,
             crate::i18n::t("Don't start downloading automatically from the following addresses:"),
             LIGHT_TEXT(),
+            o.x + 402.0,
+            "options-excluded-addresses",
         );
         let (list_x, list_w) =
             winui::button_row_from_left(&p, &[("Edit list ...", 22.0, 135.0)], 0.0, 389.0, 260.0)
@@ -1667,13 +1882,14 @@ impl OptionsDialog {
         // MDM's (#1773): pop-ups wait while a full-screen app, a presentation or the locked
         // screen is on (hold.rs). A row under Download complete; the note and the separator 19
         // lower, the four rows after them 20 apart (were 29, 25, 24) to end where they did.
-        let hold = winui::checkbox_light(
+        let hold = winui::checkbox_light_until(
             ui,
             o + vec2(24.0, 179.0),
             &mut s.hold_popups,
             // i18n: checkbox, Options → Downloads: Download complete and MDM's other windows that open by themselves wait while a full-screen game, app or video, a presentation or the locked screen is on, and show when the user is back
             "Don't show pop-ups while a full-screen app or presentation is running",
             true,
+            Some(o.x + 402.0),
         );
         if hold.hovered() {
             // i18n: tooltip of "Don't show pop-ups while a full-screen app or presentation is running"
@@ -1689,12 +1905,15 @@ impl OptionsDialog {
                 ui.ctx().request_repaint();
             }
         } else {
-            text(
+            winui::fit(
+                ui,
                 &p,
                 o.x + 31.0,
                 o.y + 210.0,
                 crate::i18n::t("Note: These settings don't relate to queue processing"),
                 LIGHT_TEXT(),
+                o.x + 402.0,
+                "options-queue-note",
             );
         }
         winui::etched_h(&p, o.x + 21.0, o.y + 217.0, 381.0);
@@ -2136,7 +2355,9 @@ impl OptionsDialog {
         let from = (start + title_w + 8.0).min(307.0);
         let (get_x, get_w) =
             winui::button_row(&p, &[("Get System", 307.0, 93.0)], 0.0, from, max_w)[0];
-        if lines.len() == 1 && get_x - 8.0 >= english_end && english_end - title_w >= start {
+        if crate::theme::current().workspace {
+            page_title_ending(&p, font, o.x + start + title_w, o.y + 69.0, &lines);
+        } else if lines.len() == 1 && get_x - 8.0 >= english_end && english_end - title_w >= start {
             page_title(
                 &p,
                 font,
@@ -2174,21 +2395,21 @@ impl OptionsDialog {
             "",
             true,
         );
-        // The checkbox's caption, in two lines as IDM has it (clicking it ticks the box).
-        let lines = winui::paragraph(
-            &p,
-            o.x + 46.0,
-            o.y + 104.0,
+        // Leave space for three translated lines before the first proxy mode.
+        page_paragraph(
+            ui,
+            pos2(o.x + 46.0, o.y + 103.0),
+            o.x + 426.0,
             crate::i18n::t(
                 "Use proxy/socks from a browser's request if there are download errors /\nfor the downloads intercepted from the browser",
             ),
             LIGHT_TEXT(),
-            o.x + 426.0,
-            13.0,
+            3,
+            "options-proxy-browser-label",
         );
         winui::caption_click(
             ui,
-            r(o, 46.0, 99.0, 380.0, 13.0 * lines as f32 + 2.0),
+            r(o, 46.0, 92.0, 380.0, 36.0),
             "proxy-from-browser",
             &mut s.proxy_from_browser,
             true,
@@ -2239,7 +2460,23 @@ impl OptionsDialog {
         // mdm_engine::pac).
         let script = s.proxy_mode == 2;
         // i18n: noun: the web address (URL)
-        disabled_label(&p, o.x + 30.0, o.y + 228.0, "Address", script, false);
+        let disabled_ink = |enabled| {
+            if enabled {
+                LIGHT_TEXT()
+            } else {
+                LIGHT_DISABLED()
+            }
+        };
+        winui::fit(
+            ui,
+            &p,
+            o.x + 30.0,
+            o.y + 228.0,
+            crate::i18n::t("Address"),
+            disabled_ink(script),
+            o.x + 84.0,
+            "options-proxy-script",
+        );
         winui::edit_light_on(
             ui,
             r(o, 90.0, 213.0, 305.0, 23.0),
@@ -2253,17 +2490,28 @@ impl OptionsDialog {
         // it instead, as the engine reads it (`Settings::manual_proxy`).
         let kind = s.manual_proxy().map_or(s.proxy_kind, |(kind, _, _)| kind);
         let login = manual && kind.has_login();
-        disabled_label(
-            &p,
-            o.x + 30.0,
-            o.y + 280.0,
-            "Proxy server address",
-            manual,
-            false,
-        );
-        disabled_label(&p, o.x + 172.0, o.y + 278.0, "Port", manual, false);
-        disabled_label(&p, o.x + 229.0, o.y + 278.0, "UserName", login, false);
-        disabled_label(&p, o.x + 313.0, o.y + 278.0, "Password", login, false);
+        for (x, right, label, enabled) in [
+            (
+                30.0,
+                167.0,
+                crate::i18n::mark("Proxy server address"),
+                manual,
+            ),
+            (172.0, 223.0, crate::i18n::mark("Port"), manual),
+            (229.0, 307.0, crate::i18n::mark("UserName"), login),
+            (312.0, 395.0, crate::i18n::mark("Password"), login),
+        ] {
+            winui::fit(
+                ui,
+                &p,
+                o.x + x,
+                o.y + 278.0,
+                crate::i18n::t(label),
+                disabled_ink(enabled),
+                o.x + right,
+                ("options-proxy", label),
+            );
+        }
         winui::edit_light_on(
             ui,
             r(o, 30.0, 286.0, 137.0, 24.0),
@@ -2292,8 +2540,18 @@ impl OptionsDialog {
         );
         password(ui, r(o, 312.0, 286.0, 83.0, 24.0), &mut s.proxy_pass, login);
         // i18n: Options → Proxy / Socks → Manual: label before the kind of proxy (HTTP, HTTPS, SOCKS5, SOCKS4)
-        disabled_label(&p, o.x + 30.0, o.y + 333.0, "Type", manual, false);
-        let type_x = (30.0 + winui::text_width(&p, crate::i18n::t("Type")) + 6.0).max(64.0);
+        let kind_label = crate::i18n::t("Type");
+        let type_x = (36.0 + winui::text_width(&p, kind_label)).clamp(64.0, 200.0);
+        winui::fit(
+            ui,
+            &p,
+            o.x + 30.0,
+            o.y + 333.0,
+            kind_label,
+            disabled_ink(manual),
+            o.x + type_x - 6.0,
+            "options-proxy-type-label",
+        );
         let labels: Vec<&str> = ProxyKind::ALL.iter().map(|k| k.label()).collect();
         let at = ProxyKind::ALL.iter().position(|k| *k == kind).unwrap_or(0);
         if let Some(i) = winui::combo_light(
@@ -2464,12 +2722,15 @@ impl OptionsDialog {
         let p = ui.painter().clone();
         winui::etched_h(&p, o.x + 21.0, o.y + 372.0, 381.0);
         // i18n: label before the choice of network adapter (Ethernet, Wi-Fi, a VPN's) every connection must go through
-        text(
+        winui::fit(
+            ui,
             &p,
             o.x + 27.0,
             o.y + 395.0,
             crate::i18n::t("Network adapter:"),
             LIGHT_TEXT(),
+            o.x + 124.0,
+            "options-proxy-network",
         );
         // The choices: any, then each adapter with its address (the ones with none too: a VPN
         // switched off), the chosen one kept when it's gone.
@@ -3116,16 +3377,16 @@ impl OptionsDialog {
         ) {
             s.extract_subfolder = i as u8;
         }
-        winui::paragraph(
-            &p,
-            o.x + 30.0,
-            o.y + 236.0,
+        page_paragraph(
+            ui,
+            pos2(o.x + 30.0, o.y + 236.0),
+            o.x + 400.0,
             crate::i18n::t(
                 "ZIP, 7Z, RAR, TAR, GZ and XZ; a split archive (.part1.rar, .7z.001) once\nevery volume is in. A file there already is kept: the new one is numbered.",
             ),
             LIGHT_TEXT(),
-            o.x + 400.0,
-            13.0,
+            3,
+            "options-archives-types",
         );
         // HatchZip only when asked for (in place); without it, 7z and RAR need 7-Zip.
         let hatch = self.hatch_zip.as_ref().filter(|_| s.extract_in_place);
@@ -3871,13 +4132,16 @@ impl OptionsDialog {
         );
         let on = self.s.remote_on;
         let color = if on { LIGHT_TEXT() } else { LIGHT_DISABLED() };
-        text(
+        winui::fit(
+            ui,
             &p,
             o.x + 21.0,
             o.y + 131.0,
             // i18n: Options → Remote: label before the choice of the address MDM listens on
             crate::i18n::t("Listen on:"),
             color,
+            o.x + 124.0,
+            "options-remote-listen",
         );
         let chosen = self.s.remote_listen.trim().to_owned();
         let mut values = vec![String::new(), mdm_remote::addrs::THIS_COMPUTER.to_owned()];
@@ -6283,6 +6547,94 @@ fn tab_row(
 }
 
 /// The two-row tab strip and the page frame; returns the page clicked.
+fn workspace_tabs(ui: &mut Ui, o: Pos2, page: usize) -> Option<usize> {
+    let p = ui.painter().clone();
+    let c = crate::theme::colors();
+    let right = o.x + WORKSPACE_SIZE[0] - 1.0;
+    let bottom = o.y + WORKSPACE_SIZE[1] - 1.0;
+    let divider = o.x + 194.0;
+    fill(&p, o.x, o.y, divider, bottom, c.tree);
+    fill(&p, divider, o.y, divider, bottom, c.tree_frame);
+    fill(&p, divider + 1.0, o.y, right, o.y + 496.0, c.tab_page);
+    fill(
+        &p,
+        divider + 1.0,
+        o.y + 497.0,
+        right,
+        o.y + 497.0,
+        c.tree_frame,
+    );
+    fill(&p, divider + 1.0, o.y + 498.0, right, bottom, c.caption);
+
+    let mut picked = None;
+    for (index, &tab) in ORDER.iter().enumerate() {
+        let (label, glyph) = WORKSPACE_PAGES[tab];
+        let active = page == tab;
+        let id = egui::Id::unique(("opt-tab", tab));
+        let response = workspace::nav_item(
+            ui,
+            Rect::from_min_size(
+                o + vec2(11.0, 17.0 + index as f32 * 36.0),
+                vec2(172.0, 33.0),
+            ),
+            id,
+            crate::i18n::t(label),
+            glyph,
+            true,
+            active,
+        );
+        let response = winui::enter_is_not_a_click(ui, response);
+        if response.clicked() {
+            ui.memory_mut(|m| m.request_focus(id));
+            picked = Some(tab);
+        }
+        if active {
+            winui::keep_keys(ui, &response, false, true, false);
+            if response.has_focus() {
+                let next = if winui::take_key(ui, egui::Key::ArrowDown) {
+                    Some((index + 1).min(ORDER.len() - 1))
+                } else if winui::take_key(ui, egui::Key::ArrowUp) {
+                    Some(index.saturating_sub(1))
+                } else if winui::take_key(ui, egui::Key::Home) {
+                    Some(0)
+                } else if winui::take_key(ui, egui::Key::End) {
+                    Some(ORDER.len() - 1)
+                } else {
+                    None
+                };
+                if let Some(next) = next {
+                    let tab = ORDER[next];
+                    ui.memory_mut(|m| m.request_focus(egui::Id::unique(("opt-tab", tab))));
+                    picked = Some(tab);
+                }
+            }
+        }
+    }
+    let title = WORKSPACE_PAGES
+        .get(picked.unwrap_or(page))
+        .unwrap_or(&WORKSPACE_PAGES[9])
+        .0;
+    let mut font = winui::tahoma_bold();
+    font.size = 20.0;
+    winui::text_font(
+        &p,
+        font,
+        o.x + 220.0,
+        o.y + 46.0,
+        crate::i18n::t(title),
+        c.text,
+    );
+    fill(
+        &p,
+        o.x + 220.0,
+        o.y + 66.0,
+        right - 22.0,
+        o.y + 66.0,
+        c.tree_frame,
+    );
+    picked
+}
+
 fn tabs(ui: &mut Ui, o: Pos2, page: usize) -> Option<usize> {
     // (page, label, x0, x1, label x): the rows never move sideways, only swap front and back.
     // Remote (#141, ours) joins the first row, which is sized by its labels since.
@@ -6331,7 +6683,6 @@ fn tabs(ui: &mut Ui, o: Pos2, page: usize) -> Option<usize> {
     let mut clicked = None;
     // The pages' order on the strip (Remote closes the first row), for the arrows and for a
     // screen reader's "tab n of 12" (#1407).
-    const ORDER: [usize; 12] = [0, 1, 2, 3, 4, 11, 5, 6, 7, 8, 9, 10];
     // The strip as one tab list in the accessibility tree, the tabs its children: UI Automation
     // and AT-SPI read a tab's "of n" from its container, never from the tab itself — so the
     // count is the strip's, as the download list carries its rows' (list.rs, #1407).
@@ -6517,7 +6868,16 @@ fn header(
     } else {
         winui::tahoma()
     };
-    page_title(&p, font, o.x + ink_x, o.y + 69.0, title);
+    if crate::theme::current().workspace {
+        let label = crate::i18n::t(title);
+        let shown = winui::ellipsize(&p, &font, label, rule_x1 - rule_x0);
+        let drawn = winui::text_font(&p, font, o.x + rule_x0, o.y + 69.0, &shown, LIGHT_TEXT());
+        if shown != label {
+            winui::full_on_hover(ui, drawn, ("workspace-options-header", title), label);
+        }
+    } else {
+        page_title(&p, font, o.x + ink_x, o.y + 69.0, title);
+    }
     winui::etched_h(&p, o.x + rule_x0, o.y + 78.0, rule_x1 - rule_x0 + 2.0);
 }
 
@@ -6590,16 +6950,29 @@ fn group(ui: &Ui, o: Pos2, x: f32, y: f32, w: f32, h: f32, caption: &str) {
     }
 }
 
-/// A label (translated here) that IDM greys out with the classic embossed look when its
-/// controls are off.
-fn disabled_label(p: &egui::Painter, x: f32, base: f32, s: &str, enabled: bool, right: bool) {
-    let s = crate::i18n::t(s);
-    let x = if right {
-        x - winui::text_width(p, s)
-    } else {
-        x
-    };
-    winui::label(p, x, base, s, enabled);
+fn page_paragraph(
+    ui: &Ui,
+    first: Pos2,
+    right: f32,
+    caption: &str,
+    ink: egui::Color32,
+    max_lines: usize,
+    id: &str,
+) {
+    let p = ui.painter();
+    let lines = winui::paragraph_lines(p, caption, right - first.x);
+    let last = max_lines.min(lines.len());
+    for (index, line) in lines.iter().take(last).enumerate() {
+        let y = first.y + 12.0 * index as f32;
+        if index + 1 == last && lines.len() > last {
+            let shortened =
+                winui::ellipsize(p, &winui::tahoma(), &format!("{line}…"), right - first.x);
+            let rect = text(p, first.x, y, &shortened, ink);
+            winui::full_on_hover(ui, rect, id, caption);
+        } else {
+            text(p, first.x, y, line, ink);
+        }
+    }
 }
 
 pub(crate) fn list_frame(p: &egui::Painter, rc: Rect) {

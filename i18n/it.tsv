@@ -7931,3 +7931,15 @@ unit	{n} MB	{n} MB
 #. unit after a number in the download list (sizes, speeds, status)
 #. {n} = a number (keep the braces as they are)
 unit	{n} MB/sec	{n} MB/sec
+#, machine
+	Download tasks	Attività di download
+#, machine
+	Search file names or addresses	Cerca nomi di file o indirizzi
+#, machine
+	Sort by	Ordina per
+#, machine
+	Task details	Dettagli dell’attività
+#, machine
+	Last 60 seconds	Ultimi 60 secondi
+#, machine
+column	Progress	Avanzamento

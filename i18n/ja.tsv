@@ -9581,3 +9581,15 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/秒
+#, machine
+	Download tasks	ダウンロードタスク
+#, machine
+	Search file names or addresses	ファイル名やアドレスを検索
+#, machine
+	Sort by	並べ替え
+#, machine
+	Task details	タスクの詳細
+#, machine
+	Last 60 seconds	直近60秒
+#, machine
+column	Progress	進行状況

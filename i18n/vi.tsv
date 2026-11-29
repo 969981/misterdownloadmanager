@@ -9596,3 +9596,15 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/giây
+#, machine
+	Download tasks	Tác vụ tải xuống
+#, machine
+	Search file names or addresses	Tìm tên tệp hoặc địa chỉ
+#, machine
+	Sort by	Sắp xếp theo
+#, machine
+	Task details	Chi tiết tác vụ
+#, machine
+	Last 60 seconds	60 giây gần nhất
+#, machine
+column	Progress	Tiến độ

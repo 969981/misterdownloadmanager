@@ -9564,3 +9564,15 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/វិនាទី
+#, machine
+	Download tasks	កិច្ចការទាញយក
+#, machine
+	Search file names or addresses	ស្វែងរកឈ្មោះឯកសារ ឬអាសយដ្ឋាន
+#, machine
+	Sort by	តម្រៀបតាម
+#, machine
+	Task details	ព័ត៌មានលម្អិតនៃកិច្ចការ
+#, machine
+	Last 60 seconds	៦០ វិនាទីចុងក្រោយ
+#, machine
+column	Progress	វឌ្ឍនភាព

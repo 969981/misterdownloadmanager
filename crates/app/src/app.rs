@@ -25,6 +25,7 @@ use crate::queue::{self, Member, Queue};
 use crate::settings::Settings;
 use crate::store;
 use crate::winui;
+use crate::workspace;
 use mdm_ipc as ipc;
 
 /// A node of the Categories tree, what the list shows (saved: the last one comes back).
@@ -34,6 +35,8 @@ pub(crate) enum View {
     Cat(Category),
     Unfinished(Option<Category>),
     Finished(Option<Category>),
+    /// A status shortcut in the workspace sidebar.
+    Status(Status),
     /// A queue (index into `App::queues`).
     Queue(usize),
 }
@@ -1183,6 +1186,7 @@ impl RenameCheck {
 
 /// The status strip's height, under the list and the Categories pane.
 const STRIP_H: f32 = 22.0;
+const WORKSPACE_STRIP_H: f32 = 34.0;
 
 impl Cmd {
     /// The key that runs this command anywhere in the main window, as the shortcuts list writes
@@ -1209,6 +1213,7 @@ impl Cmd {
 /// The open popup menu (other than the menu bar's); notes/ui-spec/menus.md "Context menus".
 #[derive(Clone, Copy, PartialEq, Debug)]
 enum Popup {
+    WorkspaceSort,
     /// List header right-click: the column chooser.
     Columns,
     /// List right-click on a row, or on blank space (None).
@@ -1381,6 +1386,7 @@ pub struct App {
     selection: crate::selection::Selection,
     view: View,
     show_categories: bool,
+    workspace: workspace::State,
     /// The node the list was last drawn for (a new one starts at the top).
     list_view: View,
     /// The download Move/Rename's dialog is for (winui::start_pick answers later).
@@ -2133,6 +2139,10 @@ fn sort_key(it: &Item, col: usize, queued: bool) -> (f64, String) {
         ),
         // Added: the order of addition itself (ids only grow), exact even without a time.
         list::ADDED => (it.id as f64, String::new()),
+        list::PROGRESS => (
+            workspace::progress(it).map_or(-1.0, f64::from),
+            String::new(),
+        ),
         list::SOURCE => (f64::from(u8::from(it.torrent.is_some())), String::new()),
         // A torrent's upload, its peers, and its share ratio (not the text: "10" would come
         // before "9"). Anything but a torrent, and a torrent that has taken nothing, sorts as
@@ -2371,6 +2381,7 @@ impl App {
             selection: Default::default(),
             view,
             show_categories,
+            workspace: workspace::State::default(),
             all_open,
             unfinished_open,
             finished_open,
@@ -2622,8 +2633,11 @@ impl App {
     /// empty, why, and the one thing to do about it (clear the filters, show every download,
     /// add one). Returns that command when it is clicked.
     fn empty_state(&self, ui: &Ui, body: egui::Rect) -> Option<Cmd> {
-        let p = ui.painter();
-        let filtered = self.list.filters.iter().any(Option::is_some) && !self.view_ids().is_empty();
+        let p = &ui.painter().with_clip_rect(winui::rect(body));
+        let workspace_query =
+            crate::theme::current().workspace && !self.workspace.query.trim().is_empty();
+        let filtered = (workspace_query || self.list.filters.iter().any(Option::is_some))
+            && !self.view_ids().is_empty();
         let (title, why, action, cmd) = if filtered {
             (
                 // i18n: title in the empty download list, when the column filters hide every download
@@ -2672,9 +2686,41 @@ impl App {
     /// how fast in all (beyond IDM, which has no status bar).
     fn status_strip(&self, ui: &Ui, o: Pos2, w: f32, h: f32, shown: usize) {
         let p = ui.painter();
-        let top = o.y + h - STRIP_H;
-        // Centred in the band it reads as: the strip and the 5 px gap above it, under the panes.
-        let baseline = winui::baseline_in(top - 5.0, STRIP_H + 5.0);
+        let workspace = crate::theme::current().workspace;
+        let strip_h = if workspace {
+            WORKSPACE_STRIP_H
+        } else {
+            STRIP_H
+        };
+        let top = o.y + h - strip_h;
+        let (baseline, offset) = if workspace {
+            let colors = crate::theme::colors();
+            let strip = egui::Rect::from_min_size(pos2(o.x, top), egui::vec2(w, strip_h));
+            p.rect_filled(winui::rect(strip), 0.0, colors.caption);
+            winui::fill_l(p, o.x, top, o.x + w - 1.0, top, colors.tree_frame);
+            let baseline = winui::baseline_in(top, strip_h) + 4.0;
+            let version = concat!("v", env!("CARGO_PKG_VERSION"));
+            let version_rect = winui::text(
+                p,
+                o.x + 22.0,
+                baseline,
+                &crate::i18n::ltr(version),
+                colors.muted,
+            );
+            let divider = o.x + 22.0 + version_rect.width() + 17.0;
+            winui::fill_l(
+                p,
+                divider,
+                top + 11.0,
+                divider,
+                top + 23.0,
+                colors.tree_frame,
+            );
+            (baseline, divider - o.x + 17.0)
+        } else {
+            // The original strip shares its visual centre with the gap above it.
+            (winui::baseline_in(top - 5.0, strip_h + 5.0), 8.0)
+        };
         let n = shown as u64;
         let mut left = crate::i18n::tn(n, "{n} download", "{n} downloads");
         let selected = self.selection.ids().len() as u64;
@@ -2705,7 +2751,7 @@ impl App {
         winui::fit(
             ui,
             p,
-            o.x + 8.0,
+            o.x + offset,
             baseline,
             &left,
             winui::MUTED(),
@@ -2768,7 +2814,9 @@ impl App {
     /// The list's rows as drawn: the view's downloads in the list's order that pass the column
     /// filters (Find, Select all and scrolling count these, so they match what is shown).
     fn shown_ids(&self) -> Vec<u64> {
-        if self.list.filters.iter().all(Option::is_none) {
+        if self.list.filters.iter().all(Option::is_none)
+            && (!crate::theme::current().workspace || self.workspace.query.trim().is_empty())
+        {
             return self.view_ids();
         }
         self.list_rows().0
@@ -2776,6 +2824,11 @@ impl App {
 
     /// The rows the list draws ([`Self::shown_ids`]) with their cells.
     fn list_rows(&self) -> (Vec<u64>, Vec<list::Row>) {
+        let query = if crate::theme::current().workspace {
+            self.workspace.query.trim().to_lowercase()
+        } else {
+            String::new()
+        };
         let queued: std::collections::HashSet<u64> = self
             .queues
             .iter()
@@ -2784,6 +2837,11 @@ impl App {
         let running = self.running();
         self.view_items()
             .into_iter()
+            .filter(|item| {
+                query.is_empty()
+                    || item.file_name.to_lowercase().contains(&query)
+                    || item.url.as_str().to_lowercase().contains(&query)
+            })
             .map(|it| (it.id, self.row(it, &queued, running)))
             .filter(|(_, r)| list::matches(&self.list, r))
             .unzip()
@@ -2794,6 +2852,8 @@ impl App {
     fn row(&self, it: &Item, queued: &std::collections::HashSet<u64>, running: usize) -> list::Row {
         // Every byte in (#736): no rate, as once it is complete.
         let receiving = it.live.is_some() && !it.past_last_byte();
+        let progress = workspace::progress(it);
+        let workspace_on = crate::theme::current().workspace;
         list::Row {
             status_group: match it.status {
                 // i18n: a download's status (state it is in, not a command): being downloaded now
@@ -2819,7 +2879,11 @@ impl App {
             queued: queued.contains(&it.id),
             // A progress bar only while the download is in flight: a finished file is whole, and
             // a bar at 100% on every row would only add words to it (#1190).
-            progress: it.list_fraction().filter(|frac| *frac < 1.0),
+            progress: if workspace_on {
+                progress.map(f64::from)
+            } else {
+                it.list_fraction().filter(|frac| *frac < 1.0)
+            },
             cells: [
                 it.file_name.clone(),
                 String::new(),
@@ -2827,6 +2891,9 @@ impl App {
                 if self.extracts.extracting(it.id) {
                     // i18n: a download's status: its archive is being extracted (#37)
                     crate::i18n::t("Extracting...").to_owned()
+                } else if workspace_on {
+                    it.specific_status_text()
+                        .unwrap_or_else(|| workspace::status_label(it.status).to_owned())
                 } else {
                     it.status_text()
                 },
@@ -2863,6 +2930,9 @@ impl App {
                     .map_or(String::new(), |t| model::rate(t.up_speed)),
                 // A path reads left to right in any window, as Explorer's address bar shows it.
                 crate::i18n::ltr(&it.save_folder().display().to_string()),
+                progress.map_or_else(String::new, |value| {
+                    crate::i18n::percent(f64::from(value), 0)
+                }),
             ],
             // A short word and a percentage in the cell while checked or joined (#736): the
             // whole words in its tip and for a screen reader.
@@ -2945,6 +3015,7 @@ impl App {
             View::Cat(c) => i.category == c,
             View::Unfinished(c) => i.status != Status::Complete && in_cat(c),
             View::Finished(c) => i.status == Status::Complete && in_cat(c),
+            View::Status(status) => i.status == status,
             View::Queue(q) => self.queues.get(q).is_some_and(|q| q.items.contains(&i.id)),
         }
     }
@@ -6222,7 +6293,7 @@ impl App {
         let saved = self.saver.save(
             self.next_id,
             &self.items,
-            &self.list.layout(),
+            &self.workspace.saved_layout(&self.list),
             &self.settings,
             &self.queues,
         );
@@ -9425,12 +9496,16 @@ impl App {
             }
             Cmd::ToggleCategories => self.show_categories = !self.show_categories,
             Cmd::TogglePreview => {
-                self.settings.preview_pane = !self.settings.preview_pane;
-                // Hidden with the keys: they go back to the list.
-                if !self.settings.preview_pane && self.preview_keys {
-                    self.give_keys(Pane::List);
+                if crate::theme::current().workspace {
+                    self.workspace.details_closed = !self.workspace.details_closed;
+                } else {
+                    self.settings.preview_pane = !self.settings.preview_pane;
+                    // Hidden with the keys: they go back to the list.
+                    if !self.settings.preview_pane && self.preview_keys {
+                        self.give_keys(Pane::List);
+                    }
+                    self.dirty = true;
                 }
-                self.dirty = true;
             }
             Cmd::ChooseLanguage => {
                 if self.lang_picker.is_none() {
@@ -9860,7 +9935,12 @@ impl App {
                 }
             }
             Cmd::Arrange(col) => self.list.sort = col.map(|c| (c, true)),
-            Cmd::ClearFilters => self.list.filters = vec![None; list::COLS],
+            Cmd::ClearFilters => {
+                self.list.filters = vec![None; list::COLS];
+                if crate::theme::current().workspace {
+                    self.workspace.query.clear();
+                }
+            }
             Cmd::ResetColumns => self.list.reset_columns(),
             Cmd::ShowAll => self.view = View::All,
             Cmd::SelectAll => {
@@ -10624,7 +10704,11 @@ impl App {
                 ),
                 // MDM's (#1368): the selected download's picture and details beside the list.
                 I(
-                    if self.settings.preview_pane {
+                    if if crate::theme::current().workspace {
+                        !self.workspace.details_closed
+                    } else {
+                        self.settings.preview_pane
+                    } {
                         // i18n: View menu: hides the pane beside the download list that shows the selected download's picture and details
                         crate::i18n::mark("Hide &preview pane")
                     } else {
@@ -10756,6 +10840,37 @@ impl App {
         items.push(Radio("Aqua", Cmd::Theme("aqua"), true, on("aqua")));
         // i18n: View → Theme: a style theme's name (a white canvas, emerald fills, 6-point corners), a name: keep "Emerald" as written
         items.push(Radio("Emerald", Cmd::Theme("emerald"), true, on("emerald")));
+        items.push(Sep);
+        items.push(Radio(
+            "A1 Deep Blue",
+            Cmd::Theme("workspace-deep-blue"),
+            true,
+            on("workspace-deep-blue"),
+        ));
+        items.push(Radio(
+            "A2 Warm Paper",
+            Cmd::Theme("workspace-warm-paper"),
+            true,
+            on("workspace-warm-paper"),
+        ));
+        items.push(Radio(
+            "A3 Violet Glass",
+            Cmd::Theme("workspace-violet-glass"),
+            true,
+            on("workspace-violet-glass"),
+        ));
+        items.push(Radio(
+            "A4 Graphite Mint",
+            Cmd::Theme("workspace-graphite-mint"),
+            true,
+            on("workspace-graphite-mint"),
+        ));
+        items.push(Radio(
+            "A5 Obsidian",
+            Cmd::Theme("workspace-obsidian"),
+            true,
+            on("workspace-obsidian"),
+        ));
         let wal = crate::themefile::PYWAL;
         for e in self.theme_list.iter().filter(|e| e.path.is_some()) {
             if !files {
@@ -11159,6 +11274,12 @@ impl App {
     /// The entries of the popup menu `kind`, and the download it acts on.
     fn popup_entries(&self, kind: Popup) -> (Vec<MenuEntry<Cmd>>, Option<u64>) {
         match kind {
+            Popup::WorkspaceSort => {
+                let MenuEntry::Sub(_, _, entries) = self.arrange_menu() else {
+                    unreachable!()
+                };
+                (entries, None)
+            }
             // Column chooser (IDM: right-click on the header). File Name always stays.
             Popup::Columns => {
                 let mut e: Vec<MenuEntry<Cmd>> = list::TITLES
@@ -11736,10 +11857,16 @@ impl App {
     /// The main window's title bar where the theme draws its own (Windows only: elsewhere the
     /// window manager owns the title bar): the frame is switched to ours or back as the theme
     /// changes, the bar drawn at the top of `full`; returns what is left for the layout.
-    fn drawn_caption(&mut self, ui: &mut Ui, full: egui::Rect) -> egui::Rect {
+    fn drawn_caption(
+        &mut self,
+        ui: &mut Ui,
+        full: egui::Rect,
+        menu_width: f32,
+    ) -> (egui::Rect, Option<egui::Rect>) {
         #[cfg(windows)]
         {
-            use crate::winui::caption::{self, CAPTION_H, CaptionButton};
+            use crate::winui::caption::{self, CAPTION_H, CaptionButton, WORKSPACE_CAPTION_H};
+            let workspace = crate::theme::current().workspace;
             let want =
                 crate::theme::current().controls.caption != crate::palette::CaptionLook::System;
             if self.drawn_frame != Some(want)
@@ -11750,9 +11877,14 @@ impl App {
                 ui.ctx().request_repaint();
             }
             if !want || self.drawn_frame != Some(true) {
-                return full;
+                return (full, None);
             }
-            let rect = egui::Rect::from_min_size(full.min, egui::vec2(full.width(), CAPTION_H));
+            let caption_h = if workspace {
+                WORKSPACE_CAPTION_H
+            } else {
+                CAPTION_H
+            };
+            let rect = egui::Rect::from_min_size(full.min, egui::vec2(full.width(), caption_h));
             if let Some(h) = self.main_hwnd {
                 let m = crate::win32::max_button_state(h);
                 caption::frame_maximize(m.hot, m.pressed);
@@ -11762,7 +11894,16 @@ impl App {
                 (CaptionButton::Maximize, true),
                 (CaptionButton::Minimize, true),
             ];
-            let bar = caption::title_bar(ui, rect, crate::MAIN_TITLE, &buttons);
+            let inline = workspace
+                .then(|| workspace::caption_menu(rect, menu_width))
+                .flatten();
+            let bar = caption::title_bar(
+                ui,
+                rect,
+                crate::MAIN_TITLE,
+                &buttons,
+                inline.map(|menu| menu.left() - rect.left()),
+            );
             if let Some(h) = self.main_hwnd {
                 // The sizing frame above the bar (Windows 11, #208) in the bar's colour.
                 crate::win32::caption_colour(h, [bar.top.r(), bar.top.g(), bar.top.b()]);
@@ -11779,10 +11920,11 @@ impl App {
                 crate::win32::set_caption_hits(
                     h,
                     crate::win32::CaptionHits {
-                        strip_h: (CAPTION_H * ppp).round() as i32,
+                        strip_h: (caption_h * ppp).round() as i32,
                         icon: px(bar.icon),
                         buttons: bar.buttons.iter().map(|r| px(*r)).collect(),
                         max_button: Some(1),
+                        client: inline.map(|menu| px(winui::rect(menu))),
                     },
                 );
             }
@@ -11800,12 +11942,15 @@ impl App {
                 },
                 _ => {}
             }
-            egui::Rect::from_min_max(egui::pos2(full.min.x, full.min.y + CAPTION_H), full.max)
+            (
+                egui::Rect::from_min_max(egui::pos2(full.min.x, rect.bottom()), full.max),
+                inline,
+            )
         }
         #[cfg(not(windows))]
         {
-            let _ = ui;
-            full
+            let _ = (ui, menu_width);
+            (full, None)
         }
     }
 
@@ -11826,14 +11971,35 @@ impl App {
         let _surface = winui::Surface::enter(full.min.x, full.max.x);
         // A style theme's title bar, drawn above the layout (Windows; #45), mirrored right to
         // left as the progress window's.
-        let full = self.drawn_caption(ui, full);
         // Whether the keys are in use, read before the panes take theirs (Tab, the arrows, End):
         // read only after them, the press that moved the keys was gone and no focus ring showed
         // (the toolbar's, the tree's, the preview pane's, #1368).
         winui::keyboard_in_use(&ctx);
+        let workspace_on = crate::theme::current().workspace;
+        let menus = chrome::menus(ui.painter(), workspace_on);
+        let menu_width = menus.last().map_or(0.0, |(_, x, width, _)| x + width);
+        let (full, inline_menu) = self.drawn_caption(ui, full, menu_width);
         let o = full.min;
         let (w, h) = (full.width(), full.height());
+        let menu_area = inline_menu
+            .unwrap_or_else(|| egui::Rect::from_min_size(o, egui::vec2(w, chrome::MENU_H)));
+        let menu_h = if inline_menu.is_some() {
+            0.0
+        } else {
+            chrome::MENU_H
+        };
+        let strip_h = if workspace_on {
+            WORKSPACE_STRIP_H
+        } else {
+            STRIP_H
+        };
         let mut chosen: Option<(Cmd, Option<u64>)> = None;
+        if self.workspace.use_list(&mut self.list, workspace_on) {
+            self.last_layout = None;
+            if !workspace_on && matches!(self.view, View::Status(_)) {
+                self.view = View::All;
+            }
+        }
 
         // The menu bar from the keyboard: F10 or Alt pressed alone opens its first menu, Alt and a
         // menu's underlined letter that menu (Windows and Linux); on macOS, whose apps have no
@@ -11845,10 +12011,7 @@ impl App {
             .is_some_and(|id| egui::TextEdit::load_state(&ctx, id).is_some());
         // Alt is read every frame, menu open or shut: it opens the bar, and shuts it again, as
         // Windows does (SC_KEYMENU toggles).
-        let labels: Vec<String> = chrome::menus(ui.painter())
-            .iter()
-            .map(|(l, ..)| chrome::menu_letter(l))
-            .collect();
+        let labels: Vec<String> = menus.iter().map(|(l, ..)| chrome::menu_letter(l)).collect();
         let (toggled, f10, ctrl_f2, letter) = ctx.input(|i| {
             let mut letter = None;
             for e in &i.events {
@@ -11968,7 +12131,7 @@ impl App {
             && self.open_menu.is_none()
             && ctx.memory(|m| m.focused().is_none())
         {
-            let titles = chrome::menus(ui.painter()).len();
+            let titles = menus.len();
             self.menubar_at = self.menubar_at.min(titles.saturating_sub(1));
             // What a screen reader is to say has the focus: the title the keys are on.
             winui::keys_with(&ctx, chrome::menubar_title_id(self.menubar_at));
@@ -11997,7 +12160,9 @@ impl App {
         }
 
         // Menu bar and its popups: which menu is open is chrome::menubar_next's to say.
-        if let Some(event) = chrome::menu_bar(ui, o, w, self.open_menu) {
+        if let Some(event) =
+            chrome::menu_bar(ui, menu_area, &menus, inline_menu.is_some(), self.open_menu)
+        {
             if event == chrome::MenuBarEvent::Keys {
                 self.give_keys(Pane::Bar);
             }
@@ -12008,10 +12173,10 @@ impl App {
         // without a menu closed it, a new window opening for the next (#277).
         for _ in 0..2 {
             let Some(i) = self.open_menu else { break };
-            let x = chrome::menus(ui.painter())[i].1;
+            let x = menus[i].1;
             let entries = self.menu_entries(i);
             // Under the item's leading edge (the menu's top-right in RTL).
-            let at = pos2(winui::mx(o.x + x), o.y + chrome::MENU_H - 1.0);
+            let at = pos2(winui::mx(menu_area.left() + x), menu_area.bottom() - 1.0);
             let event = match chrome::popup_with(
                 &ctx,
                 MenuKind::Bar,
@@ -12028,7 +12193,7 @@ impl App {
             ) {
                 PopupResult::Open => None,
                 PopupResult::Neighbor(d) => {
-                    let n = chrome::menus(ui.painter()).len() as i32;
+                    let n = menus.len() as i32;
                     let j = (i as i32 + d).rem_euclid(n) as usize;
                     chrome::start_keyboard(&ctx, &format!("menu-{j}"));
                     Some(MenuBarEvent::Open(j))
@@ -12042,8 +12207,11 @@ impl App {
                     // by Escape with the pointer merely resting on the bar.
                     let press =
                         ui.input(|x| x.pointer.press_origin().filter(|_| x.pointer.any_pressed()));
-                    let press_on_title = press
-                        .is_some_and(|at| chrome::menubar_title_at(ui.painter(), o, at).is_some());
+                    let press_on_title = press.is_some_and(|at| {
+                        menus
+                            .iter()
+                            .any(|item| chrome::menu_title_rect(menu_area, item).contains(at))
+                    });
                     Some(MenuBarEvent::Dismissed { press_on_title })
                 }
             };
@@ -12066,7 +12234,7 @@ impl App {
         if ctx.input(|i| i.pointer.any_pressed()) {
             self.toolbar_keys = false;
         }
-        if free {
+        if free && !workspace_on {
             let (tab, back) = ctx.input_mut(|i| {
                 let back = i.modifiers.shift;
                 // Shift+Tab too (a key without Shift in the pattern matches it either way).
@@ -12134,34 +12302,100 @@ impl App {
             ),
         ];
         let tb: Vec<(Icon, &str, bool)> = buttons.iter().map(|(i, l, e, _)| (*i, *l, *e)).collect();
-        let tb_keys = (self.toolbar_keys && free).then_some(self.toolbar_at);
-        // The preview pane's toggle at the band's end (#1368), its picture on the pane's side.
-        // i18n: toolbar toggle button: shows or hides the preview pane (the selected download's picture and details)
-        let mut toggle = (Icon::PreviewPane, "Preview", self.settings.preview_pane);
-        if winui::rtl() {
-            toggle.0 = Icon::PreviewPaneLeft;
-        }
-        match chrome::toolbar(ui, o, w, &tb, Some(toggle), tb_keys) {
-            Some(ToolbarEvent::Click(k)) if k == buttons.len() => {
-                chosen = Some((Cmd::TogglePreview, None));
+        let workspace_top = o.y + menu_h + workspace::BAR_H;
+        let (mut workspace_left, mut workspace_title) = (workspace::MARGIN, String::new());
+        if workspace_on {
+            let groups = workspace::nav_groups(&self.queues, |view| {
+                self.items
+                    .iter()
+                    .filter(|item| self.in_view(view, item))
+                    .count()
+            });
+            let sidebar_width = if self.show_categories {
+                workspace::sidebar_width(ui.painter(), w, &groups)
+            } else {
+                0.0
+            };
+            let focus_search = self.open_menu.is_none()
+                && self.popup.is_none()
+                && ctx.input_mut(|i| i.consume_key(egui::Modifiers::COMMAND, egui::Key::F));
+            let bar = egui::Rect::from_min_size(
+                pos2(o.x + sidebar_width, workspace_top - workspace::BAR_H),
+                egui::vec2(w - sidebar_width, workspace::BAR_H),
+            );
+            match workspace::command_bar(ui, bar, &mut self.workspace.query, focus_search) {
+                Some(workspace::BarAction::New) => chosen = Some((Cmd::AddUrl, None)),
+                Some(workspace::BarAction::Torrent) => chosen = Some((Cmd::OpenTorrentFile, None)),
+                Some(workspace::BarAction::Scheduler) => chosen = Some((Cmd::Scheduler, None)),
+                Some(workspace::BarAction::Details) => {
+                    if w < workspace::MIN_DOCK_WIDTH || h < 449.0 {
+                        if self.selection.ids().len() == 1 {
+                            chosen = Some((Cmd::Properties, self.selection.ids().first().copied()));
+                        }
+                    } else {
+                        self.workspace.details_closed = !self.workspace.details_closed;
+                    }
+                }
+                None => {}
             }
-            Some(ToolbarEvent::Click(k)) => chosen = Some((buttons[k].3, None)),
-            Some(ToolbarEvent::Drop(k, at)) => {
-                let kind = match buttons[k].0 {
-                    Icon::AddTorrent => Popup::TorrentDrop,
-                    icon => Popup::QueueDrop(matches!(icon, Icon::StartQueue)),
-                };
-                self.open_popup_asked(kind, at, &ctx);
+            if self.show_categories {
+                let nav = egui::Rect::from_min_max(
+                    pos2(o.x, workspace_top - workspace::BAR_H),
+                    pos2(o.x + sidebar_width, o.y + h - strip_h),
+                );
+                match workspace::sidebar(ui, nav, &groups, self.view) {
+                    Some(workspace::NavAction::View(view)) => {
+                        self.view = view;
+                        self.workspace.details_closed = false;
+                    }
+                    Some(workspace::NavAction::Context(view, at)) => {
+                        self.open_popup(Popup::Node(Some(view)), at)
+                    }
+                    Some(workspace::NavAction::Settings) => chosen = Some((Cmd::Options, None)),
+                    None => {}
+                }
+                workspace_left += sidebar_width;
             }
-            Some(ToolbarEvent::Keys(k)) => {
-                self.give_keys(Pane::Toolbar);
-                self.toolbar_at = k;
+            workspace_title = groups
+                .iter()
+                .flat_map(|(_, rows)| rows)
+                .find(|row| row.view == self.view)
+                .map_or_else(
+                    || crate::i18n::t("All Downloads").to_owned(),
+                    |row| row.label.clone(),
+                );
+        } else {
+            let tb_keys = (self.toolbar_keys && free).then_some(self.toolbar_at);
+            // The preview pane's toggle at the band's end (#1368), its picture on the pane's side.
+            // i18n: toolbar toggle button: shows or hides the preview pane (the selected download's picture and details)
+            let mut toggle = (Icon::PreviewPane, "Preview", self.settings.preview_pane);
+            if winui::rtl() {
+                toggle.0 = Icon::PreviewPaneLeft;
             }
-            None => {}
+            match chrome::toolbar(ui, o, w, &tb, Some(toggle), tb_keys) {
+                Some(ToolbarEvent::Click(k)) if k == buttons.len() => {
+                    chosen = Some((Cmd::TogglePreview, None));
+                }
+                Some(ToolbarEvent::Click(k)) => chosen = Some((buttons[k].3, None)),
+                Some(ToolbarEvent::Drop(k, at)) => {
+                    let kind = match buttons[k].0 {
+                        Icon::AddTorrent => Popup::TorrentDrop,
+                        icon => Popup::QueueDrop(matches!(icon, Icon::StartQueue)),
+                    };
+                    self.open_popup_asked(kind, at, &ctx);
+                }
+                Some(ToolbarEvent::Keys(k)) => {
+                    self.give_keys(Pane::Toolbar);
+                    self.toolbar_at = k;
+                }
+                None => {}
+            }
         }
 
         // Categories pane.
-        let list_left = if self.show_categories {
+        let list_left = if workspace_on {
+            workspace_left
+        } else if self.show_categories {
             let rows = self.tree_rows();
             let tree: Vec<TreeRow<'_>> = rows.iter().map(|(r, ..)| r.clone()).collect();
             // The splitter: the 4 px gap between the pane and the list, dragged sideways.
@@ -12281,14 +12515,49 @@ impl App {
         let (selected, focus) = self.selection.rows(&ids);
         // The preview pane (#1368): at the list's trailing side (the left in RTL), as wide as
         // its splitter leaves it, the list keeping room of its own.
-        let list_right = if self.settings.preview_pane {
+        let list_right = if !workspace_on && self.settings.preview_pane {
             self.preview_pane(ui, o, w, h, list_left, free)
         } else {
             w - 7.0
         };
+        let inspected = workspace_on
+            .then(|| {
+                let picked = self.selection.ids();
+                (picked.len() == 1).then(|| picked[0])
+            })
+            .flatten();
+        let dock = workspace_on && w >= workspace::MIN_DOCK_WIDTH && h >= 449.0;
+        let show_details = dock && inspected.is_some() && !self.workspace.details_closed;
+        let fraction = if dock {
+            workspace::reveal(ui, show_details)
+        } else {
+            0.0
+        };
+        let dock_width = (w * 0.235).clamp(260.0, 340.0);
+        let list_end = if workspace_on {
+            o.x + w - workspace::MARGIN - fraction * dock_width
+        } else {
+            o.x + list_right
+        };
+        if workspace_on {
+            let heading = egui::Rect::from_min_max(
+                pos2(o.x + list_left, workspace_top),
+                pos2(list_end, workspace_top + workspace::HEADING_H),
+            );
+            if let Some(at) = workspace::heading(ui, heading, &workspace_title) {
+                self.open_popup(Popup::WorkspaceSort, at);
+            }
+        }
         let outer = egui::Rect::from_min_max(
-            pos2(o.x + list_left, o.y + chrome::MENU_H + chrome::pane_top()),
-            pos2(o.x + list_right, o.y + h - STRIP_H - 4.0),
+            pos2(
+                o.x + list_left,
+                if workspace_on {
+                    workspace_top + workspace::HEADING_H
+                } else {
+                    o.y + chrome::MENU_H + chrome::pane_top()
+                },
+            ),
+            pos2(list_end, o.y + h - strip_h - 4.0),
         );
         self.list.menu_open = self.popup.is_some() || self.open_menu.is_some();
         // Another node shows from its top (its rows aren't the last one's).
@@ -12320,7 +12589,11 @@ impl App {
             self.preview_keys = false;
         }
         if let Some(pick) = r.pick {
+            if workspace_on {
+                self.workspace.details_closed = false;
+            }
             self.selection.apply(pick, &ids);
+            ctx.request_repaint();
         }
         if let Some(i) = r.properties {
             self.properties(ids[i]);
@@ -12377,6 +12650,33 @@ impl App {
             && let Some(cmd) = self.empty_state(ui, r.body.unwrap_or(outer))
         {
             chosen = Some((cmd, None));
+        }
+        if fraction > 0.0
+            && let Some(id) = inspected.or(self.workspace.inspected)
+            && let Some(item) = self.items.iter().find(|it| it.id == id)
+        {
+            self.workspace.sample(
+                id,
+                item.live.is_some(),
+                item.rate(),
+                ctx.input(|i| i.time),
+                &ctx,
+            );
+            let panel = egui::Rect::from_min_max(
+                pos2(o.x + w - dock_width * fraction, workspace_top),
+                pos2(o.x + w, o.y + h - strip_h),
+            );
+            let open = egui::Rect::from_min_size(panel.min, egui::vec2(dock_width, panel.height()));
+            match workspace::details(ui, open, panel, item, &self.workspace, fraction) {
+                Some(workspace::DetailAction::Close) => self.workspace.details_closed = true,
+                Some(workspace::DetailAction::Properties) => {
+                    chosen = Some((Cmd::Properties, Some(id)))
+                }
+                Some(workspace::DetailAction::Folder) => chosen = Some((Cmd::OpenFolder, Some(id))),
+                Some(workspace::DetailAction::Pause) => chosen = Some((Cmd::Stop, Some(id))),
+                Some(workspace::DetailAction::Resume) => chosen = Some((Cmd::Resume, Some(id))),
+                None => {}
+            }
         }
         self.status_strip(ui, o, w, h, ids.len());
         if let Some((i, pos)) = r.context {
@@ -12907,7 +13207,7 @@ impl App {
         let dt = self
             .drop_target
             .get_or_insert_with(|| crate::droptarget::DropTarget::new(pos));
-        let icon = egui::include_image!("../assets/icons/app/mdm-48.png");
+        let icon = crate::app_image();
         for ev in dt.show(ctx, &icon) {
             use crate::droptarget::Event;
             match ev {
@@ -12988,7 +13288,11 @@ impl App {
                 self.finished_open,
                 self.queues_open,
             ],
-            Some(self.view),
+            Some(if matches!(self.view, View::Status(_)) {
+                View::All
+            } else {
+                self.view
+            }),
         );
         if (s.show_categories, s.branches, s.view) != pane {
             (s.show_categories, s.branches, s.view) = pane;
@@ -15751,7 +16055,7 @@ impl App {
         if let Err(e) = self.saver.save(
             self.next_id,
             &self.items,
-            &self.list.layout(),
+            &self.workspace.saved_layout(&self.list),
             &self.settings,
             &self.queues,
         ) {

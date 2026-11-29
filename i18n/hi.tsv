@@ -9591,3 +9591,15 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/सेकंड
+#, machine
+	Download tasks	डाउनलोड कार्य
+#, machine
+	Search file names or addresses	फ़ाइल के नाम या पते खोजें
+#, machine
+	Sort by	इसके अनुसार क्रमबद्ध करें
+#, machine
+	Task details	कार्य का विवरण
+#, machine
+	Last 60 seconds	पिछले 60 सेकंड
+#, machine
+column	Progress	प्रगति

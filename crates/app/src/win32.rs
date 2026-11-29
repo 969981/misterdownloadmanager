@@ -1188,6 +1188,7 @@ const SC_HIDE_TO_TRAY: usize = 0x0E10;
 pub struct CaptionHits {
     pub strip_h: i32,
     pub icon: [i32; 4],
+    pub client: Option<[i32; 4]>,
     pub buttons: Vec<[i32; 4]>,
     /// Which of `buttons` is Maximize, answered as the system's (a resizable window, #45).
     pub max_button: Option<usize>,
@@ -1246,7 +1247,8 @@ fn inside(r: &[i32; 4], x: i32, y: i32) -> bool {
 /// moves, snaps and shakes the window from it, double-clicks and right-clicks it), below it the
 /// client's.
 fn frame_hit(x: i32, y: i32, hits: &CaptionHits) -> LRESULT {
-    if hits.buttons.iter().any(|b| inside(b, x, y)) {
+    if hits.client.is_some_and(|r| inside(&r, x, y)) || hits.buttons.iter().any(|b| inside(b, x, y))
+    {
         HTCLIENT
     } else if inside(&hits.icon, x, y) {
         HTSYSMENU
@@ -2190,9 +2192,12 @@ mod frame_tests {
                 })
                 .collect(),
             max_button: None,
+            client: Some([100, 8, 270, 40]),
         };
         assert_eq!(frame_hit(10, 10, &h), HTSYSMENU);
         assert_eq!(frame_hit(300, 10, &h), HTCAPTION);
+        assert_eq!(frame_hit(150, 10, &h), HTCLIENT);
+        assert_eq!(frame_hit(150, 5, &h), HTCAPTION);
         assert_eq!(frame_hit(821, 10, &h), HTCLIENT);
         assert_eq!(frame_hit(822 - 4 * 69, 10, &h), HTCLIENT);
         assert_eq!(frame_hit(822 - 4 * 69 - 1, 10, &h), HTCAPTION);
@@ -4974,6 +4979,19 @@ pub fn move_window(title: &str, x: i32, y: i32) -> bool {
 pub fn assistive_technology_listening() -> bool {
     // SAFETY: a plain query, no arguments.
     unsafe { windows_sys::Win32::UI::Accessibility::UiaClientsAreListening() != 0 }
+}
+
+/// Whether Windows allows transitions inside application windows.
+pub fn client_animations() -> bool {
+    use windows_sys::Win32::UI::WindowsAndMessaging::{
+        SPI_GETCLIENTAREAANIMATION, SystemParametersInfoW,
+    };
+    let mut enabled: i32 = 1;
+    // SAFETY: a query that writes a BOOL into the provided slot.
+    let result = unsafe {
+        SystemParametersInfoW(SPI_GETCLIENTAREAANIMATION, 0, (&raw mut enabled).cast(), 0)
+    };
+    result == 0 || enabled != 0
 }
 
 /// Rows a notch of the mouse wheel scrolls (Mouse settings → "lines to scroll at a time", 3

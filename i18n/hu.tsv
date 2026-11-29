@@ -9591,3 +9591,15 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/mp
+#, machine
+	Download tasks	Letöltési feladatok
+#, machine
+	Search file names or addresses	Fájlnevek vagy címek keresése
+#, machine
+	Sort by	Rendezés alapja
+#, machine
+	Task details	Feladat részletei
+#, machine
+	Last 60 seconds	Az utolsó 60 másodperc
+#, machine
+column	Progress	Előrehaladás

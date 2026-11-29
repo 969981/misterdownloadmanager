@@ -1,0 +1,58 @@
+# Fixed appearance for a workspace preset. Both system modes use these colours.
+name = "A4 Graphite Mint"
+icons = "mono"
+
+[seeds]
+background = "#181F1E"
+surface = "#202926"
+header = "#202926"
+text = "#E9F4EC"
+accent = "#89DEC0"
+selection = "#243B32"
+success = "#ADD7A7"
+warning = "#F0C983"
+error = "#F2ADB0"
+
+[sizes]
+radius = 4
+"radius.part" = 4
+"radius.check" = 4
+"radius.flyout" = 7
+"radius.menu-item" = 5
+"radius.popup" = 6
+"font.ui" = 13
+"font.dialog" = 12
+"list.row" = 58
+"list.header" = 38
+
+[controls]
+caption = "metro"
+field-focus = "border"
+focus = "ring"
+progress = "bar"
+
+[colors]
+caption = "#202926"
+list = "#181F1E"
+"list.frame" = "#181F1E"
+header = "#181F1E"
+"header.sep" = "#181F1E"
+"list.grid" = "#2B3934"
+tree = "#1A2320"
+"tree.frame" = "#36463F"
+"tab.page" = "#1E2824"
+"egui.panel" = "#181F1E"
+"menu.border" = "#36463F"
+"field.border" = "#36463F"
+"button.border" = "#36463F"
+"button.bottom" = "#36463F"
+"button.accent" = "#89DEC0"
+"button.accent.text" = "#132D21"
+"button.accent.text.pressed" = "#132D21"
+"text.muted" = "#A0B5AA"
+"selection.text" = "#E9F4EC"
+"selection.inactive" = "#243B32"
+"selection.focus" = "#89DEC0"
+"toolbar.hot.border" = "#537B6B"
+"progress.track" = "#344A40"
+"meter.track" = "#344A40"

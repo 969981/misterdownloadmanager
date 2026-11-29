@@ -9564,3 +9564,25 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/秒
+#, machine
+	Download tasks	下載任務
+#, machine
+	Search file names or addresses	搜尋檔案名稱或網址
+#, machine
+	Sort by	排序方式
+#, machine
+	Task details	任務詳細資料
+#, machine
+	Last 60 seconds	最近 60 秒
+#, machine
+column	Progress	進度
+#, machine
+menu	A1 Deep Blue	A1 深藍原版
+#, machine
+menu	A2 Warm Paper	A2 暖白銅橙
+#, machine
+menu	A3 Violet Glass	A3 煙紫玻璃
+#, machine
+menu	A4 Graphite Mint	A4 石墨薄荷
+#, machine
+menu	A5 Obsidian	A5 曜石黑

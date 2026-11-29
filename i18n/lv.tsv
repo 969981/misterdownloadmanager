@@ -9596,3 +9596,15 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/sek.
+#, machine
+	Download tasks	Lejupielādes uzdevumi
+#, machine
+	Search file names or addresses	Meklēt failu nosaukumus vai adreses
+#, machine
+	Sort by	Kārtot pēc
+#, machine
+	Task details	Uzdevuma informācija
+#, machine
+	Last 60 seconds	Pēdējās 60 sekundes
+#, machine
+column	Progress	Norise

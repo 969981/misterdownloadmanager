@@ -9569,3 +9569,15 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/วินาที
+#, machine
+	Download tasks	งานดาวน์โหลด
+#, machine
+	Search file names or addresses	ค้นหาชื่อไฟล์หรือที่อยู่
+#, machine
+	Sort by	จัดเรียงตาม
+#, machine
+	Task details	รายละเอียดงาน
+#, machine
+	Last 60 seconds	60 วินาทีล่าสุด
+#, machine
+column	Progress	ความคืบหน้า

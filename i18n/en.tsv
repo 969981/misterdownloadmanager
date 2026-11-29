@@ -370,7 +370,7 @@
 #. window title in extension.rs
 #. title of the window that offers the browser extension
 	Add Mister Download Manager to your browser	Add Mister Download Manager to your browser
-#. message or event log entry in the main window; text in the tray icon's menu
+#. message or event log entry in the main window; text in the tray icon's menu; text in workspace.rs
 #. link in the empty download list: opens Add URL
 	Add new download	Add new download
 #. text in the Options window
@@ -431,7 +431,7 @@
 #. text in preview.rs
 #. label in the preview pane: when the download was added to the list
 	Added:	Added:
-#. text in the Batch download window; text in a dialog box; label in the Options window; text in a download's progress window
+#. text in the Batch download window; text in a dialog box; text in the Options window; text in a download's progress window
 #. noun: the web address (URL)
 #. column title: the web address (URL)
 	Address	Address
@@ -474,7 +474,7 @@
 #. text in remote.rs
 #. remote control page (on a phone): tab: every download
 	All	All
-#. item in the Categories tree in the main window
+#. item in the Categories tree in the main window; message or event log entry in the main window; text in workspace.rs
 	All Downloads	All Downloads
 #. message or event log entry in the main window; text in standard windows
 	All files	All files
@@ -811,7 +811,7 @@
 #. text in extension.rs
 #. the headline of the window that offers the browser extension
 	Catch downloads from your browser	Catch downloads from your browser
-#. text in the main window (menus, toolbar, Categories pane)
+#. text in the main window (menus, toolbar, Categories pane); text in workspace.rs
 #. title of the side pane that lists the categories
 	Categories	Categories
 #. page title in the Options window
@@ -954,7 +954,7 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Christmas Island	Christmas Island
-#. button in the download list; button in the Options window
+#. button in the download list; button in the Options window; text in workspace.rs
 #. verb: clears this filter
 	Clear	Clear
 #. message or event log entry in the main window; window title in cnl.rs
@@ -976,7 +976,7 @@
 	Clipboard	Clipboard
 #. text in the Options window
 	Clock:	Clock:
-#. text in archtest.rs; text in the Checksum window; text in the main window (menus, toolbar, Categories pane); button in crashui.rs; button in a dialog box; button in extension.rs; button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in helpers.rs; button in the download list; button in the Options window; button in rssdlg.rs; button in setup.rs; button in torrentfiles.rs; text in traypanel.rs; text in standard windows
+#. text in archtest.rs; text in the Checksum window; text in the main window (menus, toolbar, Categories pane); button in crashui.rs; button in a dialog box; button in extension.rs; button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in helpers.rs; button in the download list; button in the Options window; button in rssdlg.rs; button in setup.rs; button in torrentfiles.rs; text in traypanel.rs; text in standard windows; text in workspace.rs
 #. both verbs: Verify = check the file now; Close = close the window
 #. tooltip of the × that closes the Categories pane
 #. verb: closes this window
@@ -1007,7 +1007,7 @@
 #. text in the Options window
 #. Options → Download panels → Button size: only the round button (the logo, the arrow, the close mark) over every video
 	Compact	Compact
-#. item in the Categories tree in the download list; value in a column's filter list in the download list; text in the download list (sizes, speeds, status); text in a download's progress window; text in remote.rs
+#. item in the Categories tree in the download list; value in a column's filter list in the download list; text in the download list (sizes, speeds, status); text in a download's progress window; text in remote.rs; text in workspace.rs
 #. a download's status (state it is in, not a command)
 #. a download's status (state it is in, not a command): finished
 	Complete	Complete
@@ -1286,7 +1286,7 @@
 #. window title in gallerydlg.rs
 #. window title: download an image gallery's files (gallery-dl)
 	Download a gallery	Download a gallery
-#. window title in a dialog box; text in a dialog box; text in the Options window
+#. window title in a dialog box; text in a dialog box; text in the Options window; text in workspace.rs
 	Download complete	Download complete
 #. text in the Options window
 #. Options, Downloads, under "Show download complete dialog": snoozed with "Until MDM restarts"
@@ -1333,6 +1333,8 @@
 #. checkbox in the Options window
 #. Options → Accounts: checkbox: links of the file hosts these services support are downloaded through the accounts
 	Download supported file-host links through these accounts	Download supported file-host links through these accounts
+#. text in workspace.rs
+	Download tasks	Download tasks
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 	Download the links in the clipboard (Add batch download from clipboard)	Download the links in the clipboard (Add batch download from clipboard)
 #. text in a dialog box
@@ -1363,7 +1365,7 @@
 #. a download's status, whole (the Status cell's tip, Properties, the log, Download complete): it finished, but the checksum its server announced didn't match the file, which is kept. "Check it": the user can verify the file against a checksum they trust (right-click → Verify checksum...)
 #. {algorithm} = a checksum algorithm such as "SHA-256" (keep the braces as they are)
 	Downloaded, but the server's {algorithm} checksum didn't match; the file may still be fine. Check it if it matters	Downloaded, but the server's {algorithm} checksum didn't match; the file may still be fine. Check it if it matters
-#. item in the Categories tree in the download list; value in a column's filter list in the download list; text in remote.rs
+#. item in the Categories tree in the download list; value in a column's filter list in the download list; text in remote.rs; text in workspace.rs
 #. a download's status (state it is in, not a command)
 	Downloading	Downloading
 #. message or event log entry in the main window
@@ -1525,7 +1527,7 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Eritrea	Eritrea
-#. text in a dialog box; item in the Categories tree in the download list; value in a column's filter list in the download list; text in the download list (sizes, speeds, status); text in a download's progress window; text in remote.rs
+#. text in a dialog box; item in the Categories tree in the download list; value in a column's filter list in the download list; text in the download list (sizes, speeds, status); text in a download's progress window; text in remote.rs; text in workspace.rs
 #. a download's status (state it is in, not a command)
 #. a download's status (state it is in, not a command): it failed
 	Error	Error
@@ -1665,7 +1667,7 @@
 	File name	File name
 #. checkbox in the Find window
 	File name or part of the name	File name or part of the name
-#. window title in a download's Properties window
+#. window title in a download's Properties window; text in workspace.rs
 	File Properties	File Properties
 #. text in a download's progress window
 	File size	File size
@@ -1723,7 +1725,7 @@
 #. text in setup.rs
 #. button of the first start's setup window, on its last step: the setup is done
 	Finish	Finish
-#. item in the Categories tree in the main window; text in remote.rs
+#. item in the Categories tree in the main window; text in remote.rs; text in workspace.rs
 #. adjective: the downloads that are complete
 #. remote control page (on a phone): tab: downloads finished
 	Finished	Finished
@@ -2264,6 +2266,8 @@
 #. message or event log entry in the main window
 #. RSS: a feed bigger than MDM reads (5 MB)
 	larger than a feed can be	larger than a feed can be
+#. text in workspace.rs
+	Last 60 seconds	Last 60 seconds
 #. text in the Batch download window
 	Last file:	Last file:
 #. text in the Options window
@@ -2612,7 +2616,7 @@
 #. text in a download's progress window
 #. legend: pieces not downloaded yet
 	Missing	Missing
-#. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. message or event log entry in the main window; window title in a dialog box; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in standard windows
 	Mister Download Manager	Mister Download Manager
 #. text in unix.rs
 #. Linux, at start, on the terminal and in a message box: a library the window needs isn't installed; {libraries} = its file names (libxkbcommon-x11.so.0…), left as they are
@@ -2620,8 +2624,6 @@
 #. text in crashui.rs
 #. crash report window heading: MDM crashed and is gone
 	Mister Download Manager closed unexpectedly	Mister Download Manager closed unexpectedly
-#. window title in the Options window
-	Mister Download Manager Configuration	Mister Download Manager Configuration
 #. text in crashui.rs
 	Mister Download Manager crash report	Mister Download Manager crash report
 #. text in crashui.rs; text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
@@ -3157,7 +3159,7 @@
 #. title of the message when a downloaded file can't be opened
 #. verb: opens the file
 	Open	Open
-#. button in crashui.rs; button in a dialog box; text in a dialog box; button in torrentfiles.rs
+#. button in crashui.rs; button in a dialog box; text in a dialog box; button in torrentfiles.rs; text in workspace.rs
 #. crash report window button: show the report's file in its folder
 #. title of the message when the folder of a downloaded file can't be shown
 #. button that opens the torrent's containing folder in the file manager
@@ -3266,7 +3268,7 @@
 #. text in the Download video window
 #. label in Download video before the choice to download only a part of the video or sound (from one time to another)
 	Part	Part
-#. text in the Batch download window; text in a dialog box; label in the Options window; text in the Options window; text in a download's Properties window
+#. text in the Batch download window; text in a dialog box; text in the Options window; text in a download's Properties window
 	Password	Password
 #. text in the Link grabber window; text in the Options window; text in requestedit.rs
 #. Link grabber: the package's archives' password (a label before its box)
@@ -3298,7 +3300,7 @@
 #. tooltip (why a control is greyed) in a download's Properties window
 #. tooltip of File Properties' greyed Connection... button while the download runs
 	Pause the download to change how it connects	Pause the download to change how it connects
-#. text in a download's progress window
+#. text in a download's progress window; text in workspace.rs
 #. a download's status (state it is in, not a command): stopped for now
 	Paused	Paused
 #. text in a download's progress window
@@ -3333,7 +3335,7 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Poland	Poland
-#. label in the Options window
+#. text in the Options window
 	Port	Port
 #. text in the Options window
 #. Options → Remote → Status: another program uses the port; {port} = its number
@@ -3388,7 +3390,7 @@
 #. text in the settings
 #. the proxy's password in the system's keychain (Credential Manager, the keyring): its name there, followed by the proxy's address
 	proxy server	proxy server
-#. label in the Options window
+#. text in the Options window
 	Proxy server address	Proxy server address
 #. text in requestedit.rs
 #. Site rule: label before the proxy's user name (its login), under the proxy's address
@@ -3426,7 +3428,7 @@
 #. text in remote.rs
 #. remote control page (on a phone): a download's state: added, waiting to start
 	Queued	Queued
-#. item in the Categories tree in the main window; text in the Scheduler window
+#. item in the Categories tree in the main window; text in the Scheduler window; text in workspace.rs
 #. plural noun: the download queues
 	Queues	Queues
 #. text in the Download video window
@@ -3547,7 +3549,7 @@
 #. text in a download's Properties window
 #. {result} = how the last attempt ended (a status or an error message)
 	Result: {result}	Result: {result}
-#. text in a download's progress window
+#. text in a download's progress window; text in workspace.rs
 #. verb: continue the download
 	Resume	Resume
 #. text in a download's progress window
@@ -3630,7 +3632,7 @@
 #. Options → Save to, a check box: new downloads of every category go to General's folder; {category} is General's name
 #. {category} = a category name such as "Music" (keep the braces as they are)
 	Save every download in "{category}" category's folder	Save every download in "{category}" category's folder
-#. text in gallerydlg.rs; text in the Options window; text in the Add torrent window; text in the Download video window
+#. text in gallerydlg.rs; text in the Options window; text in the Add torrent window; text in the Download video window; text in workspace.rs
 #. tab title: where downloads are saved
 	Save to	Save to
 #. group box title in the Options window
@@ -3661,6 +3663,8 @@
 #. noun: the tool that starts and stops queues on time
 #. noun: opens the Scheduler (the tool that starts queues on time)
 	Scheduler	Scheduler
+#. text in workspace.rs
+	Search file names or addresses	Search file names or addresses
 #. text in langpick.rs
 	Search:	Search:
 #. text in the Batch download window
@@ -3749,7 +3753,7 @@
 #. a check of Test browser integration: setting it up failed; {error} is the system's own message, in English
 #. {error} = an error message (keep the braces as they are)
 	Setting it up failed: {error}	Setting it up failed: {error}
-#. button in the Options window
+#. button in the Options window; text in workspace.rs
 #. button: opens the DNS's details (how it's asked, its servers, a test)
 #. the trailing ... means it opens a window: keep it
 	Settings...	Settings...
@@ -3967,6 +3971,8 @@
 	some of its volumes are still downloading	some of its volumes are still downloading
 #. text in a dialog box
 	Some of the torrent's files are already in this folder:	Some of the torrent's files are already in this folder:
+#. text in workspace.rs
+	Sort by	Sort by
 #. text in the Download video window
 #. label in Download video before the list of the languages a video's sound comes in (its original and the dubbed ones)
 	Sound	Sound
@@ -4099,7 +4105,7 @@
 #. text in preview.rs
 #. the preview pane: a finished download's file is still where it was saved
 	Still there	Still there
-#. text in remote.rs; text in the Add torrent window
+#. text in remote.rs; text in the Add torrent window; text in workspace.rs
 #. remote control page (on a phone): button: stop a queue
 	Stop	Stop
 #. text in a download's progress window
@@ -4203,6 +4209,8 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Tanzania	Tanzania
+#. text in workspace.rs
+	Task details	Task details
 #. window title in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 	Tell a friend	Tell a friend
 #. group box title in the Options window
@@ -4824,7 +4832,7 @@
 #. Zip preview, under the list: {files} how many files are ticked ("3 files"), {size} their size together ("12.4 MB")
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
 	Ticked: {files}, {size}	Ticked: {files}, {size}
-#. text in a download's progress window; text in the Scheduler window
+#. text in a download's progress window; text in the Scheduler window; text in workspace.rs
 	Time left	Time left
 #. text in countries.rs
 #. a country's name (where a download's server is)
@@ -4889,7 +4897,7 @@
 #. Add trackers: above the box; {name} is the torrent's name
 #. {name} = a file name (keep the braces as they are)
 	Trackers to add to {name}, one address a line:	Trackers to add to {name}, one address a line:
-#. text in a download's progress window
+#. text in a download's progress window; text in workspace.rs
 	Transfer rate	Transfer rate
 #. text in countries.rs
 #. a country's name (where a download's server is)
@@ -4957,7 +4965,7 @@
 	Tuvalu	Tuvalu
 #. text in helpers.rs
 	Two free helpers make it work. Get them now, and saving a video is one click away when you find one.	Two free helpers make it work. Get them now, and saving a video is one click away when you find one.
-#. label in the Options window; text in the Options window
+#. text in the Options window
 #. Options → Proxy / Socks → Manual: label before the kind of proxy (HTTP, HTTPS, SOCKS5, SOCKS4)
 	Type	Type
 #. text in rssdlg.rs
@@ -5154,7 +5162,7 @@
 	User-Agent:	User-Agent:
 #. text in the Options window
 	User:	User:
-#. label in the Options window
+#. text in the Options window
 	UserName	UserName
 #. tooltip (why a control is greyed) in the Add torrent window
 #. why "Connect over uTP too" is greyed in Torrent settings: incoming connections are off
@@ -5242,7 +5250,7 @@
 #. remote control page (on a phone): "When" choice: the download waits in a queue; {queue} its name
 #. {queue} = a queue name such as "Main queue" (keep the braces as they are)
 	Wait in {queue}	Wait in {queue}
-#. value in a column's filter list in the download list; text in the download list (sizes, speeds, status); text in a download's progress window
+#. value in a column's filter list in the download list; text in the download list (sizes, speeds, status); text in a download's progress window; text in workspace.rs
 #. a download's status (state it is in, not a command)
 #. a download's status (state it is in, not a command): waiting in a queue for its turn
 #. a download's status (state it is in, not a command): waiting in a queue
@@ -5820,6 +5828,9 @@ column	Last Try Date	Last Try Date
 #. column title in the download list in the download list
 #. column title: how many peers a torrent is connected to now (seeders and leechers)
 column	Peers	Peers
+#. column title in the download list in the download list
+#. column title in the workspace download list
+column	Progress	Progress
 #. column title in the download list in the download list
 #. column title: one letter for Queue (the column is narrow)
 column	Q	Q
@@ -6746,6 +6757,16 @@ menu	&Window system	&Window system
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	&X11 (XWayland)	&X11 (XWayland)
 #. menu command in the main window
+menu	A1 Deep Blue	A1 Deep Blue
+#. menu command in the main window
+menu	A2 Warm Paper	A2 Warm Paper
+#. menu command in the main window
+menu	A3 Violet Glass	A3 Violet Glass
+#. menu command in the main window
+menu	A4 Graphite Mint	A4 Graphite Mint
+#. menu command in the main window
+menu	A5 Obsidian	A5 Obsidian
+#. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	Add &batch download	Add &batch download
 #. menu command in the main window
@@ -7153,7 +7174,7 @@ menubar	&View	&View
 #. text in preview.rs
 #. noun: title of the side pane beside the download list that shows the selected download's picture and details (#1368)
 pane	Preview	Preview
-#. toolbar button in the main window
+#. toolbar button in the main window; toolbar button in workspace.rs
 toolbar	Add Torrent	Add Torrent
 #. toolbar button in the main window
 toolbar	Add URL	Add URL
@@ -7171,7 +7192,7 @@ toolbar	Preview	Preview
 #. toolbar button in the main window
 #. verb: continue the selected downloads
 toolbar	Resume	Resume
-#. toolbar button in the main window
+#. toolbar button in the main window; toolbar button in workspace.rs
 #. noun: the tool that starts and stops queues on time
 toolbar	Scheduler	Scheduler
 #. toolbar button in the main window

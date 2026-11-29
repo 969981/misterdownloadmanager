@@ -9596,3 +9596,15 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/sek
+#, machine
+	Download tasks	Niðurhalsverk
+#, machine
+	Search file names or addresses	Leita að skráarheitum eða vefslóðum
+#, machine
+	Sort by	Raða eftir
+#, machine
+	Task details	Upplýsingar um verk
+#, machine
+	Last 60 seconds	Síðustu 60 sekúndur
+#, machine
+column	Progress	Framvinda

@@ -2224,25 +2224,22 @@ impl Item {
         }
     }
 
-    pub fn status_text(&self) -> String {
+    /// A more specific status to show in either layout while a download is handled.
+    pub fn specific_status_text(&self) -> Option<String> {
         if self.move_from.is_some() {
             // i18n: a download's status: its unfinished file is being moved to another folder
-            return crate::i18n::t("Moving...").into();
+            return Some(crate::i18n::t("Moving...").into());
         }
-        if let Some(at) = self.at_service() {
-            return at;
-        }
-        if let Some(checking) = self.torrent_checking() {
-            return checking;
-        }
-        if let Some(finishing) = self.finishing(true) {
-            return finishing;
-        }
-        if let Some(damaged) = self.damaged_text(true) {
-            return damaged;
-        }
-        if let Some(warning) = self.checksum_warning_text(true) {
-            return warning;
+        self.at_service()
+            .or_else(|| self.torrent_checking())
+            .or_else(|| self.finishing(true))
+            .or_else(|| self.damaged_text(true))
+            .or_else(|| self.checksum_warning_text(true))
+    }
+
+    pub fn status_text(&self) -> String {
+        if let Some(text) = self.specific_status_text() {
+            return text;
         }
         match self.status {
             // i18n: a download's status (state it is in, not a command): finished

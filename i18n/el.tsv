@@ -9573,3 +9573,15 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/δευτ.
+#, machine
+	Download tasks	Εργασίες λήψης
+#, machine
+	Search file names or addresses	Αναζήτηση ονομάτων αρχείων ή διευθύνσεων
+#, machine
+	Sort by	Ταξινόμηση κατά
+#, machine
+	Task details	Λεπτομέρειες εργασίας
+#, machine
+	Last 60 seconds	Τελευταία 60 δευτερόλεπτα
+#, machine
+column	Progress	Πρόοδος

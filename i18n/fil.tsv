@@ -9596,3 +9596,15 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/seg
+#, machine
+	Download tasks	Mga gawain sa pag-download
+#, machine
+	Search file names or addresses	Maghanap ng pangalan ng file o address
+#, machine
+	Sort by	Ayusin ayon sa
+#, machine
+	Task details	Mga detalye ng gawain
+#, machine
+	Last 60 seconds	Huling 60 segundo
+#, machine
+column	Progress	Progreso

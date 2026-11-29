@@ -346,13 +346,17 @@ class Bidi extends Commands {
 }
 
 // What the button's pill looks like (in its closed shadow root, which only the browser's own
-// protocol reaches): its size and background.
+// protocol reaches): its size and the main button's surface.
 const PILL_STYLE = `function () {
   const p = this.querySelector ? this.querySelector(".pill") : this;
-  if (!p) return null;
+  const button = p?.querySelector(".go");
+  if (!button) return null;
   const r = p.getBoundingClientRect();
-  const s = getComputedStyle(p);
-  return JSON.stringify({ h: r.height, w: r.width, image: s.backgroundImage, color: s.backgroundColor });
+  const s = getComputedStyle(button);
+  return JSON.stringify({
+    h: r.height, w: r.width, radius: s.borderTopLeftRadius, color: s.backgroundColor,
+    surface: s.getPropertyValue("--bg").trim(), theme: p.dataset.theme || "",
+  });
 }`;
 
 // The qualities' menu the button's click opens (video.js), in the same closed shadow root: null
@@ -3778,14 +3782,16 @@ const CASES = {
     const v = await rect(t.session, "#video");
     const b = await hover(t.session, v);
     if (!b) throw new Error("no button over the video under csp=strict");
-    near(b.b - b.t, 30, "the button's height");
+    near(b.b - b.t, 36, "the button's height");
     const pill = await t.session.pill();
     if (!pill) throw new Error("the button's pill wasn't found");
-    if (Math.abs(pill.h - 30) > 2 || !/linear-gradient/.test(pill.image)) throw new Error(`the tab isn't styled: ${JSON.stringify(pill)}`);
+    if (Math.abs(pill.h - 36) > 2 || parseFloat(pill.radius) < 18 || pill.color === "rgba(0, 0, 0, 0)") {
+      throw new Error(`the pill isn't styled: ${JSON.stringify(pill)}`);
+    }
     const address = await clickButton(t.session, b);
     const want = `${LAB}/gen/1M/clip.mp4?inline=1`;
     if (address !== want) throw new Error(`the video window got ${address}, not ${want}`);
-    return `styled (${Math.round(pill.h)}px, ${pill.image.slice(0, 15)}...), sent ${address.replace(LAB, "")}`;
+    return `styled (${Math.round(pill.h)}px, ${pill.color}), sent ${address.replace(LAB, "")}`;
   },
 
   // The button doesn't sit on a control of the page (#421: a thumbnail's watch-later button at
@@ -5913,6 +5919,33 @@ body{margin:0;font:16px system-ui}
   // Before `video`, which ends with "Never on this site" for the lab in the last browser.
   async panelOptions(t) {
     return videoButtonFollowsOptions(t.session);
+  },
+
+  // The open page picks up the desktop theme through the native host and redraws the pill.
+  async panelTheme(t) {
+    const { session } = t;
+    await session.navigate(`${LAB}/page`);
+    const video = await rect(session, "#video");
+    const paint = (theme) => until(`the video button in ${theme || "its default palette"}`, 15000, async () => {
+      if (!(await hover(session, video))) return null;
+      const pill = await session.pill(PILL_STYLE);
+      return pill?.theme === theme ? pill : null;
+    });
+    const original = await paint("");
+    try {
+      await panelSettings({ theme: "workspace-warm-paper" });
+      const warm = await paint("workspace-warm-paper");
+      await panelSettings({ theme: "workspace-obsidian" });
+      const dark = await paint("workspace-obsidian");
+      if (dark.surface === warm.surface) {
+        throw new Error("the desktop theme changed without repainting the video button");
+      }
+    } finally {
+      await panelSettings({ theme: "classic" });
+    }
+    const reset = await paint("");
+    if (reset.surface !== original.surface) throw new Error("the video button kept the workspace colour");
+    return "the same tab followed Warm Paper and Obsidian and restored its original palette";
   },
 
   // Before `video`: its last step turns the button off for the lab's site in the last browser.

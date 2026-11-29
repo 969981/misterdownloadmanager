@@ -9586,3 +9586,15 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/s
+#, machine
+	Download tasks	Úlohy sťahovania
+#, machine
+	Search file names or addresses	Hľadať názvy súborov alebo adresy
+#, machine
+	Sort by	Zoradiť podľa
+#, machine
+	Task details	Podrobnosti úlohy
+#, machine
+	Last 60 seconds	Posledných 60 sekúnd
+#, machine
+column	Progress	Priebeh

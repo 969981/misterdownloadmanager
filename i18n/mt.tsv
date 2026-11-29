@@ -9596,3 +9596,15 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/sek
+#, machine
+	Download tasks	Kompiti tat-tniżżil
+#, machine
+	Search file names or addresses	Fittex ismijiet ta’ fajls jew indirizzi
+#, machine
+	Sort by	Issortja skont
+#, machine
+	Task details	Dettalji tal-kompitu
+#, machine
+	Last 60 seconds	L-aħħar 60 sekonda
+#, machine
+column	Progress	Progress

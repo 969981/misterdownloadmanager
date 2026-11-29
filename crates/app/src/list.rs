@@ -50,7 +50,7 @@ themed! {
 /// it sends) and "Save To" (#1827: the folder it's saved in) are the last slots: a saved layout
 /// is indexed by slot, so a new column must not take a slot an older build already meant
 /// something else by.
-pub const COLS: usize = 14;
+pub const COLS: usize = 15;
 pub const TITLES: [&str; COLS] = [
     "File Name",
     // i18n: column title: one letter for Queue (the column is narrow)
@@ -76,6 +76,8 @@ pub const TITLES: [&str; COLS] = [
     "Upload speed",
     // i18n: column title: the folder the download is saved in
     "Save To",
+    // i18n: column title in the workspace download list
+    "Progress",
 ];
 /// The "Status" column's data slot.
 pub const STATUS: usize = 3;
@@ -134,6 +136,7 @@ pub const UPLOAD: usize = 12;
 /// The "Save To" column's data slot: the folder the download is saved in. Last slot, shown by
 /// default after Description.
 pub const SAVE_TO: usize = 13;
+pub const PROGRESS: usize = 14;
 
 /// IDM's default column widths (and ours for Added, room for a 12-hour clock's
 /// `Oct 28 9:05:01 AM 2026`, Source, Peers, Share ratio and Upload speed). Status is wider than
@@ -144,12 +147,12 @@ pub const SAVE_TO: usize = 13;
 /// ([`status_width`]). Linux draws with fontconfig's interface font, often DejaVu Sans, wider
 /// than Windows' Segoe UI.
 pub const DEFAULT_WIDTHS: [f32; COLS] = [
-    150.0, 20.0, 75.0, 148.0, 75.0, 95.0, 65.0, 200.0, 145.0, 62.0, 64.0, 92.0, 100.0, 220.0,
+    150.0, 20.0, 75.0, 148.0, 75.0, 95.0, 65.0, 200.0, 145.0, 62.0, 64.0, 92.0, 100.0, 220.0, 145.0,
 ];
 /// Default display order: Source first, then IDM's, a torrent's three columns after its rate, and
 /// Added after Last Try Date.
 const DEFAULT_ORDER: [usize; COLS] = [
-    SOURCE, 0, 1, 2, 3, 4, 5, UPLOAD, PEERS, RATIO, 6, ADDED, 7, SAVE_TO,
+    SOURCE, 0, 1, 2, 3, 4, 5, UPLOAD, PEERS, RATIO, 6, ADDED, 7, SAVE_TO, PROGRESS,
 ];
 
 const MIN_WIDTH: f32 = 16.0;
@@ -255,6 +258,7 @@ pub struct ListState {
     /// Status keeps its default width, fitted to the list's font and the interface language on
     /// every frame ([`status_width`]), until someone resizes it.
     status_fits: bool,
+    workspace: bool,
 }
 
 impl Default for ListState {
@@ -262,7 +266,7 @@ impl Default for ListState {
         ListState {
             order: DEFAULT_ORDER.to_vec(),
             widths: DEFAULT_WIDTHS,
-            visible: [true; COLS],
+            visible: std::array::from_fn(|c| c != PROGRESS),
             sort: None,
             scroll: 0.0,
             hscroll: 0.0,
@@ -279,6 +283,7 @@ impl Default for ListState {
             menu_open: false,
             typed_at: 0.0,
             status_fits: true,
+            workspace: false,
         }
     }
 }
@@ -298,6 +303,24 @@ pub struct Layout {
 }
 
 impl ListState {
+    pub fn workspace() -> Self {
+        let mut list = Self {
+            workspace: true,
+            ..Self::default()
+        };
+        let primary = [0, 3, PROGRESS, 5, 2];
+        list.order = primary
+            .into_iter()
+            .chain(DEFAULT_ORDER.into_iter().filter(|c| !primary.contains(c)))
+            .collect();
+        list.visible = std::array::from_fn(|c| primary.contains(&c));
+        list.widths[0] = 250.0;
+        list.widths[3] = 112.0;
+        list.widths[5] = 116.0;
+        list.widths[2] = 96.0;
+        list
+    }
+
     /// Does the list have the keys? (A click elsewhere, or Tab to the Categories tree,
     /// takes them.)
     pub fn has_keys(&self) -> bool {
@@ -311,7 +334,11 @@ impl ListState {
 
     /// Columns as they first were: order, widths, every one shown.
     pub fn reset_columns(&mut self) {
-        let fresh = ListState::default();
+        let fresh = if self.workspace {
+            Self::workspace()
+        } else {
+            Self::default()
+        };
         self.order = fresh.order;
         self.widths = fresh.widths;
         self.visible = fresh.visible;
@@ -320,10 +347,14 @@ impl ListState {
     }
 
     pub fn layout(&self) -> Layout {
+        let legacy = !self.workspace
+            && !self.visible[PROGRESS]
+            && self.sort.is_none_or(|(c, _)| c != PROGRESS);
+        let len = if legacy { PROGRESS } else { COLS };
         Layout {
-            order: self.order.clone(),
-            widths: self.widths.to_vec(),
-            visible: self.visible.to_vec(),
+            order: self.order.iter().copied().filter(|c| *c < len).collect(),
+            widths: self.widths[..len].to_vec(),
+            visible: self.visible[..len].to_vec(),
             sort: self.sort,
             status_fits: Some(self.status_fits),
         }
@@ -375,6 +406,9 @@ impl ListState {
         if !l.order.contains(&SAVE_TO) {
             l.order.push(SAVE_TO);
         }
+        if !l.order.contains(&PROGRESS) {
+            l.order.push(PROGRESS);
+        }
         let mut seen = l.order.clone();
         seen.sort_unstable();
         if seen != (0..COLS).collect::<Vec<_>>() {
@@ -383,7 +417,7 @@ impl ListState {
         self.order = l.order;
         for (c, default) in DEFAULT_WIDTHS.iter().enumerate() {
             self.widths[c] = l.widths.get(c).copied().unwrap_or(*default).max(MIN_WIDTH);
-            self.visible[c] = l.visible.get(c).copied().unwrap_or(true);
+            self.visible[c] = l.visible.get(c).copied().unwrap_or(c != PROGRESS);
         }
         // Status at IDM's 65 px, as every list was saved before it widened (#736), was never
         // made wider or narrower: the new default, fitted to the font when the list is drawn. A
@@ -638,7 +672,10 @@ pub fn show(
     winui::solid(&p, screen(outer), FRAME());
     fill(&p, l + 1.0, t + 1.0, r - 1.0, b - 1.0, BG());
     let (cl, ct, cr, cb) = (l + 2.0, t + 2.0, r - 2.0, b - 2.0);
-    let font = winui::tahoma();
+    let mut font = winui::tahoma();
+    if st.workspace {
+        font.size = font.size.max(13.0);
+    }
     // Status at its default width follows the font and the language (#736): a few words to
     // measure, kept by egui from frame to frame.
     if st.status_fits {
@@ -1073,7 +1110,32 @@ pub fn show(
             // The focused row's dotted outline only once the keyboard is in use, as every
             // control's focus (winui::keyboard_in_use).
             let has_focus = focus == Some(idx) && st.focused && keys_in_use;
-            if sel || has_focus {
+            if st.workspace && picked {
+                let palette = crate::theme::colors();
+                let radius = crate::theme::metrics().control_radius;
+                let band = screen(Rect::from_min_max(
+                    pos2(cl, top + 2.0),
+                    pos2(rr, top + row_h() - 3.0),
+                ));
+                bp.rect_filled(band, radius, SELECTED());
+                bp.rect_stroke(
+                    band,
+                    radius,
+                    egui::Stroke::new(1.0, palette.toolbar_hot_border),
+                    egui::StrokeKind::Inside,
+                );
+                bp.rect_filled(
+                    screen(Rect::from_min_size(
+                        pos2(cl, top + row_h() * 0.30),
+                        egui::vec2(3.0, row_h() * 0.40),
+                    )),
+                    1.0,
+                    palette.accent,
+                );
+                if has_focus {
+                    winui::focus_ring(&bp, band.shrink(2.0));
+                }
+            } else if sel || has_focus {
                 // The row above its grid line; the focused row has a dotted outline (every other
                 // pixel), in the fill's inverse on a selected row. Both modes alike.
                 let (right, bottom) = (last_right - 1.0, top + row_h() - 2.0);
@@ -1102,9 +1164,26 @@ pub fn show(
                 );
             }
             for (c, x0, x1) in &cols {
+                let center_offset = if st.workspace {
+                    ((row_h() - 17.0) / 2.0).max(0.0)
+                } else {
+                    0.0
+                };
                 // The file-type icon sits in the File Name column, wherever it is.
-                let tx = if *c == 0 {
-                    icons.paint_in(ui, &bp, row.icon.clone(), pos2(x0 + 4.0, top));
+                let tx = if st.workspace && *c == 0 {
+                    crate::workspace::file_icon(
+                        &bp,
+                        pos2(x0 + 10.0, top + (row_h() - 32.0) / 2.0),
+                        &row.cells[0],
+                    );
+                    x0 + 53.0
+                } else if *c == 0 {
+                    icons.paint_in(
+                        ui,
+                        &bp,
+                        row.icon.clone(),
+                        pos2(x0 + 4.0, top + center_offset),
+                    );
                     x0 + 22.0
                 } else if *c == STATUS {
                     let cell = Rect::from_min_max(pos2(*x0, top), pos2(*x1 - 1.0, top + row_h()));
@@ -1118,16 +1197,31 @@ pub fn show(
                             ui,
                             &clip,
                             crate::icons::private_mark(ink),
-                            screen(Rect::from_min_size(pos2(x, top), egui::vec2(16.0, 16.0))),
+                            screen(Rect::from_min_size(
+                                pos2(x, top + center_offset),
+                                egui::vec2(16.0, 16.0),
+                            )),
                         );
                         x += 18.0;
                     }
                     // Its status icon before the text (#2008), in every theme; a warning's
                     // mark where it completed with one (#2064).
                     if row.warned {
-                        winui::status_mark(ui, &clip, crate::icons::Mark::Warn, pos2(x, top), sel);
+                        winui::status_mark(
+                            ui,
+                            &clip,
+                            crate::icons::Mark::Warn,
+                            pos2(x, top + center_offset),
+                            sel,
+                        );
                     } else {
-                        winui::status_icon(ui, &clip, row.status_icon, pos2(x, top), sel);
+                        winui::status_icon(
+                            ui,
+                            &clip,
+                            row.status_icon,
+                            pos2(x, top + center_offset),
+                            sel,
+                        );
                     }
                     x + 18.0
                 } else {
@@ -1191,23 +1285,62 @@ pub fn show(
                     }
                 }
                 let clip = bp.with_clip_rect(screen(cell.intersect(body)));
+                if st.workspace && *c == PROGRESS {
+                    if let Some(progress) = row.progress {
+                        let palette = crate::theme::colors();
+                        let ink = crate::workspace::status_ink(row.status_group);
+                        let width = (x1 - tx - 13.0).max(0.0);
+                        crate::workspace::progress_bar(
+                            &clip,
+                            Rect::from_min_size(
+                                pos2(tx, top + row_h() * 0.64),
+                                egui::vec2(width, 4.0),
+                            ),
+                            progress as f32,
+                            ink,
+                        );
+                        text_font(
+                            &clip,
+                            font.clone(),
+                            tx,
+                            top + row_h() * 0.47,
+                            &s,
+                            palette.text,
+                        );
+                    }
+                    continue;
+                }
                 // A failed download's Status and Description (the reason) in the error colour.
                 let failed = row.status_group == "Error" && (*c == 3 || *c == 7);
-                let ink = if sel {
+                let ink = if st.workspace && *c == 3 {
+                    crate::workspace::status_ink(row.status_group)
+                } else if sel {
                     winui::SELECTION_TEXT()
                 } else if failed {
                     winui::ERROR()
                 } else {
                     TEXT()
                 };
-                text_font(&clip, font.clone(), tx, top + 12.0, &s, ink);
+                if st.workspace && *c == 0 {
+                    text_font(&clip, font.clone(), tx, top + row_h() * 0.45, &s, ink);
+                    text_font(
+                        &clip,
+                        font.clone(),
+                        tx,
+                        top + row_h() * 0.73,
+                        crate::i18n::t(&row.cells[SOURCE]),
+                        crate::theme::colors().muted,
+                    );
+                } else {
+                    text_font(&clip, font.clone(), tx, top + 12.0 + center_offset, &s, ink);
+                }
             }
         }
         // The grid line is the item's own last row (top + 16), so icons are not clipped; in
         // both modes (dark changes only colours).
         let gy = top + row_h() - 1.0;
         // An empty list has no grid (the empty state stands alone).
-        if !rows.is_empty() {
+        if !rows.is_empty() && (!st.workspace || idx < rows.len()) {
             fill(&bp, cl, gy, rr, gy, GRID_H());
         }
     }
@@ -1228,7 +1361,7 @@ pub fn show(
         resp.clone().on_hover_text_at_pointer(full);
     }
     filter_box(ui, st);
-    for (_, _, x1) in cols.iter().filter(|_| !rows.is_empty()) {
+    for (_, _, x1) in cols.iter().filter(|_| !rows.is_empty() && !st.workspace) {
         // On the column's last pixel, under its header's divider: one straight line from the
         // header down (#924: it sat a pixel to the right, on the next column's first).
         fill(&bp, *x1, body_top, *x1, rb, GRID_V_RIGHT());
@@ -2069,13 +2202,13 @@ mod tests {
     fn a_layout_saved_before_save_to_gets_it_last_and_shown() {
         let mut st = ListState::default();
         st.apply(Layout {
-            order: DEFAULT_ORDER[..COLS - 1].to_vec(),
-            widths: DEFAULT_WIDTHS[..COLS - 1].to_vec(),
-            visible: vec![true; COLS - 1],
+            order: DEFAULT_ORDER[..SAVE_TO].to_vec(),
+            widths: DEFAULT_WIDTHS[..SAVE_TO].to_vec(),
+            visible: vec![true; SAVE_TO],
             sort: None,
             status_fits: None,
         });
-        assert_eq!(st.order.last(), Some(&SAVE_TO));
+        assert_eq!(st.layout().order.last(), Some(&SAVE_TO));
         assert!(st.visible[SAVE_TO]);
         assert_eq!(st.widths[SAVE_TO], DEFAULT_WIDTHS[SAVE_TO]);
     }
@@ -2095,7 +2228,7 @@ mod tests {
         assert_eq!(
             st.order,
             [
-                SOURCE, 0, 2, 1, 3, 4, 5, UPLOAD, PEERS, RATIO, 6, ADDED, 7, SAVE_TO
+                SOURCE, 0, 2, 1, 3, 4, 5, UPLOAD, PEERS, RATIO, 6, ADDED, 7, SAVE_TO, PROGRESS
             ]
         );
         assert_eq!(st.widths[0], 200.0, "the saved widths stay");
@@ -2107,6 +2240,8 @@ mod tests {
         assert_eq!(st.widths[PEERS], DEFAULT_WIDTHS[PEERS]);
         assert_eq!(st.widths[RATIO], DEFAULT_WIDTHS[RATIO]);
         assert!(st.visible[UPLOAD] && st.visible[PEERS] && st.visible[RATIO]);
+        assert!(!st.visible[PROGRESS]);
+        assert!(!st.layout().order.contains(&PROGRESS));
         assert_eq!(st.sort, Some((2, false)));
     }
 
@@ -2201,7 +2336,7 @@ mod tests {
         assert_eq!(
             st.order,
             [
-                SOURCE, 0, 1, 2, 3, 4, 5, UPLOAD, PEERS, RATIO, 6, ADDED, 7, SAVE_TO
+                SOURCE, 0, 1, 2, 3, 4, 5, UPLOAD, PEERS, RATIO, 6, ADDED, 7, SAVE_TO, PROGRESS
             ]
         );
         assert!(st.widths[UPLOAD] > 0.0 && st.widths[PEERS] > 0.0 && st.widths[RATIO] > 0.0);
@@ -2237,7 +2372,7 @@ mod tests {
         let mut st = ListState::default();
         st.apply(old);
         assert_eq!(
-            st.order,
+            st.layout().order,
             [
                 SOURCE, 0, 1, 2, 3, 4, 5, UPLOAD, PEERS, RATIO, 6, ADDED, 7, SAVE_TO
             ]

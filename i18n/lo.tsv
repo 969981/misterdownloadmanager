@@ -9569,3 +9569,15 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/ວິນາທີ
+#, machine
+	Download tasks	ວຽກດາວໂຫຼດ
+#, machine
+	Search file names or addresses	ຄົ້ນຫາຊື່ໄຟລ໌ ຫຼືທີ່ຢູ່
+#, machine
+	Sort by	ຈັດລຽງຕາມ
+#, machine
+	Task details	ລາຍລະອຽດວຽກ
+#, machine
+	Last 60 seconds	60 ວິນາທີຫຼ້າສຸດ
+#, machine
+column	Progress	ຄວາມຄືບໜ້າ
