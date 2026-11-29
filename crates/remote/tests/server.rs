@@ -62,13 +62,9 @@ fn start(
     (remote, base, seen, dir)
 }
 
-fn client() -> reqwest::Client {
-    reqwest::Client::builder()
-        .danger_accept_invalid_certs(true)
-        .redirect(reqwest::redirect::Policy::none())
-        .timeout(Duration::from_secs(10))
-        .build()
-        .unwrap()
+/// A client that trusts `remote`'s own certificate only (pinned, as a paired MDM's are).
+fn client(remote: &Remote) -> reqwest::Client {
+    mdm_remote::client::pinned_client(&remote.fingerprint().unwrap()).unwrap()
 }
 
 #[test]
@@ -76,7 +72,7 @@ fn pair_then_control() {
     let rt = tokio::runtime::Runtime::new().unwrap();
     let (remote, base, seen, _dir) = start(&rt);
     rt.block_on(async {
-        let c = client();
+        let c = client(&remote);
         // The page, hardened.
         let page = c.get(&base).send().await.unwrap();
         assert_eq!(page.status(), 200);

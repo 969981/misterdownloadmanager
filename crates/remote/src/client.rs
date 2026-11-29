@@ -296,6 +296,13 @@ fn client(
 /// The most of an answer read (they are small JSON objects).
 const MAX_ANSWER: usize = 64 << 10;
 
+/// A client that trusts only the certificate whose SHA-256 is `fingerprint` (`AB:CD:…` or hex),
+/// its signature checked, as every connection to a paired MDM is: for whoever speaks the API
+/// itself (the phone's app, tests).
+pub fn pinned_client(fingerprint: &str) -> Result<reqwest::Client, Error> {
+    client(Some(plain_fingerprint(fingerprint)), Arc::default())
+}
+
 /// Its answer to a request: (status, the body as JSON when it is). At most [`MAX_ANSWER`]
 /// bytes are read: a longer one is no answer.
 async fn answer(mut r: reqwest::Response) -> (u16, serde_json::Value) {

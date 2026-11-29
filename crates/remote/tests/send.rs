@@ -383,13 +383,10 @@ fn a_test_listening_on_the_network_fails() {
     mdm_remote::may_bind(std::net::IpAddr::from([192, 168, 1, 20]));
 }
 
-/// A raw HTTPS client for the tests that speak the API themselves (127.0.0.1 only).
-fn raw() -> reqwest::Client {
-    reqwest::Client::builder()
-        .danger_accept_invalid_certs(true)
-        .timeout(Duration::from_secs(10))
-        .build()
-        .unwrap()
+/// An HTTPS client for the tests that speak the API themselves: it trusts `to`'s certificate
+/// only (pinned, as a paired MDM's connections are), never any certificate.
+fn raw(to: &Mdm) -> reqwest::Client {
+    client::pinned_client(&to.remote.fingerprint().unwrap()).unwrap()
 }
 
 /// The receiver's certificate, as the pairing names it.
@@ -474,7 +471,7 @@ fn a_relay_between_the_two_pairs_nothing() {
     let rt = tokio::runtime::Runtime::new().unwrap();
     let phone = mdm(&rt, "Phone", Edition::Full);
     rt.block_on(async {
-        let c = raw();
+        let c = raw(&phone);
         let code = phone.remote.start_pairing();
         let (session, key, own) = spake_by_hand(&c, &phone, &code).await;
         // The sender saw the relay's certificate: its proof names that one.
@@ -525,7 +522,7 @@ fn tokens_keep_to_their_kind() {
     let rt = tokio::runtime::Runtime::new().unwrap();
     let mdm1 = mdm(&rt, "Desk", Edition::Full);
     rt.block_on(async {
-        let c = raw();
+        let c = raw(&mdm1);
         let peer = peer_token(&c, &mdm1).await;
         pace_async().await;
         let browser = browser_token(&c, &mdm1).await;
@@ -628,7 +625,7 @@ fn file_starts_are_one_at_a_time_and_capped() {
     let rt = tokio::runtime::Runtime::new().unwrap();
     let phone = mdm(&rt, "Phone", Edition::Full);
     rt.block_on(async {
-        let c = raw();
+        let c = raw(&phone);
         let token = peer_token(&c, &phone).await;
         let start = |n: u8| {
             let sha = format!("{:02x}", n).repeat(32);
@@ -657,5 +654,20 @@ fn file_starts_are_one_at_a_time_and_capped() {
             }
         }
         assert_eq!(last, 429, "capped");
+    });
+}
+
+/// The pinned client trusts the certificate it was given, and no other.
+#[test]
+fn a_pinned_client_trusts_its_certificate_only() {
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    let one = mdm(&rt, "One", Edition::Full);
+    let two = mdm(&rt, "Two", Edition::Full);
+    rt.block_on(async {
+        let c = raw(&one);
+        let ok = c.get(format!("{}api/texts", one.base)).send().await;
+        assert_eq!(ok.unwrap().status(), 200);
+        let other = c.get(format!("{}api/texts", two.base)).send().await;
+        assert!(other.is_err(), "another certificate is refused");
     });
 }
