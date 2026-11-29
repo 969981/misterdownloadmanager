@@ -188,9 +188,18 @@ jobs:
             ls -l "$apk"
             unzip -l "$apk" | grep -E 'lib/|AndroidManifest' | sort -k4
           done
-          # The Play edition carries no helper programs (no yt-dlp's Python, no youtubedl-android).
-          if unzip -l android/app/build/outputs/apk/play/debug/app-play-debug.apk | grep -E 'libpython|libffmpeg|libqjs'; then
-            echo "the Play edition carries the video helpers" >&2
+          # Both carry the helpers; only the Play edition carries its frozen yt-dlp.
+          play=android/app/build/outputs/apk/play/debug/app-play-debug.apk
+          full=android/app/build/outputs/apk/full/debug/app-full-debug.apk
+          for apk in "$play" "$full"; do
+            unzip -l "$apk" | grep -q "/libmdm.so" || { echo "$apk lacks libmdm.so" >&2; exit 1; }
+            for lib in libpython.so libffmpeg.so libqjs.so lib7zz.so; do
+              unzip -l "$apk" | grep -q "/$lib" || echo "::warning::$apk lacks $lib"
+            done
+          done
+          unzip -l "$play" | grep -q "/libytdlp.zip.so" || { echo "the Play edition lacks its yt-dlp" >&2; exit 1; }
+          if unzip -l "$full" | grep -q "/libytdlp.zip.so"; then
+            echo "the full edition carries a frozen yt-dlp" >&2
             exit 1
           fi
 

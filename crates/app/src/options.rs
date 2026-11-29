@@ -642,7 +642,7 @@ impl OptionsDialog {
         let client = if listing {
             // The sections, and Helpers after them.
             let rows =
-                PHONE_SECTIONS.len() as f32 + f32::from(u8::from(crate::edition::VIDEO_PAGES));
+                PHONE_SECTIONS.len() as f32 + f32::from(u8::from(crate::edition::SELF_UPDATE));
             [
                 crate::app::phone::sheet_width(ctx),
                 rows * PHONE_ROW + 16.0 + 60.0,
@@ -6417,8 +6417,8 @@ impl OptionsDialog {
         let rows = PHONE_SECTIONS
             .iter()
             .map(|(p, l)| (Some(*p), *l))
-            // Helpers only where there are video pages to download (edition.rs).
-            .chain(crate::edition::VIDEO_PAGES.then_some((None, "Helpers")));
+            // Helpers (installing and updating them) only where they may update (edition.rs).
+            .chain(crate::edition::SELF_UPDATE.then_some((None, "Helpers")));
         for (page, label) in rows {
             let row = r(o, 0.0, y, width, PHONE_ROW);
             let resp = ui.interact(

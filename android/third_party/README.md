@@ -12,9 +12,12 @@ official source and is checked against the checksum its source publishes.
   `gradle/verification-metadata.xml` (the SHA-1 the project publishes beside the file, and the
   file's SHA-256). Its version must be the one `Cargo.lock` gives
   `rustls-platform-verifier-android` (the Gradle build checks).
-- **The helper programs** (Python, ffmpeg, QuickJS), the full edition's only: from
+- **The helper programs** (Python, ffmpeg, QuickJS), in both editions: from
   youtubedl-android's AARs on Maven Central, at build time, checked against
-  `gradle/verification-metadata.xml`. The Play edition carries none of them.
+  `gradle/verification-metadata.xml`.
+- **yt-dlp** 2026.10.26, the Play edition's only: its release's zipapp from the project's GitHub,
+  pinned by the SHA-256 its `SHA2-256SUMS` gives (`app/build.gradle.kts`), carried as
+  `libytdlp.zip.so` and updated only with the app.
 - **7-Zip** 26.06: built from its source, the release on its author's GitHub (`ip7z/7zip`),
   pinned by the SHA-256 GitHub publishes for it (`app/build.gradle.kts`).
 - **The launcher icon** (`app/src/main/res/mipmap-*`): MDM's own

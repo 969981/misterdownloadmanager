@@ -590,11 +590,6 @@ impl App {
                 ),
             ]
         };
-        // No video pages in this edition (edition.rs: Google Play's has no yt-dlp).
-        let buttons: Vec<_> = buttons
-            .into_iter()
-            .filter(|b| crate::edition::VIDEO_PAGES || !matches!(b.3, Cmd::VideoPage))
-            .collect();
         let p = ui.painter();
         p.rect_filled(winui::rect(bottom), 0.0, colors().menubar);
         p.hline(

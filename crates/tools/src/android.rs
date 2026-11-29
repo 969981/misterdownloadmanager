@@ -112,6 +112,13 @@ pub fn helpers() -> Option<&'static Helpers> {
     Some(HELPERS.wait())
 }
 
+/// The yt-dlp the APK carries (`libytdlp.zip.so`, the Google Play edition's: a Python zipapp
+/// fixed at build time, updated only with the app), when it carries one. Installed read-only by
+/// the system with the APK's libraries, and run with the bundled Python ([`command`]).
+pub fn bundled_ytdlp() -> Option<PathBuf> {
+    Some(helpers()?.lib.join("libytdlp.zip.so")).filter(|p| p.is_file())
+}
+
 /// The APK's 7-Zip, for 7z and RAR archives (crates/extract's search of the PATH can't find it:
 /// the PATH with the helpers' `bin` is only the helpers'). None before the helpers are started,
 /// or in an APK built without it.
@@ -214,7 +221,8 @@ fn read_only(dir: &Path) -> std::io::Result<()> {
 /// a Python program (a zipapp, a script) the bundled Python runs.
 fn native(h: &Helpers, exe: &Path) -> bool {
     let real = std::fs::canonicalize(exe).unwrap_or_else(|_| exe.to_owned());
-    real.starts_with(&h.lib)
+    // The APK's programs; not its yt-dlp, a Python zipapp the APK carries as a library's file.
+    (real.starts_with(&h.lib) && elf(&real))
         || real.starts_with("/system")
         || (!real.starts_with(&h.root) && elf(&real))
 }

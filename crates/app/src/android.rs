@@ -168,6 +168,11 @@ pub fn run(
     // Links other apps hand over (Share, a link opened with MDM) reach the app from here on,
     // those that came before it started first.
     links_channel(Some((tx.clone(), wake.clone())));
+    // An edition that doesn't update its helpers from outside its store (edition.rs): the
+    // helpers stay as the APK ships them.
+    if !crate::edition::SELF_UPDATE {
+        mdm_tools::freeze_helpers();
+    }
     // The notifications, told from a thread of their own: the window draws no frames while the
     // app is in the background (`notices`).
     notices::start(Arc::new(HostTeller));

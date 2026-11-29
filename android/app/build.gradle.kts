@@ -31,16 +31,18 @@ val verifierVersion: String = repoRoot.resolve("Cargo.lock").readLines().let { l
 /**
  * The app's two editions, and the one place they differ here (the Rust side's is
  * crates/app/src/edition.rs):
- * - `full`, for GitHub and F-Droid: everything, the helper programs for video pages included;
- * - `play`, for Google Play: libmdm.so built with the `play` feature (no YouTube, no yt-dlp, no
- *   updating itself or its helpers from outside Play), and no helper programs in the APK.
- * Part 3's self-updater goes in `full` only, as one more field here.
+ * - `full`, for GitHub and F-Droid: everything; MDM installs and updates yt-dlp itself;
+ * - `play`, for Google Play: libmdm.so built with the `play` feature (no YouTube, no updating
+ *   itself or its helpers from outside Play), with yt-dlp in the APK, frozen at the version
+ *   pinned below (`bundleYtDlp`) and updated only with the app.
+ * Both carry the helper programs (Python, ffmpeg, QuickJS). Part 3's self-updater goes in
+ * `full` only, as one more field here.
  */
-data class Edition(val cargoFeatures: List<String>, val videoHelpers: Boolean)
+data class Edition(val cargoFeatures: List<String>, val bundledYtDlp: Boolean)
 
 val editions = mapOf(
-    "full" to Edition(cargoFeatures = emptyList(), videoHelpers = true),
-    "play" to Edition(cargoFeatures = listOf("play"), videoHelpers = false),
+    "full" to Edition(cargoFeatures = emptyList(), bundledYtDlp = false),
+    "play" to Edition(cargoFeatures = listOf("play"), bundledYtDlp = true),
 )
 
 android {
@@ -103,6 +105,8 @@ android {
         getByName("main") {
             // 7-Zip, built from its source (build7zip, below), in both editions.
             jniLibs.srcDir(layout.buildDirectory.dir("generated/sevenZipJniLibs"))
+            // yt-dlp's Python, ffmpeg and QuickJS (unpackHelpers, below), in both editions.
+            jniLibs.srcDir(layout.buildDirectory.dir("generated/helperJniLibs"))
             // The licences the app shows (noticeAssets and build7zip, below).
             assets.srcDir(layout.buildDirectory.dir("generated/noticeAssets"))
             assets.srcDir(layout.buildDirectory.dir("generated/sevenZipAssets"))
@@ -111,8 +115,8 @@ android {
             getByName(name) {
                 // libmdm.so as this edition builds it (cargoBuild<Edition>, below).
                 jniLibs.srcDir(layout.buildDirectory.dir("generated/rust/$name"))
-                // yt-dlp's Python, ffmpeg and QuickJS (unpackHelpers, below).
-                if (edition.videoHelpers) jniLibs.srcDir(layout.buildDirectory.dir("generated/helperJniLibs"))
+                // The frozen yt-dlp (bundleYtDlp, below).
+                if (edition.bundledYtDlp) jniLibs.srcDir(layout.buildDirectory.dir("generated/ytdlpJniLibs"))
             }
         }
     }
@@ -175,7 +179,7 @@ editions.forEach { (name, edition) ->
 // Android: Python 3.12 (libpython.so, its standard library in libpython.zip.so), QuickJS
 // (libqjs.so), ffmpeg and ffprobe (libffmpeg.so, libffprobe.so, their libraries in
 // libffmpeg.zip.so). Only their native files are taken, not the libraries' Java code: the core
-// runs them itself (crates/tools/src/android.rs). The full edition's only.
+// runs them itself (crates/tools/src/android.rs). In both editions.
 val helpers: Configuration by configurations.creating { isTransitive = false }
 dependencies {
     helpers("io.github.junkfood02.youtubedl-android:library:0.18.1@aar")
@@ -191,10 +195,42 @@ val unpackHelpers by tasks.registering(Sync::class) {
     includeEmptyDirs = false
     into(layout.buildDirectory.dir("generated/helperJniLibs"))
 }
-editions.filterValues { it.videoHelpers }.keys.forEach { name ->
+// The Google Play edition's yt-dlp: the release's zipapp (Python code, run by the bundled
+// Python), pinned by the SHA-256 its release's SHA2-256SUMS gives, carried as libytdlp.zip.so in
+// each ABI's libraries so that the system installs it read-only with them. MDM never updates it
+// (mdm_tools::freeze_helpers): a new version comes with an app update, by changing these two.
+val ytDlpVersion = "2026.10.26"
+val ytDlpSha256 = "e51e69e89489f199530f13d32a4342da3ddb2cf34842f364603a066db05afbf3"
+val bundleYtDlp by tasks.registering {
+    description = "Puts yt-dlp $ytDlpVersion, checked against its pinned SHA-256, in the Play edition's libraries"
+    val out = layout.buildDirectory.dir("generated/ytdlpJniLibs")
+    val cached = layout.buildDirectory.file("ytdlp/yt-dlp-$ytDlpVersion")
+    outputs.dir(out)
+    inputs.property("version", ytDlpVersion)
+    inputs.property("sha256", ytDlpSha256)
+    inputs.property("abis", abis)
+    doLast {
+        val file = cached.get().asFile.apply { parentFile.mkdirs() }
+        fun digest(f: File) = MessageDigest.getInstance("SHA-256").digest(f.readBytes())
+            .joinToString("") { "%02x".format(it) }
+        if (!file.exists() || digest(file) != ytDlpSha256) {
+            URI("https://github.com/yt-dlp/yt-dlp/releases/download/$ytDlpVersion/yt-dlp").toURL()
+                .openStream().use { i -> file.outputStream().use { o -> i.copyTo(o) } }
+        }
+        check(digest(file) == ytDlpSha256) { "yt-dlp $ytDlpVersion doesn't match its pinned SHA-256" }
+        abis.forEach { abi ->
+            val dir = out.get().dir(abi).asFile.apply { mkdirs() }
+            file.copyTo(File(dir, "libytdlp.zip.so"), overwrite = true)
+        }
+    }
+}
+tasks.matching { it.name.startsWith("merge") && it.name.endsWith("JniLibFolders") }.configureEach {
+    dependsOn(unpackHelpers)
+}
+editions.filterValues { it.bundledYtDlp }.keys.forEach { name ->
     tasks.matching {
         it.name.startsWith("merge${name.cap()}") && it.name.endsWith("JniLibFolders")
-    }.configureEach { dependsOn(unpackHelpers) }
+    }.configureEach { dependsOn(bundleYtDlp) }
 }
 
 // 7-Zip for 7z and RAR archives (crates/extract runs it as its own program, as on the desktop:

@@ -1,20 +1,17 @@
 //! Which edition of MDM this build is: the one place that says what differs between them.
 //!
-//! The Android app comes in two (android/app/build.gradle.kts, its `store` flavors): `full`, on
+//! The Android app comes in two (android/app/build.gradle.kts, its `editions`): `full`, on
 //! GitHub and F-Droid, with everything the desktop has; and `play`, for Google Play, built with
 //! the `play` feature. Play's rules shape that one: no downloads from YouTube (its terms of
-//! service, which Play enforces), no updating itself or its helper programs from outside Play,
-//! so no yt-dlp in it at all (its video pages are mostly YouTube's, and a frozen copy stops
-//! working within weeks). Every other build is the full one.
+//! service, which Play enforces), and no updating itself or its helper programs from outside
+//! Play: its yt-dlp, Python, ffmpeg and QuickJS are the APK's, frozen at build time and updated
+//! only with the app (`mdm_tools::freeze_helpers`). Every other build is the full one.
 //!
 //! Code that differs by edition asks here, never `cfg!(feature = "play")` itself, so the next
 //! difference (part 3's self-updater, `full` only) is one more line here.
 
 /// The Google Play edition ([`self`]).
 pub const PLAY: bool = cfg!(feature = "play");
-
-/// Whether video pages can be downloaded (yt-dlp, its Python and ffmpeg are in the build).
-pub const VIDEO_PAGES: bool = !PLAY;
 
 /// Whether MDM may update itself, or its helper programs, from outside the store it came from.
 pub const SELF_UPDATE: bool = !PLAY;

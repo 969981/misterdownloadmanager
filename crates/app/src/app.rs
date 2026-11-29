@@ -11299,11 +11299,10 @@ impl App {
             I("Open &torrent file...", Cmd::OpenTorrentFile, true, false),
             I("Add &magnet link...", Cmd::AddMagnet, true, false),
             I("Add &batch download", Cmd::Batch, true, false),
-            // Greyed in an edition without video pages (edition.rs).
             I(
                 "Download &video from a page...",
                 Cmd::VideoPage,
-                crate::edition::VIDEO_PAGES,
+                true,
                 false,
             ),
             I("&Link grabber...", Cmd::LinkGrabber, true, false),

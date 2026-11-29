@@ -17,8 +17,8 @@ The Gradle build has two flavors, and they differ in one place each: `editions` 
 | | `full` (GitHub, F-Droid) | `play` (Google Play) |
 |---|---|---|
 | Downloads from YouTube (youtube.com, youtu.be, music.youtube.com, m.youtube.com, youtube-nocookie.com, googlevideo.com) | yes | no: a shared, opened, copied or typed address there is refused with a short message, and a download from there in a list never starts |
-| Video pages (yt-dlp, its Python, ffmpeg and QuickJS in the APK) | yes | no: not in the APK, and **Download video from a page** isn't offered |
-| Updating itself or its helpers from outside its store | not yet (part 3 adds the full edition's updater) | never |
+| Video pages (the APK's Python, ffmpeg and QuickJS) | yes, with the yt-dlp MDM installs and keeps up to date | yes, with the yt-dlp the APK carries (2026.10.26, pinned by its SHA-256), updated only with the app |
+| Updating itself or its helpers from outside its store | not yet (part 3 adds the full edition's updater) | never: no helper (yt-dlp, ffmpeg, gallery-dl, Node.js, Deno) is downloaded at all (`mdm_tools::freeze_helpers`), and Options has no Helpers |
 
 Everything else is the same: files, torrents, queues, the Scheduler, the phone layout.
 
@@ -34,8 +34,8 @@ Everything else is the same: files, torrents, queues, the Scheduler, the phone l
   services.gradle.org beside it). The tree keeps no Gradle wrapper (no binaries in it); to make
   one for yourself: `gradle wrapper --gradle-version 8.14.3 --gradle-distribution-sha256-sum bd71102213493060956ec229d946beee57158dbd89d0e62b91bca0fa2c5f3531`
   (git ignores it)
-- Nothing else: 7-Zip is built from its source with the NDK, and the full edition's Python,
-  ffmpeg and QuickJS come from Maven Central at build time (see
+- Nothing else: 7-Zip is built from its source with the NDK, Python, ffmpeg and QuickJS come
+  from Maven Central at build time, and the Play edition's yt-dlp from its GitHub release (see
   [third_party/README.md](third_party/README.md))
 
 ## Build
@@ -71,26 +71,32 @@ advisory for now).
 
 - [ ] **Target API**: 36 (`targetSdk`), what Play asks of new apps and updates.
 - [ ] **No YouTube in `play`**: youtube.com, youtu.be, music.youtube.com, m.youtube.com,
-      youtube-nocookie.com and googlevideo.com refused everywhere an address comes in
-      (`crates/app/src/edition.rs`), and the listing says so plainly; no yt-dlp in the APK.
+      youtube-nocookie.com and googlevideo.com refused everywhere an address comes in, the video
+      page look-up included (`crates/app/src/edition.rs`), and the listing says so plainly.
 - [ ] **No self-updating in `play`**: no updater, no `REQUEST_INSTALL_PACKAGES`, no executable
-      code downloaded from outside Play (no yt-dlp or helper updates).
+      code downloaded from outside Play: its yt-dlp is frozen in the APK, and every download of a
+      helper fails (`mdm_tools::freeze_helpers`). A new yt-dlp comes with an app update
+      (`ytDlpVersion` and `ytDlpSha256` in `app/build.gradle.kts`).
 - [ ] **Background work**: Android 14 and later keep downloads going with a user-initiated data
       transfer job (`RUN_USER_INITIATED_JOBS`); Android 13 and older with a `dataSync`
       foreground service, declared in the Play Console with a short video if asked.
-- [ ] **A `specialUse` foreground service**, if torrents get one to keep sharing after they
-      complete: there is none yet. When there is, its `<service>` declares the
+- [ ] **No `specialUse` foreground service, on purpose**: torrents *download* in the
+      background as every download does (the transfer job, as long as one runs), and MDM keeps
+      nothing running for *sharing* a completed torrent: once nothing downloads, the job ends and
+      a torrent shares only while the app is in front (as on the desktop, where nothing holds
+      the computer awake for sharing either). So no `specialUse` service, and nothing to declare
+      for it. If one is added for sharing in the background, its `<service>` must declare the
       `android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE` property, and the Play Console declaration
-      says: *"Mister Download Manager shares the BitTorrent downloads the user chose to keep
+      would say: *"Mister Download Manager shares the BitTorrent downloads the user chose to keep
       sharing after they complete (seeding), as BitTorrent asks of every peer. The service runs
       only while such a torrent is being shared, shows an ongoing notification naming it with a
       Stop button, and ends when the user stops sharing or the share ratio or time limit the
       user set is reached. No other foreground service type fits: it is not a data sync, a media
       playback or a user-initiated transfer, and it lasts as long as the user keeps sharing."*
 - [ ] **Native libraries read-only** (Android 17, API 37, for what an app loads itself):
-      `libmdm.so` and the helpers' programs are installed by the system from the APK
-      (`nativeLibraryDir`, read-only); what MDM unpacks itself (Python's standard library and
-      its extension modules, ffmpeg's libraries, the full edition's) is made read-only once
+      `libmdm.so`, the helpers' programs and the Play edition's yt-dlp are installed by the
+      system from the APK (`nativeLibraryDir`, read-only); what MDM unpacks itself (Python's
+      standard library and its extension modules, ffmpeg's libraries) is made read-only once
       unpacked (`crates/tools/src/android.rs`). The APK keeps `extractNativeLibs`
       (`useLegacyPackaging`): the helper programs must be files to run.
 - [ ] **Large screens** (Play, from April 2027): no `screenOrientation` lock and no
@@ -111,7 +117,7 @@ advisory for now).
   status in its colour and the figures, each with its own Pause or Resume and ⋮ menu; a tap
   opens a download (its page, or a finished one's file); a long press starts selection mode
   (check circles, "N selected", Select all, the picked downloads' menu, Resume / Stop / Delete
-  at the bottom); out of it the bottom bar has Add URL, Video (full edition), Stop All and the
+  at the bottom); out of it the bottom bar has Add URL, Video, Stop All and the
   Scheduler; the drawer has the categories and queues, then the rest of the commands; the top
   bar searches the list (by file name) and sorts it (the desktop's Arrange files); all in MDM's
   theme colours
@@ -139,8 +145,8 @@ advisory for now).
 - The **...** buttons through Android's pickers: a folder on the phone's storage (or a card), a
   file to open copied into the app's cache (16 MB at most), a file to save in a folder picked
   there
-- Video downloads with the APK's Python, ffmpeg and QuickJS (full edition); 7z and RAR with its
-  7-Zip
+- Video downloads with the APK's Python, ffmpeg and QuickJS (and, in the Play edition, its own
+  yt-dlp); 7z and RAR with its 7-Zip
 
 ## Not yet
 
@@ -148,7 +154,11 @@ advisory for now).
   near one reaches it); only the pages' main buttons are a finger's size
 - With the app in the background, the downloads already running go on and their notifications
   move, but what the window itself does waits until the app is in front again: a queue's next
-  download, a finished download's last steps (moving it to its category's folder, extracting it)
+  download, a finished download's last steps (moving it to its category's folder, extracting it).
+  The transfer job can't start them: it only keeps the process running, and the queues, their
+  order and every start are the window's logic, which eframe runs only while it has a window
+  (Android takes it away in the background). Running that logic without a window needs a change
+  in eframe (its Android backend drops the window when the app is suspended)
 - A torrent shared after it completes isn't kept running in the background (no download
   runs then, so nothing keeps the app awake; Android would end it)
 - If Android ends the app, its downloads stop where they were and go on at its next start;
