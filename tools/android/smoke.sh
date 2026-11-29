@@ -73,13 +73,19 @@ trap keep_evidence EXIT
 # for a package already gone ("SecurityException: Caller ... cannot post for pkg ..."), so
 # `adb uninstall` answered "Failure calling service package: Broken pipe (32)" (CI run
 # 46252670770). An Android bug, not MDM's; the test waits as a user would for the job to end, and
-# a job that never ends fails it.
+# a job that never ends fails it. Only a registered job's own line counts (`JOB #u0a192/1: 3e8d627
+# <package>/<service>`): the same dump lists the job's history too, which names it long after it
+# ended (CI run 46255814918 failed on that).
 transfer_job() {
-  adb shell dumpsys jobscheduler "$PKG" | grep -qF "$PKG/com.misterdownloadmanager.android.TransferJob"
+  adb shell dumpsys jobscheduler "$PKG" \
+    | grep -qE "^ *JOB #[^ ]+: [0-9a-f]+ ${PKG//./\\.}/com\\.misterdownloadmanager\\.android\\.TransferJob"
 }
 no_transfer_job() { ! transfer_job; }
 uninstall_app() {
-  wait_for 30 no_transfer_job || fail "MDM's transfer job still runs 30 s after the $1 edition's last download"
+  wait_for 30 no_transfer_job || {
+    adb shell dumpsys jobscheduler "$PKG" > "$OUT/$1-jobs-at-uninstall.txt" 2>&1 || true
+    fail "MDM's transfer job still runs 30 s after the $1 edition's last download (see $1-jobs-at-uninstall.txt)"
+  }
   adb uninstall "$PKG" || fail "adb uninstall failed after the $1 edition's checks"
 }
 
