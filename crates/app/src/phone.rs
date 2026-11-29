@@ -1620,8 +1620,9 @@ fn top_bar(ui: &Ui, at: egui::Rect) {
     );
 }
 
-/// MDM's icon in `screen`.
-fn logo(ui: &Ui, screen: egui::Rect) {
+/// MDM's icon at English `at` (mirrored in a right-to-left interface).
+fn logo(ui: &Ui, at: egui::Rect) {
+    let screen = winui::rect(at);
     egui::Image::from_bytes(
         "bytes://mdm-48.png",
         include_bytes!("../assets/icons/app/mdm-48.png"),

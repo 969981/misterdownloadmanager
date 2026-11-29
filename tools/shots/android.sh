@@ -50,8 +50,10 @@ start_in() {
   local lang=$1
   adb shell am force-stop "$PKG" || true
   adb shell pm clear "$PKG" > /dev/null
+  # The last language's files, so these keep their names (and the emulator its room).
+  adb shell rm -rf /sdcard/Download/MisterDownloadManager
   adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
-  printf '{"next_id":1,"items":[],"settings":{"language":"%s","language_asked":true,"helpers_asked":true,"extension_never_ask":true}}' "$lang" > "$OUT/.seed.json"
+  printf '{"next_id":1,"items":[],"settings":{"language":"%s","language_asked":true,"helpers_asked":true,"extension_never_ask":true,"show_progress":false}}' "$lang" > "$OUT/.seed.json"
   adb push "$OUT/.seed.json" /data/local/tmp/mdm-seed.json > /dev/null
   adb shell chmod 644 /data/local/tmp/mdm-seed.json
   adb shell run-as "$PKG" mkdir -p files/mdm
@@ -64,10 +66,10 @@ start_in() {
   send "$LAB/gen/6M/podcast-episode-142.mp3"
   send "$LAB/gen/3M/annual-report-2026.pdf"
   sleep 10
-  send "$LAB/gen/700M/big-buck-bunny.mkv?rate=512K"
+  send "$LAB/gen/700M/big-buck-bunny.mkv?rate=512K&max_conns=2"
   sleep 6
-  send "$LAB/gen/3G/ubuntu-26.04-desktop-amd64.iso?rate=256K"
-  send "$LAB/gen/4G/sintel-4k.mp4?rate=384K"
+  send "$LAB/gen/1G/ubuntu-26.04-desktop-amd64.iso?rate=128K"
+  send "$LAB/gen/1500M/sintel-4k.mp4?rate=192K"
   sleep 12
 }
 

@@ -306,7 +306,12 @@ pub fn update(dark_mode_support: bool, always_dark: bool, ctx: &egui::Context) -
     #[cfg(not(any(windows, target_os = "linux", target_os = "android")))]
     let system_dark = ctx.system_theme() == Some(egui::Theme::Dark);
     let want = wanted(dark_mode_support, always_dark, system_dark);
-    DARK.swap(want, Ordering::Relaxed) != want
+    let changed = DARK.swap(want, Ordering::Relaxed) != want;
+    #[cfg(target_os = "android")]
+    if changed {
+        tracing::info!("dark mode: {want} (the phone's: {system_dark})");
+    }
+    changed
 }
 
 /// Did the desktop say its look changed since the last call, or the theme files? The watchers

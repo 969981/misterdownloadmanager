@@ -394,8 +394,13 @@ pub fn config_generation() -> u64 {
 pub fn system_dark() -> Option<bool> {
     #[cfg(target_os = "android")]
     {
-        use egui_winit::winit::platform::android::activity::ndk::configuration::UiModeNight;
-        match ACTIVITY.get()?.config().ui_mode_night() {
+        use egui_winit::winit::platform::android::activity::ndk::configuration::{
+            Configuration, UiModeNight,
+        };
+        // Read afresh from the app's resources: the activity's copy wasn't updated when the
+        // phone's dark theme was switched while the app ran (the emulator's screenshots).
+        let config = Configuration::from_asset_manager(&ACTIVITY.get()?.asset_manager());
+        match config.ui_mode_night() {
             UiModeNight::Yes => Some(true),
             UiModeNight::No => Some(false),
             _ => None,
