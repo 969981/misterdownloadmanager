@@ -13,6 +13,78 @@ use std::sync::{Arc, OnceLock};
 
 pub mod notices;
 
+/// What the window does, done without a window: while the activity is in the background
+/// (stopped, its window taken away), eframe runs no pass, and nothing would start a queue's next
+/// download, finish a completed one or run the Scheduler. This thread ticks the app as the
+/// desktop's headless mode does (`App::tick` in a pass of its own context), as long as there is
+/// such work, and the transfer job or service keeps the process running meanwhile.
+#[cfg(target_os = "android")]
+mod background {
+    use std::sync::atomic::{AtomicBool, Ordering};
+    use std::sync::{Condvar, Mutex, Weak};
+    use std::time::Duration;
+
+    /// Whether the activity is in front (started); false once it is stopped.
+    static VISIBLE: AtomicBool = AtomicBool::new(true);
+    static WAKE: (Mutex<()>, Condvar) = (Mutex::new(()), Condvar::new());
+
+    /// `MainActivity.onStart` (true) and `onStop` (false).
+    pub fn visible(on: bool) {
+        VISIBLE.store(on, Ordering::SeqCst);
+        WAKE.1.notify_all();
+    }
+
+    pub fn start(app: Weak<Mutex<crate::app::App>>) {
+        let spawned = std::thread::Builder::new()
+            .name("background".into())
+            .spawn(move || run(&app));
+        if let Err(e) = spawned {
+            tracing::warn!("the background runner didn't start: {e}");
+        }
+    }
+
+    fn run(app: &Weak<Mutex<crate::app::App>>) {
+        // A context of its own: the window's is left to the window's passes.
+        let ctx = egui::Context::default();
+        loop {
+            if VISIBLE.load(Ordering::SeqCst) {
+                let guard = WAKE.0.lock().unwrap_or_else(|e| e.into_inner());
+                let _ = WAKE.1.wait_timeout(guard, Duration::from_secs(5));
+                continue;
+            }
+            // The app ended (the activity destroyed): so does this.
+            let Some(app) = app.upgrade() else { return };
+            let mut app = super::lock(&app);
+            let busy = app.background_busy();
+            if busy {
+                super::take_stops(&mut app);
+                let mut out = ctx.run_pass(egui::RawInput::default(), |ctx| {
+                    app.background_tick(ctx);
+                });
+                // Nothing is drawn from this context.
+                out.textures_delta.clear();
+            }
+            super::after_tick(&mut app);
+            drop(app);
+            std::thread::sleep(if busy {
+                Duration::from_millis(500)
+            } else {
+                Duration::from_secs(2)
+            });
+        }
+    }
+}
+
+/// `MainActivity.onStart` / `onStop`: the activity in front or not (`background`).
+#[cfg(target_os = "android")]
+pub fn visible_changed(on: bool) {
+    tracing::info!(
+        "the activity is {}",
+        if on { "in front" } else { "in the background" }
+    );
+    background::visible(on);
+}
+
 /// What only the Android side can do, called from the core's threads.
 pub trait Host: Send + Sync + 'static {
     /// Sign-ins (debrid accounts, site logins, the proxy's password) in the Android keystore:
@@ -212,19 +284,23 @@ pub fn run(
             let _ = window.set(cc.egui_ctx.clone());
             crate::clipboard::wake(&cc.egui_ctx);
             let _ = CONTEXT.set(cc.egui_ctx.clone());
+            let app = Arc::new(std::sync::Mutex::new(crate::app::App::new(
+                &cc.egui_ctx,
+                handle,
+                commands,
+                sink,
+                loaded,
+                crate::Start::Shown,
+            )));
+            // What the window does without a window: the queues, a download's end, the
+            // Scheduler, while the app is in the background (`background`).
+            background::start(Arc::downgrade(&app));
             Ok(Box::new(OnAndroid {
-                app: crate::app::App::new(
-                    &cc.egui_ctx,
-                    handle,
-                    commands,
-                    sink,
-                    loaded,
-                    crate::Start::Shown,
-                ),
+                app,
                 typed: String::new(),
                 typing: false,
                 interrupted: take_interrupted(),
-                watched: Vec::new(),
+                applied: 1.0,
             }))
         }),
     );
@@ -285,6 +361,48 @@ fn take_interrupted() -> Vec<u64> {
     ids
 }
 
+/// The display's density (Android's `DisplayMetrics.density`: 1 at 160 dpi) and the user's font
+/// scale (`Configuration.fontScale`), as `MainActivity` last gave them; (0, 1) before it has.
+static DISPLAY: std::sync::Mutex<(f32, f32)> = std::sync::Mutex::new((0.0, 1.0));
+
+/// The display's factor in the window's zoom now ([`OnAndroid::follow_display`]), as bits.
+static DEVICE_ZOOM: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(0x3f80_0000);
+
+/// `MainActivity`: the display's density and the user's font scale, at the start and at each
+/// configuration change (the screen turned, another display, the system's font size).
+pub fn display_changed(density: f32, font_scale: f32) {
+    *DISPLAY.lock().unwrap_or_else(|e| e.into_inner()) = (density, font_scale);
+    #[cfg(target_os = "android")]
+    if let Some(ctx) = CONTEXT.get() {
+        ctx.request_repaint();
+    }
+}
+
+fn display() -> (f32, f32) {
+    *DISPLAY.lock().unwrap_or_else(|e| e.into_inner())
+}
+
+/// The display's factor in the window's zoom ([`OnAndroid::follow_display`]): 1 until it is
+/// known. `crate::scale` keeps it under the interface size the settings give.
+pub fn applied_device_zoom() -> f32 {
+    f32::from_bits(DEVICE_ZOOM.load(std::sync::atomic::Ordering::Relaxed))
+}
+
+/// The zoom that makes egui draw at the display's own density (`density`, Android's: 1 at 160
+/// dpi) where winit's scale (`native`) is another, times the user's font scale (Android's
+/// accessibility font size, 0.85 to 2). 1 while the density isn't known.
+pub fn device_zoom(density: f32, font_scale: f32, native: f32) -> f32 {
+    if !(density > 0.0 && native > 0.0 && density.is_finite() && native.is_finite()) {
+        return 1.0;
+    }
+    let font = if font_scale.is_finite() {
+        font_scale.clamp(0.85, 2.0)
+    } else {
+        1.0
+    };
+    density / native * font
+}
+
 /// Where links other apps hand over go ([`links_given`]): the app's command channel and what
 /// wakes it, while the app runs; the links that came while it didn't.
 type LinkChannel = (
@@ -332,6 +450,23 @@ pub fn test_download(url: &str) {
     });
 }
 
+/// The emulator's queue test (android/README.md): each address (by whitespace) added to the main
+/// queue as Download Later adds one, then the queue started. `MainActivity` takes it only in a
+/// debug build.
+pub fn test_queue(urls: &str) {
+    for url in urls.split_whitespace() {
+        hand(mdm_ipc::Command {
+            url: Some(url.to_owned()),
+            later: true,
+            ..Default::default()
+        });
+    }
+    hand(mdm_ipc::Command {
+        start_queue: true,
+        ..Default::default()
+    });
+}
+
 fn hand_link(url: String) {
     hand(mdm_ipc::Command {
         url: Some(url),
@@ -341,6 +476,19 @@ fn hand_link(url: String) {
 
 /// `cmd` to the app, or kept for it until it runs.
 fn hand(cmd: mdm_ipc::Command) {
+    // The one gate every link Android hands over passes (Share, a link opened with MDM, a
+    // browser's download, a `.torrent`, the test extras): an address this edition doesn't
+    // download from (edition.rs) is said and goes no further. The app's own entries (a typed
+    // or pasted address, the clipboard, a video page, a download's start) ask edition.rs too.
+    if let Some(why) = cmd.url.as_deref().and_then(crate::edition::refused) {
+        tracing::info!("an address this edition doesn't download from, not added");
+        crate::dialogs::tell("Mister Download Manager", why);
+        #[cfg(target_os = "android")]
+        if let Some(ctx) = CONTEXT.get() {
+            ctx.request_repaint();
+        }
+        return;
+    }
     let mut links = LINKS.lock().unwrap_or_else(|e| e.into_inner());
     let unsent = match links.1.as_ref() {
         Some((tx, wake)) => match tx.send(mdm_ipc::Incoming { cmd, reply: None }) {
@@ -427,16 +575,54 @@ pub fn activity_ending() {
 /// winit's BrowserBack; the gesture's through [`back_pressed`].
 #[cfg(target_os = "android")]
 struct OnAndroid {
-    app: crate::app::App,
+    /// Shared with the background runner, which ticks it while the activity has no window
+    /// (`background`); the window's passes and its ticks take turns.
+    app: Arc<std::sync::Mutex<crate::app::App>>,
     /// The soft keyboard's text as last seen ([`typed_events`]).
     typed: String,
     /// Whether a text box had the keys at the last frame (the keyboard shown for it).
     typing: bool,
     /// The downloads running when the app last ended, to resume ([`take_interrupted`]).
     interrupted: Vec<u64>,
-    /// The running downloads last listed for the notifications ([`notices::publish`]): each
-    /// one's id and job.
-    watched: Vec<(u64, usize)>,
+    /// The display's factor in the window's zoom now ([`device_zoom`]).
+    applied: f32,
+}
+
+/// The app, waited for if the background runner is ticking it.
+#[cfg(target_os = "android")]
+fn lock(app: &std::sync::Mutex<crate::app::App>) -> std::sync::MutexGuard<'_, crate::app::App> {
+    app.lock()
+        .unwrap_or_else(std::sync::PoisonError::into_inner)
+}
+
+/// After the window's tick or the background runner's: the notifications' stops taken as the
+/// user's, and the running downloads listed for the notifications' thread when they changed.
+#[cfg(target_os = "android")]
+fn after_tick(app: &mut crate::app::App) {
+    static WATCHED: std::sync::Mutex<Vec<(u64, usize)>> = std::sync::Mutex::new(Vec::new());
+    let running = app.running_jobs();
+    let mut watched = WATCHED.lock().unwrap_or_else(|e| e.into_inner());
+    if running != *watched {
+        notices::publish(app.watch_list());
+        *watched = running;
+    }
+    // While a queue has downloads to start, the service stays between two of them.
+    notices::set_busy(app.background_busy());
+}
+
+/// The notifications' Stop and Stop All (their downloads stopped already, perhaps in the
+/// background): the user's own stops, so no queue starts them again.
+#[cfg(target_os = "android")]
+fn take_stops(app: &mut crate::app::App) {
+    let (all, ids) = notices::take_stops();
+    if all {
+        tracing::info!("the notification's Stop All");
+        app.stop_all();
+    }
+    for id in ids {
+        tracing::info!("the notification's Stop for download {id}");
+        app.stop_by_hand(id);
+    }
 }
 
 /// The activity, for its soft keyboard's text (GameActivity's text input state).
@@ -447,30 +633,18 @@ static ACTIVITY: OnceLock<egui_winit::winit::platform::android::activity::Androi
 #[cfg(target_os = "android")]
 impl eframe::App for OnAndroid {
     fn logic(&mut self, ctx: &egui::Context, frame: &mut eframe::Frame) {
-        // The notifications' Stop and Stop All (their downloads stopped already, perhaps in the
-        // background): the user's own stops, so no queue starts them again.
-        let (all, ids) = notices::take_stops();
-        if all {
-            tracing::info!("the notification's Stop All");
-            self.app.stop_all();
-        }
-        for id in ids {
-            tracing::info!("the notification's Stop for download {id}");
-            self.app.stop_by_hand(id);
-        }
-        eframe::App::logic(&mut self.app, ctx, frame);
+        self.follow_display(ctx);
+        let app = self.app.clone();
+        let mut app = lock(&app);
+        take_stops(&mut app);
+        eframe::App::logic(&mut *app, ctx, frame);
         // What was downloading when the app last ended goes on.
         if !self.interrupted.is_empty() {
             let ids = std::mem::take(&mut self.interrupted);
-            self.app.resume_interrupted(&ids);
+            app.resume_interrupted(&ids);
         }
-        // The downloads running now, for the notifications' own thread, which reads them
-        // while no frame is drawn (the app in the background): listed when they change.
-        let running = self.app.running_jobs();
-        if running != self.watched {
-            notices::publish(self.app.watch_list());
-            self.watched = running;
-        }
+        after_tick(&mut app);
+        drop(app);
         // The activity's window is gone and no frame is drawn: eframe's logic-only pass gets
         // here, and the closed window ends `run`.
         if ENDING.load(std::sync::atomic::Ordering::SeqCst) {
@@ -480,8 +654,10 @@ impl eframe::App for OnAndroid {
     }
 
     fn ui(&mut self, ui: &mut egui::Ui, frame: &mut eframe::Frame) {
-        eframe::App::ui(&mut self.app, ui, frame);
-        let closes = crate::crash::other_windows() || self.app.phone_overlay(ui.ctx());
+        let app = self.app.clone();
+        let mut app = lock(&app);
+        eframe::App::ui(&mut *app, ui, frame);
+        let closes = crate::crash::other_windows() || app.phone_overlay(ui.ctx());
         BACK_CLOSES.store(closes, std::sync::atomic::Ordering::Relaxed);
     }
 
@@ -529,6 +705,28 @@ impl eframe::App for OnAndroid {
 
 #[cfg(target_os = "android")]
 impl OnAndroid {
+    /// The display's density and the user's font scale (Android's, [`display_changed`]) in the
+    /// window's zoom, followed as they change (another density when the screen changes, the
+    /// font size in the system's settings): winit's scale is the configuration's density, and
+    /// the zoom makes up the difference to the display's own and adds the font scale. The
+    /// interface size MDM's settings give stays on top ([`crate::scale::device`]).
+    fn follow_display(&mut self, ctx: &egui::Context) {
+        let native = ctx
+            .input(|i| i.viewport().native_pixels_per_point)
+            .unwrap_or(1.0);
+        let (density, font_scale) = display();
+        let want = device_zoom(density, font_scale, native);
+        if (want - self.applied).abs() < 0.001 {
+            return;
+        }
+        tracing::info!(
+            "display: density {density}, font scale {font_scale}, winit's scale {native}: zoom x{want}"
+        );
+        ctx.set_zoom_factor(ctx.zoom_factor() / self.applied * want);
+        self.applied = want;
+        DEVICE_ZOOM.store(want.to_bits(), std::sync::atomic::Ordering::Relaxed);
+    }
+
     /// The soft keyboard's typing. GameActivity hands the keyboard's text to the app as a text
     /// input state (the whole text being edited), which winit doesn't pass on: the change since
     /// the last frame becomes egui's events (Backspaces for what went, then the text that came),
@@ -930,6 +1128,19 @@ mod tests {
         );
 
         assert!(default_browser().is_none());
+    }
+
+    /// The display's own density wins over winit's, and the font scale applies on top, kept
+    /// within Android's range; an unknown density changes nothing.
+    #[test]
+    fn the_zoom_follows_the_display_and_the_font_scale() {
+        assert_eq!(device_zoom(2.625, 1.0, 2.625), 1.0);
+        assert_eq!(device_zoom(2.625, 1.0, 1.0), 2.625);
+        assert_eq!(device_zoom(3.5, 1.3, 3.5), 1.3);
+        assert_eq!(device_zoom(2.0, 5.0, 2.0), 2.0);
+        assert_eq!(device_zoom(2.0, 0.5, 2.0), 0.85);
+        assert_eq!(device_zoom(0.0, 1.3, 2.0), 1.0);
+        assert_eq!(device_zoom(2.0, f32::NAN, 2.0), 1.0);
     }
 
     /// Shared text's links: in order, once each, without a sentence's punctuation.

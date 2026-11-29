@@ -1453,6 +1453,9 @@ pub struct App {
     /// extension in one window, and whether this run has weighed it.
     setup: Option<crate::setup::Setup>,
     setup_weighed: bool,
+    /// The commands wait for a tick with the window (Android's background runner ticks the
+    /// app without one: `phone.rs` `background_tick`).
+    commands_wait: bool,
     /// The Helpers window (yt-dlp, ffmpeg, gallery-dl) opened from a phone's Options list; on
     /// the desktop Download video's Helpers... opens it.
     programs: Option<crate::helpers::Programs>,
@@ -2413,6 +2416,7 @@ impl App {
             lang_picker: None,
             setup: None,
             setup_weighed: false,
+            commands_wait: false,
             programs: None,
             shown_existing: None,
             extension: None,
@@ -13172,7 +13176,7 @@ impl App {
         }
         // Saved whatever changed it, and kept when Options, opened before, hands back its copy
         // of the settings.
-        let percent = crate::scale::of_zoom(zoom);
+        let percent = crate::scale::of_zoom(zoom / crate::scale::device());
         if crate::scale::test_zoom().is_none() && self.settings.interface_size != percent {
             self.settings.interface_size = percent;
             self.dirty = true;
@@ -15433,7 +15437,9 @@ impl App {
         let mut handled = false;
         // A command that may open a window (not a question answered at once).
         let mut opens = false;
-        while let Ok(inc) = self.commands.try_recv() {
+        while !self.commands_wait
+            && let Ok(inc) = self.commands.try_recv()
+        {
             handled = true;
             match inc.reply {
                 Some(reply) => {

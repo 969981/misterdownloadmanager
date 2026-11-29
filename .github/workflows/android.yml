@@ -1,7 +1,8 @@
 # The Android app (android/, crates/android): both editions' debug APKs built for the emulator's
-# processor (x86_64), then run in an Android 14 emulator (tools/android/smoke.sh): the app starts,
-# downloads a file from the lab server with the app in the background while its notification
-# moves, and the Play edition refuses a YouTube address. The APKs, the screenshots, the
+# processor (x86_64), then run in an Android 14 emulator at a Pixel 6's density
+# (tools/android/smoke.sh): the app starts, downloads from the lab server with the app in the
+# background while its notification moves, turns and takes a tablet's screen, finishes a queue in
+# the background, and the Play edition refuses YouTube addresses. The APKs, the screenshots, the
 # notifications and the logs are the run's artifacts. The release pipeline runs too, unsigned
 # (the `release` job; the maintainer signs releases on their own computer, android/RELEASING.md).
 name: Android
@@ -226,6 +227,9 @@ jobs:
           api-level: 34
           arch: x86_64
           target: google_apis
+          # A phone of today's density (Pixel 6: 1080 x 2400, 420 dpi), where text must be drawn
+          # at the display's own density, every letter sharp.
+          profile: pixel_6
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           script: bash tools/android/smoke.sh android/app/build/outputs/apk/full/debug/app-full-debug.apk android/app/build/outputs/apk/play/debug/app-play-debug.apk "$RUNNER_TEMP/smoke"

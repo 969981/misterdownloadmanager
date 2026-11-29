@@ -382,3 +382,46 @@ pub extern "system" fn Java_com_misterdownloadmanager_android_MainActivity_nativ
     })
     .resolve::<jni::errors::ThrowRuntimeExAndDefault>()
 }
+
+/// `MainActivity.nativeTestQueue(urls)`: the emulator's queue test, in a debug build only
+/// (`MainActivity` checks): the addresses (separated by spaces) added to the main queue, which
+/// starts ([`mdm_app::android::test_queue`]).
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_com_misterdownloadmanager_android_MainActivity_nativeTestQueue<
+    'local,
+>(
+    mut env: jni::EnvUnowned<'local>,
+    _this: JObject<'local>,
+    urls: JString<'local>,
+) {
+    env.with_env(|env| -> jni::errors::Result<()> {
+        let urls = urls.try_to_string(env)?;
+        mdm_app::android::test_queue(&urls);
+        Ok(())
+    })
+    .resolve::<jni::errors::ThrowRuntimeExAndDefault>()
+}
+
+/// `MainActivity.nativeDisplay(density, fontScale)`: the display's density and the user's font
+/// scale, at the start and at each configuration change ([`mdm_app::android::display_changed`]).
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_com_misterdownloadmanager_android_MainActivity_nativeDisplay(
+    _env: *mut jni::sys::JNIEnv,
+    _this: jni::sys::jobject,
+    density: jni::sys::jfloat,
+    font_scale: jni::sys::jfloat,
+) {
+    mdm_app::android::display_changed(density, font_scale);
+}
+
+/// `MainActivity.nativeVisible(visible)`: `onStart` (true) and `onStop` (false)
+/// ([`mdm_app::android::visible_changed`]).
+#[unsafe(no_mangle)]
+pub extern "system" fn Java_com_misterdownloadmanager_android_MainActivity_nativeVisible(
+    _env: *mut jni::sys::JNIEnv,
+    _this: jni::sys::jobject,
+    visible: jni::sys::jint,
+) {
+    // An int (1 in front, 0 not): jboolean's Rust type differs between jni-sys versions.
+    mdm_app::android::visible_changed(visible != 0);
+}

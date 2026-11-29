@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
 # The Android app's smoke test in an emulator (.github/workflows/android.yml): both editions'
 # debug APKs installed and started, a download from the lab server run with the app in the
-# background, and its notification read twice to see it move; the Play edition refusing a
-# YouTube address. Screenshots, the notifications and the app's log go to $OUT.
+# background, and its notification read twice to see it move; the screen turned and grown to a
+# tablet's; a queue that goes on and finishes with the app in the background; the Play edition
+# refusing YouTube addresses by each way a link comes in. Screenshots, the notifications and the
+# app's log go to $OUT.
 #
 #   tools/android/smoke.sh <full.apk> <play.apk> <out folder>
 #
-# Needs adb with one emulator, and mdm-labserver listening on the host's 127.0.0.1:8090 (the
-# emulator's 10.0.2.2).
+# Needs adb with one emulator, and the lab server (mdm-labserver's `labserver`) listening on the
+# host's 127.0.0.1:8090 (the emulator's 10.0.2.2).
 set -euo pipefail
 
 FULL_APK=$1
@@ -18,13 +20,21 @@ mkdir -p "$OUT"
 PKG=com.misterdownloadmanager.android.debug
 ACTIVITY=com.misterdownloadmanager.android.MainActivity
 TEST=com.misterdownloadmanager.android.TEST_DOWNLOAD
+TEST_QUEUE=com.misterdownloadmanager.android.TEST_QUEUE
 # 48 MB at 256 KB/s over one connection: still running for the whole test. The lab server's rate
 # is per connection, so without max_conns MDM's several connections finished it in ~20 s, before
-# the second look at the notification (CI run 46209215041).
+# the second look at the notification (CI run 46209215041). Its `&` must reach the device's shell
+# quoted (`device_arg`): unquoted, that shell ended the command there and the address lost
+# `max_conns=1` (CI run 46213153221: 16 MB in 8 s).
 FILE_URL="http://10.0.2.2:8090/gen/48M/smoke.bin?rate=256K&max_conns=1"
+# The queue's files: 4 MB at 64 KB/s a connection, several seconds each.
+QUEUE_FILES=5
 
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
 fail() { echo "FAIL: $*" >&2; exit 1; }
+
+# `$1` as one argument of a command `adb shell` hands the device's shell: in single quotes.
+device_arg() { printf "'%s'" "$(printf '%s' "$1" | sed "s/'/'\\\\''/g")"; }
 
 # The app's own notifications, as the system holds them (text and progress).
 notes() {
@@ -44,8 +54,26 @@ progress() {
     END { if (done) print 100; else if (p != "") print p }'
 }
 
+# How many of the queue's files have their "Download complete" notification.
+queue_done() {
+  notes | awk '
+    /android\.title=/ { t = $0 }
+    /android\.text=/ && t ~ /Download complete/ && match($0, /queue[0-9]+\.bin/) { seen[substr($0, RSTART, RLENGTH)] = 1 }
+    END { n = 0; for (k in seen) n++; print n }'
+}
+
+# The app's log (files/mdm/logs/mdm.log, a debug build's, read as the app).
 app_log() {
-  adb shell run-as "$PKG" sh -c 'find files -name "*.log" -exec cat {} +' 2>/dev/null || true
+  adb shell run-as "$PKG" cat files/mdm/logs/mdm.log 2>/dev/null || true
+}
+
+queue_started() { notes | grep -q 'queue1\.bin'; }
+queue_finished() { [ "$(queue_done)" -ge "$QUEUE_FILES" ]; }
+refusals() { app_log | grep -c "an address this edition doesn't download from" || true; }
+refused_all() { [ "$(refusals)" -ge 3 ]; }
+
+in_front() {
+  adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity' | grep -q "$PKG"
 }
 
 wait_for() { # seconds, then a command that must succeed
@@ -60,6 +88,9 @@ wait_for() { # seconds, then a command that must succeed
 echo "== the full edition"
 adb install -r "$FULL_APK"
 adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
+adb shell wm size > "$OUT/screen.txt"
+adb shell wm density >> "$OUT/screen.txt"
+cat "$OUT/screen.txt"
 adb logcat -c
 adb shell am start -W -n "$PKG/$ACTIVITY"
 wait_for 60 sh -c "adb shell pidof $PKG >/dev/null" || fail "the app didn't start"
@@ -69,7 +100,7 @@ adb shell pidof "$PKG" >/dev/null || fail "the app ended after starting"
 shot 01-started
 
 echo "== a download, then the app in the background"
-adb shell am start -n "$PKG/$ACTIVITY" --es "$TEST" "$FILE_URL"
+adb shell am start -n "$PKG/$ACTIVITY" --es "$TEST" "$(device_arg "$FILE_URL")"
 wait_for 60 sh -c "[ -n \"\$(adb shell dumpsys notification --noredact | grep -F 'pkg=$PKG' | head -1)\" ]" \
   || fail "no notification for the download"
 sleep 5
@@ -122,22 +153,55 @@ sleep 4
 now=$(adb shell pidof "$PKG" | tr -d '\r')
 [ -n "$now" ] || fail "the app ended when the screen turned or grew"
 [ "$now" = "$pid" ] || fail "the app was started again when the screen turned or grew ($pid -> $now)"
+# Back at the phone's own density: every letter drawn, at the display's density.
+sleep 3
+shot 08-phone-density
+
+echo "== a queue, finished with the app in the background"
+urls=""
+for n in $(seq "$QUEUE_FILES"); do
+  urls="$urls http://10.0.2.2:8090/gen/4M/queue$n.bin?rate=64K"
+done
+adb shell am start -n "$PKG/$ACTIVITY" --es "$TEST_QUEUE" "$(device_arg "$urls")"
+wait_for 60 queue_started || fail "the queue didn't start"
+adb shell input keyevent KEYCODE_HOME
+sleep 3
+in_front && fail "the app is still in front for the queue"
+started_bg=$(queue_done)
+echo "queue: $started_bg of $QUEUE_FILES complete when the app went to the background"
+[ "$started_bg" -lt "$QUEUE_FILES" ] || fail "the queue was over before the app went to the background (its files are too fast)"
+wait_for 300 queue_finished \
+  || fail "the queue didn't finish in the background ($(queue_done) of $QUEUE_FILES complete)"
+in_front && fail "the app came to the front during the queue"
+notes > "$OUT/queue-notifications.txt"
+echo "queue: all $QUEUE_FILES complete with the app in the background"
+adb shell cmd statusbar expand-notifications
+sleep 2
+shot 09-queue-done-in-background
+adb shell cmd statusbar collapse
 app_log > "$OUT/full-app.log"
 adb logcat -d > "$OUT/full-logcat.txt" || true
 adb uninstall "$PKG"
 
-echo "== the Play edition: a YouTube address refused"
+echo "== the Play edition: YouTube addresses refused, however they come in"
 adb install -r "$PLAY_APK"
 adb shell pm grant "$PKG" android.permission.POST_NOTIFICATIONS || true
 adb shell am start -W -n "$PKG/$ACTIVITY"
 wait_for 60 sh -c "adb shell pidof $PKG >/dev/null" || fail "the Play edition didn't start"
 sleep 15
-adb shell am start -n "$PKG/$ACTIVITY" --es "$TEST" "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
-sleep 6
-shot 08-play-refuses-youtube
+# The test extra, a Share of a text with the link, a link opened with MDM (with its type, as a
+# browser hands a download over): three refusals, each said, nothing downloaded.
+adb shell am start -n "$PKG/$ACTIVITY" --es "$TEST" "$(device_arg "https://www.youtube.com/watch?v=aqz-KE-bpKQ")"
+adb shell am start -n "$PKG/$ACTIVITY" -a android.intent.action.SEND -t text/plain \
+  --es android.intent.extra.TEXT "$(device_arg "Look at this https://youtu.be/aqz-KE-bpKQ")"
+adb shell am start -n "$PKG/$ACTIVITY" -a android.intent.action.VIEW -t video/mp4 \
+  -d "$(device_arg "https://rr1---sn-test.googlevideo.com/videoplayback?id=1")"
+wait_for 30 refused_all \
+  || fail "the Play edition didn't refuse every YouTube address ($(refusals) of 3 refused)"
+sleep 2
+shot 10-play-refuses-youtube
 app_log > "$OUT/play-app.log"
 adb logcat -d > "$OUT/play-logcat.txt" || true
-grep -q "doesn't download from" "$OUT/play-app.log" || fail "the Play edition didn't refuse the YouTube address"
 notes > "$OUT/play-notifications.txt"
 [ -s "$OUT/play-notifications.txt" ] && fail "the Play edition started a download for YouTube"
 adb shell pidof "$PKG" >/dev/null || fail "the Play edition ended"
