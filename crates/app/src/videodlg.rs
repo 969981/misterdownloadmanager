@@ -1379,21 +1379,41 @@ impl VideoDialog {
                 r(o, helpers_at.0, buttons_y, helpers_at.1, 21.0),
             ]
         };
+        // A phone: the phone's buttons, Download Now in MDM's green (its go action).
+        let phone = crate::app::phone::active(ui.ctx());
+        let button = |ui: &mut Ui, at: egui::Rect, label: &str, k: ButtonKind, go: bool| {
+            if phone {
+                crate::app::phone::phone_button(
+                    ui,
+                    winui::rect(at),
+                    egui::Id::unique(("video-phone-button", label.to_owned())),
+                    crate::i18n::t(label),
+                    if go {
+                        crate::app::phone::Face::Go
+                    } else {
+                        crate::app::phone::Face::Standard
+                    },
+                    !matches!(k, ButtonKind::Disabled),
+                    16.0,
+                )
+            } else {
+                winui::button(ui, at, label, k, false, None)
+            }
+        };
         // Where yt-dlp and ffmpeg come from: MDM's own copies or the person's (#51).
-        if winui::button(
+        if button(
             ui,
             helpers_r,
             // i18n: button in Download video: where MDM takes yt-dlp and ffmpeg from
             "Helpers...",
             ButtonKind::Normal,
             false,
-            None,
         )
         .clicked()
         {
             self.open_helpers();
         }
-        let now = winui::button(ui, now_r, "Download Now", kind(true), false, None);
+        let now = button(ui, now_r, "Download Now", kind(true), true);
         // i18n: why Download Now is greyed: the page address was changed after the look-up
         let now = winui::why_disabled(now, stale, "Look up the new address first");
         // i18n: why Download Now is greyed: a playlist's videos are still being listed
@@ -1405,18 +1425,16 @@ impl VideoDialog {
             _ => now,
         };
         let now = now.clicked() || (ready && winui::enter_pressed(ui));
-        let later = winui::button(
+        let later = button(
             ui,
             later_r,
             // i18n: button: add it now, start downloading later
             "Later",
             kind(false),
             false,
-            None,
         )
         .clicked();
-        let cancel =
-            winui::button(ui, cancel_r, "Cancel", ButtonKind::Normal, false, None).clicked();
+        let cancel = button(ui, cancel_r, "Cancel", ButtonKind::Normal, false).clicked();
         // Escape answers the playlist's question first, when it's asked.
         let asking = self.list.as_ref().is_some_and(|l| l.asking());
         if cancel || (winui::escape_pressed(ui) && !asking) {

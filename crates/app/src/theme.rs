@@ -298,7 +298,12 @@ pub fn update(dark_mode_support: bool, always_dark: bool, ctx: &egui::Context) -
     #[cfg(target_os = "linux")]
     let system_dark = crate::unix::desktop_dark(ctx)
         .unwrap_or_else(|| ctx.system_theme() == Some(egui::Theme::Dark));
-    #[cfg(not(any(windows, target_os = "linux")))]
+    // Android: the phone's own light or dark theme (its night mode), as the activity's
+    // configuration says it.
+    #[cfg(target_os = "android")]
+    let system_dark = crate::android::system_dark()
+        .unwrap_or_else(|| ctx.system_theme() == Some(egui::Theme::Dark));
+    #[cfg(not(any(windows, target_os = "linux", target_os = "android")))]
     let system_dark = ctx.system_theme() == Some(egui::Theme::Dark);
     let want = wanted(dark_mode_support, always_dark, system_dark);
     DARK.swap(want, Ordering::Relaxed) != want
@@ -318,7 +323,15 @@ pub fn system_changed() -> bool {
         let now = crate::unix::desktop_generation();
         (SEEN.swap(now, Ordering::Relaxed) != now) | watched
     }
-    #[cfg(not(target_os = "linux"))]
+    // Android: the activity's configuration changed (the phone's dark theme switched on or
+    // off among others).
+    #[cfg(target_os = "android")]
+    {
+        static SEEN: AtomicU64 = AtomicU64::new(0);
+        let now = crate::android::config_generation();
+        (SEEN.swap(now, Ordering::Relaxed) != now) | watched
+    }
+    #[cfg(not(any(target_os = "linux", target_os = "android")))]
     watched
 }
 
