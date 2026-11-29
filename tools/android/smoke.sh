@@ -18,8 +18,10 @@ mkdir -p "$OUT"
 PKG=com.misterdownloadmanager.android.debug
 ACTIVITY=com.misterdownloadmanager.android.MainActivity
 TEST=com.misterdownloadmanager.android.TEST_DOWNLOAD
-# 48 MB at 1 MB/s: running for the whole test.
-FILE_URL="http://10.0.2.2:8090/gen/48M/smoke.bin?rate=1M"
+# 48 MB at 256 KB/s over one connection: still running for the whole test. The lab server's rate
+# is per connection, so without max_conns MDM's several connections finished it in ~20 s, before
+# the second look at the notification (CI run 46209215041).
+FILE_URL="http://10.0.2.2:8090/gen/48M/smoke.bin?rate=256K&max_conns=1"
 
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
 fail() { echo "FAIL: $*" >&2; exit 1; }
@@ -31,8 +33,16 @@ notes() {
     | grep -E 'android\.(title|text|progress|subText)=' || true
 }
 
-# The progress figure of the download's own notification.
-progress() { notes | grep -m1 -E 'android\.progress=' | grep -oE '[0-9]+' | tail -1 || true; }
+# The progress figure of the download's own notification (its title is the file's name), never the
+# summary's or "Download complete"'s (both carry progress 0); 100 once that file's download is
+# complete, so a download that finished in the background counts as moving.
+progress() {
+  notes | awk '
+    /android\.title=/ { t = $0 }
+    /android\.text=/ && t ~ /Download complete/ && $0 ~ /smoke\.bin/ { done = 1 }
+    /android\.progress=/ && t ~ /smoke\.bin/ && p == "" { match($0, /[0-9]+/); p = substr($0, RSTART, RLENGTH) }
+    END { if (done) print 100; else if (p != "") print p }'
+}
 
 app_log() {
   adb shell run-as "$PKG" sh -c 'find files -name "*.log" -exec cat {} +' 2>/dev/null || true
@@ -75,6 +85,7 @@ second=$(progress)
 notes > "$OUT/notification-2.txt"
 echo "progress in the background: $first% then $second%"
 [ -n "$first" ] && [ -n "$second" ] || fail "the notification shows no progress"
+[ "$first" -lt 100 ] || fail "the download was already complete before the test looked (the test's file is too fast)"
 [ "$second" -gt "$first" ] || fail "the notification didn't move while the app was in the background ($first -> $second)"
 adb shell cmd statusbar expand-notifications
 sleep 2
