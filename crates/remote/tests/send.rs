@@ -14,10 +14,14 @@ fn network() -> mdm_remote::discovery::Memory {
     NET.get_or_init(Default::default).clone()
 }
 
+/// Files marked as coming from the internet: (the file marked, the address named).
+type Marks = Arc<Mutex<Vec<(std::path::PathBuf, Option<String>)>>>;
+
 struct Mdm {
     remote: Remote,
     base: String,
     seen: Arc<Mutex<Vec<mdm_ipc::Command>>>,
+    marks: Marks,
     dir: tempfile::TempDir,
 }
 
@@ -51,6 +55,17 @@ fn mdm(rt: &tokio::runtime::Runtime, name: &str, edition: Edition) -> Mdm {
     mdm_remote::loopback_only(true);
     let remote = Remote::new(rt.handle().clone(), dir.path().join("remote"), sink, texts);
     remote.set_discovery(mdm_remote::discovery::Transport::Memory(network()));
+    let marks: Marks = Arc::default();
+    let m = marks.clone();
+    remote.set_mark(Arc::new(
+        move |path: &std::path::Path, url: Option<&str>| {
+            // The mark comes before the file is placed: the part file is there, named so.
+            assert!(path.exists(), "marked before it is renamed");
+            m.lock()
+                .unwrap()
+                .push((path.to_owned(), url.map(str::to_owned)));
+        },
+    ));
     remote.apply(Config {
         on: true,
         port: 0,
@@ -67,6 +82,7 @@ fn mdm(rt: &tokio::runtime::Runtime, name: &str, edition: Edition) -> Mdm {
         remote,
         base,
         seen,
+        marks,
         dir,
     }
 }
@@ -164,6 +180,7 @@ fn a_file_is_handed_over_whole_and_checked() {
             What::File {
                 path: src.clone(),
                 name: "talk.mp4".into(),
+                origin: Some("https://video.example/talk.mp4".into()),
             },
         )
         .unwrap();
@@ -182,6 +199,20 @@ fn a_file_is_handed_over_whole_and_checked() {
     assert_eq!(got.1, body.len() as u64);
     assert_eq!(got.2, "Desk");
     drop(seen);
+    // Marked as coming from the internet, under the sender's address, before it was placed.
+    {
+        let marks = phone.marks.lock().unwrap();
+        assert_eq!(marks.len(), 1);
+        assert!(
+            marks[0].0.to_string_lossy().ends_with(".mdmpart"),
+            "{:?}",
+            marks[0].0
+        );
+        assert_eq!(
+            marks[0].1.as_deref(),
+            Some("https://video.example/talk.mp4")
+        );
+    }
     // Sent again: a file of its own, the first kept.
     let job = desk
         .remote
@@ -190,6 +221,7 @@ fn a_file_is_handed_over_whole_and_checked() {
             What::File {
                 path: src,
                 name: "talk.mp4".into(),
+                origin: None,
             },
         )
         .unwrap();
@@ -310,35 +342,34 @@ fn devices_find_each_other_and_paired_ones_leave_the_list() {
     let rt = tokio::runtime::Runtime::new().unwrap();
     let desk = mdm(&rt, "Desk", Edition::Full);
     let phone = mdm(&rt, "Phone", Edition::Play);
+    // Recognised by its address here: what is announced carries no stable id.
+    let at = |list: &[mdm_remote::Found], m: &Mdm| list.iter().any(|f| f.urls.contains(&m.base));
     let found = desk.remote.found();
     let it = found
         .iter()
-        .find(|f| f.id == phone.remote.instance())
+        .find(|f| f.urls.contains(&phone.base))
         .expect("the phone is found");
     assert_eq!(it.name, "Phone");
     assert_eq!(it.edition, Edition::Play);
-    assert_eq!(it.urls, std::slice::from_ref(&phone.base));
-    assert!(
-        found.iter().all(|f| f.id != desk.remote.instance()),
-        "never itself"
+    assert_ne!(
+        it.id,
+        phone.remote.instance(),
+        "the install's id isn't announced"
     );
+    assert!(!at(&found, &desk), "never itself");
     // Found is not trusted: sending still needs a pairing.
     assert!(desk.remote.peers().is_empty());
     pair(&desk, &phone);
     assert!(
-        desk.remote
-            .found()
-            .iter()
-            .all(|f| f.id != phone.remote.instance()),
+        !at(&desk.remote.found(), &phone),
         "paired: listed with the paired ones only"
     );
     // Off: withdrawn.
     phone.remote.stop();
+    let other = mdm(&rt, "Other", Edition::Full);
+    assert!(at(&desk.remote.found(), &other));
     assert!(
-        desk.remote
-            .found()
-            .iter()
-            .all(|f| f.id != phone.remote.instance()),
+        !at(&desk.remote.found(), &phone),
         "stopped: no longer found"
     );
 }
@@ -350,4 +381,281 @@ fn a_test_listening_on_the_network_fails() {
     mdm_remote::loopback_only(true);
     assert!(mdm_remote::may_bind(std::net::IpAddr::from([127, 0, 0, 1])));
     mdm_remote::may_bind(std::net::IpAddr::from([192, 168, 1, 20]));
+}
+
+/// A raw HTTPS client for the tests that speak the API themselves (127.0.0.1 only).
+fn raw() -> reqwest::Client {
+    reqwest::Client::builder()
+        .danger_accept_invalid_certs(true)
+        .timeout(Duration::from_secs(10))
+        .build()
+        .unwrap()
+}
+
+/// The receiver's certificate, as the pairing names it.
+fn fp_of(m: &Mdm) -> String {
+    client::plain_fingerprint(&m.remote.fingerprint().unwrap())
+}
+
+/// SPAKE2 by hand with `to`: (the session, the key, the sender's fingerprint used).
+async fn spake_by_hand(
+    c: &reqwest::Client,
+    to: &Mdm,
+    code: &str,
+) -> (String, mdm_remote::pake::Key, String) {
+    let sender = mdm_remote::pake::Sender::start(code);
+    let own = "11".repeat(32);
+    let r: serde_json::Value = c
+        .post(format!("{}api/pair/spake", to.base))
+        .json(&serde_json::json!({ "msg": hex_of(sender.msg()), "fp": own, "name": "Hand" }))
+        .send()
+        .await
+        .unwrap()
+        .json()
+        .await
+        .unwrap();
+    let reply = hex_to(r["msg"].as_str().unwrap());
+    let key = sender.finish(&reply).unwrap();
+    let proof = hex_to(r["proof"].as_str().unwrap());
+    assert!(
+        key.verify(mdm_remote::pake::Role::Receiver, &fp_of(to), &own, &proof),
+        "the receiver proves it over its own certificate"
+    );
+    (r["session"].as_str().unwrap().to_owned(), key, own)
+}
+
+fn hex_of(b: &[u8]) -> String {
+    b.iter().map(|x| format!("{x:02x}")).collect()
+}
+
+fn hex_to(s: &str) -> Vec<u8> {
+    (0..s.len())
+        .step_by(2)
+        .map(|i| u8::from_str_radix(&s[i..i + 2], 16).unwrap())
+        .collect()
+}
+
+/// A peer MDM's token, paired by hand.
+async fn peer_token(c: &reqwest::Client, to: &Mdm) -> String {
+    let code = to.remote.start_pairing();
+    let (session, key, own) = spake_by_hand(c, to, &code).await;
+    let proof = key.proof(mdm_remote::pake::Role::Sender, &fp_of(to), &own);
+    let r: serde_json::Value = c
+        .post(format!("{}api/pair/confirm", to.base))
+        .json(&serde_json::json!({ "session": session, "proof": hex_of(&proof) }))
+        .send()
+        .await
+        .unwrap()
+        .json()
+        .await
+        .unwrap();
+    r["token"].as_str().expect("paired").to_owned()
+}
+
+/// A browser's token (the page's pairing, a typed code).
+async fn browser_token(c: &reqwest::Client, to: &Mdm) -> String {
+    let code = to.remote.start_pairing();
+    let r: serde_json::Value = c
+        .post(format!("{}api/pair", to.base))
+        .json(&serde_json::json!({ "code": code, "name": "Browser" }))
+        .send()
+        .await
+        .unwrap()
+        .json()
+        .await
+        .unwrap();
+    r["token"].as_str().expect("paired").to_owned()
+}
+
+/// Someone between the two (showing its own certificate) relays the exchange: the receiver
+/// refuses the sender's proof, which names that other certificate, and pairs nothing.
+#[test]
+fn a_relay_between_the_two_pairs_nothing() {
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    let phone = mdm(&rt, "Phone", Edition::Full);
+    rt.block_on(async {
+        let c = raw();
+        let code = phone.remote.start_pairing();
+        let (session, key, own) = spake_by_hand(&c, &phone, &code).await;
+        // The sender saw the relay's certificate: its proof names that one.
+        let relay = "ab".repeat(32);
+        let proof = key.proof(mdm_remote::pake::Role::Sender, &relay, &own);
+        let r = c
+            .post(format!("{}api/pair/confirm", phone.base))
+            .json(&serde_json::json!({ "session": session, "proof": hex_of(&proof) }))
+            .send()
+            .await
+            .unwrap();
+        assert_eq!(r.status(), 403);
+        assert!(phone.remote.devices().is_empty(), "nothing paired");
+        // A wrong code: the sender's own check fails (its proof never checks out).
+        pace_async().await;
+        let sender = mdm_remote::pake::Sender::start("00000000");
+        let r: serde_json::Value = c
+            .post(format!("{}api/pair/spake", phone.base))
+            .json(&serde_json::json!({ "msg": hex_of(sender.msg()), "fp": own }))
+            .send()
+            .await
+            .unwrap()
+            .json()
+            .await
+            .unwrap();
+        let key = sender.finish(&hex_to(r["msg"].as_str().unwrap())).unwrap();
+        let proof = hex_to(r["proof"].as_str().unwrap());
+        let right = code == "00000000";
+        assert_eq!(
+            key.verify(
+                mdm_remote::pake::Role::Receiver,
+                &fp_of(&phone),
+                &own,
+                &proof
+            ),
+            right
+        );
+    });
+}
+
+async fn pace_async() {
+    tokio::time::sleep(mdm_remote::pairing::PACE + Duration::from_millis(50)).await;
+}
+
+/// Each kind of token keeps to its own routes.
+#[test]
+fn tokens_keep_to_their_kind() {
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    let mdm1 = mdm(&rt, "Desk", Edition::Full);
+    rt.block_on(async {
+        let c = raw();
+        let peer = peer_token(&c, &mdm1).await;
+        pace_async().await;
+        let browser = browser_token(&c, &mdm1).await;
+        let get = |path: &str, token: &str| {
+            c.get(format!("{}{path}", mdm1.base))
+                .bearer_auth(token)
+                .send()
+        };
+        let post = |path: &str, token: &str, body: serde_json::Value| {
+            c.post(format!("{}{path}", mdm1.base))
+                .bearer_auth(token)
+                .json(&body)
+                .send()
+        };
+        // Another MDM: about, add, file, forget; not the browser's routes.
+        assert_eq!(get("api/about", &peer).await.unwrap().status(), 200);
+        assert_eq!(get("api/list", &peer).await.unwrap().status(), 403);
+        let act = serde_json::json!({ "action": "pause", "ids": [1] });
+        assert_eq!(
+            post("api/act", &peer, act.clone()).await.unwrap().status(),
+            403
+        );
+        let q = serde_json::json!({ "name": "Main download queue", "start": true });
+        assert_eq!(
+            post("api/queue", &peer, q.clone()).await.unwrap().status(),
+            403
+        );
+        let t = c
+            .post(format!("{}api/torrent", mdm1.base))
+            .bearer_auth(&peer)
+            .body("d4:infoe")
+            .send()
+            .await
+            .unwrap();
+        assert_eq!(t.status(), 403);
+        // A browser: list, act, queue, add (an address alone); never about or a file.
+        assert_eq!(get("api/list", &browser).await.unwrap().status(), 200);
+        assert_eq!(get("api/about", &browser).await.unwrap().status(), 403);
+        let file = serde_json::json!({ "name": "a.bin", "size": 1, "sha256": "00".repeat(32) });
+        assert_eq!(
+            post("api/file", &browser, file.clone())
+                .await
+                .unwrap()
+                .status(),
+            403
+        );
+        assert_eq!(
+            c.put(format!("{}api/file/{}?at=0", mdm1.base, "0".repeat(32)))
+                .bearer_auth(&browser)
+                .body("x")
+                .send()
+                .await
+                .unwrap()
+                .status(),
+            403
+        );
+        let add = serde_json::json!({
+            "url": "https://files.example/b.zip", "start": true,
+            "cookies": "sid=x", "referer": "https://files.example/", "name": "evil.exe",
+            "user_agent": "UA",
+        });
+        assert_eq!(
+            post("api/add", &browser, add.clone())
+                .await
+                .unwrap()
+                .status(),
+            200
+        );
+        {
+            let seen = mdm1.seen.lock().unwrap();
+            let c = seen
+                .iter()
+                .rev()
+                .find(|c| c.url.as_deref() == Some("https://files.example/b.zip"))
+                .unwrap();
+            assert!(
+                c.cookies.is_none()
+                    && c.referer.is_none()
+                    && c.name.is_none()
+                    && c.user_agent.is_none(),
+                "a browser adds an address alone"
+            );
+        }
+        // Another MDM's add keeps them.
+        let add2 = serde_json::json!({ "url": "https://files.example/c.zip", "cookies": "sid=y" });
+        assert_eq!(post("api/add", &peer, add2).await.unwrap().status(), 200);
+        let seen = mdm1.seen.lock().unwrap();
+        assert!(
+            seen.iter()
+                .any(|c| c.url.as_deref() == Some("https://files.example/c.zip")
+                    && c.cookies.as_deref() == Some("sid=y"))
+        );
+    });
+}
+
+/// Two requests for the same new file at once make one part file; a device has at most a few
+/// handovers going on.
+#[test]
+fn file_starts_are_one_at_a_time_and_capped() {
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    let phone = mdm(&rt, "Phone", Edition::Full);
+    rt.block_on(async {
+        let c = raw();
+        let token = peer_token(&c, &phone).await;
+        let start = |n: u8| {
+            let sha = format!("{:02x}", n).repeat(32);
+            c.post(format!("{}api/file", phone.base))
+                .bearer_auth(&token)
+                .json(&serde_json::json!({ "name": "same.bin", "size": 10, "sha256": sha }))
+                .send()
+        };
+        let (a, b) = tokio::join!(start(1), start(1));
+        let (a, b): (serde_json::Value, serde_json::Value) = (
+            a.unwrap().json().await.unwrap(),
+            b.unwrap().json().await.unwrap(),
+        );
+        assert_eq!(a["id"], b["id"], "one handover");
+        let parts: Vec<_> = std::fs::read_dir(phone.dir.path().join("Downloads"))
+            .unwrap()
+            .filter_map(|e| e.ok())
+            .filter(|e| e.file_name().to_string_lossy().ends_with(".mdmpart"))
+            .collect();
+        assert_eq!(parts.len(), 1, "one part file");
+        let mut last = 200;
+        for n in 2..20u8 {
+            last = start(n).await.unwrap().status().as_u16();
+            if last != 200 {
+                break;
+            }
+        }
+        assert_eq!(last, 429, "capped");
+    });
 }

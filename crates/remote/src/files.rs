@@ -36,6 +36,9 @@ pub struct Record {
     pub part: PathBuf,
     /// When it started, Unix seconds.
     pub started: i64,
+    /// The address the sender downloaded it from, for its Mark of the Web.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub url: Option<String>,
 }
 
 /// The handovers going on, each behind a lock of its own (a piece written, a file checked).
@@ -43,7 +46,12 @@ pub struct Record {
 pub struct Files {
     dir: Option<PathBuf>,
     open: Mutex<HashMap<String, Arc<Mutex<Record>>>>,
+    /// When the records were last swept (Unix seconds).
+    swept: std::sync::atomic::AtomicI64,
 }
+
+/// How often the records left are swept while handovers come.
+const SWEEP_EVERY: i64 = 3600;
 
 /// A handover's id: the same for the same file from the same device, so one sent again after a
 /// restart (either side's) goes on where it stopped.
@@ -63,7 +71,25 @@ pub fn valid_id(id: &str) -> bool {
 impl Files {
     /// The handovers kept in `dir` (`remote/incoming/`); those left a week are removed.
     pub fn load(dir: Option<PathBuf>) -> Files {
-        if let Some(d) = &dir
+        let files = Files {
+            dir,
+            open: Mutex::default(),
+            swept: std::sync::atomic::AtomicI64::new(0),
+        };
+        files.sweep();
+        files
+    }
+
+    /// Remove the handovers left a week, with their part files: at the start, then at most once
+    /// an hour as handovers come.
+    pub fn sweep(&self) {
+        use std::sync::atomic::Ordering;
+        let now = crate::devices::now();
+        if now - self.swept.load(Ordering::Relaxed) < SWEEP_EVERY {
+            return;
+        }
+        self.swept.store(now, Ordering::Relaxed);
+        if let Some(d) = &self.dir
             && let Ok(entries) = std::fs::read_dir(d)
         {
             for e in entries.flatten() {
@@ -81,6 +107,7 @@ impl Files {
                     .as_ref()
                     .is_none_or(|r| crate::devices::now() - r.started > KEPT_DAYS * 86_400);
                 if old {
+                    self.open.lock().unwrap().remove(id);
                     if let Some(r) = rec
                         && is_part(&r.part)
                     {
@@ -90,10 +117,16 @@ impl Files {
                 }
             }
         }
-        Files {
-            dir,
-            open: Mutex::default(),
-        }
+    }
+
+    /// The handovers `device` has going on.
+    pub fn open_for(&self, device: &str) -> usize {
+        self.open
+            .lock()
+            .unwrap()
+            .values()
+            .filter(|r| r.lock().unwrap().device == device)
+            .count()
     }
 
     fn record_path(&self, id: &str) -> Option<PathBuf> {
@@ -156,6 +189,19 @@ impl Files {
         sha256: &str,
         folder: &Path,
     ) -> std::io::Result<(String, u64)> {
+        self.start_from(device, name, size, sha256, folder, None)
+    }
+
+    /// [`Files::start`], for a file the sender downloaded from `url`.
+    pub fn start_from(
+        &self,
+        device: &str,
+        name: &str,
+        size: u64,
+        sha256: &str,
+        folder: &Path,
+        url: Option<String>,
+    ) -> std::io::Result<(String, u64)> {
         let id = id_of(device, sha256, size);
         if let Some(rec) = self.get(&id, device) {
             let len = std::fs::metadata(&rec.lock().unwrap().part).map_or(0, |m| m.len());
@@ -194,6 +240,7 @@ impl Files {
             sha256: sha256.to_owned(),
             part,
             started: crate::devices::now(),
+            url,
         };
         self.save(&id, &rec);
         self.open
@@ -255,8 +302,9 @@ pub enum Checked {
     Damaged,
 }
 
-/// Check `rec`'s file and move it into place under a name of its own in its folder.
-pub fn finish(rec: &Record) -> std::io::Result<Checked> {
+/// Check `rec`'s file, `mark` it (the Mark of the Web, before it is renamed: a rename keeps
+/// it) and move it into place under a name of its own in its folder.
+pub fn finish(rec: &Record, mark: &dyn Fn(&Path)) -> std::io::Result<Checked> {
     use std::io::Read;
     let len = std::fs::metadata(&rec.part)?.len();
     if len != rec.size {
@@ -279,6 +327,7 @@ pub fn finish(rec: &Record) -> std::io::Result<Checked> {
         }
         return Ok(Checked::Damaged);
     }
+    mark(&rec.part);
     let folder = rec.part.parent().unwrap_or(Path::new("."));
     // Its own name: an empty file made for it (never one already there), then replaced by the
     // checked file.
@@ -340,12 +389,12 @@ mod tests {
             .unwrap();
         assert_eq!((again.as_str(), at), (id.as_str(), 50));
         let r = files.get(&id, "dev").unwrap().lock().unwrap().clone();
-        assert_eq!(finish(&r).unwrap(), Checked::Short(50));
+        assert_eq!(finish(&r, &|_| {}).unwrap(), Checked::Short(50));
         assert_eq!(write(&r, 50, &body[50..]).unwrap(), Wrote::At(160));
         assert_eq!(write(&r, 160, b"x").unwrap(), Wrote::TooLong);
         // A file of that name is there already: kept, the new one numbered.
         std::fs::write(folder.join(".._clip.mp4"), b"mine").unwrap();
-        let Checked::Placed(dest) = finish(&r).unwrap() else {
+        let Checked::Placed(dest) = finish(&r, &|_| {}).unwrap() else {
             panic!("not placed")
         };
         assert_ne!(dest, folder.join(".._clip.mp4"));
@@ -364,7 +413,7 @@ mod tests {
             .unwrap();
         let r = files.get(&id, "dev").unwrap().lock().unwrap().clone();
         write(&r, 0, b"abd").unwrap();
-        assert_eq!(finish(&r).unwrap(), Checked::Damaged);
+        assert_eq!(finish(&r, &|_| {}).unwrap(), Checked::Damaged);
         assert!(!r.part.exists());
     }
 }

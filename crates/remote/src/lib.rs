@@ -24,6 +24,7 @@ pub mod edition;
 pub mod files;
 mod http;
 pub mod pairing;
+pub mod pake;
 pub mod tls;
 
 use std::net::{IpAddr, SocketAddr};
@@ -144,13 +145,26 @@ struct Inner {
     state: Mutex<State>,
     devices: Mutex<devices::Devices>,
     pairing: Mutex<pairing::Pairing>,
-    /// This install's id (`remote/instance`), random: how others find it again (#2141).
+    /// This install's id (`remote/instance`), random: said to paired MDMs only (`/api/about`).
     instance: String,
+    /// The id it announces on the network: random for each run, so nothing on the network
+    /// follows this install from one run to the next.
+    announced_id: String,
     /// The MDMs this one sends to, the files handed to it, the network's MDMs (#2141).
     peers: Mutex<client::Peers>,
     files: files::Files,
     discovery: Mutex<discovery::Discovery>,
+    /// SPAKE2 pairings waiting for the sender's proof, by session (pake.rs).
+    pake: Mutex<std::collections::HashMap<String, http::PakeWait>>,
+    /// One file handover starts at a time (a part file each, never two for one file).
+    file_starts: tokio::sync::Mutex<()>,
+    /// The app's Mark of the Web for a file handed over, before it is placed.
+    mark: Mutex<Option<Mark>>,
 }
+
+/// Marks a file handed over as coming from the internet (the app's `webmark`, as its Options
+/// say), given the address the sender downloaded it from, when it said.
+pub type Mark = Arc<dyn Fn(&std::path::Path, Option<&str>) + Send + Sync>;
 
 /// A result coming: None until it is there.
 pub type Pending<T> = Arc<Mutex<Option<T>>>;
@@ -161,7 +175,12 @@ pub enum What {
     /// A download's address, with what its request needs.
     Address(client::Send),
     /// A finished file, under `name`.
-    File { path: PathBuf, name: String },
+    File {
+        path: PathBuf,
+        name: String,
+        /// The address it was downloaded from, when it has one: the receiver's mark names it.
+        origin: Option<String>,
+    },
 }
 
 /// A download being sent to another MDM.
@@ -175,6 +194,21 @@ pub struct Job {
     pub done: Arc<AtomicU64>,
     /// Its download's id there (an address' or a file's), or why it didn't go.
     pub result: Pending<Result<Option<u64>, client::Error>>,
+}
+
+/// The names this MDM's certificate is made for, besides the addresses it listens on: the
+/// computer's and `localhost`, and its local network addresses now.
+fn own_names() -> Vec<String> {
+    let mut names = vec!["localhost".to_owned()];
+    names.extend(addrs::host_name());
+    names.extend(
+        addrs::chosen("", &mdm_engine::net::adapters())
+            .iter()
+            .map(IpAddr::to_string),
+    );
+    names.sort();
+    names.dedup();
+    names
 }
 
 /// This install's id, made once.
@@ -222,6 +256,7 @@ impl Remote {
             inner: Arc::new(Inner {
                 rt,
                 instance: instance_id(&dir),
+                announced_id: hex::encode(devices::random(8)),
                 dir,
                 sink,
                 texts,
@@ -231,6 +266,9 @@ impl Remote {
                 peers: Mutex::new(peers),
                 files,
                 discovery: Mutex::default(),
+                pake: Mutex::default(),
+                file_starts: tokio::sync::Mutex::new(()),
+                mark: Mutex::default(),
             }),
         }
     }
@@ -321,6 +359,11 @@ impl Remote {
         d.transport = transport;
     }
 
+    /// How a file handed over is marked as coming from the internet (the app's hook).
+    pub fn set_mark(&self, mark: Mark) {
+        *self.inner.mark.lock().unwrap() = Some(mark);
+    }
+
     /// This install's id.
     pub fn instance(&self) -> String {
         self.inner.instance.clone()
@@ -334,22 +377,22 @@ impl Remote {
     /// The MDMs on the network now, other than this one and those paired already: a look
     /// starts when none goes on (and stops a minute after the last ask).
     pub fn found(&self) -> Vec<Found> {
-        let paired: Vec<String> = self.peers().into_iter().map(|p| p.instance).collect();
+        let paired: Vec<String> = self.peers().into_iter().map(|p| p.url).collect();
         let (found, start) = self
             .inner
             .discovery
             .lock()
             .unwrap()
-            .found(&self.inner.instance);
+            .found(&self.inner.announced_id);
         if start {
             let inner = self.inner.clone();
             self.inner
                 .rt
-                .spawn_blocking(move || inner.discovery.lock().unwrap().start_look());
+                .spawn_blocking(move || discovery::Discovery::start_look(&inner.discovery));
         }
         found
             .into_iter()
-            .filter(|f| !paired.contains(&f.id))
+            .filter(|f| !f.urls.iter().any(|u| paired.contains(u)))
             .collect()
     }
 
@@ -366,7 +409,19 @@ impl Remote {
         let (address, code, pin) = (address.to_owned(), code.to_owned(), pin.map(str::to_owned));
         let name = self.inner.state.lock().unwrap().config.name.clone();
         self.inner.rt.spawn(async move {
-            let got = client::pair(&address, &code, &name, pin.as_deref()).await;
+            // This MDM's own certificate, named in the exchange (made now if the remote
+            // control never ran).
+            let dir = inner.dir.clone();
+            let own = tokio::task::spawn_blocking(move || {
+                tls::identity(&dir, &own_names()).map(|i| client::plain_fingerprint(&i.fingerprint))
+            })
+            .await
+            .ok()
+            .and_then(Result::ok);
+            let got = match own {
+                Some(own) => client::pair(&address, &code, &name, &own, pin.as_deref()).await,
+                None => Err(client::Error::Refused("no-certificate".into())),
+            };
             if let Ok(peer) = &got {
                 tracing::info!("send to device: paired with {}", peer.name);
                 inner.peers.lock().unwrap().add(peer.clone());
@@ -456,8 +511,8 @@ impl Inner {
         }
         let got = match &job.what {
             What::Address(send) => client::send(&peer, send).await,
-            What::File { path, name } => {
-                client::send_file(&peer, path, name, job.done.clone()).await
+            What::File { path, name, origin } => {
+                client::send_file(&peer, path, name, origin.as_deref(), job.done.clone()).await
             }
         };
         if got == Err(Error::Unpaired) {
@@ -469,22 +524,28 @@ impl Inner {
     /// Where `peer` is now, when the network says it moved (its install's id announced at
     /// another address): looked for up to 4 s.
     async fn find_again(self: &Arc<Self>, peer: &Peer) -> Option<String> {
-        if peer.instance.is_empty() {
-            return None;
-        }
         for _ in 0..8 {
-            let (found, start) = self.discovery.lock().unwrap().found(&self.instance);
+            let (found, start) = self.discovery.lock().unwrap().found(&self.announced_id);
             if start {
                 let this = self.clone();
                 let _ = tokio::task::spawn_blocking(move || {
-                    this.discovery.lock().unwrap().start_look();
+                    discovery::Discovery::start_look(&this.discovery);
                 })
                 .await;
             }
-            if let Some(f) = found.into_iter().find(|f| f.id == peer.instance)
-                && let Some(url) = f.urls.into_iter().find(|u| *u != peer.url)
-            {
-                return Some(url);
+            // Each address found, tried with the certificate pinned: only the paired MDM shows
+            // it (and says the same install id).
+            for url in found.into_iter().flat_map(|f| f.urls) {
+                if url == peer.url {
+                    continue;
+                }
+                let mut moved = peer.clone();
+                moved.url = url.clone();
+                if let Ok(a) = client::about(&moved).await
+                    && (peer.instance.is_empty() || a.id == peer.instance)
+                {
+                    return Some(url);
+                }
             }
             tokio::time::sleep(Duration::from_millis(500)).await;
         }
@@ -520,9 +581,10 @@ impl Inner {
             return;
         }
         // The certificate names the computer, `localhost` and the addresses found the first time.
-        let mut names = vec!["localhost".to_owned()];
-        names.extend(addrs::host_name());
+        let mut names = own_names();
         names.extend(ips.iter().map(IpAddr::to_string));
+        names.sort();
+        names.dedup();
         let identity = match tls::identity(&this.dir, &names) {
             Ok(i) => i,
             Err(e) => {
@@ -576,8 +638,9 @@ impl Inner {
         // Found by the other MDMs on the network where it listens (#2141).
         if let Some(port) = addrs.first().map(SocketAddr::port) {
             let ips: Vec<IpAddr> = addrs.iter().map(SocketAddr::ip).collect();
-            this.discovery.lock().unwrap().announce(
-                &this.instance,
+            discovery::Discovery::announce(
+                &this.discovery,
+                &this.announced_id,
                 &st.config.name,
                 st.config.edition,
                 &ips,

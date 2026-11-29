@@ -25,6 +25,12 @@ pub fn start(
     }
     let texts: mdm_remote::Texts = Arc::new(|langs: &str| page_texts(langs));
     let remote = mdm_remote::Remote::new(rt.clone(), dir, sink, texts);
+    // A file another MDM hands over is marked as coming from the internet before it is placed,
+    // as every download is (Options → Save to's "Mark downloaded files as coming from the
+    // internet", and Windows' policy): its source the address the sender had it from.
+    remote.set_mark(Arc::new(|path: &std::path::Path, url: Option<&str>| {
+        crate::webmark::mark(path, url.unwrap_or(crate::webmark::INTERNET), None);
+    }));
     remote.apply(config(settings));
     Some(remote)
 }

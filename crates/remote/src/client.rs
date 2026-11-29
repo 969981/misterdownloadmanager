@@ -35,7 +35,7 @@ const CONNECT: Duration = Duration::from_secs(5);
 const TRIES: u32 = 4;
 
 /// Another MDM this one sends to.
-#[derive(Clone, Debug, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct Peer {
     /// Its id here (Remove names it).
     pub id: String,
@@ -69,8 +69,34 @@ pub struct About {
     pub id: String,
 }
 
+// Debug never shows a token or a cookie (logs, panics).
+impl std::fmt::Debug for Peer {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Peer")
+            .field("id", &self.id)
+            .field("name", &self.name)
+            .field("url", &self.url)
+            .field("fingerprint", &self.fingerprint)
+            .field("edition", &self.edition)
+            .field("token", &"<hidden>")
+            .finish_non_exhaustive()
+    }
+}
+
+impl std::fmt::Debug for Send {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.debug_struct("Send")
+            .field("url", &self.url)
+            .field("referer", &self.referer)
+            .field("cookies", &self.cookies.as_ref().map(|_| "<hidden>"))
+            .field("user_agent", &self.user_agent)
+            .field("name", &self.name)
+            .finish()
+    }
+}
+
 /// A download handed over as an address.
-#[derive(Clone, Debug, Default, Serialize, Deserialize, PartialEq, Eq)]
+#[derive(Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
 pub struct Send {
     pub url: String,
     #[serde(default, skip_serializing_if = "Option::is_none")]
@@ -267,11 +293,24 @@ fn client(
         .map_err(|e| Error::Refused(e.to_string()))
 }
 
-/// Its answer to a request: (status, the body as JSON when it is).
-async fn answer(r: reqwest::Response) -> (u16, serde_json::Value) {
+/// The most of an answer read (they are small JSON objects).
+const MAX_ANSWER: usize = 64 << 10;
+
+/// Its answer to a request: (status, the body as JSON when it is). At most [`MAX_ANSWER`]
+/// bytes are read: a longer one is no answer.
+async fn answer(mut r: reqwest::Response) -> (u16, serde_json::Value) {
     let status = r.status().as_u16();
-    let body = r.json().await.unwrap_or(serde_json::Value::Null);
-    (status, body)
+    let mut body = Vec::new();
+    while let Ok(Some(chunk)) = r.chunk().await {
+        if body.len() + chunk.len() > MAX_ANSWER {
+            return (status, serde_json::Value::Null);
+        }
+        body.extend_from_slice(&chunk);
+    }
+    (
+        status,
+        serde_json::from_slice(&body).unwrap_or(serde_json::Value::Null),
+    )
 }
 
 /// A request that failed on the way: the pin's refusal, or nothing reached.
@@ -298,16 +337,30 @@ fn code_of(body: &serde_json::Value) -> String {
         .to_owned()
 }
 
-/// Pair with the MDM at `typed` with the code it shows, under the name `name`; `pin`: its
-/// certificate's fingerprint when known beforehand (a QR code's `fp=`).
-pub async fn pair(typed: &str, code: &str, name: &str, pin: Option<&str>) -> Result<Peer, Error> {
+/// Pair with the MDM at `typed` with the code it shows, under the name `name` (pake.rs): SPAKE2
+/// over the code, which never crosses the network, both certificates bound into the proofs.
+/// `own_fp`: this MDM's own certificate's fingerprint (hex); `pin`: the other's when known
+/// beforehand (a QR code's `fp=`). The other is pinned only once its proof checks out over the
+/// certificate this connection saw: a relay between the two can't be pinned.
+pub async fn pair(
+    typed: &str,
+    code: &str,
+    name: &str,
+    own_fp: &str,
+    pin: Option<&str>,
+) -> Result<Peer, Error> {
     let base = base_of(typed).await?;
     let seen = Arc::new(Mutex::new(None));
     let pin = pin.map(plain_fingerprint).filter(|p| p.len() == 64);
     let c = client(pin.clone(), seen.clone())?;
+    let sender = crate::pake::Sender::start(code);
     let r = c
-        .post(format!("{base}api/pair"))
-        .json(&serde_json::json!({ "code": code, "name": name }))
+        .post(format!("{base}api/pair/spake"))
+        .json(&serde_json::json!({
+            "msg": hex::encode(sender.msg()),
+            "fp": own_fp,
+            "name": name,
+        }))
         .send()
         .await
         .map_err(|e| on_the_way(&e, &seen, pin.as_deref()))?;
@@ -323,16 +376,52 @@ pub async fn pair(typed: &str, code: &str, name: &str, pin: Option<&str>) -> Res
         429 => return Err(Error::TooSoon),
         _ => return Err(Error::Refused(code_of(&body))),
     }
+    let field = |k: &str| {
+        body.get(k)
+            .and_then(|v| v.as_str())
+            .and_then(|v| hex::decode(v).ok())
+    };
+    let left = body.get("left").and_then(|l| l.as_u64()).unwrap_or(0) as u8;
+    let (Some(reply), Some(proof), Some(session)) = (
+        field("msg"),
+        field("proof"),
+        body.get("session")
+            .and_then(|v| v.as_str())
+            .map(str::to_owned),
+    ) else {
+        return Err(Error::Refused("bad-answer".into()));
+    };
+    let Some(key) = sender.finish(&reply) else {
+        return Err(Error::Refused("bad-answer".into()));
+    };
+    // Its proof over the certificate this connection saw: a wrong code, or someone else's
+    // certificate (a relay's), fails here, and nothing is pinned or sent.
+    if !key.verify(crate::pake::Role::Receiver, &fingerprint, own_fp, &proof) {
+        return Err(Error::WrongCode { left });
+    }
+    let mine = key.proof(crate::pake::Role::Sender, &fingerprint, own_fp);
+    let r = c
+        .post(format!("{base}api/pair/confirm"))
+        .json(&serde_json::json!({ "session": session, "proof": hex::encode(mine) }))
+        .send()
+        .await
+        .map_err(|e| on_the_way(&e, &seen, Some(&fingerprint)))?;
+    let (status, body) = answer(r).await;
+    if seen.lock().unwrap().as_deref() != Some(fingerprint.as_str()) {
+        return Err(Error::CertChanged);
+    }
+    match status {
+        200 => {}
+        403 => return Err(Error::WrongCode { left }),
+        410 => return Err(Error::NoCode),
+        _ => return Err(Error::Refused(code_of(&body))),
+    }
     let Some(token) = body.get("token").and_then(|t| t.as_str()) else {
         return Err(Error::Refused("no-token".into()));
     };
     let mut peer = Peer {
         id: hex::encode(crate::devices::random(4)),
-        name: body
-            .get("name")
-            .and_then(|n| n.as_str())
-            .map(crate::devices::clean_name)
-            .unwrap_or_default(),
+        name: String::new(),
         url: base,
         fingerprint,
         edition: Edition::Full,
@@ -340,7 +429,7 @@ pub async fn pair(typed: &str, code: &str, name: &str, pin: Option<&str>) -> Res
         added: crate::devices::now(),
         token: token.to_owned(),
     };
-    // Its own name and edition (the name above is this MDM's, as it was paired there).
+    // Its own name and edition.
     if let Ok(about) = about(&peer).await {
         peer.name = crate::devices::clean_name(&about.name);
         peer.edition = about.edition;
@@ -457,6 +546,7 @@ pub async fn send_file(
     peer: &Peer,
     path: &Path,
     name: &str,
+    origin: Option<&str>,
     done: Arc<AtomicU64>,
 ) -> Result<Option<u64>, Error> {
     let size = std::fs::metadata(path)
@@ -470,7 +560,9 @@ pub async fn send_file(
         let r = c
             .post(format!("{}api/file", peer.url))
             .bearer_auth(&peer.token)
-            .json(&serde_json::json!({ "name": name, "size": size, "sha256": sha256 }))
+            .json(&serde_json::json!({
+                "name": name, "size": size, "sha256": sha256, "url": origin,
+            }))
             .send()
             .await
             .map_err(way)?;

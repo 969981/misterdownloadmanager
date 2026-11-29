@@ -607,8 +607,9 @@ enum Cmd {
     TorrentAddTrackers,
     TorrentFiles,
     TorrentCopyMagnet,
-    /// Right-click → Send to → a paired MDM (#2141), by its place in `Remote::peers`.
-    SendTo(usize),
+    /// Right-click → Send to → a paired MDM (#2141), by its id (8 hex digits, as a number):
+    /// the list may change between the menu and the click.
+    SendTo(u32),
     /// Right-click → Send to → Pair a device... (#2141): Options → Remote → Send to devices.
     SendToDevices,
     /// Tasks → RSS feeds… (also the Add Torrent button's arrow), #39: true opens it on its
@@ -8896,14 +8897,14 @@ impl App {
         let peers = self.remote.as_ref().map(|r| r.peers()).unwrap_or_default();
         let mut out: Vec<MenuEntry<Cmd>> = peers
             .iter()
-            .enumerate()
-            .map(|(n, p)| {
-                I(
+            .filter_map(|p| {
+                let id = u32::from_str_radix(&p.id, 16).ok()?;
+                Some(I(
                     crate::chrome::label(&p.name.replace('&', "&&")),
-                    Cmd::SendTo(n),
+                    Cmd::SendTo(id),
                     true,
                     false,
-                )
+                ))
             })
             .collect();
         if !out.is_empty() {
@@ -8938,6 +8939,7 @@ impl App {
             mdm_remote::What::File {
                 path: item.dest.clone(),
                 name: item.file_name.clone(),
+                origin: file_origin(item),
             }
         } else if item.video.is_some()
             || item.gallery.is_some()
@@ -9122,19 +9124,20 @@ impl App {
                     i.live.is_some(),
                     i.dest.clone(),
                     i.file_name.clone(),
+                    file_origin(i),
                 )
             });
             match state {
-                Some((Status::Complete, false, path, name)) => {
+                Some((Status::Complete, false, path, name, origin)) => {
                     let job = self
                         .remote
                         .as_ref()
-                        .and_then(|r| r.send(&peer, mdm_remote::What::File { path, name }));
+                        .and_then(|r| r.send(&peer, mdm_remote::What::File { path, name, origin }));
                     if let Some(job) = job {
                         self.send_jobs.push(job);
                     }
                 }
-                Some((Status::Error, false, _, name)) => {
+                Some((Status::Error, false, _, name, _)) => {
                     self.send_notes.push(crate::i18n::fmt(
                         // i18n: Send to device: the download failed here, so its file can't be sent; {name} = its file name
                         crate::i18n::t("{name} failed here, so it was not sent."),
@@ -10139,12 +10142,13 @@ impl App {
                         crate::torrentfiles::TorrentFiles::new(item, &self.torrent_host);
                 }
             }
-            Cmd::SendTo(n) => {
+            Cmd::SendTo(id) => {
                 let ids: Vec<u64> = self.chosen(target).iter().map(|i| i.id).collect();
-                let peer = self
-                    .remote
-                    .as_ref()
-                    .and_then(|r| r.peers().into_iter().nth(n));
+                let peer = self.remote.as_ref().and_then(|r| {
+                    r.peers()
+                        .into_iter()
+                        .find(|p| u32::from_str_radix(&p.id, 16).ok() == Some(id))
+                });
                 if let Some(peer) = peer {
                     for id in ids {
                         self.send_item(id, &peer);
@@ -16469,6 +16473,13 @@ fn copied_address(text: String) -> Option<(String, url::Url)> {
     };
     let url = url::Url::parse(&text).ok()?;
     Some((text, url))
+}
+
+/// The address a finished download's file came from, for the receiver's Mark of the Web
+/// (#2141): its file's own address (a video's stream), else its address; a web or FTP one only.
+fn file_origin(item: &Item) -> Option<String> {
+    let url = item.file_url.as_ref().unwrap_or(&item.url);
+    matches!(url.scheme(), "http" | "https" | "ftp" | "ftps").then(|| url.to_string())
 }
 
 /// A download as an address for another MDM (#2141): what its request needs goes with it, to

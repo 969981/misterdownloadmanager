@@ -88,15 +88,28 @@ What is sent:
 - **A finished download** goes as its file: handed over in pieces, so a connection that drops
   goes on where it stopped when you send it again, and checked at the end against its SHA-256.
   It lands in the category's folder there, under a name of its own (never over another file),
-  and joins its list as finished, **Received from** this computer.
+  and joins its list as finished, **Received from** this computer. It is marked as coming from
+  the internet, naming the address it was downloaded from, as every download is (**Options →
+  Save to**'s "Mark downloaded files as coming from the internet").
 - **A torrent** goes as its magnet link.
 - **A video** (and an image gallery) is downloaded here first, then its file is sent: the other
   device doesn't need yt-dlp.
 
-The sending MDM checks the other one's certificate: it must be the one it had when they were
-paired. If it isn't (another device answering at its address), nothing is sent and MDM says so;
-pair again only if you trust it. A device that moved to another address (a new DHCP lease) is
-found again on the network by itself.
+**How pairing proves who's who.** The code is never sent over the network. Both MDMs run
+SPAKE2, a password-authenticated key exchange, over it: each side gets the same key only if it
+used the same code, and each proves it holds that key with a check over the whole exchange,
+which names the certificate the receiving MDM serves and the one the sending MDM saw. So someone
+else on the network who doesn't know the code gets one guess per try (and the tries are limited
+as for a typed code), and someone relaying between the two, with a certificate of its own, is
+found out: the check names the wrong certificate, and nothing is paired. Once paired, the sending
+MDM keeps the other's certificate and checks it on every connection: if it ever changes, nothing
+is sent and MDM says so; pair again only if you trust it. A device that moved to another address
+(a new DHCP lease) is found again on the network by itself, recognised by that certificate.
+
+**What a pairing allows:** another MDM paired this way may say what it is, add a download (with
+what its request needs) and hand over files, nothing else: it can't list, pause or remove your
+downloads. A phone's browser or the browser add-on keeps what it always had (list, add an
+address, pause, start, remove, queues) and can't hand over files.
 
 **Unpairing:** select the device in **Send to devices...** and click **Remove**: it is
 unpaired on both sides (on the other one as soon as it answers). On the other device, removing
@@ -108,9 +121,11 @@ control on.
 
 ### Finding devices on the network
 
-While its remote control is on, MDM announces itself on the local network with DNS-SD (multicast
-DNS, the service `_mdm._tcp`), on the addresses it listens on only, with its name, so the others
-can list it without anyone typing an address. **Found on this network** only lists: pairing
+While its remote control listens on a local network address, MDM announces itself there with
+DNS-SD (multicast DNS, the service `_mdm._tcp`), with its name and an id that changes each time
+MDM starts, so the others can list it without anyone typing an address and nobody can follow it
+from one day to the next. Looking for devices goes on while **Send to devices...** is open, and
+stops a minute after; nothing about discovery listens on the network otherwise. **Found on this network** only lists: pairing
 still needs the code the device shows, and an announcement is never trusted for anything else.
 Some networks (guest Wi-Fi, some office networks) block multicast: type the address there
 (**Options → Remote** on the other device shows it).
@@ -163,15 +178,29 @@ Found a problem? Please report it privately, as [SECURITY.md](../SECURITY.md) sa
 
 ## For developers: the Send to device protocol
 
-Another MDM is a paired device like a phone's browser (`POST /api/pair` with the code, then a
-`Bearer` token on each request). The sender pins the certificate it saw when pairing; a pairing
-link's `#pair=<code>&fp=<sha256 hex>` (the QR code) gives the pin before the first connection.
+Another MDM pairs with SPAKE2 (Ed25519 group, RustCrypto's `spake2`) over the code:
+
+1. `POST /api/pair/spake` `{msg, fp, name}`: the sender's SPAKE2 message (`A`, identities
+   `mdm-send-to-device sender` / `receiver`), its own certificate's SHA-256 and its name. Paced and
+   counted as a typed code (one try a second, five per address, twenty in all). Answered
+   `{session, msg, proof, left}`: the receiver's message (`B`) and its proof, HMAC-SHA256 under
+   the key of `mdm-pair-v1`, the role, both messages, the receiver's certificate's SHA-256 (as it
+   serves it) and the sender's, each with its length.
+2. The sender checks that proof with the certificate it saw on this connection: a wrong code or
+   another certificate (a relay's) fails here, and it stops. Then `POST /api/pair/confirm`
+   `{session, proof}` with its own proof (role `sender`); the receiver checks it the same way and
+   answers `{token, id, name}`. The sender pins the certificate.
+
+A pairing link's `#pair=<code>&fp=<sha256 hex>` (the QR code) gives the pin before the first
+connection. A token from this pairing is another MDM's: `GET /api/about`, `POST /api/add`,
+`/api/file…` and `/api/forget` only (`403 wrong-kind` elsewhere); a browser's token (`POST
+/api/pair`) keeps the page's routes and adds an address alone.
 
 | Request | What it does |
 |---|---|
-| `GET /api/about` | `{name, edition, version, protocol, id}`: `edition` is `full` or `play` (an unknown one is taken as the strictest), `id` the install's id, as discovery's `id=` |
+| `GET /api/about` | `{name, edition, version, protocol, id}`: `edition` is `full` or `play` (an unknown one is taken as the strictest), `id` the install's id (said to paired MDMs only) |
 | `POST /api/add` | `{url, start, referer?, cookies?, user_agent?, name?}`; a Play edition answers `403` `edition-refuses` (with `site`) for YouTube's addresses |
-| `POST /api/file` | `{name, size, sha256}` starts a file handover, or goes on with one: `{id, at}`, `at` the bytes it holds; `507` `no-space` |
+| `POST /api/file` | `{name, size, sha256, url?}` starts a file handover, or goes on with one: `{id, at}`, `at` the bytes it holds; `url` the address it came from, for its mark; `507` `no-space`, `429` `too-many-files` (eight at once per device) |
 | `PUT /api/file/<id>?at=<n>` | one piece (at most 4 MB) at length `n`: `{at}`; `409` `wrong-offset` with its own `at` |
 | `POST /api/file/<id>/done` | checked by its SHA-256 and placed: the list's answer (`{id}`); `409` `short`, `422` `checksum-mismatch` (sent again from the start) |
 
