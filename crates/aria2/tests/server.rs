@@ -236,18 +236,29 @@ async fn get_requests_and_limits() {
     .await
     .unwrap();
     assert_eq!(jsonp.status().as_u16(), 400);
-    // Too large a request is refused before it is read.
-    let big = format!(
-        "{{\"x\":\"{}\"}}",
-        "a".repeat(mdm_aria2::rpc::MAX_TORRENT * 2)
-    );
-    let res = reqwest::Client::new()
-        .post(&base)
-        .body(big)
-        .send()
-        .await
-        .unwrap();
-    assert_eq!(res.status().as_u16(), 413);
+    // Too large a request is refused by its length, before any of it is read: only the headers
+    // are sent (a client still writing a large body may see the connection close instead of
+    // the answer, as macOS's does).
+    {
+        use tokio::io::{AsyncReadExt, AsyncWriteExt};
+        let mut tcp = tokio::net::TcpStream::connect(("127.0.0.1", s.port))
+            .await
+            .unwrap();
+        let head = format!(
+            "POST /jsonrpc HTTP/1.1\r\nHost: 127.0.0.1:{}\r\nContent-Type: application/json\r\n\
+             Content-Length: {}\r\n\r\n",
+            s.port,
+            mdm_aria2::rpc::MAX_TORRENT * 2
+        );
+        tcp.write_all(head.as_bytes()).await.unwrap();
+        let mut answer = vec![0u8; 512];
+        let n = tokio::time::timeout(Duration::from_secs(10), tcp.read(&mut answer))
+            .await
+            .expect("an answer before the body")
+            .unwrap();
+        let answer = String::from_utf8_lossy(&answer[..n]);
+        assert!(answer.starts_with("HTTP/1.1 413"), "{answer}");
+    }
     // Only /jsonrpc is served.
     let other = reqwest::get(format!("http://127.0.0.1:{}/rpc", s.port))
         .await

@@ -237,6 +237,15 @@ async fn jsonrpc(s: S, ConnectInfo(peer): ConnectInfo<SocketAddr>, req: Request)
             json(answer)
         }
         Method::POST => {
+            // Refused by its declared length before any of it is read.
+            let declared = req
+                .headers()
+                .get(header::CONTENT_LENGTH)
+                .and_then(|v| v.to_str().ok())
+                .and_then(|v| v.trim().parse::<u64>().ok());
+            if declared.is_some_and(|n| n > MAX_BODY as u64) {
+                return refused(StatusCode::PAYLOAD_TOO_LARGE, "too large");
+            }
             let body = match axum::body::to_bytes(req.into_body(), MAX_BODY).await {
                 Ok(b) => b,
                 Err(_) => return refused(StatusCode::PAYLOAD_TOO_LARGE, "too large"),
