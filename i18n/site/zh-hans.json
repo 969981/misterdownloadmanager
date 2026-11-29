@@ -42,6 +42,10 @@
    "source": "These pages explain each part of the program. The tutorials walk through the things people do most, one task each.",
    "text": "这些页面介绍了程序的各个部分。教程会逐步讲解大家最常做的操作，每个教程介绍一项操作。"
   },
+  "008a1228b5d2abb6": {
+   "source": "MDM remembers the columns, their widths and the sort order. A list from an earlier version gets <g1>Save To</g1> at its end (shown) and <g2>Download duration</g2> after <g3>Time left</g3> (hidden by default); right-click any column title or open <g4>Columns...</g4> to show or hide them.",
+   "text": "MDM 会记住列、列宽和排序顺序。来自早期版本的列表会在末尾添加“<g1>保存到</g1>”（显示），并在“<g3>剩余时间</g3>”后添加“<g2>下载时长</g2>”（默认隐藏）；右键点击任意列标题或打开“<g4>列...</g4>”即可显示或隐藏它们。"
+  },
   "00a7253abb008136": {
    "source": "Report a problem with a translation →",
    "text": "报告翻译问题 →"
@@ -69,10 +73,6 @@
   "013ffb458262cc02": {
    "source": "A code signature lets Windows show who published a program and check that it wasn't changed after it was built. When a release of Mister Download Manager (\"MDM\") is signed, its signature covers the Windows files that come from this project:",
    "text": "代码签名让 Windows 能够显示程序的发布者，并验证程序在构建后是否被篡改。当 Mister Download Manager（“MDM”）发布版本被签名时，其签名涵盖了来自此项目的 Windows 文件："
-  },
-  "01579d403b821195": {
-   "source": "<x1/> pull requests",
-   "text": "<x1/> 个拉取请求"
   },
   "015f73be8184c2cb": {
    "source": "Yes. MDM writes its progress as it goes, so after a lost connection, a crash or a restart it carries on where it stopped. Before resuming it checks that the file on the server hasn't changed. When a download address has expired, <g1>Refresh download address</g1> lets you give it a fresh one and keep the data. See <g2>Resume a broken download</g2>.",
@@ -229,10 +229,6 @@
   "03069bf346ba733c": {
    "source": "<g1>Help → About Mister Download Manager</g1> shows the version you have.",
    "text": "<g1>帮助 → 关于 Mister Download Manager</g1>显示你拥有的版本。"
-  },
-  "030e42728ee6a418": {
-   "source": "<g1>Pull requests</g1><g2><x3/> people</g2>",
-   "text": "<g1>拉取请求</g1><g2><x3/> 人</g2>"
   },
   "031da5c20d1881e4": {
    "source": "Everything the Scheduler can do →",
@@ -438,6 +434,10 @@
    "source": "<g1>Links a page sent aren't looked up</g1>: Link grabber shows them as <g2>Not looked up</g2>, and no request leaves for them, with or without your Sites Logins or debrid accounts, until you add them to the queue. Nothing is downloaded before that.",
    "text": "<g1>网页发送的链接不会被查找</g1>：链接抓取器会将其显示为<g2>未查找</g2>，并且在您将其添加到队列之前，不会发出任何请求，无论是否使用您的站点登录信息或网盘账户。在此之前，不会下载任何内容。"
   },
+  "05e31972b31126a6": {
+   "source": "A folder's icon on the phone",
+   "text": "手机上的文件夹图标"
+  },
   "05e4107afbf16316": {
    "source": "Open it with <g1>Scheduler</g1> on the toolbar or <g2>Downloads → Scheduler</g2>. Right-clicking a queue and choosing <g3>Schedule</g3> or <g4>Edit queue</g4> opens it on that queue.",
    "text": "点击工具栏上的<g1>计划程序</g1>或选择<g2>下载 → 计划程序</g2>即可打开窗口。右键点击某个队列，然后选择<g3>计划</g3>或<g4>编辑队列</g4>，即可打开该队列的设置。"
@@ -461,6 +461,10 @@
   "060740273a407a0d": {
    "source": "Options, Save to: a category's folder",
    "text": "选项 → 保存到：一个类别的文件夹"
+  },
+  "0619ca50bf84b594": {
+   "source": "<g1>A Google Drive folder.</g1> Paste a shared folder's link (<x2/>) in <g3>Add URL</g3> or here, or right-click it in the browser and choose <g4>Download with Mister Download Manager</g4>, and MDM lists every file in it and in its subfolders. See <g5>Google Drive folders</g5>.",
+   "text": "<g1>Google 云端硬盘文件夹。</g1> 将共享文件夹的链接 (<x2/>) 粘贴到<g3>添加 URL</g3>或此处，或在浏览器中右键点击并选择<g4>使用 Mister Download Manager 下载</g4>，MDM 将列出其中及其子文件夹中的所有文件。请参阅<g5>Google 云端硬盘文件夹</g5>。"
   },
   "061f476958c76686": {
    "source": "Verify a download's checksum (MD5, SHA-256) — Mister Download Manager",
@@ -1642,6 +1646,10 @@
    "source": "<g1>Breeze</g1>: KDE Plasma's look: rounded corners, buttons and boxes that take the accent's edge under the pointer or when focused, KDE's check boxes and focus frame, KDE's title bar with the title centred and round buttons (on Windows, where MDM draws it), and KDE's Breeze icons.",
    "text": "<g1>Breeze</g1>：KDE Plasma 的外观：圆角、在指针下方或聚焦时带有强调色边缘的按钮和框、KDE 的复选框和焦点框、KDE 的标题栏（标题居中，圆形按钮，在 Windows 上，由 MDM 绘制），以及 KDE 的 Breeze 图标。"
   },
+  "156effe48a5051f6": {
+   "source": "<g1>Videos' sound</g1> — the language a video's sound comes in when the site has it in several (dubbed videos): <g2>Each video's original</g2> (the default), or a language, which every video looked up and every playlist downloads with when it has it. A video without it comes with its original sound, and <g3>Download video</g3> can choose another for one video (<g4>The sound's language</g4>).",
+   "text": "<g1>视频音轨</g1> — 当网站提供多种语言（配音视频）时，视频音轨的语言：<g2>每个视频的原始音轨</g2>（默认），或一种语言，所有查找的视频和播放列表都会下载该语言的音轨（如果可用）。没有该语言音轨的视频将使用其原始音轨，并且<g3>下载视频</g3>可以为单个视频选择其他语言（<g4>音轨语言</g4>）。"
+  },
   "1570f55bb1a43ac7": {
    "source": "Queue big files during the day and let MDM download them at night, when nobody needs the connection. It can turn the computer off when it is done.",
    "text": "白天将大文件加入队列，让 MDM 在晚上（没人需要网络连接时）下载。完成后，它还可以关闭计算机。"
@@ -1926,6 +1934,10 @@
    "source": "<g1>The help shows what it describes</g1> (<g2>#228</g2>): every guide and the main help pages now have pictures of the windows they explain, cropped to what matters, numbered where a step points at one control, and step strips for the usual flows (a download from the browser, a first download, a video, a torrent, a queue overnight). On the website they follow its light or dark theme, keep their place while they load, and open larger with a click; their descriptions and captions are translated with the page. The pictures are made by a script from one list (<x3/>), so they can all be taken again in one go.",
    "text": "<g1>帮助文档所见即所得</g1>（<g2>#228</g2>）：所有指南和主要帮助页面现在都配有其所解释窗口的图片，图片经过裁剪以突出重点，步骤指向某个控件时会进行编号，并为常见流程（从浏览器下载、首次下载、视频、种子、夜间队列）提供步骤条。在网站上，它们会根据网站的明暗主题显示，加载时保持原位，点击后可放大；图片描述和标题会随页面一起翻译。这些图片由脚本根据一个列表（<x3/>）生成，因此可以一次性全部重新拍摄。"
   },
+  "1943ab260b03b984": {
+   "source": "A download takes your cookies with it, as the browser sends them: those of the link's site, and of every site the link sent the browser on to (a sign-in step, a file host's download server), the one the download ended at included, with the page's partitioned cookies. Cookies a site sets along the way are kept for the next step, as a browser keeps them. Each site only ever gets its own cookies, and none go from a secure (https) address down to a plain http one.",
+   "text": "下载会带上您的 Cookie，就像浏览器发送它们一样：包括链接网站的 Cookie，以及链接将浏览器重定向到的每个网站（登录步骤、文件托管服务的下载服务器）的 Cookie，直到下载最终完成的网站，以及该页面的分区 Cookie。网站在重定向过程中设置的 Cookie 会被保留用于下一步，就像浏览器保留它们一样。每个网站都只会收到自己的 Cookie，并且不会有任何 Cookie 从安全 (HTTPS) 地址发送到普通的 HTTP 地址。"
+  },
   "1958a01b370ca326": {
    "source": "It is most likely a false alarm. Some antivirus programs judge a program they don't know by an educated guess, not by a known virus: detection names such as <x1/>, <x2/>, <x3/> or <x4/> mean such a guess. What they flag most is a new download few people have run yet, from a small project, without a publisher's signature; MDM's installer isn't code-signed yet. On VirusTotal, a handful of engines flagging a new setup while most stay clean is the usual sign of a false positive.",
    "text": "这很可能是一个误报。部分杀毒软件会根据推测而非已知病毒来判断不熟悉的程序：诸如 <x1/>、<x2/>、<x3/> 或 <x4/> 等检测名称就表示此类推测。它们最常标记的是来自小型项目、没有发行商签名、很少人运行过的新下载；MDM 的安装程序尚未进行代码签名。在 VirusTotal 上，少数引擎标记新安装程序而大多数保持干净，通常是误报的迹象。"
@@ -1993,10 +2005,6 @@
   "1a1c4d85605e18ae": {
    "source": "<g1>Alt+Enter</g1> always opens <g2>Properties</g2>.",
    "text": "按 <g1>Alt+Enter</g1> 始终会打开<g2>属性</g2>。"
-  },
-  "1a1dff89e0e39768": {
-   "source": "The windows are drawn with OpenGL (eframe's glow) or with the system's own graphics API through eframe's wgpu, with that one backend only: Direct3D 12 on Windows (the default there), Vulkan on Linux, Metal on macOS (choices there; OpenGL stays their default until real graphics cards have tried them, #206). View → Draw with picks one, from the next start. One code path does it on every system (<x1/>): when the chosen one can't start, the other one is tried, so the windows always open. A watched start with the system's API leaves a marker until its first frame is drawn: a start that ends before it (a crash inside the driver), one whose first frame doesn't come within 10 seconds (MDM then starts again with OpenGL), or a graphics card lost twice in 10 minutes is remembered with its reason, which the menu shows. A way that can't start within 10 minutes of a lost card isn't remembered: its driver may still be resetting (#1974: Direct3D 12 then finds only WARP), so the next start tries it again. With OpenGL, a window eframe can't paint (its context can't be made current on it, its frame can't be shown) is skipped and painted again 100 ms later; one whose paints keep failing for seconds is a lost device too (MDM starts again; twice in 10 minutes, OpenGL is remembered as failing on Windows). On Windows, a freeze or a crash whose report shows the window's or the crashed thread inside OpenGL's driver is remembered too, by the crash report's window (<x2/>), from the stack's modules (#847, #1659). The fork's eframe tells MDM through its viewport hooks (<x3/>, #1448).",
-   "text": "窗口通过 OpenGL (eframe 的 glow) 或通过 eframe 的 wgpu 使用系统自己的图形 API 绘制，且仅使用该后端：Windows 上的 Direct3D 12（默认），Linux 上的 Vulkan，macOS 上的 Metal（这些系统上的选择；OpenGL 仍是它们的默认设置，直到真正的显卡尝试过它们，#206）。视图 → 绘制方式 从下次启动开始选择一个。一个代码路径在每个系统上都这样做 (<x1/>)：当选定的一个无法启动时，会尝试另一个，因此窗口总能打开。使用系统 API 的受监控启动会在绘制第一帧之前留下标记：如果启动在此之前结束（驱动程序内部崩溃），如果第一帧在 10 秒内未出现（MDM 随后会使用 OpenGL 重新启动），或者显卡在 10 分钟内丢失两次，则会记住其原因，并在菜单中显示。如果一个方式在显卡丢失 10 分钟内无法启动，则不会被记住：其驱动程序可能仍在重置 (#1974：Direct3D 12 此时只会找到 WARP)，因此下次启动会再次尝试。对于 OpenGL，如果窗口 eframe 无法绘制（其上下文无法在其上设置为当前，其帧无法显示），则会跳过并在 100 毫秒后再次绘制；如果其绘制持续失败数秒，则也是设备丢失（MDM 重新启动；如果在 10 分钟内发生两次，则 OpenGL 在 Windows 上被记住为失败）。在 Windows 上，如果冻结或崩溃报告显示窗口或崩溃线程在 OpenGL 驱动程序内部，也会通过崩溃报告窗口 (<x2/>) 从堆栈模块中记住 (#847, #1659)。fork 的 eframe 通过其视口钩子 (<x3/>, #1448) 告知 MDM。"
   },
   "1a2a843c29753c86": {
    "source": "A greyed menu item",
@@ -2386,6 +2394,10 @@
    "source": "Server allows 2 connections",
    "text": "服务器允许 2 个连接"
   },
+  "1f328badb5e83522": {
+   "source": "<g1>The button over a video</g1> says the language of each line's sound in its menu, and its <g2>Audio</g2> tab has each other language's sound as the site has it too.",
+   "text": "<g1>视频上方的按钮</g1>在其菜单中显示每行音轨的语言，其<g2>音频</g2>选项卡也包含网站提供的其他语言音轨。"
+  },
   "1f65e62d97ecd48e": {
    "source": "Mister Download Manager's main window in day mode: web and torrent downloads in one list, with categories, sizes, progress, speeds and dates.",
    "text": "Mister Download Manager 白天模式的主窗口：网页和种子下载显示在同一列表中，并列出类别、大小、进度、速度和日期。"
@@ -2418,10 +2430,6 @@
    "source": "A torrent's progress window on its Pieces tab: a square for each piece, filled once it's here.",
    "text": "种子的下载进度窗口，位于“分块”选项卡：每个分块对应一个方块，下载到本地后方块会填满。"
   },
-  "1fa905d65f474793": {
-   "source": "Last updated 2026-11-28",
-   "text": "最后更新：2026年11月28日"
-  },
   "1fc4673dc3cdd511": {
    "source": "The list keeps the host's link. The direct link is never shown or copied: the services forbid sharing it. It lives only in the download's resume data, and when it expires MDM asks the service for a new one.",
    "text": "列表中保留文件托管网站的链接。直接链接不会显示或复制，因为服务禁止分享该链接。直接链接只保存在下载的续传数据中；链接过期后，MDM 会向服务请求新的链接。"
@@ -2441,10 +2449,6 @@
   "2003c61514c69a1b": {
    "source": "Download Mister Download Manager 0.5.2 — free for Windows, macOS and Linux",
    "text": "下载 Mister Download Manager 0.5.2 — 免费支持 Windows、macOS 和 Linux"
-  },
-  "202c6988cf24f49b": {
-   "source": "A download's first request (<x1/>) follows redirects and the pages that lead on to a file by themselves (a waiting page's refresh). Sites whose links aren't the file's address have a module in <x2/> (Google Drive: <x3/>; MediaFire: <x4/>; Rapidgator: <x5/>; LuluStream: <x6/>): it turns the link into the file's address, reads the site's own pages (a confirmation form, a download button, an error page), names its refusals (<x7/>) and, where the file's addresses expire, the page that gives a fresh one (<x8/>, asked again when a connection meets an expired address, at most once per expiry and never again at once for an address it then refused; Rapidgator's page is the browser's tab the download came from, <x9/>), with pure functions tested without a network. A page whose file comes only once its form is sent back (LuluStream's quality page) says so with <x10/>: <x11/> posts that form's fields (<x12/>) with its next request only and reads the answer as a page; a site that answers with its form again is posted again after a short, growing pause (<x13/>), up to <x14/>, and then refuses in the site's name (<x15/>). The lab server plays such a site on its real host names for the end-to-end tests (<x16/>, <x17/>, <x18/>, <x19/>).",
-   "text": "下载的首次请求 (<x1/>) 会遵循重定向以及那些自动指向文件的页面（等待页面的刷新）。链接不是文件地址的网站在 <x2/> 中有模块（Google Drive：<x3/>；MediaFire：<x4/>；Rapidgator：<x5/>；LuluStream：<x6/>）：它将链接转换为文件地址，读取网站自己的页面（确认表单、下载按钮、错误页面），命名其拒绝原因 (<x7/>)，并且在文件地址过期时，提供一个新地址的页面 (<x8/>，当连接遇到过期地址时会再次请求，每次过期最多一次，并且对于随后拒绝的地址不会立即再次请求；Rapidgator 的页面是下载来源的浏览器选项卡，<x9/>)，这些纯函数在没有网络的情况下进行测试。如果文件的获取需要先提交表单（LuluStream 的质量页面），则会通过 <x10/> 表明：<x11/> 仅在下一次请求中提交该表单的字段 (<x12/>) 并将响应作为页面读取；如果网站再次返回其表单，则会在短暂且逐渐增加的暂停后再次提交 (<x13/>)，最多 <x14/> 次，然后以网站名义拒绝 (<x15/>)。实验室服务器在其真实主机名上模拟此类网站，用于端到端测试 (<x16/>, <x17/>, <x18/>, <x19/>)。"
   },
   "205082935db97950": {
    "source": "It works with assistants that support MCP, the Model Context Protocol: Claude Desktop, Claude Code, Cursor, VS Code and others.",
@@ -2550,10 +2554,6 @@
    "source": "On macOS only an administrator can schedule a wake, so the option is greyed. MDM doesn't ask for an administrator's password. An administrator can have the Mac wake every day a minute before the queue starts, for example at 10:59 PM for a queue that starts at 11:00 PM:",
    "text": "在 macOS 上，只有管理员才能安排唤醒，因此该选项是灰色的。MDM 不会要求管理员密码。管理员可以设置 Mac 在队列开始前一分钟每天唤醒，例如，对于晚上 11:00 开始的队列，在晚上 10:59 唤醒："
   },
-  "216eae12c95fa610": {
-   "source": "Everyone who sent a pull request, opened an issue or commented on GitHub since version <x1/>.",
-   "text": "感谢自版本 <x1/> 以来在 GitHub 上提交拉取请求、提出问题或发表评论的所有人。"
-  },
   "2171be975f40efe2": {
    "source": "<g1>Moving from IDM</g1><g2>Your IDM list comes over in one file, each download with its address, referrer and cookies.</g2>",
    "text": "<g1>从 IDM 迁移</g1><g2>您的 IDM 列表可导入为一个文件，每个下载任务都包含其地址、引用页和 Cookie。</g2>"
@@ -2653,6 +2653,10 @@
   "229512f572cbcf74": {
    "source": "MDM has no telemetry, no analytics and no ads, and it sends nothing about you to us. It connects to other systems only for these:",
    "text": "MDM 没有遥测、分析和广告，也不会向我们发送任何关于您的信息。它仅为以下目的连接到其他系统："
+  },
+  "22a9cf08b50c4b5f": {
+   "source": "The sound's language",
+   "text": "音轨语言"
   },
   "22b1c6afc644a89a": {
    "source": "Small and quick to set up, with a browser extension that catches video and audio",
@@ -2850,6 +2854,10 @@
    "source": "<g1>Launch Mister Download Manager on startup</g1> — start MDM when you sign in to Windows. It starts in the notification area, its window hidden, with its downloads, queues and Scheduler running; click its icon (or start MDM again) to show the window. On Linux and macOS it starts with your session the same way; where no notification area shows MDM's icon (some Linux desktops), it starts minimized, and the option's tooltip says so. MDM waits for the notification area up to 30 seconds after making its icon, its window hidden, as a desktop's can come up after MDM at sign-in. Off by default. Greyed in a <g2>portable copy</g2>, which writes nothing to the registry.",
    "text": "<g1>开机时运行 Mister Download Manager</g1> — 在您登录 Windows 时启动 MDM。它会在通知区域启动，窗口隐藏，下载、队列和计划程序都在运行；点击其图标（或再次启动 MDM）以显示窗口。在 Linux 和 macOS 上，它以相同方式随会话启动；如果通知区域未显示 MDM 图标（某些 Linux 桌面），它会最小化启动，并且该选项的工具提示会说明这一点。MDM 在创建图标后会等待通知区域最多 30 秒，其窗口隐藏，因为桌面可能在登录时 MDM 之后才出现。默认关闭。在<g2>便携版</g2>中显示为灰色，因为它不会写入注册表。"
   },
+  "24f19c529a71d5ab": {
+   "source": "<g1>Folders shared with your account only.</g1> Sign in to Google in your browser, right-click the folder's link there and choose <g2>Download with Mister Download Manager</g2>: the browser add-on passes your Google sign-in with it, and MDM uses it for the folder's pages and its files, on Google Drive only. Pasted without one, the folder's row says <g3>Needs a sign-in</g3>.",
+   "text": "<g1>仅与您的帐户共享的文件夹。</g1> 在浏览器中登录 Google，右键点击其中的文件夹链接并选择<g2>使用 Mister Download Manager 下载</g2>：浏览器附加组件会随之传递您的 Google 登录信息，MDM 将使用它来访问文件夹页面及其文件，仅限于 Google 云端硬盘。如果未登录而粘贴，文件夹行会显示<g3>需要登录</g3>。"
+  },
   "24fd327a01fbb7a5": {
    "source": "An old torrent whose trackers went quiet can sit at zero peers. Turn on <g1>Add the trackers of this public list to public torrents</g1> in <g2>Tasks → Torrent settings...</g2>, and your public torrents, those already in your list and each one you add, also ask the trackers of <g3>ngosang/trackerslist</g3>'s best list, or of a list at an address you choose. MDM fetches the list once a day, through your proxy and network adapter, and keeps the last good copy, so adding a torrent never waits for it. Private torrents never get them: they may only ask their own trackers. The command line's <x4/> follows the same switch.",
    "text": "如果一个旧种子的追踪器已失效，它可能会停留在零对等点。在<g2>任务 → 种子设置...</g2>中开启<g1>将此公共列表中的追踪器添加到公共种子</g1>，您列表中的公共种子以及您添加的每个公共种子，都会向<g3>ngosang/trackerslist</g3>的最佳列表或您选择的地址处的列表请求追踪器。MDM 每天通过您的代理和网络适配器获取一次列表，并保留最新的良好副本，因此添加种子时无需等待。私有种子永远不会获取这些追踪器：它们只能请求自己的追踪器。命令行中的<x4/>遵循相同的开关设置。"
@@ -2981,10 +2989,6 @@
   "26ae5fbaf85f0fa2": {
    "source": "The portable copy of MDM runs from any folder, including a USB stick, without installing anything.",
    "text": "MDM 便携版可从任何文件夹运行，包括 U 盘，无需安装。"
-  },
-  "26b88fbdb888bcea": {
-   "source": "If the graphics card is reset while MDM runs (a driver update), MDM starts again by itself. Lost twice in 10 minutes, it goes back to OpenGL, and <g1>View → Draw with</g1> says why. If the card isn't back yet when MDM starts again, that start draws another way (OpenGL, or WARP), and the next start tries the card again.",
-   "text": "如果 MDM 运行时显卡被重置（驱动程序更新），MDM 会自行重新启动。如果在 10 分钟内两次丢失，它会回到 OpenGL，并且<g1>视图 → 绘制方式</g1>会说明原因。如果 MDM 重新启动时显卡尚未恢复，则该次启动会以另一种方式绘制（OpenGL 或 WARP），下次启动会再次尝试使用该显卡。"
   },
   "26e744828e520145": {
    "source": "The main window in the Breeze theme",
@@ -3225,6 +3229,10 @@
   "2a0f36d71bedb1bb": {
    "source": "<g1>A GitHub release</g1>: <x2/>, or <x3/> for the newest one. A tag without a release lists its source code.",
    "text": "<g1>GitHub 发布</g1>：<x2/>，或 <x3/> 表示最新发布。没有发布的标签会列出其源代码。"
+  },
+  "2a1ab6796e42f2d0": {
+   "source": "If the site no longer offers that language when the download starts, the video comes with its original sound.",
+   "text": "如果下载开始时网站不再提供该语言，视频将使用其原始音轨。"
   },
   "2a1c06f26ea84eee": {
    "source": "<g1>pywal itself:</g1> once <x2/> has run, <g3>View → Theme</g3> lists <g4>pywal</g4>, read straight from where pywal writes its colours: <x5/> (on Windows <x6/>, where winwal and pywal write it; <x7/> or <x8/> when you set them). Pick it and MDM follows your wallpaper: each time <x9/> writes new colours, MDM takes them within two seconds. It looks only at the file's date and size, every two seconds, and only while pywal is the theme. A copy added with <g10>Add a theme file…</g10> keeps the colours it had.",
@@ -3474,6 +3482,10 @@
    "source": "Set <g1>Download [N] files at the same time</g1>. Four is the default. Use 1 to download them one by one.",
    "text": "设置<g1>同时下载 [N] 个文件</g1>。默认是四个。使用 1 可逐个下载。"
   },
+  "2d4ad5a90e57aed8": {
+   "source": "<g1>Which files</g1>: an M4A as the site has it (<g2>Audio only, original M4A</g2>), and an MP3, Opus or FLAC. A WebM (<g3>Audio only, original WEBM</g3>, YouTube's Opus as it comes) can't hold a cover: choose M4A or Opus instead. Videos are saved as they are.",
+   "text": "<g1>哪些文件</g1>：网站提供的 M4A（<g2>仅音频，原始 M4A</g2>），以及 MP3、Opus 或 FLAC。WebM（<g3>仅音频，原始 WEBM</g3>，YouTube 的原始 Opus）无法包含封面：请选择 M4A 或 Opus。视频按原样保存。"
+  },
   "2d50da445abfcf69": {
    "source": "Is it a copy or a crack of Internet Download Manager?",
    "text": "它是 Internet Download Manager 的副本或破解版吗？"
@@ -3677,6 +3689,10 @@
   "2f78bcfb8228ad10": {
    "source": "Hand a download to the running app. <x1/> sets the folder, <x2/> the file name, <x3/> the category, <x4/> the queue, <x5/> sets the required hash, <x6/> the referring page address (Referer header), <x7/> sets the request's User-Agent, <x8/> sets the Cookie header (a cookie on the command line ends up in the shell's history; <x9/> reads it from standard input instead), <x10/> marks it as a private window's download (kept apart from normal windows' downloads, saved in the list only while <g11>Options → General → Keep private-window downloads in the list</g11> is on, as it is by default), <x12/> queues it without starting, and <x13/> skips the Download File Info dialog. Prints <x14/> on success.",
    "text": "将下载任务交给正在运行的应用。<x1/>设置文件夹，<x2/>设置文件名，<x3/>设置类别，<x4/>设置队列，<x5/>设置所需的哈希值，<x6/>设置引用页地址（Referer头），<x7/>设置请求的User-Agent，<x8/>设置Cookie头（命令行中的Cookie会留在shell历史记录中；<x9/>则从标准输入读取），<x10/>将其标记为隐私窗口下载（与普通窗口下载分开，仅当<g11>选项 → 常规 → 将隐私窗口下载保留在列表中</g11>开启时才保存在列表中，默认开启），<x12/>将其加入队列而不开始，<x13/>跳过“下载文件信息”对话框。成功时打印<x14/>。"
+  },
+  "2f7d3d8f6f279b45": {
+   "source": "<g1>Names.</g1> Drive lets a name hold characters a disk doesn't take (<x2/>, <x3/>) or be a Windows device's name (<x4/>); MDM makes them plain names (<x5/>, <x6/>, <x7/>), as for any download. A name that is only dots (<x8/>) is left out, and the Source line counts it. A file's address is made from its Drive ID, never taken from the page.",
+   "text": "<g1>名称。</g1> 云端硬盘允许名称包含磁盘不支持的字符 (<x2/>, <x3/>) 或作为 Windows 设备的名称 (<x4/>)；MDM 会将它们转换为普通名称 (<x5/>, <x6/>, <x7/>)，就像任何下载一样。仅由点组成的名称 (<x8/>) 将被忽略，来源行会计算其数量。文件的地址由其云端硬盘 ID 生成，绝不从页面获取。"
   },
   "2f8778f636a6a38d": {
    "source": "Connections and speed →",
@@ -4190,6 +4206,10 @@
    "source": "<g1>Unfinished</g1> — downloads that aren't complete yet, by category.",
    "text": "<g1>未完成</g1> — 尚未完成的下载，按类别显示。"
   },
+  "37e02ae15fc68495": {
+   "source": "Its downloads leave the way the app's do: through <g1>Options → Proxy / Socks</g1> (no proxy, <g2>Use system settings</g2> with its <x3/> / <x4/> / <x5/> variables and the system's automatic configuration script, an automatic configuration script, fetched before the command starts, or a manual proxy with its login) and its <g6>Network adapter</g6>, with the DNS of <g7>Options → Connection</g7>. That covers <x8/>, <x9/>, the video, playlist and gallery commands (yt-dlp and gallery-dl too), the <x10/> commands, and torrents when Torrent settings' <g11>Use the proxy</g11> is on. For one run, <x12/> takes the place of Options' proxy: <x13/> (direct, yt-dlp and gallery-dl too, whatever the system's proxy), <x14/>, or a proxy's address, <x15/>, <x16/>, <x17/>, <x18/> (the proxy looks the sites' names up), <x19/>, <x20/>. A password is never taken on the command line, where other programs can read it: write the user name in the address (<x21/>) and put the password in the <x22/> environment variable. <x23/> and <x24/> also have <x25/> and <x26/>, and <x27/> and <x28/> <x29/> (<x30/> for none), for the same.",
+   "text": "其下载方式与应用内设置一致：通过<g1>选项 → 代理/SOCKS</g1>（无代理，<g2>使用系统设置</g2>及其<x3/>/<x4/>/<x5/>变量和系统自动配置脚本，在命令开始前获取的自动配置脚本，或带登录信息的手动代理）及其<g6>网络适配器</g6>，以及<g7>选项 → 连接</g7>中的 DNS。这涵盖了<x8/>、<x9/>、视频、播放列表和图库命令（包括 yt-dlp 和 gallery-dl）、<x10/>命令，以及在种子设置中<g11>使用代理</g11>开启时的种子下载。对于单次运行，<x12/>会取代“选项”中的代理设置：<x13/>（直接连接，也适用于 yt-dlp 和 gallery-dl，无论系统代理如何）、<x14/>，或代理地址，<x15/>、<x16/>、<x17/>、<x18/>（代理查找站点名称）、<x19/>、<x20/>。密码绝不会通过命令行传递，因为其他程序可能会读取：请将用户名写入地址（<x21/>），并将密码放入<x22/>环境变量中。<x23/>和<x24/>也具有<x25/>和<x26/>，以及<x27/>和<x28/> <x29/>（<x30/>表示无），作用相同。"
+  },
   "37e5b61875886da6": {
    "source": "<g1>Network adapter</g1><g2>Every connection MDM opens goes out through the adapter you pick, and stops when it disconnects.</g2>",
    "text": "<g1>网络适配器</g1><g2>MDM 的所有连接都通过您选择的适配器进行，并在适配器断开连接时停止。</g2>"
@@ -4346,6 +4366,10 @@
    "source": "How many connections does it use? — Mister Download Manager",
    "text": "它使用多少个连接？— Mister Download Manager"
   },
+  "397af4b043876ded": {
+   "source": "Paste a shared folder's link, the one Drive's <g1>Share → Copy link</g1> gives (<x2/>), in <g3>Add URL</g3> (<g4>Ctrl+N</g4>) or in Link grabber with <g5>Ctrl+V</g5>. MDM reads the folder's page, the one your browser opens, and its subfolders' pages, one after the other, and opens Link grabber with all their files in one package, <g6>ticked</g6>, each with its name and size and the subfolder it is in. Its <g7>Save to</g7> is a folder of the Drive folder's name under your download folder (<g8>Options → Save to</g8>), and each file keeps its subfolders inside it: <x9/> of a folder named <x10/> goes to <x11/>. <g12>Start</g12> or <g13>Add to queue</g13> adds them as one group, with one summary when the last is done.",
+   "text": "将共享文件夹的链接（由云端硬盘的<g1>共享 → 复制链接</g1>提供 (<x2/>)）粘贴到<g3>添加 URL</g3> (<g4>Ctrl+N</g4>) 或使用<g5>Ctrl+V</g5>粘贴到链接抓取器中。MDM 会依次读取该文件夹的页面（您的浏览器打开的页面）及其子文件夹的页面，然后打开链接抓取器，其中包含所有文件，打包成一个整体，<g6>已勾选</g6>，每个文件都带有其名称、大小和所在的子文件夹。其<g7>保存到</g7>位置是您的下载文件夹（<g8>选项 → 保存到</g8>）下以云端硬盘文件夹名称命名的文件夹，每个文件都保留其内部的子文件夹：<x9/>（名为<x10/>的文件夹）将保存到<x11/>。<g12>开始</g12>或<g13>添加到队列</g13>会将它们添加为一个组，当最后一个文件完成时会显示一个摘要。"
+  },
   "3985471191b1778f": {
    "source": "<g1>macOS Apple Silicon</g1><g2>.dmg · M1 and later · experimental</g2>",
    "text": "<g1>macOS Apple Silicon</g1><g2>.dmg · 适用于 M1 及更高版本 · 实验性</g2>"
@@ -4381,10 +4405,6 @@
   "39f58907b21e991d": {
    "source": "<g1>Connection...</g1> — for a stopped download: its own User-Agent, request headers, proxy and number of connections, for when it goes on. MDM still checks it is the same file before it writes anything. See <g2>One download's settings</g2>.",
    "text": "<g1>连接...</g1> — 对于已停止的下载：其专属的用户代理、请求头、代理和连接数，以便在恢复下载时使用。MDM 在写入任何内容之前仍会检查文件是否相同。请参阅<g2>单个下载的设置</g2>。"
-  },
-  "39f69afa6e85f9d1": {
-   "source": "<g1>Issues</g1><g2><x3/> people</g2>",
-   "text": "<g1>问题</g1><g2><x3/> 人</g2>"
   },
   "3a14e0e8b14737d7": {
    "source": "Choose <g1>Downloads → Speed Limiter → Turn on</g1>.",
@@ -4558,10 +4578,6 @@
    "source": "<g1><g2>Torrents and your security</g2></g1> — what others can see, the network switches, blocklists, proxies.",
    "text": "<g1><g2>种子和安全</g2></g1> — 介绍他人可以看到的信息、网络开关、阻止列表和代理。"
   },
-  "3c470e9cbfc82cc7": {
-   "source": "Every colour role (163)",
-   "text": "所有颜色角色 (163)"
-  },
   "3c5a75e0548fe662": {
    "source": "Downloads added from the phone are like the ones you add on the computer: they go into the category's folder, follow the queues, the Scheduler and the speed limits, and go through the network adapter you chose in <g1>Options → Proxy / Socks</g1> (and stop when it disconnects). The page shows the language your phone uses when MDM has it, and follows its light or dark mode.",
    "text": "从手机添加的下载与您在电脑上添加的下载一样：它们会进入类别的文件夹，遵循队列、计划程序和速度限制，并通过您在<g1>选项 → 代理/Socks</g1>中选择的网络适配器（并在断开连接时停止）。当 MDM 支持时，页面会显示您的手机使用的语言，并遵循其浅色或深色模式。"
@@ -4690,6 +4706,10 @@
    "source": "Download File Info and the progress window open in front of the browser.",
    "text": "“下载文件信息”和进度窗口会在浏览器前面打开。"
   },
+  "3dbbe757b693d99d": {
+   "source": "Text on the accent (a chosen chip)",
+   "text": "强调色上的文本（选中的芯片）"
+  },
   "3dd2bc7374698e2b": {
    "source": "The checked accent pressed",
    "text": "按下时选中的强调色"
@@ -4733,6 +4753,10 @@
   "3e87c1c47e7b6f4c": {
    "source": "It works as a kill switch. When the adapter disconnects, running torrents stop with \"… is not connected; it goes on when it is back\", and they start again through the adapter when it is. Until MDM notices (within a second), the engine's sockets are still bound to an address that is gone, so nothing can leave another way. A torrent added while the adapter isn't connected doesn't start, and says why. Tracker names are still looked up by the system's DNS.",
    "text": "这相当于一个网络断开保护开关。适配器断开连接时，正在运行的种子会停止，并显示“……未连接；重新连接后将继续”。适配器重新连接后，种子会通过该适配器重新启动。在 MDM 检测到断开之前（最多 1 秒），种子引擎的套接字仍绑定到已失效的地址，因此无法通过其他途径发送数据。适配器未连接时添加的种子不会启动，并会说明原因。跟踪器名称仍由系统的 DNS 查询。"
+  },
+  "3e8fd2b30833860e": {
+   "source": "Google Drive folders",
+   "text": "Google 云端硬盘文件夹"
   },
   "3e956985953c6c3e": {
    "source": "<g1>Videos that need you signed in</g1>: the button over the video hands MDM the page's own cookies, so you're signed in as in the browser. For pasted links and playlists, <g2>Options → Sites Logins → Cookies for video sites</g2> lets yt-dlp read a browser's cookies, from the profile you choose: a separate one with a spare account works well. Chrome, Edge and Brave lock theirs on Windows, and the window says so; Firefox works. <g3>The help</g3> says more.",
@@ -4942,6 +4966,10 @@
    "source": "A magnet link takes a long time",
    "text": "磁力链接需要很长时间"
   },
+  "413b2ec3bae000fb": {
+   "source": "The lines between the rows of a card or a list on the phone",
+   "text": "手机上卡片或列表行之间的分隔线"
+  },
   "413ea94686ccd93b": {
    "source": "When an address is already in the list, MDM asks what to do, or follows the answer you chose in <g1>Options → Downloads → If a duplicate download link is added</g1>.",
    "text": "当地址已在列表中时，MDM 会询问如何处理，或者遵循您在<g1>选项 → 下载 → 如果添加了重复的下载链接</g1>中选择的答案。"
@@ -4990,6 +5018,10 @@
    "source": "A row with a <x1/> line above it was translated by machine. When you have checked it (and corrected it if needed), delete that <x2/> line. From then on the row is yours: machine translation never replaces it, and a check on every pull request makes sure no change drops it or marks it machine again.",
    "text": "上方有 <x1/> 线的行是由机器翻译的。当您检查并（如果需要）更正后，请删除该 <x2/> 线。从那时起，该行就属于您了：机器翻译绝不会替换它，并且每次拉取请求都会进行检查，以确保不会有任何更改将其删除或再次标记为机器翻译。"
   },
+  "41e271365480c5e4": {
+   "source": "Text and glyphs on a go action",
+   "text": "“开始”操作上的文本和图标"
+  },
   "42096c4007ec5640": {
    "source": "Then choose:",
    "text": "然后选择："
@@ -5025,6 +5057,10 @@
   "429af5aabcba70df": {
    "source": "50 MiB, server allows 2 connections, 2 MB/s each",
    "text": "50 MiB，服务器允许 2 个连接，每个 2 MB/秒"
+  },
+  "42a83f3a1e50b06c": {
+   "source": "<g1>No proxy/socks</g1> — connect directly. This is the default. Chosen here (clicked, or with <g2>Use proxy/socks from a browser's request…</g2> unticked while it's on), video pages and image galleries connect directly too: yt-dlp and gallery-dl are kept off Windows' proxy and the <x3/> / <x4/> / <x5/> variables. Left at the default, they still follow those, as they always did.",
+   "text": "<g1>无代理/SOCKS</g1> — 直接连接。这是默认设置。在此处选择（点击，或在<g2>使用浏览器请求中的代理/SOCKS…</g2>未勾选时启用），视频页面和图片库也会直接连接：yt-dlp 和 gallery-dl 不受 Windows 代理和 <x3/> / <x4/> / <x5/> 变量的影响。如果保持默认设置，它们仍会遵循这些设置，一如既往。"
   },
   "42bd9026482d491d": {
    "source": "gallery-dl itself",
@@ -5101,10 +5137,6 @@
   "43bb74214b2e4ee2": {
    "source": "The first release: a free download manager for Windows, laid out the way Internet Download Manager users expect, with experimental builds for macOS and Linux.",
    "text": "首次发布：一款适用于 Windows 的免费下载管理器，布局与 Internet Download Manager 用户所期望的一致，并提供 macOS 和 Linux 的实验性版本。"
-  },
-  "43cb42591f1e4934": {
-   "source": "<g1>No proxy/socks</g1> — connect directly. This is the default.",
-   "text": "<g1>无代理/SOCKS</g1> — 直接连接。这是默认设置。"
   },
   "43dc4b87cceb0568": {
    "source": "Links that come while the window is open join the ones already there. A link that is already in the window isn't added twice. A link that is already in your download list goes under <g1>Already in the list</g1>, unticked.",
@@ -5690,6 +5722,10 @@
    "source": "Without one, MDM checks the file against the checksum its server sends with it, if any (<x1/>, <x2/>, <x3/>, Google Cloud Storage's <x4/>). Servers sometimes send the checksum of the file as they store it rather than of what they send, so a file that doesn't match is still kept: its status says <g5>Checksum warning</g5>, and its tip, its log, <g6>Properties</g6> and <g7>Download complete</g7> say <g8>Downloaded, but the server's MD5 checksum didn't match; the file may still be fine</g8>. If it matters, check it with <g9>Verify checksum...</g9> and the checksum its site publishes: when it matches, the warning goes. A server's checksum isn't used at all when the server says it changed the file on the way (a compressed answer, or a file stored encoded, as PikPak's are).",
    "text": "如果没有，MDM 会将文件与服务器随文件发送的校验和（如果有）（<x1/>、<x2/>、<x3/>、Google Cloud Storage 的 <x4/>）进行比对。服务器有时会发送文件存储时的校验和，而不是发送内容的校验和，因此不匹配的文件仍会保留：其状态显示<g5>校验和警告</g5>，其提示、日志、<g6>属性</g6>和<g7>下载完成</g7>会显示<g8>已下载，但服务器的 MD5 校验和不匹配；文件可能仍然完好</g8>。如果这很重要，请使用<g9>验证校验和...</g9>和网站发布的校验和进行检查：如果匹配，警告就会消失。当服务器表示在传输过程中更改了文件（压缩响应，或像 PikPak 那样存储编码文件）时，服务器的校验和将完全不使用。"
   },
+  "4c628d0f4303983a": {
+   "source": "A torrent's tile",
+   "text": "种子磁贴"
+  },
   "4c75f1e3123da2b1": {
    "source": "— plain FTP.",
    "text": "— 普通 FTP。"
@@ -5902,6 +5938,10 @@
    "source": "<g1>ffmpeg</g1><g2>merges picture and sound</g2>",
    "text": "<g1>ffmpeg</g1><g2>合并图像和声音</g2>"
   },
+  "4f2cc1bda4b3e375": {
+   "source": "Music's type on its tile",
+   "text": "音乐磁贴上的类型"
+  },
   "4f342424b8dab68f": {
    "source": "Every display language Windows 11 offers, chosen by flag on the first start or any time in View → Language. Arabic, Hebrew, Persian, Urdu and Uyghur are laid out right to left.",
    "text": "支持 Windows 11 提供的所有显示语言，首次启动时可通过旗帜选择，或随时在视图 → 语言中更改。阿拉伯语、希伯来语、波斯语、乌尔都语和维吾尔语采用从右到左的布局。"
@@ -5953,6 +5993,10 @@
   "50344e9c00abc1e4": {
    "source": "<g1>Add to queue</g1> adds the ticked links to the <g2>Main download queue</g2>, as the import always did, and <g3>Start</g3> starts the queue as well. An <x4/> file still brings each download's referrer and cookies. See <g5>Link grabber and archives</g5>.",
    "text": "<g1>添加到队列</g1>会将已勾选的链接添加到<g2>主下载队列</g2>，就像以前的导入功能一样，而<g3>开始</g3>也会同时启动队列。<x4/> 文件仍然会带上每个下载任务的来源和 Cookie。请参阅<g5>链接抓取器和压缩包</g5>。"
+  },
+  "503fb2098665fecb": {
+   "source": "Last updated 2026-11-29",
+   "text": "上次更新：2026年11月29日"
   },
   "505a599d74a09b57": {
    "source": "The gallery gets one row in your download list. Its size grows as the pictures arrive, and its log says how many were saved.",
@@ -6170,6 +6214,10 @@
    "source": "Secondary text (sizes, notes)",
    "text": "次要文本（大小、备注）"
   },
+  "5311f827c1bf3948": {
+   "source": "<g1>The qualities follow it.</g1> Every line in the list is then in that language: a video line joins its picture with that language's sound and its size is theirs, and <g2>Audio only</g2> (as the site has it), <g3>MP3</g3>, <g4>Opus</g4> and <g5>FLAC</g5> take that language's sound. A video line whose file carries another language's sound (YouTube's 360p in one file) isn't offered for a dubbed language; without ffmpeg, which joins a picture and a sound, only the sound in that language is.",
+   "text": "<g1>质量选项随之变化。</g1>列表中的每一行都将使用该语言：视频行将画面与该语言的音轨结合，其大小也随之变化；<g2>仅音频</g2>（按网站提供的方式）、<g3>MP3</g3>、<g4>Opus</g4>和<g5>FLAC</g5>都将采用该语言的音轨。如果视频文件包含其他语言的音轨（例如 YouTube 的 360p 视频文件），则不会为配音语言提供该视频行；如果没有 ffmpeg（用于合并画面和音轨），则只提供该语言的音轨。"
+  },
   "531dcc0b52cbdb34": {
    "source": "JSON for scripts and programs",
    "text": "用于脚本和程序的 JSON"
@@ -6374,10 +6422,6 @@
    "source": "A small file",
    "text": "小文件"
   },
-  "55a523d7ca4b905f": {
-   "source": "Thanks to",
-   "text": "鸣谢"
-  },
   "55ecea9df3d3ed23": {
    "source": "Paste the address of a playlist (<x1/>) or a channel's videos (<x2/>) and click <g3>Look up</g3>. Instead of one video's qualities, the window lists the list's videos, each with its length.",
    "text": "粘贴播放列表 (<x1/>) 或频道视频 (<x2/>) 的地址，然后点击 <g3>查找</g3>。窗口不会显示单个视频的画质选项，而会列出播放列表中的视频及其时长。"
@@ -6510,10 +6554,6 @@
    "source": "Windows 10/11 and Linux; macOS to try",
    "text": "Windows 10/11 和 Linux；macOS 试用版"
   },
-  "57df30288a29fe94": {
-   "source": "Made possible by these amazing humans",
-   "text": "感谢这些杰出的人们，让这一切成为可能"
-  },
   "57e101e4403fd046": {
    "source": "Command",
    "text": "命令"
@@ -6565,6 +6605,10 @@
   "587c035cfef7393d": {
    "source": "Download complete: Open the file, or Open folder.",
    "text": "下载完成：打开文件，或打开文件夹。"
+  },
+  "5887a9bd344b6a9d": {
+   "source": "<g1>The sound's language</g1>: every video of the list downloads with <g2>Options → Regional → Videos' sound</g2>'s language when it has it, else its original (<g3>The sound's language</g3>).",
+   "text": "<g1>音轨语言</g1>：列表中的每个视频都会下载<g2>选项 → 区域 → 视频音轨</g2>中选择的语言（如果可用），否则下载原始语言（<g3>音轨语言</g3>）。"
   },
   "5887d550311226da": {
    "source": "Open that menu (Windows and Linux)",
@@ -6641,6 +6685,10 @@
   "595e56faac06617a": {
    "source": "<x1/><g2>This website: its download links lead to GitHub Releases</g2>",
    "text": "<x1/><g2>本网站：其下载链接指向 GitHub Releases</g2>"
+  },
+  "597958441decae54": {
+   "source": "The windows are drawn with OpenGL (eframe's glow) or with the system's own graphics API through eframe's wgpu, with that one backend only: Direct3D 12 on Windows (the default there), Vulkan on Linux, Metal on macOS (choices there; OpenGL stays their default until real graphics cards have tried them, #206). View → Draw with picks one, from the next start. One code path does it on every system (<x1/>): when the chosen one can't start, the other one is tried, so the windows always open. A watched start with the system's API leaves a marker until its first frame is drawn: a start that ends before it (a crash inside the driver), one whose first frame doesn't come within 10 seconds (MDM then starts again with OpenGL), or a graphics card lost twice in 10 minutes is remembered with its reason, which the menu shows. A way that can't start within 10 minutes of a lost card isn't remembered: its driver may still be resetting (#1974: Direct3D 12 then finds only WARP), so the next start tries it again. With OpenGL, a window eframe can't paint (its context can't be made current on it, its frame can't be shown) is skipped and painted again 100 ms later; one whose paints keep failing for seconds is a lost device too (MDM starts again; twice in 10 minutes, OpenGL is remembered as failing on Windows). wgpu-core unwraps some of the driver's results instead of calling the device-lost callback (#2128: <x2/> on Direct3D 12's DXGI_ERROR_DEVICE_REMOVED): the panic hook (<x3/>) hands such a panic, from wgpu's own code, to the same loss handling (<x4/>), so it starts MDM again rather than end it with a report. On Windows, a freeze or a crash whose report shows the window's or the crashed thread inside OpenGL's driver is remembered too, by the crash report's window (<x5/>), from the stack's modules (#847, #1659). The fork's eframe tells MDM through its viewport hooks (<x6/>, #1448).",
+   "text": "窗口通过 OpenGL（eframe 的 glow）或通过 eframe 的 wgpu 使用系统自身的图形 API 绘制，且仅使用一个后端：Windows 上是 Direct3D 12（默认），Linux 上是 Vulkan，macOS 上是 Metal（这些是选项；OpenGL 仍是它们的默认，直到在真实显卡上测试过它们，#206）。“视图 → 绘制方式”选择一个，从下次启动开始生效。所有系统都使用一个代码路径 <x1/>：当选定的后端无法启动时，会尝试另一个，因此窗口总能打开。使用系统 API 的受监控启动会在绘制第一帧之前留下标记：如果启动在此之前结束（驱动程序内部崩溃）、第一帧在 10 秒内未出现（MDM 会再次使用 OpenGL 启动），或显卡在 10 分钟内丢失两次，则会记住原因，并在菜单中显示。显卡丢失后 10 分钟内无法启动的方式不会被记住：其驱动程序可能仍在重置中（#1974：Direct3D 12 此时只能找到 WARP），因此下次启动会再次尝试。对于 OpenGL，如果 eframe 无法绘制窗口（其上下文无法在其上变为当前，其帧无法显示），则会跳过并延迟 100 毫秒再次绘制；如果绘制持续失败数秒，则也视为设备丢失（MDM 会再次启动；如果在 10 分钟内发生两次，则 OpenGL 在 Windows 上被记住为失败）。wgpu-core 会解包一些驱动程序的结果，而不是调用设备丢失回调（#2128：<x2/> 在 Direct3D 12 的 DXGI_ERROR_DEVICE_REMOVED 上）：panic hook <x3/> 会将来自 wgpu 自身代码的此类 panic 交给相同的丢失处理 <x4/>，因此它会再次启动 MDM，而不是以报告结束。在 Windows 上，如果崩溃报告显示窗口或崩溃线程在 OpenGL 驱动程序内部，则冻结或崩溃也会被崩溃报告窗口 <x5/> 从堆栈模块中记住（#847，#1659）。fork 的 eframe 通过其视口钩子 <x6/> 告知 MDM（#1448）。"
   },
   "598886119cab837f": {
    "source": "<g1>A web page's address.</g1> Paste or copy the address of a page (<x2/>) and MDM reads the page and lists the links on it, as the browser's <g3>Download all links</g3> does, in a package named after the page. The page itself is left unticked. This works for addresses that came on their own (pasted, copied, typed, in a list), not for the links found on a page, so MDM never wanders off through a site. MDM reads only what the page itself holds: links a page's scripts add after it loads come only through the browser.",
@@ -6898,6 +6946,10 @@
    "source": "<g1>Themes: View → Theme</g1> (<g2>#45</g2>). <g3>Classic</g3> is MDM's look, unchanged and still the default. <g4>Native</g4> takes your system's colours: Windows' accent colour and, when it is on, its contrast theme; the desktop's accent colour and higher-contrast setting on Linux (GNOME 47 and later, KDE Plasma); the accent colour on macOS; it follows them when they change. <g5>High contrast</g5> is black and white with a bright accent, every edge drawn and text at 7:1 or more. A theme applies at once, light and dark alike, and theme files in the themes folder (<g6>View → Theme → Open themes folder</g6>) are listed too; High contrast is itself such a file, in the same format. Six style themes keep the layout and bring their own control shapes, icons and, on Windows, a title bar MDM draws (resizing, Snap Layouts on Maximize, double-click and Alt+Space work as with the system's):",
    "text": "<g1>主题：视图 → 主题</g1>（<g2>#45</g2>）。<g3>经典</g3>是 MDM 的默认外观，保持不变。<g4>原生</g4>会采用您的系统颜色：Windows 的强调色，以及在启用时的高对比度主题；Linux（GNOME 47 及更高版本，KDE Plasma）的桌面强调色和高对比度设置；macOS 的强调色；当它们改变时，MDM 也会随之改变。<g5>高对比度</g5>是黑白配色，带有明亮的强调色，所有边缘都已绘制，文本对比度达到 7:1 或更高。主题会立即应用，无论亮色还是深色模式，主题文件夹（<g6>视图 → 主题 → 打开主题文件夹</g6>）中的主题文件也会被列出；“高对比度”本身就是这样一个文件，格式相同。六种样式主题保留了布局，并带来了它们自己的控件形状、图标，以及在 Windows 上由 MDM 绘制的标题栏（调整大小、“最大化”时的 Snap Layouts、双击和 Alt+Space 键功能与系统一致）："
   },
+  "5d2c7643a267b3bc": {
+   "source": "The phone's progress bars' edge",
+   "text": "手机进度条的边缘"
+  },
   "5d308ddce7c400ff": {
    "source": "Careful with your disk",
    "text": "小心您的磁盘"
@@ -7077,6 +7129,10 @@
   "5f5b41825472107a": {
    "source": "x64.zip",
    "text": "x64.zip"
+  },
+  "5f5b524c4b8007ec": {
+   "source": "A go action's bottom edge",
+   "text": "“开始”操作的底部边缘"
   },
   "5f724f5f6e6beb8e": {
    "source": "<g1>The main window</g1> you know: categories, the download list, the progress window with every connection's share, queues and the <g2>Scheduler</g2>, the speed limiter, Sites Logins, and <g3>Options</g3> where you expect them, every control working. Day and dark mode.",
@@ -7574,6 +7630,10 @@
    "source": "The video download button moves to a free corner instead of covering a control of the page, such as a thumbnail's watch-later button (<g1>#421</g1>). Dragging it still puts it where you want it.",
    "text": "视频下载按钮会移动到空闲角落，而不是覆盖页面上的控件，例如缩略图的稍后观看按钮（<g1>#421</g1>）。拖动它仍然可以将其放置在您想要的位置。"
   },
+  "65d77274f66bcf3a": {
+   "source": "A torrent stopped by one of these says so in its event log, and isn't shared again when MDM starts. Raise or turn off the limit to share it again. - <g1>Limit uploading for all torrents to</g1> — off by default. Caps what all your torrents together send to other peers, while they download and while they share. A torrent's own upload limit, in its progress window, applies on top of it. - <g2>Open magnet links and .torrent files with Mister Download Manager</g2> — Windows then opens magnet links in your browser and <x3/> files in Explorer with MDM. This is for your Windows account only. It also lists MDM in Windows' <g4>Settings → Apps → Default apps</g4> for <x5/> and <x6/>. A program already chosen there (or in <g7>Open with</g7>) stays first, because Windows lets only you change that choice: when you turn the setting on and Windows still opens them with another program, MDM says which and opens its own <g8>Default apps</g8> page, where you set <g9>MAGNET</g9> and <g10>.torrent</g10> to Mister Download Manager. Firefox can keep a choice of its own for magnet links: when <g11>magnet</g11> is listed in its <g12>Settings → General → Applications</g12>, set its action to Mister Download Manager (shown as the default once Windows has it) or to <g13>Always ask</g13>. The setup can turn it on for you. It also decides whether the browser add-on hands <x14/> downloads and plain clicks on <x15/> links to MDM: off, they stay with the browser for your own torrent program, even with <x16/> in <g17>Options → File types</g17> (right-click → <g18>Download with Mister Download Manager</g18> still sends them). It starts as you chose in the setup; a portable copy, or an MDM updated from an earlier version, starts with it on when your system already opens <x19/> files with this MDM (or you had ticked it), off otherwise. From then on it stays as you leave it. On Linux it makes MDM your desktop's default app for them; on macOS, their default app (Finder offers MDM in <g20>Open With</g20> for <x21/> files either way, and a double-click opens them in MDM when no other app is their default).",
+   "text": "被此限制停止的种子会在其事件日志中显示，并且 MDM 启动时不会再次分享。提高或关闭此限制可再次分享。 - <g1>将所有种子的上传速度限制为</g1> — 默认关闭。限制所有种子在下载和分享时向其他对等点发送的总数据量。种子自身进度窗口中的上传限制会在此基础上生效。 - <g2>使用 Mister Download Manager 打开磁力链接和 .torrent 文件</g2> — 之后 Windows 会在浏览器中用 MDM 打开磁力链接，并在文件资源管理器中用 MDM 打开 <x3/> 文件。此设置仅适用于您的 Windows 账户。它还会将 MDM 列入 Windows 的<g4>设置 → 应用 → 默认应用</g4>中，用于 <x5/> 和 <x6/>。如果已有程序被选为默认（或在<g7>打开方式</g7>中），它将保持优先，因为 Windows 只允许您更改此选择：当您打开此设置但 Windows 仍用其他程序打开它们时，MDM 会提示是哪个程序，并打开其自身的<g8>默认应用</g8>页面，您可以在其中将 <g9>MAGNET</g9> 和 <g10>.torrent</g10> 设置为 Mister Download Manager。Firefox 可以保留其对磁力链接的自有选择：当 <g11>magnet</g11> 列在其<g12>设置 → 常规 → 应用程序</g12>中时，将其操作设置为 Mister Download Manager（一旦 Windows 设置后会显示为默认）或 <g13>总是询问</g13>。安装程序可以为您打开此设置。它还决定浏览器附加组件是否将 <x14/> 下载和直接点击 <x15/> 链接交给 MDM：如果关闭，它们将保留在浏览器中，由您自己的种子程序处理，即使 <x16/> 在<g17>选项 → 文件类型</g17>中（右键点击 → <g18>使用 Mister Download Manager 下载</g18> 仍会发送它们）。它会根据您在安装时的选择启动；便携版或从早期版本更新的 MDM，如果您的系统已用此 MDM 打开 <x19/> 文件（或您已勾选），则默认开启，否则关闭。此后它将保持您离开时的状态。在 Linux 上，它会使 MDM 成为您桌面上的默认应用程序；在 macOS 上，MDM 成为它们的默认应用程序（Finder 无论如何都会在<g20>打开方式</g20>中为 <x21/> 文件提供 MDM，如果没有其他应用程序是其默认，双击它们会在 MDM 中打开）。"
+  },
   "662e8cdda4078826": {
    "source": "32 MiB, one connection in three crawls at 128 KB/s",
    "text": "32 MiB，三次抓取中一次连接，速度 128 KB/秒"
@@ -7654,6 +7714,10 @@
    "source": "Add a download from your phone, or from another computer at home, and watch it run on the computer where MDM is: paste a link or a magnet link, send a <x1/> file, see the list with its progress, and pause, start or remove downloads. Your phone opens a small page that MDM itself serves; nothing is installed on the phone, and no outside service is involved.",
    "text": "从手机或家中另一台电脑添加下载，并在运行 MDM 的电脑上查看其运行情况：粘贴链接或磁力链接，发送 <x1/> 文件，查看包含进度、暂停、开始或删除下载的列表。您的手机会打开 MDM 自身提供的小页面；手机上无需安装任何东西，也不涉及任何外部服务。"
   },
+  "671ff87e9eb44d0e": {
+   "source": "A switch's edge while it is off",
+   "text": "开关关闭时的边缘"
+  },
   "672bb40599be27bc": {
    "source": "Choose who looks up names",
    "text": "选择名称解析器"
@@ -7717,10 +7781,6 @@
   "6827e4a6218bda8d": {
    "source": "7z and RAR archives keep their files in blocks whose place in the file 7-Zip's test doesn't give, and a split archive's volumes are separate downloads: those are tested, and offered for <g1>Redownload</g1> when damaged, never repaired in part.",
    "text": "7z 和 RAR 压缩包将其文件保存在块中，7-Zip 的测试不会提供这些块在文件中的位置，并且分卷压缩包的每个分卷都是单独的下载：这些压缩包会进行测试，并在损坏时提供<g1>重新下载</g1>，但绝不会部分修复。"
-  },
-  "6837961868984d5a": {
-   "source": "Choose <g1>Subtitles</g1> if you want them (see below). <g2>Embed chapters</g2> is ticked: see <g3>Chapters</g3>. To keep only a stretch of it, tick <g4>Only a part</g4>: see <g5>Download only a part</g5>.",
-   "text": "如果需要字幕，请选择<g1>字幕</g1>（见下文）。<g2>嵌入章节</g2>已勾选：请参阅<g3>章节</g3>。如果只想保留其中一部分，请勾选<g4>仅下载部分内容</g4>：请参阅<g5>仅下载部分内容</g5>。"
   },
   "684645667b5fa81d": {
    "source": "2. Save downloads to the stick",
@@ -7874,10 +7934,6 @@
    "source": "The Scheduler: a queue started and stopped by the clock.",
    "text": "计划程序：队列按设定时间启动和停止。"
   },
-  "6a807dbe0787cc11": {
-   "source": "MDM remembers the columns, their widths and the sort order. A list from an earlier version gets <g1>Save To</g1> at its end; untick it there if you don't want it.",
-   "text": "MDM 会记住列、列宽和排序顺序。来自早期版本的列表会在末尾添加<g1>保存到</g1>；如果不需要，请取消勾选。"
-  },
   "6a9ae6387d051ae5": {
    "source": "An unchecked box's or radio's inside",
    "text": "未选中复选框或单选框的内部"
@@ -7933,6 +7989,10 @@
   "6b4da849d7465ea3": {
    "source": "Options, File types: the file types MDM takes from the browser, and the sites it leaves alone",
    "text": "选项 → 文件类型：MDM 从浏览器接管的文件类型，以及它不处理的网站"
+  },
+  "6b5d69e5dec5c740": {
+   "source": "The tile a file's type is written on in the phone's list",
+   "text": "手机列表中显示文件类型的方块"
   },
   "6b6efc5ebc7172c7": {
    "source": "Run the highlighted item",
@@ -8470,10 +8530,6 @@
    "source": "are a handful of colours (<x1/>, <x2/>, <x3/>, <x4/>, <x5/>, <x6/>, <x7/>, <x8/>, <x9/>) that MDM spreads over every control. <x10/> and <x11/> give each side its own.",
    "text": "是 MDM 分布到每个控件上的一些颜色（<x1/>、<x2/>、<x3/>、<x4/>、<x5/>、<x6/>、<x7/>、<x8/>、<x9/>）。<x10/> 和 <x11/> 为每一侧提供自己的颜色。"
   },
-  "71de62195d0aad7d": {
-   "source": "Its downloads leave the way the app's do: through <g1>Options → Proxy / Socks</g1> (no proxy, <g2>Use system settings</g2> with its <x3/> / <x4/> / <x5/> variables and the system's automatic configuration script, an automatic configuration script, fetched before the command starts, or a manual proxy with its login) and its <g6>Network adapter</g6>, with the DNS of <g7>Options → Connection</g7>. That covers <x8/>, <x9/>, the video, playlist and gallery commands (yt-dlp and gallery-dl too), the <x10/> commands, and torrents when Torrent settings' <g11>Use the proxy</g11> is on. For one run, <x12/> takes the place of Options' proxy: <x13/>, <x14/>, or a proxy's address, <x15/>, <x16/>, <x17/>, <x18/> (the proxy looks the sites' names up), <x19/>, <x20/>. A password is never taken on the command line, where other programs can read it: write the user name in the address (<x21/>) and put the password in the <x22/> environment variable. <x23/> and <x24/> also have <x25/> and <x26/>, and <x27/> and <x28/> <x29/> (<x30/> for none), for the same.",
-   "text": "其下载方式与应用内相同：通过<g1>选项 → 代理/SOCKS</g1>（无代理，<g2>使用系统设置</g2>及其<x3/>/<x4/>/<x5/>变量和系统自动配置脚本，在命令开始前获取的自动配置脚本，或带登录信息的手动代理）及其<g6>网络适配器</g6>，并使用<g7>选项 → 连接</g7>中的DNS。这涵盖了<x8/>、<x9/>、视频、播放列表和图库命令（包括yt-dlp和gallery-dl），<x10/>命令，以及当“种子设置”中的<g11>使用代理</g11>开启时的种子下载。对于单次运行，<x12/>取代了“选项”中的代理：<x13/>、<x14/>，或代理地址，<x15/>、<x16/>、<x17/>、<x18/>（代理查找站点名称），<x19/>、<x20/>。密码绝不会通过命令行获取，因为其他程序可以读取它：将用户名写入地址（<x21/>），并将密码放入<x22/>环境变量中。<x23/>和<x24/>也有<x25/>和<x26/>，以及<x27/>和<x28/><x29/>（<x30/>表示无），用于相同目的。"
-  },
   "71e90b70c32a4238": {
    "source": "<g1>Download list</g1> (right). One row per download. See <g2>The download list</g2>.",
    "text": "<g1>下载列表</g1>（右侧）。每行一个下载。请参阅<g2>下载列表</g2>。"
@@ -8501,6 +8557,10 @@
   "72769bded1d786a9": {
    "source": "Paste a Google Drive link as it is, the one <g1>Share → Copy link</g1> gives:",
    "text": "直接粘贴 Google Drive 链接，即<g1>分享 → 复制链接</g1>生成的链接："
+  },
+  "7297ca101de5145e": {
+   "source": "The list couldn't be read from GitHub when this page was built. Everyone is on GitHub meanwhile, in the project's <g1>pull requests</g1> and <g2>issues</g2>.",
+   "text": "此页面构建时无法从 GitHub 读取列表。在此期间，所有贡献者都在 GitHub 项目的<g1>拉取请求</g1>和<g2>议题</g2>中。"
   },
   "729a19fc6ce418f9": {
    "source": "Reporting problems",
@@ -8553,6 +8613,10 @@
   "73017561887d4ea2": {
    "source": "<g1><x2/><x3/></g1><g4>5 stars:</g4><g5><g6></g6></g5><g7><x8/></g7><g9>Yours</g9>",
    "text": "<g1><x2/><x3/></g1><g4>5 星：</g4><g5><g6></g6></g5><g7><x8/></g7><g9>您的评分</g9>"
+  },
+  "73032f718f6d2a91": {
+   "source": "A sheet rising from the bottom of the phone's screen (Add a link)",
+   "text": "从手机屏幕底部升起的面板（添加链接）"
   },
   "730e5c154fbc775c": {
    "source": "Select it and click <g1>Resume</g1>.",
@@ -8786,6 +8850,10 @@
    "source": "MDM's log (<x1/> in <g2>MDM's data folder</g2>) says where it listens, for example <x3/>. That is one socket for IPv4 and IPv6 (and one UDP socket for uTP), so on Windows <x4/> (IPv4 only) doesn't list it; <x5/> or <x6/> does, under <x7/> or <x8/> (and <x9/> the uTP one).",
    "text": "MDM 的日志（<x1/>在<g2>MDM 的数据文件夹</g2>中）会显示它监听的位置，例如<x3/>。这是一个用于 IPv4 和 IPv6 的套接字（以及一个用于 uTP 的 UDP 套接字），因此在 Windows 上，<x4/>（仅限 IPv4）不会列出它；<x5/>或<x6/>会在<x7/>或<x8/>下显示（<x9/>显示 uTP 的）。"
   },
+  "7649e7e5c8296753": {
+   "source": "The phone's progress bars' fill",
+   "text": "手机进度条的填充色"
+  },
   "7656183623a80fa6": {
    "source": "The main window in the Aqua theme",
    "text": "Aqua 主题下的主窗口"
@@ -8974,10 +9042,6 @@
    "source": "You need your own paid account with one of these services: MDM doesn't sell or include one. Sharing an account or its links breaks the services' terms and can get the account suspended.",
    "text": "您需要拥有这些服务之一的付费账户：MDM 不出售或包含任何账户。共享账户或其链接会违反服务条款，并可能导致账户被暂停。"
   },
-  "7931468b8d7d517a": {
-   "source": "<x1/> <g2>Everyone who helped</g2>",
-   "text": "<x1/> <g2>所有提供帮助的人</g2>"
-  },
   "7957b18548166390": {
    "source": "Questions and answers — Mister Download Manager",
    "text": "常见问题 — Mister Download Manager"
@@ -9013,6 +9077,10 @@
   "79c3966deb868963": {
    "source": "When the link has expired",
    "text": "当链接已过期时"
+  },
+  "79cfd89e18540e74": {
+   "source": "<g1>For every video and playlist</g1>: <g2>Options → Regional → Videos' sound</g2> chooses one language, which every video looked up starts on when it has it (in <g3>Download video</g3>, where you can still choose another, and in the button over a video) and which every video of a playlist downloads with. A video without that language comes with its original sound. <g4>Each video's original</g4>, the default, keeps every video in the language it was made in.",
+   "text": "<g1>对于每个视频和播放列表</g1>：<g2>选项 → 区域 → 视频音轨</g2>选择一种语言，当视频包含该语言时，所有查找的视频都将以此语言开始（在<g3>下载视频</g3>中，您仍然可以选择其他语言，以及视频上方的按钮），并且播放列表中的每个视频都将以此语言下载。不含该语言的视频将使用其原始音轨。<g4>每个视频的原始音轨</g4>是默认选项，它会保留每个视频的原始制作语言。"
   },
   "79d1afa0e65a1570": {
    "source": "<g1>Video helpers</g1> (below).",
@@ -9150,6 +9218,10 @@
    "source": "Browsers installed as a Flatpak or a Snap run in a sandbox, which decides whether they can reach MDM.",
    "text": "以 Flatpak 或 Snap 形式安装的浏览器在沙盒中运行，能否访问 MDM 取决于沙盒设置。"
   },
+  "7bbf03f5b17c81f6": {
+   "source": "A <x1/> file or a plain click on a <x2/> link goes to MDM only while <g3>Tasks → Torrent settings → Open magnet links and .torrent files with Mister Download Manager</g3> is on. Off, the browser keeps it and opens it in your own torrent program; right-click → <g4>Download with Mister Download Manager</g4> sends it either way. See <g5>Torrents</g5>.",
+   "text": "只有当<g3>任务 → 种子设置 → 使用 Mister Download Manager 打开磁力链接和 .torrent 文件</g3>开启时，<x1/>文件或直接点击<x2/>链接才会发送到 MDM。如果关闭，浏览器会自行处理并在您自己的种子程序中打开；右键点击 → <g4>使用 Mister Download Manager 下载</g4>则无论如何都会发送到 MDM。详见<g5>种子</g5>。"
+  },
   "7bbfd6a588b5c2c4": {
    "source": "Where a tooltip's text wraps",
    "text": "工具提示文本换行位置"
@@ -9201,10 +9273,6 @@
   "7c5a4c12e8dbea2f": {
    "source": "Apple Silicon",
    "text": "Apple Silicon"
-  },
-  "7c5fbe4cad8057a6": {
-   "source": "Download a torrent, or only some of its files. If some of its files are already in the folder, it stops and names them; <x1/> uses them instead (what matches is kept, the rest downloaded). With Torrent settings' <g2>Add the trackers of this public list to public torrents</g2> on, a public torrent gets the list's trackers too, as in the app.",
-   "text": "下载种子，或仅下载其部分文件。如果其部分文件已在文件夹中，它会停止并列出这些文件；<x1/> 则使用这些文件（匹配的保留，其余下载）。如果“种子设置”中的<g2>将此公共列表的追踪器添加到公共种子</g2>已开启，公共种子也会获得列表中的追踪器，与应用程序中相同。"
   },
   "7c949f90bb503dc8": {
    "source": "Vivaldi",
@@ -9566,6 +9634,10 @@
    "source": "With a VPN or proxy program, allow connections to <x1/> (your own computer): the browser's helper reaches MDM through one.",
    "text": "使用 VPN 或代理程序时，请允许连接到 <x1/>（您自己的计算机）：浏览器的辅助程序通过它连接到 MDM。"
   },
+  "801d199d4b8fb9d1": {
+   "source": "<g1>Google Docs, Sheets and Slides</g1> come as Word (<x2/>), Excel (<x3/>) and PowerPoint (<x4/>) files, Drawings as <x5/>; their size shows once they are looked up. <g6>Forms, shortcuts and Sites</g6> aren't files: they are left out, and the Source line says how many.",
+   "text": "<g1>Google 文档、表格和幻灯片</g1>将作为 Word (<x2/>)、Excel (<x3/>) 和 PowerPoint (<x4/>) 文件下载，绘图将作为<x5/>下载；一旦查找完毕，其大小就会显示。<g6>表单、快捷方式和网站</g6>不是文件：它们将被忽略，来源行会显示忽略的数量。"
+  },
   "802bfd4bcc1b177c": {
    "source": "<g1>Your proxy</g1>, if you set one in <g2>Options → Proxy / Socks</g2>, and your network's proxy auto-config script, if you point MDM at one.",
    "text": "<g1>您的代理</g1>，如果您在<g2>选项 → 代理/Socks</g2>中设置了代理，以及您网络的代理自动配置脚本，如果您将 MDM 指向其中一个。"
@@ -9593,6 +9665,10 @@
   "806bd0646731ef21": {
    "source": "Fields (besides <x1/>)",
    "text": "字段（除了 <x1/>）"
+  },
+  "8089f42b5052e5f8": {
+   "source": "A button's face on the phone",
+   "text": "手机上按钮的表面"
   },
   "808ac1f47da4b1bc": {
    "source": "A download's progress.",
@@ -9693,6 +9769,10 @@
   "818f85cc4313eea3": {
    "source": "An accent button's text pressed",
    "text": "强调按钮被按下时的文本"
+  },
+  "81a6d52e1ff99291": {
+   "source": "An address on the phone",
+   "text": "手机上的地址"
   },
   "81b50fe3972d72af": {
    "source": "<g1>Offline (404)</g1>: it doesn't. The link is unticked.",
@@ -10154,6 +10234,10 @@
    "source": "Why does MDM show a larger memory figure than IDM? — Mister Download Manager",
    "text": "为什么 MDM 显示的内存占用比 IDM 大？— Mister Download Manager"
   },
+  "87ece29f4c3b6033": {
+   "source": "The edges of the phone's bars and cards",
+   "text": "手机的栏和卡片边缘"
+  },
   "87fdb00b527c2d1d": {
    "source": "What is different",
    "text": "不同之处"
@@ -10238,6 +10322,10 @@
    "source": "Keep <x1/> slots, such as <x2/> or <x3/>, exactly as they are. You can move them within the sentence.",
    "text": "保留<x1/>占位符（例如<x2/>或<x3/>），不要做任何更改。可以在句子中移动它们。"
   },
+  "88f8884b56911ff7": {
+   "source": "The segment bar's edge on the phone",
+   "text": "手机上分段条的边缘"
+  },
   "890136b333792ffd": {
    "source": "The progress window's Status value",
    "text": "进度窗口的“状态”值"
@@ -10281,6 +10369,10 @@
   "8974e30f77179c14": {
    "source": "<g1>A recording yt-dlp finished but MDM didn't make an MP4 of</g1> (a try that failed just after, or MDM closed meanwhile) is still MPEG-TS under the MP4's name. Before the download starts again, MDM makes it an MP4 with the same check (the list says <g2>Merging</g2> meanwhile, and a Stop waits for it, then stops the download before anything else runs): when the MP4 holds all of it, it is the download. Otherwise the recording is kept as <x3/> and the download starts over. Without MDM's ffmpeg it is set aside the same way. The same goes for a normal video in pieces (HLS) MDM's engine left as MPEG-TS in <x4/> when yt-dlp failed or was stopped while it fixed it up.",
    "text": "<g1>yt-dlp 已完成但 MDM 未制作 MP4 的录制</g1>（紧随其后的尝试失败，或 MDM 在此期间关闭）仍是 MP4 名称下的 MPEG-TS。在下载再次开始之前，MDM 会通过相同的检查将其制作成 MP4（在此期间列表显示<g2>正在合并</g2>，并且“停止”会等待它，然后停止下载，再运行其他任何操作）：当 MP4 包含所有内容时，它就是下载内容。否则，录制内容将保留为<x3/>，下载重新开始。如果没有 MDM 的 ffmpeg，它也会以相同方式被搁置。当 yt-dlp 失败或在修复过程中被停止时，MDM 引擎将分段的普通视频（HLS）保留为<x4/>中的 MPEG-TS，情况也相同。"
+  },
+  "8983917050e74616": {
+   "source": "A chosen row on the phone (a video's quality)",
+   "text": "手机上选中的行（视频质量）"
   },
   "89c2ac8b048f39e1": {
    "source": "The next choice of a drop-down list or radio group; a number up or down",
@@ -10466,6 +10558,10 @@
    "source": "The full terms are in the <g1>Terms of use</g1>.",
    "text": "完整条款请参见<g1>使用条款</g1>。"
   },
+  "8c53b522ef0ea7b8": {
+   "source": "A paused download's bar on the phone",
+   "text": "手机上已暂停下载的进度条"
+  },
   "8c6583c8229f13c3": {
    "source": "Downloads and torrents in one app, stable on Android",
    "text": "在一个应用程序中处理下载和种子，在 Android 上运行稳定"
@@ -10529,6 +10625,10 @@
   "8d2e4423f6df4df8": {
    "source": "3. Using it responsibly",
    "text": "3. 负责任地使用"
+  },
+  "8d4354d7a51dde60": {
+   "source": "The phone's secondary text: sizes, times, labels",
+   "text": "手机次要文本：大小、时间、标签"
   },
   "8d4869bfb019fbaa": {
    "source": "87 languages",
@@ -10650,6 +10750,10 @@
    "source": "A button for each type found (<g1>JPEG</g1>, <g2>PNG</g2>, <g3>WEBP</g3>, <g4>GIF</g4>, <g5>AVIF</g5>, <g6>SVG</g6>, ..., <g7>Other</g7>), with how many of each: click one to leave that type out, again to take it back. The type is what the address says (its file extension, or the format an image service names in it).",
    "text": "为每种找到的类型（<g1>JPEG</g1>、<g2>PNG</g2>、<g3>WEBP</g3>、<g4>GIF</g4>、<g5>AVIF</g5>、<g6>SVG</g6>、...、<g7>其他</g7>）提供一个按钮，并显示每种类型的数量：点击一次可排除该类型，再次点击可恢复。类型由地址决定（其文件扩展名，或图片服务在其中命名的格式）。"
   },
+  "8f04ec0bf51d3f52": {
+   "source": "A button's bottom edge on the phone",
+   "text": "手机上按钮的底部边缘"
+  },
   "8f085588eab5dbf1": {
    "source": "<g1>RSS feeds</g1><g2>Follow torrent feeds, and let rules add the new episodes you want, each one only once.</g2>",
    "text": "<g1>RSS 源</g1><g2>关注种子 RSS 源，设置规则自动添加您想要的新剧集，每集只添加一次。</g2>"
@@ -10714,6 +10818,10 @@
    "source": "<g1>Reading the dump.</g1> The monitor reads the dump with Mozilla's <x2/>. It uses the release's Breakpad symbols when they are found. A build from source can also read the native debug info beside it (its <x3/>, DWARF) when built with <x4/>; the shipped app goes without that reader, several MB. The report's <g5>Signature</g5> (for example <x6/>) stays the same across reports of one problem, and the window searches existing issues for it.",
    "text": "<g1>读取转储文件。</g1> 监视器使用 Mozilla 的 <x2/> 读取转储文件。如果找到发布版本的 Breakpad 符号，就会使用这些符号。使用 <x4/> 构建的源码版本也可以读取旁边的原生调试信息（其 <x3/>，DWARF）；随附的应用不包含该读取器，因为它会占用几 MB。报告的<g5>签名</g5>（例如 <x6/>）在同一问题的多份报告中保持不变，窗口会据此搜索现有问题。"
   },
+  "8fde967b5a46f048": {
+   "source": "A go action's face (Start download, Add link): MDM's green",
+   "text": "“开始”操作的表面（开始下载、添加链接）：MDM 绿色"
+  },
   "8fe7cc9878663c27": {
    "source": "To watch a video while it downloads, tick <g1>Download in order</g1> (see <g2>Download in order</g2>).",
    "text": "要边下载边观看视频，请勾选<g1>按顺序下载</g1>（参见<g2>按顺序下载</g2>）。"
@@ -10733,6 +10841,10 @@
   "9043acfd376ea96d": {
    "source": "Corner radius of egui's own widgets",
    "text": "egui 自身小部件的圆角半径"
+  },
+  "904debe3867eee16": {
+   "source": "When the video's sound comes in several languages, choose one in <g1>Sound</g1> (see <g2>The sound's language</g2>). Choose <g3>Subtitles</g3> if you want them (see below). <g4>Embed chapters</g4> is ticked: see <g5>Chapters</g5>. To keep only a stretch of it, tick <g6>Only a part</g6>: see <g7>Download only a part</g7>. For a sound alone, <g8>Put the video's thumbnail in the audio file as its cover</g8> is ticked: see <g9>A cover for the sound</g9>.",
+   "text": "如果视频音轨有多种语言，请在<g1>音轨</g1>中选择一种（详见<g2>音轨语言</g2>）。如果需要字幕，请选择<g3>字幕</g3>（详见下文）。<g4>嵌入章节</g4>已勾选：详见<g5>章节</g5>。若只想保留视频的一部分，请勾选<g6>仅下载部分内容</g6>：详见<g7>仅下载部分内容</g7>。对于纯音频文件，<g8>将视频缩略图作为封面放入音频文件</g8>已勾选：详见<g9>音频封面</g9>。"
   },
   "906a0cbc955706d5": {
    "source": "Not yet",
@@ -10806,6 +10918,10 @@
    "source": "<g1>All Downloads</g1> — everything, with a node per category below it.",
    "text": "<g1>所有下载</g1> — 显示所有下载，下方按类别列出各个节点。"
   },
+  "915d565c7d8de1f1": {
+   "source": "A program's type on its tile",
+   "text": "程序磁贴上的程序类型"
+  },
   "91612a24a2045c1f": {
    "source": "Everything the app, its browser extension and this website do with your data is in the <g1>privacy policy</g1>.",
    "text": "应用程序、其浏览器扩展和本网站对您的数据所做的所有操作均在<g1>隐私政策</g1>中。"
@@ -10853,10 +10969,6 @@
   "91f7b61e72ddf0bc": {
    "source": "<g1>Acceleration and resume</g1><g2>A file split over up to 32 connections, re-split until the last byte, and resumed after any crash.</g2>",
    "text": "<g1>加速与续传</g1><g2>文件可拆分为最多 32 个连接，重新拆分直到最后一个字节，并在任何崩溃后恢复下载。</g2>"
-  },
-  "92055d4da1d101c5": {
-   "source": "<x1/> people who sent a pull request, reported a problem or joined a conversation on GitHub. <g2>Meet them all</g2>",
-   "text": "<x1/> 在 GitHub 上提交拉取请求、报告问题或参与讨论的人们。<g2>认识他们</g2>"
   },
   "92078a4a178bf949": {
    "source": "A title bar MDM draws, while its window isn't the active one (transparent: as when active)",
@@ -10921,6 +11033,10 @@
   "92d2f17185856c3e": {
    "source": "Does MDM collect my data?",
    "text": "MDM 会收集我的数据吗？"
+  },
+  "92e7e76684e53831": {
+   "source": "A sound saved alone has no picture, so music players show an empty square. With <g1>Put the video's thumbnail in the audio file as its cover</g1> ticked in <g2>Download video</g2> (under <g3>Embed chapters</g3>), the picture the site shows for that video becomes the file's cover once it is saved.",
+   "text": "单独保存的音频没有图片，因此音乐播放器会显示一个空白方块。在<g2>下载视频</g2>（<g3>嵌入章节</g3>下方）中勾选<g1>将视频缩略图作为封面放入音频文件</g1>后，网站为该视频显示的图片将在保存后成为文件的封面。"
   },
   "92f5cb69284697ba": {
    "source": "The new address has to point at the same file. If it doesn't, MDM stops with <g1>the file changed on the server</g1>.",
@@ -11002,6 +11118,10 @@
    "source": "Tick <g1>Use Speed Limiter</g1>.",
    "text": "勾选<g1>使用限速器</g1>。"
   },
+  "93c1af55235224da": {
+   "source": "The phone's accent: the chosen tab's bar, a chosen chip, a switch that is on",
+   "text": "手机强调色：选中标签的栏、选中的芯片、已开启的开关"
+  },
   "93c39d173fb1932a": {
    "source": "<g1>A click on a link to a file type MDM takes</g1> goes to MDM. A download the page starts by itself (a script, or a link with no file name in its address that the server answers with a file) stays with Safari: use right-click → <g2>Download with Mister Download Manager</g2> for those.",
    "text": "<g1>点击 MDM 支持的文件类型链接</g1>会转到 MDM。页面自行启动的下载（脚本，或地址中没有文件名的链接，服务器以文件响应）会留在 Safari 中：对于这些下载，请使用右键点击 → <g2>使用 Mister Download Manager 下载</g2>。"
@@ -11082,10 +11202,6 @@
    "source": "No. MDM has no accounts, no analytics and no telemetry. It connects to the servers you download from and, each time it starts and once a day while it runs, asks GitHub whether a newer version exists (you can turn that off in Help → Check for updates). The browser extension talks only to MDM on your own computer. The details are in the privacy policy.",
    "text": "不。MDM 没有账户、分析或遥测功能。它连接到您下载文件的服务器，并且每次启动时以及运行时每天一次，会向 GitHub 查询是否有新版本（您可以在帮助 → 检查更新中关闭此功能）。浏览器扩展程序只与您电脑上的 MDM 通信。详细信息请参阅隐私政策。"
   },
-  "94d9a26fb4a04ccd": {
-   "source": "The list's <g1>Save To</g1> column shows the folder each download is saved in, so a file you sent somewhere else is easy to spot. Click its title, or choose <g2>View → Arrange files → By Save Path</g2>, to sort the list by folder. Like every column, right-click any column title to show or hide it, and drag it where you want it. <g3>Columns...</g3> in that menu (or <g4>View → Customize URL List...</g4>) opens a window to choose them all and their order at once, from the keyboard too.",
-   "text": "列表中的“<g1>保存到</g1>”列显示了每个下载文件保存的文件夹，因此您可以轻松找到发送到其他位置的文件。点击该列标题，或选择“<g2>视图 → 整理文件 → 按保存路径</g2>”，即可按文件夹对列表进行排序。与其他列一样，右键点击任意列标题可以显示或隐藏该列，并将其拖动到您想要的位置。该菜单中的“<g3>列...</g3>”（或“<g4>视图 → 自定义 URL 列表...</g4>”）会打开一个窗口，让您一次性选择所有列及其顺序，也可以通过键盘操作。"
-  },
   "94e5b9f5c92c226b": {
    "source": "Mister Download Manager downloads torrents and magnet links: choose the files, see peers, trackers and pieces, and queue them with your other downloads.",
    "text": "Mister Download Manager 下载种子和磁力链接：选择文件，查看对等点、跟踪器和分块，并将其与其他下载任务一起排队。"
@@ -11121,6 +11237,10 @@
   "956271136a063e89": {
    "source": "What's new in version 0.2.4 <g1>2026-11-01</g1>",
    "text": "0.2.4 版更新内容 <g1>2026-11-01</g1>"
+  },
+  "95658b87f8658456": {
+   "source": "The phone's pages' background",
+   "text": "手机页面的背景"
   },
   "957586493c3498f8": {
    "source": "Is it a copy or a crack of Internet Download Manager? — Mister Download Manager",
@@ -11218,6 +11338,10 @@
    "source": "For a Mac with Apple Silicon (M1 or later: <g1>Apple menu → About This Mac</g1> shows a <g2>Chip</g2>). Open it and drag Mister Download Manager to Applications. macOS asks before its first start, because the app isn't notarized by Apple: right-click it and choose <g3>Open</g3> (on macOS 15 and later: <g4>System Settings → Privacy &amp; Security → Open Anyway</g4>).",
    "text": "适用于配备 Apple 芯片（M1 或更高版本：<g1>苹果菜单 → 关于本机</g1> 显示 <g2>芯片</g2>）的 Mac。打开它，将 Mister Download Manager 拖到“应用程序”文件夹。macOS 在首次启动前会询问，因为此应用未经 Apple 公证：右键点击它并选择<g3>打开</g3>（在 macOS 15 及更高版本上：<g4>系统设置 → 隐私与安全性 → 仍要打开</g4>）。"
   },
+  "964ee01af8f32008": {
+   "source": "An archive's type on its tile",
+   "text": "压缩文件磁贴上的类型"
+  },
   "964f931287002369": {
    "source": "Every release and what it changed, newest first. Follow along with the <g1>news feed</g1> or watch the project on GitHub.",
    "text": "每次发布及其变更，最新版本在前。请关注<g1>新闻源</g1>或在 GitHub 上关注项目。"
@@ -11313,6 +11437,10 @@
   "9763111f0a019af1": {
    "source": "If Direct3D, Vulkan or Metal can't start on your graphics card (no driver for it, some virtual machines), or its first window doesn't show within 10 seconds of its own (the time MDM spends loading your list and its icons doesn't count, however slow the computer is just after it starts), MDM draws with OpenGL, and <g1>View → Draw with</g1> says so and why. Choosing it again tries it again at the next start.",
    "text": "如果您的显卡无法启动 Direct3D、Vulkan 或 Metal（例如没有驱动程序，或在某些虚拟机中），或者 MDM 自己的第一个窗口在 10 秒内没有显示（MDM 加载列表和图标的时间不计入，无论电脑启动后有多慢），MDM 将使用 OpenGL 绘制，并且“<g1>视图 → 绘制方式</g1>”会显示原因。再次选择它会在下次启动时再次尝试。"
+  },
+  "976d574e1b7c1095": {
+   "source": "A text box's inside on the phone",
+   "text": "手机上文本框的内部"
   },
   "976e1bc04dee0c02": {
    "source": "Both the address you clicked and the one its redirects led to are checked, so a site you excluded stays excluded even when it sends you to another server. Everything else stays with the browser. Changes in Options reach the browser within a minute; you don't need to restart it.",
@@ -11426,6 +11554,10 @@
    "source": "Your phone opens a small page that MDM itself serves on your home network. Paste a link, a magnet link or a torrent file, and watch it download on the computer. Nothing to install on the phone, and no outside service.",
    "text": "您的手机会打开一个由 MDM 在您的家庭网络上提供的小页面。粘贴链接、磁力链接或种子文件，然后观看它在电脑上下载。手机上无需安装任何东西，也无需外部服务。"
   },
+  "98927251e37d731c": {
+   "source": "The phone's progress bars' track",
+   "text": "手机进度条的轨道色"
+  },
   "98986f2b4e9b640f": {
    "source": "Legal",
    "text": "法律"
@@ -11513,6 +11645,10 @@
   "99a90e2ab25afa47": {
    "source": "Faster in every scenario.",
    "text": "在所有场景下都更快。"
+  },
+  "99b5f7c11d1b3044": {
+   "source": "A cover for the sound",
+   "text": "音频封面"
   },
   "99b89deb8ad08cda": {
    "source": "Later, the program is built for size (<g1>#158</g1>), which takes the installer from 16.1 to 13.6 MB and the zips from 19.3 to 15.6 MB, with the same features and the same download speed.",
@@ -11690,6 +11826,10 @@
    "source": "Helium",
    "text": "Helium"
   },
+  "9c3e0236fc4eb7ef": {
+   "source": "If the graphics card is reset while MDM runs (a driver update, or a driver that resets by itself, as some older Radeon cards' do with Direct3D 12), MDM starts again by itself. Lost twice in 10 minutes, it goes back to OpenGL, and <g1>View → Draw with</g1> says why. If the card isn't back yet when MDM starts again, that start draws another way (OpenGL, or WARP), and the next start tries the card again.",
+   "text": "如果 MDM 运行时显卡被重置（驱动程序更新，或驱动程序自行重置，例如某些旧款 Radeon 显卡在使用 Direct3D 12 时），MDM 会自行重新启动。如果在 10 分钟内两次重置，它将回退到 OpenGL，并且<g1>视图 → 绘制方式</g1>会显示原因。如果 MDM 重新启动时显卡尚未恢复，则此次启动会以其他方式绘制（OpenGL 或 WARP），下次启动时会再次尝试使用显卡。"
+  },
   "9c4861e08c9b1cf2": {
    "source": "Download manager command line and automation API",
    "text": "下载管理器命令行和自动化 API"
@@ -11829,10 +11969,6 @@
   "9e18dba709154be4": {
    "source": "Send downloads from your browser",
    "text": "从浏览器发送下载"
-  },
-  "9e23173a22cf615a": {
-   "source": "<x1/> comment",
-   "text": "<x1/> 条评论"
   },
   "9e2414e7eb93b062": {
    "source": "Windows 7's feel: glossy buttons, a glassy title bar and a glossy green progress bar.",
@@ -12162,6 +12298,10 @@
    "source": "On the web page, start the download again. When the browser hands it to MDM, MDM sees it's the same file (from the same site, with the same name, and the same size when both are known) and gives its address to the waiting download, which continues from where it stopped. There's nothing more to do.",
    "text": "在网页上，重新开始下载。当浏览器将下载任务交给 MDM 时，MDM 会识别出这是同一个文件（来自同一个网站，具有相同名称，如果已知，大小也相同），然后将新地址提供给正在等待的下载任务，该任务会从停止的地方继续。无需进行其他操作。"
   },
+  "a1dff76d47ed1409": {
+   "source": "A sheet's handle",
+   "text": "面板的把手"
+  },
   "a20d923b503a9161": {
    "source": "A live stream saved by a queue's stop counts as complete, so a daily queue doesn't start it again the next day.",
    "text": "队列停止保存的直播流被视为已完成，因此每日队列不会在第二天再次启动它。"
@@ -12358,10 +12498,6 @@
    "source": "<g1>Sharper text on Windows</g1> (<g2>#262</g2>): Segoe UI and Tahoma are grid-fitted across as well as up and down, and each letter starts on a whole pixel, as Windows draws its own grey text: upright strokes were two grey pixels wide at 100 % and 125 %, which read as blurred.",
    "text": "<g1>Windows 上的文本更清晰</g1>（<g2>#262</g2>）：Segoe UI 和 Tahoma 字体在水平和垂直方向上都进行了网格对齐，每个字母都从一个完整的像素开始，就像 Windows 绘制其自己的灰色文本一样：在 100% 和 125% 缩放下，竖直笔画是两个灰色像素宽，看起来模糊不清。"
   },
-  "a4b04f29f56fdc42": {
-   "source": "<g1>Add category</g1> — make your own, for example <g2>Books</g2> for <x3/>. Give it a name, the file types (separated by spaces, <x4/> allowed) and a folder.",
-   "text": "<g1>添加类别</g1> — 创建自定义类别，例如为<x3/>创建<g2>图书</g2>类别。设置类别名称、文件类型（用空格分隔，可使用<x4/>）和文件夹。"
-  },
   "a4b1f9a84345ac5d": {
    "source": "<g1>yt-dlp</g1> (about 23 MB) looks the page up and finds where the video and its sound come from; MDM downloads them (<g2>How a video comes down</g2>). The first time, click <g3>Install yt-dlp</g3>. MDM checks the download against the signature yt-dlp's developers publish before it uses it.",
    "text": "<g1>yt-dlp</g1>（约 23 MB）负责查找页面并找到视频及其音频的来源；MDM 则负责下载它们（<g2>视频下载方式</g2>）。首次使用时，请点击<g3>安装 yt-dlp</g3>。MDM 会在使用前对照 yt-dlp 开发者发布的签名来检查下载文件。"
@@ -12385,10 +12521,6 @@
   "a50148252cc8a544": {
    "source": "<g1>Version 0.2.0</g1> <g2>and later</g2>",
    "text": "<g1>0.2.0</g1> <g2>及更高版本</g2>"
-  },
-  "a50abc11975b25a7": {
-   "source": "Last updated 2026-11-28 · applies to the app, the browser extension and misterdownloadmanager.com",
-   "text": "最后更新日期：2026年11月28日 · 适用于应用程序、浏览器扩展和 misterdownloadmanager.com"
   },
   "a50c3c69c4e98ed6": {
    "source": "Put downloads in a queue and let the Scheduler start them when nobody needs the connection. When the queue is done, MDM can quit or turn the computer off.",
@@ -12749,6 +12881,10 @@
   "a9db3c477db73349": {
    "source": "<g1>Memory</g1> (on the Processes tab) is what MDM holds for itself alone, its <g2>private working set</g2>. With the window open and nothing downloading, that is about 70 MB.",
    "text": "<g1>内存</g1>（在“进程”选项卡中）是 MDM 独立占用的内存，即其<g2>专用工作集</g2>。在窗口打开且没有下载任务时，大约是 70 MB。"
+  },
+  "a9dfe81943faa73b": {
+   "source": "Download duration",
+   "text": "下载时长"
   },
   "a9e931861de964cf": {
    "source": "Catch downloads from your browser",
@@ -13206,6 +13342,10 @@
    "source": "<g1>URL</g1> — the address.",
    "text": "<g1>URL</g1> — 地址。"
   },
+  "afa3b9d2b52747a2": {
+   "source": "The phone's bars, cards and lists",
+   "text": "手机的栏、卡片和列表"
+  },
   "afac950b4d9222c1": {
    "source": "Motrix",
    "text": "Motrix"
@@ -13289,6 +13429,10 @@
   "b0d3cd22152eff0f": {
    "source": "Installed or the plain zip: <x1/>. The list and settings are in <x2/>.",
    "text": "已安装版或普通 zip 版：<x1/>。列表和设置位于<x2/>中。"
+  },
+  "b0e2b5364539b188": {
+   "source": "<g1>Each file as a single Drive file.</g1> Every file downloads the way a Drive file's own link does (<g2>Google Drive links</g2>): from Google's own servers, through MDM's connections, speed limits and proxy, past the <g3>can't scan this file for viruses</g3> page as <g4>Download anyway</g4> does. When Drive refuses one (too many downloads lately, a sign-in needed, no access), that file says so in its row, and the others go on.",
+   "text": "<g1>每个文件作为单独的云端硬盘文件。</g1> 每个文件都以云端硬盘文件自己的链接下载方式（<g2>Google 云端硬盘链接</g2>）下载：从 Google 自己的服务器，通过 MDM 的连接、速度限制和代理，绕过<g3>无法扫描此文件是否存在病毒</g3>页面，就像<g4>仍然下载</g4>一样。当云端硬盘拒绝某个文件时（近期下载过多、需要登录、无访问权限），该文件会在其行中显示相应信息，其他文件则继续下载。"
   },
   "b0ee9b152e4c0ce7": {
    "source": "marks the keyboard letter of a menu item or button. Keep one <x1/> before a letter of your translation.",
@@ -13826,6 +13970,10 @@
    "source": "<g1>Options → Regional</g1>: dates and times as your region writes them, or your own way (day, month or year first, 12- or 24-hour clock, the week's first day); the list and the Scheduler follow.",
    "text": "<g1>选项 → 区域</g1>：日期和时间按您所在区域的格式显示，或按您自己的方式（日、月或年优先，12 小时制或 24 小时制，一周的第一天）；列表和计划程序会随之调整。"
   },
+  "b764b9ffc7008f2e": {
+   "source": "The list's <g1>Save To</g1> column shows the folder each download is saved in, so a file you sent somewhere else is easy to spot. Click its title, or choose <g2>View → Arrange files → By Save Path</g2>, to sort the list by folder. An optional <g3>Download duration</g3> column (hidden by default) shows how long each download was actively running (<x4/> or <x5/>, excluding pauses and torrent seeding) and sorts by clicking its title. Like every column, right-click any column title to show or hide it, and drag it where you want it. <g6>Columns...</g6> in that menu (or <g7>View → Customize URL List...</g7>) opens a window to choose them all and their order at once, from the keyboard too.",
+   "text": "列表中的<g1>保存到</g1>列显示每个下载的保存文件夹，方便您找到已发送到其他位置的文件。点击该列标题，或选择<g2>视图 → 整理文件 → 按保存路径</g2>，即可按文件夹对列表进行排序。可选的<g3>下载时长</g3>列（默认隐藏）显示每个下载任务实际运行了多长时间（<x4/>或<x5/>，不包括暂停和种子做种时间），点击其标题即可排序。与所有列一样，右键点击任意列标题即可显示或隐藏该列，并将其拖动到您想要的位置。该菜单中的<g6>列...</g6>（或<g7>视图 → 自定义 URL 列表...</g7>）会打开一个窗口，让您一次性选择所有列及其顺序，也可通过键盘操作。"
+  },
   "b774439cca0b2a3c": {
    "source": "Bullets, ticks and submenu arrows",
    "text": "项目符号、勾选标记和子菜单箭头"
@@ -14170,10 +14318,6 @@
    "source": "The next tab of a focused tab strip; the next choice of a radio group",
    "text": "在当前聚焦的选项卡栏中切换到下一个选项卡；在单选按钮组中选择下一个选项"
   },
-  "bc713e862e9b84d3": {
-   "source": "Each download falls into a category by its file type: <g1>General</g1>, <g2>Compressed</g2>, <g3>Documents</g3>, <g4>Music</g4>, <g5>Programs</g5> or <g6>Video</g6>. Torrents have their own <g7>Torrents</g7> category. Each category has its own folder, by default inside your Downloads folder (<x8/>, <x9/> and so on; General uses <x10/> itself).",
-   "text": "每个下载都会根据文件类型归入一个类别：<g1>常规</g1>、<g2>压缩文件</g2>、<g3>文档</g3>、<g4>音乐</g4>、<g5>程序</g5>或<g6>视频</g6>。种子文件有自己的<g7>种子</g7>类别。每个类别都有自己的文件夹，默认位于“下载”文件夹中（<x8/>、<x9/>等；常规类别直接使用<x10/>）。"
-  },
   "bc7153d0bcfdacbb": {
    "source": "Themes — Mister Download Manager",
    "text": "主题 — Mister Download Manager"
@@ -14333,6 +14477,10 @@
   "be977a71e686a263": {
    "source": "Questions and answers",
    "text": "常见问题"
+  },
+  "be9db446c98770a3": {
+   "source": "The phone's text",
+   "text": "手机文本"
   },
   "beb2e83ff9bbe8a0": {
    "source": "<g1><x2/> opens the menu bar's menu even with downloads in the list</g1>; it opened the first download's right-click menu instead.",
@@ -14538,6 +14686,10 @@
    "source": "If you <g1>rate MDM on the website</g1>, we keep your stars and a salted hash of your IP address (never the address itself), so that you can change your rating instead of adding another; <g2>Cloudflare Turnstile</g2> checks that a person is rating.",
    "text": "如果您<g1>在本网站上给 MDM 评分</g1>，我们会保存您的星级和您 IP 地址的加盐哈希值（绝非 IP 地址本身），以便您可以修改评分而不是添加新的评分；<g2>Cloudflare Turnstile</g2> 会验证评分者是真人。"
   },
+  "c1bb7fd6ee3a8675": {
+   "source": "<g1>It needs ffmpeg.</g1> Without it, or when the picture can't be had, the file is saved as before, without a cover, and the download's log says why.",
+   "text": "<g1>需要 ffmpeg。</g1>如果没有它，或者无法获取图片，文件将按原样保存，不带封面，下载日志会说明原因。"
+  },
   "c1d77bb835bb6ef4": {
    "source": "Debrid service accounts",
    "text": "网盘服务帐户"
@@ -14641,6 +14793,10 @@
   "c33f1c969a0ffcb0": {
    "source": "The page on a phone",
    "text": "手机上的页面"
+  },
+  "c342803b49de0d5e": {
+   "source": "A folder icon's edge on the phone",
+   "text": "手机上文件夹图标的边缘"
   },
   "c373806ec4894f52": {
    "source": "How Mister Download Manager's Windows programs are code-signed, who decides what gets signed, and what the app sends over the network.",
@@ -14798,6 +14954,10 @@
    "source": "<g1><g2></g2>Listed on its site or in its code</g1><g3><g4></g4>Its site says so; no public code found</g3><g5><g6></g6>Not among the features it lists</g5><g7><g8>Windows</g8> released, <g9>Linux</g9> in beta or experimental</g7>",
    "text": "<g1><g2></g2>在其网站或代码中列出</g1><g3><g4></g4>其网站如是说；未找到公开代码</g3><g5><g6></g6>不在其列出的功能中</g5><g7><g8>Windows</g8> 已发布，<g9>Linux</g9> 处于测试版或实验阶段</g7>"
   },
+  "c55ce66b15a75c6b": {
+   "source": "A document's type on its tile",
+   "text": "文档磁贴上的文档类型"
+  },
   "c571c69db861f449": {
    "source": "<g1>Torrents and magnet links.</g1> In the same list, with a file tree to pick from. IDM's website doesn't mention BitTorrent.",
    "text": "<g1>支持种子和磁力链接。</g1>它们会显示在同一列表中，还可以通过文件树选择文件。IDM 的网站没有提及 BitTorrent。"
@@ -14897,6 +15057,10 @@
   "c6e9110f9e7fa8a3": {
    "source": "In the <g1>Categories</g1> pane: the next category; close or open a branch",
    "text": "在<g1>类别</g1>窗格中：切换到下一个类别；关闭或展开分支"
+  },
+  "c6f69c7ae8a4c1bc": {
+   "source": "More and more videos come with their sound in several languages: the one they were made in, the original, and others dubbed (YouTube's dubbed and automatically dubbed tracks, for one). When the site names each track's language, <g1>Download video</g1> has a <g2>Sound</g2> list under <g3>File name</g3>, the original first and marked: <x4/>, then <x5/>, <x6/>... (each language in its own words, and in English when that differs). A video in one language has no such list and looks as before.",
+   "text": "越来越多的视频提供多种语言的音轨：原始语言以及其他配音语言（例如 YouTube 的配音和自动配音音轨）。当网站标明每条音轨的语言时，<g1>下载视频</g1>窗口的<g3>文件名</g3>下方会显示一个<g2>音轨</g2>列表，原始语言排在首位并有标记：<x4/>，然后是<x5/>、<x6/>……（每种语言都用其自身语言和英语（如果不同）表示）。只有一种语言的视频则没有此列表，显示方式与之前相同。"
   },
   "c6fd6136f623cd9a": {
    "source": "Yes, from web players<g1><g2>3</g2></g1>",
@@ -15458,10 +15622,6 @@
    "source": "Link grabber and archives — Mister Download Manager help",
    "text": "链接抓取器和存档 — Mister Download Manager 帮助"
   },
-  "ce5bf471e6fccfb8": {
-   "source": "<g1>Comments</g1><g2><x3/> people</g2>",
-   "text": "<g1>评论</g1><g2><x3/> 人</g2>"
-  },
   "ce6720d5953dad4f": {
    "source": "The previous / next button (greyed ones too: a screen reader says they are unavailable)",
    "text": "上一个/下一个按钮（包括灰色按钮：屏幕阅读器会提示它们不可用）"
@@ -15546,6 +15706,10 @@
    "source": "A greyed toolbar label",
    "text": "置灰的工具栏标签"
   },
+  "cfcdcc878c97ef73": {
+   "source": "Last updated 2026-11-29 · applies to the app, the browser extension and misterdownloadmanager.com",
+   "text": "最后更新日期：2026-11-29 · 适用于应用程序、浏览器扩展和 misterdownloadmanager.com"
+  },
   "cfddefff24fc39b6": {
    "source": "Your debrid service accounts (Real-Debrid, AllDebrid, Premiumize, TorBox, Mega-Debrid; experimental): <g1>Add...</g1> signs in by code in the browser, with your user name and password, or with your API token or key; a link from a host the service supports is then downloaded through it. The list's order is the order accounts are asked. See <g2>Debrid service accounts</g2>.",
    "text": "您的网盘服务帐户（Real-Debrid、AllDebrid、Premiumize、TorBox、Mega-Debrid；实验性功能）：<g1>添加…</g1> 通过浏览器中的代码、您的用户名和密码，或您的 API 令牌或密钥登录；然后，服务支持的主机链接将通过它下载。列表的顺序是帐户被请求的顺序。请参阅<g2>网盘服务帐户</g2>。"
@@ -15598,6 +15762,10 @@
    "source": "A modern look with several themes, queues and schedulers, and an Android app",
    "text": "外观现代，提供多种主题、队列和计划任务，并有 Android 应用"
   },
+  "d05c0cdc3c0e40ce": {
+   "source": "A category chip that isn't chosen",
+   "text": "未选中的类别芯片"
+  },
   "d0629fe96aa4a936": {
    "source": "Really well done, I recommend it.",
    "text": "做得非常好，我推荐它。"
@@ -15613,6 +15781,10 @@
   "d0a89ba0fce0871f": {
    "source": "A download's details were too large",
    "text": "下载详情过大"
+  },
+  "d0ba446fb5b81e81": {
+   "source": "<g1>One sound track per file.</g1> The file has the language chosen, never two.",
+   "text": "<g1>每个文件一个音轨。</g1>文件只包含所选语言的音轨，不会包含两种。"
   },
   "d0d09410613074ec": {
    "source": "Drag MDM to Applications and start it once. MDM's <g1>Add Mister Download Manager to your browser</g1> window lists Safari: <g2>How to Add</g2> shows the steps below.",
@@ -15745,6 +15917,10 @@
   "d2cf6aef8c423667": {
    "source": "A sound-only choice (<g1>Audio only</g1>, MP3, Opus, FLAC) has no subtitles.",
    "text": "纯音频选项（<g1>仅音频</g1>、MP3、Opus、FLAC）不提供字幕。"
+  },
+  "d2dd31073e6de36e": {
+   "source": "A video's type on its tile",
+   "text": "视频磁贴上的视频类型"
   },
   "d2e8b864fad07d97": {
    "source": "<g1>Hide web pages</g1> — Link grabber's default for the same box (on).",
@@ -16062,10 +16238,6 @@
    "source": "Mister Download Manager and IDM, side by side.",
    "text": "Mister Download Manager 与 IDM 并排比较。"
   },
-  "d65efc937a364b03": {
-   "source": "<x1/> issue",
-   "text": "<x1/> 个问题"
-  },
   "d663f408764b1150": {
    "source": "Replay",
    "text": "重播"
@@ -16357,10 +16529,6 @@
   "daf0900c44e24071": {
    "source": "Removes downloads from the list and keeps their files, or deletes the files too when asked. A running download must be paused first.",
    "text": "从列表中删除下载并保留其文件，或者在要求时也删除文件。正在运行的下载必须先暂停。"
-  },
-  "daf63d9d1d13f7df": {
-   "source": "A <x1/> file goes to MDM only while <g2>Tasks → Torrent settings → Open magnet links and .torrent files with Mister Download Manager</g2> is on. Off, the browser keeps it and opens it in your own torrent program. See <g3>Torrents</g3>.",
-   "text": "只有当<g2>任务 → 种子设置 → 使用 Mister Download Manager 打开磁力链接和 .torrent 文件</g2>开启时，<x1/> 文件才会交给 MDM 处理。关闭时，浏览器会保留该文件并在您自己的种子程序中打开。请参阅<g3>种子</g3>。"
   },
   "dafae0ca02200307": {
    "source": "<g1>Enter</g1>, or an item's underlined letter",
@@ -16702,6 +16870,10 @@
    "source": "The page's own address isn't sent as the links' referrer: a page could name any.",
    "text": "网页本身的地址不会作为链接的引用者发送：网页可以指定任何引用者。"
   },
+  "e0dda6bdd58ed4da": {
+   "source": "comma-separated custom categories (<x1/>, <x2/>, or <x3/>)",
+   "text": "逗号分隔的自定义类别（<x1/>、<x2/> 或 <x3/>）"
+  },
   "e0f4ab5df9c8188d": {
    "source": "A running queue starts its downloads in list order, a few at a time (four by default). When one fails, it moves to the end of the queue and is tried again 30 seconds later. The queue stops when nothing is left to download.",
    "text": "队列运行时，会按列表顺序启动下载任务，每次启动几个（默认 4 个）。下载失败后会移到队列末尾，并在 30 秒后重试。没有剩余下载任务时，队列会停止。"
@@ -16829,6 +17001,10 @@
   "e235ba57a40331e3": {
    "source": "A few settings live outside this window:",
    "text": "一些设置不在本窗口中："
+  },
+  "e249a02fc8ce0bb1": {
+   "source": "A text box's border on the phone",
+   "text": "手机上文本框的边框"
   },
   "e24c3cf8a9bf8c03": {
    "source": "More in Organising",
@@ -17094,6 +17270,10 @@
    "source": "Its title and glyphs",
    "text": "其标题和字形"
   },
+  "e5c29bf009a21046": {
+   "source": "How long the download was active (<x1/> or <x2/>, paused time and torrent seeding excluded). Hidden by default; enable it from the column header menu or <g3>Columns...</g3>.",
+   "text": "下载任务处于活动状态的时长（不包括<x1/>或<x2/>的暂停时间以及种子做种时间）。默认隐藏；可从列标题菜单或“<g3>列...</g3>”中启用。"
+  },
   "e5e7d99f0e0838f2": {
    "source": "#1 Rust repository of the day and of the week",
    "text": "当日和当周 Rust 语言仓库排名第一"
@@ -17134,6 +17314,10 @@
    "source": "<g1>Resuming.</g1> MDM keeps the file's size and modification time. If either has changed when you resume, it says the file changed on the server instead of mixing two versions (<g2>Options → Downloads → Ignore file modification time changes</g2> skips the time check). The password is not written to the resume file next to the download: MDM gives it again when it resumes.",
    "text": "<g1>恢复下载。</g1>MDM 会记录文件大小和修改时间。如果恢复下载时其中任何一项已变化，MDM 会提示服务器上的文件已更改，而不会混合两个版本（启用<g2>选项 → 下载 → 忽略文件修改时间更改</g2>可跳过时间检查）。密码不会写入下载文件旁边的恢复文件；恢复下载时，MDM 会再次提供密码。"
   },
+  "e64a2b825759640a": {
+   "source": "gives a folder with no file types. A category taken out of the list stays, because it is saved with the settings.",
+   "text": "会得到一个不含文件类型的文件夹。从列表中移除的类别会保留，因为它已随设置保存。"
+  },
   "e655ba486d16b2e5": {
    "source": "When the browser can't hand a download to MDM, it keeps the download itself, so nothing is lost. The extension's toolbar button then shows a red <g1>!</g1>. Click it to see what's wrong, then <g2>How to fix it</g2> brings you to the matching section below.",
    "text": "浏览器无法将下载任务交给 MDM 时，会自行处理下载，因此不会丢失任何内容。此时，扩展程序的工具栏按钮会显示红色的 <g1>!</g1>。点击它可查看问题所在，然后点击<g2>如何修复</g2>跳转到下方相应的部分。"
@@ -17161,10 +17345,6 @@
   "e6d677c76529ac72": {
    "source": "<g1>#1</g1><g2>Rust</g2>",
    "text": "<g1>#1</g1><g2>Rust</g2>"
-  },
-  "e6e4ffbd1a17c7e8": {
-   "source": "<x1/> pull request",
-   "text": "<x1/> 个拉取请求"
   },
   "e6e9f590b183bea4": {
    "source": "Link grabber: paste many links, MDM groups them, checks which are online, and extracts archives when they arrive.",
@@ -17358,6 +17538,10 @@
    "source": "Browser integration in detail (Firefox, private windows, what is sent) →",
    "text": "浏览器集成详情（Firefox、隐私窗口、发送的内容）→"
   },
+  "e8e61534fd538b56": {
+   "source": "Every colour role (201)",
+   "text": "所有颜色角色 (201)"
+  },
   "e8e7f7d2a428ada0": {
    "source": "(From the AppImage: <x1/>.) Already uninstalled? This removes the same files:",
    "text": "（来自 AppImage：<x1/>。）已经卸载了？这会移除相同的文件："
@@ -17369,6 +17553,10 @@
   "e90381936acd9332": {
    "source": "Download video from a page, with the Page address box and Look up",
    "text": "从页面下载视频，包含“页面地址”输入框和“查找”按钮"
+  },
+  "e90d69b94b1df2ce": {
+   "source": "<g1>How</g1>: MDM brings the picture in with its own connections (your proxy and network adapter, as every download), from where the site says that video's picture is, nothing from anywhere else. ffmpeg puts it into the file as its cover (Opus files as the picture comment music players read in them), copying the sound as it is: nothing is encoded again. A WebP picture is made a JPEG first.",
+   "text": "<g1>如何操作</g1>：MDM 通过自己的连接（您的代理和网络适配器，与每次下载相同）从网站指示的视频图片位置获取图片，不从其他任何地方获取。ffmpeg 将其作为封面放入文件（Opus 文件作为音乐播放器读取的图片注释），并按原样复制音轨：不会再次编码任何内容。WebP 图片会首先转换为 JPEG。"
   },
   "e90f73157a673f0e": {
    "source": "Right-click a download → Verify checksum...",
@@ -17390,6 +17578,10 @@
    "source": "Receiving",
    "text": "正在接收"
   },
+  "e992759b8a09f5eb": {
+   "source": "Text in the accent: the chosen tab, a row's Pause and Resume",
+   "text": "强调色中的文本：选中的标签、行的“暂停”和“续传”"
+  },
   "e9a1262d1fa986ca": {
    "source": "<g1>Declaration of contents</g1><g2>As each one lists it · checked November 2026 · sources below</g2>",
    "text": "<g1>内容声明</g1><g2>按各产品列出的信息 · 2026年11月核实 · 来源见下</g2>"
@@ -17401,6 +17593,10 @@
   "e9bc9d21cdcf50cf": {
    "source": "<g1>Shift+Delete</g1> (or <g2>Remove with files</g2>) opens the same question with <g3>Also delete the file from disk</g3> already ticked, for that time only. It always asks, even after <g4>Don't show this dialog again</g4>: MDM never deletes a file from the disk without asking. The box is never remembered: the next <g5>Delete</g5> starts unticked again.",
    "text": "<g1>Shift+Delete</g1>（或<g2>删除任务及文件</g2>）会打开相同的确认对话框，但<g3>同时从磁盘中删除文件</g3>选项已默认勾选，仅对本次操作有效。即使您勾选了<g4>不再显示此对话框</g4>，此操作仍会询问：MDM 绝不会在未经询问的情况下从磁盘中删除文件。此选项不会被记住：下次<g5>删除</g5>时，该复选框将再次默认不勾选。"
+  },
+  "e9ca3106b9e00394": {
+   "source": "A good answer on the phone (Resume capability: Yes)",
+   "text": "手机上的肯定回答（续传能力：是）"
   },
   "e9cb93b41503bd76": {
    "source": "A helper you can check",
@@ -17581,10 +17777,6 @@
   "ec196280057bdb67": {
    "source": "<x1/><g2>Every file of every version, with SHA256SUMS.txt and its signature</g2>",
    "text": "<x1/><g2>所有版本的所有文件，附带 SHA256SUMS.txt 及其签名</g2>"
-  },
-  "ec30751899ba93ca": {
-   "source": "<g1>Folders</g1> aren't downloaded yet: a folder's link gets <g2>this is a Google Drive folder, not a file</g2>. Open the folder in the browser and download its files from there.",
-   "text": "<g1>文件夹</g1>尚未下载：文件夹链接会显示<g2>这是一个 Google 云端硬盘文件夹，不是文件</g2>。请在浏览器中打开该文件夹并从那里下载其文件。"
   },
   "ec5948db00d533b3": {
    "source": "The address the browser was given is kept along with where its redirects led, so an expired signed link (a GitHub release, a cloud drive) is renewed when resumed, and a site excluded in Options is left alone even when it redirects to another.",
@@ -17806,10 +17998,6 @@
    "source": "<g1>Windows</g1>: in <g2>Windows Credential Manager</g2> (Control Panel → Credential Manager → Windows Credentials), as entries named <x3/>, for your Windows account. They roam with your profile, as MDM's settings folder does.",
    "text": "<g1>Windows</g1>：在<g2>Windows 凭据管理器</g2>（控制面板 → 凭据管理器 → Windows 凭据）中，作为名为<x3/>的条目，用于您的 Windows 账户。它们会随您的配置文件漫游，就像 MDM 的设置文件夹一样。"
   },
-  "eeaf416e16db9a5a": {
-   "source": "A torrent stopped by one of these says so in its event log, and isn't shared again when MDM starts. Raise or turn off the limit to share it again. - <g1>Limit uploading for all torrents to</g1> — off by default. Caps what all your torrents together send to other peers, while they download and while they share. A torrent's own upload limit, in its progress window, applies on top of it. - <g2>Open magnet links and .torrent files with Mister Download Manager</g2> — Windows then opens magnet links in your browser and <x3/> files in Explorer with MDM. This is for your Windows account only. It also lists MDM in Windows' <g4>Settings → Apps → Default apps</g4> for <x5/> and <x6/>. A program already chosen there (or in <g7>Open with</g7>) stays first, because Windows lets only you change that choice: when you turn the setting on and Windows still opens them with another program, MDM says which and opens its own <g8>Default apps</g8> page, where you set <g9>MAGNET</g9> and <g10>.torrent</g10> to Mister Download Manager. Firefox can keep a choice of its own for magnet links: when <g11>magnet</g11> is listed in its <g12>Settings → General → Applications</g12>, set its action to Mister Download Manager (shown as the default once Windows has it) or to <g13>Always ask</g13>. The setup can turn it on for you. It also decides whether the browser hands <x14/> downloads to MDM: off, they stay with the browser for your own torrent program, even with <x15/> in <g16>Options → File types</g16>. It starts as you chose in the setup; a portable copy, or an MDM updated from an earlier version, starts with it on when your system already opens <x17/> files with this MDM (or you had ticked it), off otherwise. From then on it stays as you leave it. On Linux it makes MDM your desktop's default app for them; on macOS, their default app (Finder offers MDM in <g18>Open With</g18> for <x19/> files either way, and a double-click opens them in MDM when no other app is their default).",
-   "text": "因其中一个原因而停止的种子会在其事件日志中显示，并且在 MDM 启动时不会再次共享。提高或关闭限制以再次共享。 - <g1>将所有种子的上传速度限制为</g1> — 默认关闭。限制所有种子在下载和共享时发送给其他对等方的总上传速度。种子自身的上传限制（在其进度窗口中）在此之上生效。 - <g2>使用 Mister Download Manager 打开磁力链接和 .torrent 文件</g2> — 然后 Windows 会在您的浏览器中打开磁力链接，并在资源管理器中用 MDM 打开<x3/>文件。这仅适用于您的 Windows 账户。它还会在 Windows 的<g4>设置 → 应用 → 默认应用</g4>中为<x5/>和<x6/>列出 MDM。已在此处（或在<g7>打开方式</g7>中）选择的程序仍会优先，因为 Windows 只允许您更改该选择：当您开启此设置而 Windows 仍用其他程序打开它们时，MDM 会说明是哪个程序，并打开其自己的<g8>默认应用</g8>页面，您可以在其中将<g9>MAGNET</g9>和<g10>.torrent</g10>设置为 Mister Download Manager。Firefox 可以保留其自己的磁力链接选择：当<g11>magnet</g11>在其<g12>设置 → 常规 → 应用程序</g12>中列出时，将其操作设置为 Mister Download Manager（一旦 Windows 设置好，就会显示为默认值）或<g13>总是询问</g13>。安装程序可以为您开启此功能。它还决定浏览器是否将<x14/>下载移交给 MDM：如果关闭，即使<x15/>在<g16>选项 → 文件类型</g16>中，它们也会保留在浏览器中，由您自己的种子程序处理。它会根据您在安装程序中的选择启动；便携版或从早期版本更新的 MDM，如果您的系统已使用此 MDM 打开<x17/>文件（或您已勾选），则会默认开启，否则关闭。从那时起，它会保持您离开时的状态。在 Linux 上，它会使 MDM 成为您桌面上的默认应用程序；在 macOS 上，它们是默认应用程序（Finder 无论如何都会在<g18>打开方式</g18>中为<x19/>文件提供 MDM，如果没有其他应用程序是其默认应用程序，双击会用 MDM 打开它们）。"
-  },
   "eeb8ed42167bad1e": {
    "source": "Yes, via yt-dlp",
    "text": "是，通过 yt-dlp"
@@ -17825,6 +18013,10 @@
   "eee3dbbafbb8e53c": {
    "source": "- <g1>Chromium as a Snap</g1> (Ubuntu's Chromium) starts MDM's helper inside its sandbox, where it can't reach MDM, so MDM doesn't list it in <g2>Add Mister Download Manager to your browser</g2>. Use Firefox, or Google Chrome from its own <x3/>. - <g4>Flatpak browsers</g4> (such as Zen's <x5/>) can't start MDM's helper, so MDM doesn't list them either. Install the browser from your distribution's packages (or the browser maker's own <x6/>, <x7/>, tarball or AppImage) to use browser integration.",
    "text": "- <g1>Snap 版 Chromium</g1>（Ubuntu 自带的 Chromium）会在沙盒中启动 MDM 助手，但助手无法在沙盒中访问 MDM，因此 MDM 不会在<g2>将 Mister Download Manager 添加到您的浏览器</g2>中列出 Chromium。请使用 Firefox，或从 Google Chrome 自己的<x3/>安装。 - <g4>Flatpak 浏览器</g4>（例如 Zen 的<x5/>）无法启动 MDM 助手，因此 MDM 也不会列出这些浏览器。要使用浏览器集成，请从发行版的软件包中安装浏览器，或从浏览器开发者自己的<x6/>、<x7/>、tarball 或 AppImage 安装。"
+  },
+  "eeed8cd0967fa4ed": {
+   "source": "It is ticked to begin with, and stays as you leave it for the next video. It applies to a playlist's sound too.",
+   "text": "此选项默认勾选，并会保留您上次设置的状态，适用于下一个视频。它也适用于播放列表的音频。"
   },
   "eef7cd8b9e89ab48": {
    "source": "<g1>The app icon on macOS</g1>: the Dock showed a small, blurry icon while MDM ran; it keeps the app's own now. Elsewhere windows take their icon from a large size (sharp at any scaling).",
@@ -18150,6 +18342,10 @@
    "source": "From GitHub's public record, <x1/>: people with pull requests first, then those who opened issues, then those who commented, each once. The maintainer and automated accounts aren't counted.",
    "text": "根据 GitHub 的公开记录，<x1/>：首先是提交拉取请求的人，其次是提出问题的人，然后是发表评论的人，每人只计算一次。维护者和自动化账户不计入在内。"
   },
+  "f2f1b3638374b330": {
+   "source": "<g1>Folders:</g1> paste a shared folder's link (<x2/>) in <g3>Add URL</g3>, or right-click it in the browser and choose <g4>Download with Mister Download Manager</g4>, and Link grabber lists its files and its subfolders' to download into the same folders. See <g5>Google Drive folders</g5>.",
+   "text": "<g1>文件夹：</g1> 在<g3>添加 URL</g3>中粘贴共享文件夹的链接（<x2/>），或在浏览器中右键点击它并选择<g4>使用 Mister Download Manager 下载</g4>，链接抓取器会列出其文件和子文件夹，以便下载到相同的文件夹中。请参阅<g5>Google Drive 文件夹</g5>。"
+  },
   "f2f8796d887eb2e6": {
    "source": "A page with a PDF viewer of its own (its own page numbers, zoom and buttons, while the address bar keeps the page's address) reads the file itself and draws it. MDM leaves that file to the page: if MDM took it, the page would get nothing and say the document failed to load. To download such a file, open its address in a tab of its own, or use the page's own download button if it has one.",
    "text": "带有自己 PDF 查看器（有自己的页码、缩放和按钮，而地址栏仍显示页面地址）的页面会自行读取并绘制文件。MDM 会将该文件留给页面处理：如果 MDM 接管，页面将无法获取内容并提示文档加载失败。要下载此类文件，请在新标签页中打开其地址，或使用页面自带的下载按钮（如果有）。"
@@ -18410,6 +18606,10 @@
    "source": "A name that would lead outside the folder is left out, and so is a link to somewhere else on the disk. An archive that would write far more than its size, or more than the disk has room for, stops before it fills it. Extracted files are marked as coming from the internet, as the archive is, so Windows still warns before running a program from them. The archive itself goes to the Recycle Bin (the Trash on macOS and Linux) only if you ask.",
    "text": "如果文件名会导致文件解压到指定文件夹之外，或者链接到磁盘上的其他位置，则会跳过该文件。如果压缩包解压后文件大小远超其自身大小，或超出磁盘可用空间，解压会在填满磁盘前停止。解压后的文件会被标记为来自互联网，就像压缩包本身一样，因此 Windows 在运行其中的程序前仍会发出警告。压缩包本身只有在您要求时才会移至回收站（macOS 和 Linux 上是废纸篓）。"
   },
+  "f7843dd7eefa0a9d": {
+   "source": "A button's border on the phone",
+   "text": "手机上按钮的边框"
+  },
   "f791db2a2728b6dd": {
    "source": "Not offered on its website<g1><g2>3</g2></g1>",
    "text": "其网站未提供<g1><g2>3</g2></g1>"
@@ -18453,10 +18653,6 @@
   "f8092cd791a22a18": {
    "source": "<g1>Stop sharing after sharing for … minutes</g1> — or once it has been shared that long, over all its runs. Off by default.",
    "text": "<g1>共享时间达到以下时长后停止共享</g1> — 或者累计共享达到指定时长后停止。默认关闭。"
-  },
-  "f821c9c149c3e050": {
-   "source": "<x1/> comments",
-   "text": "<x1/> 条评论"
   },
   "f82dc8051d1faab0": {
    "source": "names besides its addresses the page may be opened by",
@@ -18506,10 +18702,6 @@
    "source": "From the plain zip",
    "text": "从普通 zip 文件安装"
   },
-  "f8c71a9fb2bd8bde": {
-   "source": "<g1>Automatically put in \"…\" category the following file types</g1> — the file types that go to this category.",
-   "text": "<g1>自动将以下文件类型放入“…”类别</g1> — 属于此类别的文件类型。"
-  },
   "f8e0a9e7ee529ff0": {
    "source": "Select <g1>Main download queue</g1> on the left. The <g2>Schedule</g2> tab opens.",
    "text": "在左侧选择<g1>主下载队列</g1>。<g2>计划</g2>选项卡将打开。"
@@ -18533,6 +18725,10 @@
   "f941e5b8a498c4f3": {
    "source": "Keeping them up to date",
    "text": "保持最新"
+  },
+  "f964b982777b32fc": {
+   "source": "<g1>50 items a folder.</g1> Drive's page lists a folder's first 50 items, so a folder (or a subfolder) with more shows only 50 of them. The Source line says so when a folder shows 50; Drive's own <g2>Download</g2> on the folder gets all of it, as a zip, which the browser add-on hands to MDM.",
+   "text": "<g1>每个文件夹 50 个项目。</g1> 云端硬盘页面列出文件夹的前 50 个项目，因此包含更多项目的文件夹（或子文件夹）只显示其中 50 个。当文件夹显示 50 个项目时，来源行会显示此信息；云端硬盘自己的文件夹<g2>下载</g2>功能会将其全部下载为 zip 文件，浏览器附加组件会将其交给 MDM。"
   },
   "f968baf33894961a": {
    "source": "Models, datasets and releases",
@@ -18561,10 +18757,6 @@
   "f99db8564b0343d7": {
    "source": "What's new in version 0.5.0 <g1>2026-11-08</g1>",
    "text": "0.5.0 版本更新内容 <g1>2026-11-08</g1>"
-  },
-  "f9a8db1326e07676": {
-   "source": "<x1/> issues",
-   "text": "<x1/> 个问题"
   },
   "f9b1393934105e30": {
    "source": "Yes. The portable download is a zip: unzip it anywhere, a USB stick included, and run it. Your downloads list and settings stay in its own <x1/> folder, so nothing is written to the computer. See <g2>Portable mode</g2>.",
@@ -18957,6 +19149,10 @@
   "fdb42bc6bffd138a": {
    "source": "<g1>How it asks:</g1> gallery-dl and MDM's downloader ask sites as MDM; MDM brings 4 pictures at a time, and gallery-dl, for what's left to it, one a second at most. Wikimedia's servers refuse tools that ask much faster or without a name. gallery-dl uses no configuration file of yours.",
    "text": "<g1>请求方式：</g1> gallery-dl 和 MDM 的下载器会以 MDM 的身份向网站发出请求；MDM 每次下载 4 张图片，而 gallery-dl 对于剩余部分，最多每秒下载一张。维基媒体的服务器会拒绝请求过快或未具名的工具。gallery-dl 不会使用您的任何配置文件。"
+  },
+  "fdb829271131d3dc": {
+   "source": "A download's first request (<x1/>) follows redirects and the pages that lead on to a file by themselves (a waiting page's refresh). Sites whose links aren't the file's address have a module in <x2/> (Google Drive: <x3/>, its shared folders' pages read there and listed by <x4/>; MediaFire: <x5/>; Rapidgator: <x6/>; LuluStream: <x7/>): it turns the link into the file's address, reads the site's own pages (a confirmation form, a download button, an error page), names its refusals (<x8/>) and, where the file's addresses expire, the page that gives a fresh one (<x9/>, asked again when a connection meets an expired address, at most once per expiry and never again at once for an address it then refused; Rapidgator's page is the browser's tab the download came from, <x10/>), with pure functions tested without a network. A page whose file comes only once its form is sent back (LuluStream's quality page) says so with <x11/>: <x12/> posts that form's fields (<x13/>) with its next request only and reads the answer as a page; a site that answers with its form again is posted again after a short, growing pause (<x14/>), up to <x15/>, and then refuses in the site's name (<x16/>). The lab server plays such a site on its real host names for the end-to-end tests (<x17/>, <x18/>, <x19/>, <x20/>).",
+   "text": "下载的首次请求 (<x1/>) 会跟踪重定向以及自动跳转到文件的页面（等待页面的刷新）。如果网站的链接不是文件地址，<x2/> 中会有一个模块（Google Drive：<x3/>，其共享文件夹页面在此处读取并由 <x4/> 列出；MediaFire：<x5/>；Rapidgator：<x6/>；LuluStream：<x7/>）：它将链接转换为文件地址，读取网站自己的页面（确认表单、下载按钮、错误页面），命名其拒绝原因 (<x8/>)，并且在文件地址过期时，提供一个新地址的页面 (<x9/>，当连接遇到过期地址时会再次请求，每次过期最多一次，并且对于它随后拒绝的地址不会再次立即请求；Rapidgator 的页面是下载来源的浏览器标签页，<x10/>)，所有这些都通过纯函数进行，无需网络即可测试。如果文件的获取仅在表单提交后才发生（LuluStream 的质量页面），则会通过 <x11/> 声明：<x12/> 仅在下一次请求中提交该表单的字段 (<x13/>)，并将响应作为页面读取；如果网站再次响应表单，则在短暂且逐渐增加的暂停后再次提交 (<x14/>)，最长可达 <x15/>，然后以网站名义拒绝 (<x16/>)。实验室服务器在其实际主机名上模拟此类网站，用于端到端测试 (<x17/>, <x18/>, <x19/>, <x20/>)。"
   },
   "fdc70071f8979731": {
    "source": "Warnings",

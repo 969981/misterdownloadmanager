@@ -92,6 +92,11 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 @plural	{n} byte|{n} bytes	{n} Byte|{n} Bytes
+#. count in the Download video window
+#. the phone's Download video page: how many qualities and sounds the video offers
+#. {n} = a number (keep the braces as they are)
+#, machine
+@plural	{n} choice|{n} choices	{n} Auswahl|{n} Auswahlmöglichkeiten
 #. count in the main window; count in phone.rs
 #. {n} = a number (keep the braces as they are)
 #, machine
@@ -144,6 +149,10 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 @plural	{n} more file could not be deleted either.|{n} more files could not be deleted either.	{n} weitere Datei konnte ebenfalls nicht gelöscht werden.|{n} weitere Dateien konnten ebenfalls nicht gelöscht werden.
+#. count in phone.rs
+#. the phone's summary card: how many unfinished downloads aren't running
+#. {n} = a number (keep the braces as they are)
+@plural	{n} paused|{n} paused	{n} pausiert|{n} pausiert
 #. count in the Add torrent window
 #. a number of peers (computers sharing a torrent), after where they came from
 #. {n} = a number (keep the braces as they are)
@@ -256,6 +265,11 @@
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 	&Start now	&Jetzt starten
+#. text in a dialog box
+#. Certificate warning: appended to truncated SAN list; {n} = remaining names count
+#. {n} = a number (keep the braces as they are)
+#, machine
+	(+{n} more)	(+{n} weitere)
 #. text in the Options window
 #. under Download panels site exclusions list
 #, machine
@@ -422,6 +436,11 @@
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
 #, machine
 	about {size}	ca. {size}
+#. text in phone.rs
+#. the phone's summary card: the time the running downloads still need, "about 24 min left"
+#. {time} = a time of day (keep the braces as they are)
+#, machine
+	about {time} left	noch etwa {time}
 #. text in the Options window
 #. Options → Archives → Link grabber check box: Click'n'Load, a link site's button that sends its links to a program on this computer (port 9666, as JDownloader)
 #, machine
@@ -445,6 +464,9 @@
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Add a download (Add URL)	Download hinzufügen (URL hinzufügen)
+#. window title in a dialog box
+#, machine
+	Add a link	Link hinzufügen
 #. message or event log entry in the main window
 #. title of the file dialog of View → Theme → Add a theme file
 #. title of the message when View → Theme → Add a theme file fails
@@ -472,6 +494,10 @@
 #. RSS feeds window: button that subscribes to the feed whose address is typed
 #, machine
 	Add feed	Feed hinzufügen
+#. text in phone.rs
+#. the phone's main button: add a download by its address (opens Add a link)
+#, machine
+	Add link	Link hinzufügen
 #. text in playlistdlg.rs
 #. title of the question asked before a playlist adds many downloads
 #, machine
@@ -502,6 +528,11 @@
 #. title of the window that shows how to turn on the Safari extension
 #, machine
 	Add the extension to Safari	Erweiterung zu Safari hinzufügen
+#. text in extension.rs
+#. the "Add the extension" button's name for a screen reader; {name} = the browser
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	Add the extension to {name}	Erweiterung zu {name} hinzufügen
 #. text in extension.rs
 #, machine
 	Add the free extension: files you download in your browser come here, and videos get a Download button.	Fügen Sie die kostenlose Erweiterung hinzu: Dateien, die Sie in Ihrem Browser herunterladen, kommen hierher, und Videos erhalten eine Schaltfläche zum Herunterladen.
@@ -620,6 +651,10 @@
 #. message or event log entry in the main window; text in standard windows
 #, machine
 	All files	Alle Dateien
+#. text in phone.rs
+#. the phone's Settings page: opens the whole Options window
+#, machine
+	All options	Alle Optionen
 #. text in helpers.rs
 #, machine
 	All set: on a page with a video, use Tasks → Download video from a page.	Alles bereit: Auf einer Seite mit einem Video wählen Sie Aufgaben → Video von einer Seite herunterladen.
@@ -833,6 +868,10 @@
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Asking...	Frage ab...
+#. text in the Download video window
+#. the phone's Download video page: the tab of the choices that are the sound alone
+#, machine
+	Audio only	Nur Audio
 #. text in the Download video window
 #. a choice in the Download video window: only the sound; {type} is MP3, M4A…
 #, machine
@@ -1299,6 +1338,10 @@
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Close a menu or dialog	Menü oder Dialog schließen
+#. text in a dialog box
+#. Certificate warning: the certificate's subject Common Name (CN)
+#, machine
+	CN: {cn}	CN: {cn}
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1396,6 +1439,10 @@
 #. page title in the Options window
 #, machine
 	Connections and Limits	Verbindungen und Limits
+#. text in phone.rs
+#. the phone's Settings page: how many connections a download opens
+#, machine
+	Connections per download	Verbindungen pro Download
 #. text in the Options window
 #, machine
 	Connections:	Verbindungen:
@@ -1431,6 +1478,9 @@
 #. crash report window button: copy the report's text
 #, machine
 	Copy report	Bericht kopieren
+#. text in a download's progress window
+#, machine
+	Copy the address	Adresse kopieren
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1786,6 +1836,11 @@
 #. the headline of the first start's helpers window
 #, machine
 	Download videos from YouTube and 1,000+ sites	Videos von YouTube und über 1.000 Websites herunterladen
+#. text in the Download video window
+#. the phone's Download video page: its go button; {choice} the quality ("1080p") or the sound's kind, {size} its size
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#, machine
+	Download {choice} · {size}	{choice} herunterladen · {size}
 #. text in the Scheduler window
 #. {files} is a number box (with up/down arrows), drawn where it stands in the translation
 #, machine
@@ -2669,6 +2724,11 @@
 #. button in the browser extension's window, on Safari's row: open the steps that turn the extension on
 #, machine
 	How to Add	Anleitung
+#. text in extension.rs
+#. the "How to Add" button's name for a screen reader; {name} = the browser (Apple Safari)
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	How to Add the extension to {name}	So fügen Sie die Erweiterung zu {name} hinzu
 #. text in the Scheduler window
 #. link after why the computer can't be woken (Linux, macOS): opens the guide's page that shows how an administrator can allow it
 #, machine
@@ -2709,6 +2769,10 @@
 #. Options → DNS settings: checkbox: when the chosen DNS can't be reached, use the system's instead
 #, machine
 	If it can't be reached, use the system's DNS	Wenn nicht erreichbar, den DNS des Systems verwenden
+#. text in extension.rs
+#. under "macOS keeps Mister Download Manager out of …'s folder" (Test browser integration, the browser extension's window): how to allow it. The quoted words and System Settings → Privacy & Security → Full Disk Access are macOS's own: use Apple's words in this language, or keep the English ones when unsure
+#, machine
+	If macOS asks whether it may access data from other apps, allow it. Or turn on Mister Download Manager in System Settings → Privacy & Security → Full Disk Access. Then press Set it up.	Wenn macOS fragt, ob es auf Daten von anderen Apps zugreifen darf, erlauben Sie dies. Oder aktivieren Sie Mister Download Manager unter „Systemeinstellungen“ → „Datenschutz & Sicherheit“ → „Festplattenvollzugriff“. Drücken Sie dann „Einrichten“.
 #. text in errors.rs
 #. what to do when a helper's server couldn't be reached; {proxy} = the Options tab Proxy / Socks; {name} = yt-dlp, ffmpeg or gallery-dl; {helpers} and {other} = the buttons Helpers and Use another program
 #. {name} = a file name (keep the braces as they are)
@@ -2835,6 +2899,10 @@
 #. a country's name (where a download's server is)
 #, machine
 	Israel	Israel
+#. text in a dialog box
+#. Certificate warning: the certificate's issuer (CA or signer)
+#, machine
+	Issuer: {issuer}	Aussteller: {issuer}
 #. text in the Options window
 #. Options → Remote → Status: it could not start; {error} = the system's reason
 #. {error} = an error message (keep the braces as they are)
@@ -3167,6 +3235,10 @@
 #. noun: the user name and password section
 #, machine
 	Login	Anmeldung
+#. text in phone.rs
+#. the phone's Settings page: the theme
+#, machine
+	Look	Aussehen
 #. checkbox in the Options window
 #. Options → Archives → Link grabber check box (IDM's Download all links looks every link up)
 #, machine
@@ -3582,6 +3654,9 @@
 #. remote control page (on a phone): its menu's button
 #, machine
 	More	Mehr
+#. text in phone.rs
+#, machine
+	More options	Weitere Optionen
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -4253,6 +4328,11 @@
 #. step 1 of turning on the Safari extension
 #, machine
 	Open Safari.	Safari öffnen.
+#. text in phone.rs
+#. a finished download's own button in the phone's list; {name} its file's name
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	Open the folder of {name}	Ordner von {name} öffnen
 #. text in the Scheduler window
 #, machine
 	Open the following file when done	Folgende Datei nach Abschluss öffnen
@@ -4381,6 +4461,10 @@
 #. Site rule: label before the proxy's password, beside its user name
 #, machine
 	Password:	Passwort:
+#. text in a dialog box
+#. verb: a button that puts the clipboard's text in the box beside it
+#, machine
+	Paste	Einfügen
 #. text in the Add torrent window
 #. "Look up" is the button that reads the torrent: use its translation
 #, machine
@@ -4406,6 +4490,10 @@
 #. remote control page (on a phone): button: pause a download
 #, machine
 	Pause	Anhalten
+#. text in phone.rs
+#. the phone's summary card: a button that pauses every running download
+#, machine
+	Pause all	Alle anhalten
 #. text in the download list (sizes, speeds, status)
 #. tooltip of the greyed Move button in File Properties
 #, machine
@@ -4414,6 +4502,11 @@
 #. tooltip of File Properties' greyed Connection... button while the download runs
 #, machine
 	Pause the download to change how it connects	Pausieren Sie den Download, um die Verbindungseinstellungen zu ändern
+#. text in phone.rs
+#. a download's own button in the phone's list; {name} its file's name
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	Pause {name}	{name} anhalten
 #. text in a download's progress window
 #. a download's status (state it is in, not a command): stopped for now
 #, machine
@@ -4722,6 +4815,9 @@
 #. noun: label before the new file or folder name in Add torrent
 #, machine
 	Rename	Umbenennen
+#. text in a dialog box
+#, machine
+	Rename the file	Datei umbenennen
 #. text in the Batch download window
 #. group box title: what the * in the address is replaced with (numbers or letters)
 #, machine
@@ -4757,6 +4853,11 @@
 #. link after "Download complete is snoozed until 14:30": ends the snooze now
 #, machine
 	Resume now	Jetzt wieder anzeigen
+#. text in phone.rs
+#. a download's own button in the phone's list; {name} its file's name
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	Resume {name}	{name} fortsetzen
 #. message or event log entry in the main window
 #. event log entry, past tense: the download resumed (just now)
 #, machine
@@ -4837,6 +4938,10 @@
 #. a country's name (where a download's server is)
 #, machine
 	San Marino	San Marino
+#. text in a dialog box
+#. Certificate warning: Subject Alternative Names (SAN) on the certificate
+#, machine
+	SAN: {san}	SAN: {san}
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -4851,6 +4956,10 @@
 #. text in a dialog box
 #, machine
 	Save As	Speichern unter
+#. text in a download's progress window
+#. label on the phone's download page: where the file is saved
+#, machine
+	Save as	Speichern unter
 #. text in the Options window
 #. Options → Save to, a check box: new downloads of every category go to General's folder; {category} is General's name
 #. {category} = a category name such as "Music" (keep the braces as they are)
@@ -4898,6 +5007,9 @@
 #. noun: opens the Scheduler (the tool that starts queues on time)
 #, machine
 	Scheduler	Zeitplaner
+#. text in phone.rs
+#, machine
+	Search downloads	Downloads durchsuchen
 #. text in langpick.rs
 #, machine
 	Search:	Suchen:
@@ -5019,6 +5131,10 @@
 #. {error} = an error message (keep the braces as they are)
 #, machine
 	Setting it up failed: {error}	Einrichtung fehlgeschlagen: {error}
+#. text in phone.rs
+#. the phone's bottom bar: the page of the app's settings
+#, machine
+	Settings	Einstellungen
 #. button in the Options window
 #. button: opens the DNS's details (how it's asked, its servers, a test)
 #. the trailing ... means it opens a window: keep it
@@ -5103,6 +5219,11 @@
 #. button in the browser extension's window: open the tutorial that adds the extension
 #, machine
 	Show me how	Anleitung anzeigen
+#. text in extension.rs
+#. the "Show me how" button's name for a screen reader; {name} = the browser
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	Show me how to add the extension to {name}	Anleitung zum Hinzufügen der Erweiterung zu {name}
 #. option (radio button) in the Options window
 #, machine
 	Show minimized	Minimiert anzeigen
@@ -5358,6 +5479,10 @@
 #. tab title: the tool that limits the download speed
 #, machine
 	Speed Limiter	Geschwindigkeitsbegrenzer
+#. text in phone.rs
+#. the phone's Settings page: the speed limiter's settings
+#, machine
+	Speed limiter	Geschwindigkeitsbegrenzer
 #. window title in a dialog box
 #, machine
 	Speed Limiter settings	Einstellungen des Geschwindigkeitsbegrenzers
@@ -5401,6 +5526,10 @@
 #. button in a dialog box
 #, machine
 	Start Download	Download starten
+#. text in a dialog box
+#. the phone's Add a link sheet: its go button
+#, machine
+	Start download	Download starten
 #. text in the Scheduler window; checkbox in the Scheduler window
 #, machine
 	Start download at	Download starten um
@@ -5689,6 +5818,10 @@
 #. text in a download's Properties window
 #, machine
 	The address must be an http(s) or ftp(s) address	Die Adresse muss eine HTTP(S)- oder FTP(S)-Adresse sein
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. {author}: the name of the person who made the Android app (shown as a link)
+#, machine
+	The Android app: {author}	Die Android-App: {author}
 #. text in extracting archives (a download's log, the Archive password window)
 #, machine
 	The archive could not be moved to the Recycle Bin: it was kept	Das Archiv konnte nicht in den Papierkorb verschoben werden: Es wurde behalten
@@ -5723,6 +5856,10 @@
 #. in Download video, on macOS and Linux (no button: the system installs it)
 #, machine
 	The best qualities, MP3, Opus and FLAC need ffmpeg: install it with your system's package manager (or Homebrew).	Die besten Qualitäten, MP3, Opus und FLAC, benötigen ffmpeg: Installieren Sie es mit dem Paketmanager Ihres Systems (oder Homebrew).
+#. text in phone.rs
+#. the phone's Browser page, until the app's own browser comes
+#, machine
+	The browser is coming soon	Der Browser kommt bald
 #. text in the settings
 #. an error: the browser's VPN or proxy extension logs in to its proxy itself, and MDM can't; Options → Proxy / Socks → Network adapter is where an adapter can be chosen
 #, machine
@@ -6405,6 +6542,14 @@
 #. shown when Move or Rename is refused: a torrent saved straight in Save to shares that folder with other files
 #, machine
 	This torrent shares its destination folder	Dieser Torrent teilt seinen Zielordner mit anderen Dateien
+#. text in edition.rs
+#. why the Google Play version of MDM doesn't download an address; {site} = the site ("youtube.com")
+#. {site} = a web site's name such as "example.com" (keep the braces as they are)
+#, machine
+	This version of Mister Download Manager, from Google Play, doesn't download from {site}.	Diese Version von Mister Download Manager aus Google Play lädt nicht von {site} herunter.
+#. text in errors.rs
+#, machine
+	this version's helpers come with the app and are updated with it	Die Helfer dieser Version sind in der App enthalten und werden mit ihr aktualisiert
 #. text in the Download video window
 #. the Download video window: the page's video is copy-protected
 #, machine
@@ -6758,6 +6903,10 @@
 #. Snooze menu of the Download complete window: show no Download complete window until MDM is started again
 #, machine
 	Until MDM restarts	Bis zum Neustart von MDM
+#. text in phone.rs
+#. the phone's Browser page, under "The browser is coming soon"
+#, machine
+	Until then, share a link from any browser to Mister Download Manager, or copy it and tap Add link.	Bis dahin teilen Sie einen Link aus einem beliebigen Browser mit Mister Download Manager, oder kopieren Sie ihn und tippen Sie auf Link hinzufügen.
 #. button in the Options window
 #. button (short): move the account up the list (accounts are asked in the list's order)
 #, machine
@@ -6917,6 +7066,18 @@
 #. a country's name (where a download's server is)
 #, machine
 	Uzbekistan	Usbekistan
+#. text in a dialog box
+#. Certificate warning: certificate start date when end date is unavailable; {from} is YYYY-MM-DD
+#, machine
+	Validity: from {from}	Gültigkeit: ab {from}
+#. text in a dialog box
+#. Certificate warning: certificate expiry date when start date is unavailable; {to} is YYYY-MM-DD
+#, machine
+	Validity: until {to}	Gültigkeit: bis {to}
+#. text in a dialog box
+#. Certificate warning: certificate validity date range; {from} and {to} are YYYY-MM-DD
+#, machine
+	Validity: {from} – {to}	Gültigkeit: {from} – {to}
 #. text in a download's progress window
 #, machine
 	Value	Wert
@@ -6952,6 +7113,11 @@
 #. a download's status while the finished file is checked against its checksum; {percent} how much is checked, e.g. "45%"
 #, machine
 	Verifying... ({percent})	Wird überprüft... ({percent})
+#. text in phone.rs
+#. the phone's Settings page, under About: the app's version, "Version 0.6.0"
+#. {version} = a version number (keep the braces as they are)
+#, machine
+	Version {version}	Version {version}
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. {version} = a version number (keep the braces as they are)
 #, machine
@@ -6966,7 +7132,7 @@
 #. {version} = a version number (keep the braces as they are)
 #, machine
 	Version {version} is ready: used once its downloads end	Version {version} ist bereit: Wird verwendet, sobald die Downloads beendet sind
-#. text in the download list (sizes, speeds, status)
+#. text in the download list (sizes, speeds, status); text in the Download video window
 #. category name: video files
 #, machine
 	Video	Video
@@ -6989,6 +7155,10 @@
 #. a country's name (where a download's server is)
 #, machine
 	Vietnam	Vietnam
+#. text in phone.rs
+#. the phone's Settings page: the group of how the app looks
+#, machine
+	View	Ansicht
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -7420,6 +7590,10 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 	{folder}: only its first {n} files	{folder}: nur die ersten {n} Dateien
+#. text in the Download video window
+#. frames a second of a video's choice, "24 fps"
+#, machine
+	{fps} fps	{fps} fps
 #. text in a download's progress window
 #. {have} and {total} = numbers of pieces; {size} = one piece's size
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
@@ -7734,6 +7908,10 @@
 #. {s} = seconds (keep the braces as they are)
 #, machine
 	{s} sec	{s} Sek
+#. text in phone.rs
+#. the phone's Settings page, under Look: the theme's name, then that it is light or dark as the phone is
+#, machine
+	{theme} · follows the phone's light or dark	{theme} · folgt dem hellen oder dunklen Modus des Telefons
 #. text in a dialog box
 #. the title of another window of a kind while the first is open (several Download File Info windows, one per link): {title} the window's own title, {n} its number, "Download File Info (2)"
 #. {n} = a number (keep the braces as they are)
@@ -7773,6 +7951,10 @@ column	Added	Hinzugefügt
 #. noun: the download's description
 #, machine
 column	Description	Beschreibung
+#. column title in the download list in the download list
+#. column title: how long the download was active from start to finish
+#, machine
+column	Download duration	Download-Dauer
 #. column title in the download list in the download list
 #, machine
 column	File Name	Dateiname
@@ -9408,6 +9590,11 @@ menu	Schedule	Zeitplan
 #, machine
 menu	Select &all	Alle au&swählen
 #. menu command in the main window
+#. verb: sends the downloaded file to another app (Android's share sheet)
+#. the trailing ... means it opens a window: keep it
+#, machine
+menu	Share...	Teilen...
+#. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 menu	Show &drop target	&Ablageziel anzeigen
@@ -9602,61 +9789,3 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/s
-#, machine
-@plural	{n} paused|{n} paused	{n} pausiert|{n} pausiert
-#, machine
-	about {time} left	noch etwa {time}
-#, machine
-	Add a link	Link hinzufügen
-#, machine
-	Add link	Link hinzufügen
-#, machine
-	All options	Alle Optionen
-#, machine
-	Connections per download	Verbindungen pro Download
-#, machine
-	Copy the address	Adresse kopieren
-#, machine
-	Look	Aussehen
-#, machine
-	More options	Weitere Optionen
-#, machine
-	Open the folder of {name}	Ordner von {name} öffnen
-#, machine
-	Paste	Einfügen
-#, machine
-	Pause all	Alle anhalten
-#, machine
-	Pause {name}	{name} anhalten
-#, machine
-	Rename the file	Datei umbenennen
-#, machine
-	Resume {name}	{name} fortsetzen
-#, machine
-	Save as	Speichern unter
-#, machine
-	Search downloads	Downloads durchsuchen
-#, machine
-	Settings	Einstellungen
-#, machine
-	Speed limiter	Geschwindigkeitsbegrenzer
-#, machine
-	Start download	Download starten
-#, machine
-	The browser is coming soon	Der Browser kommt bald
-#, machine
-	Until then, share a link from any browser to Mister Download Manager, or copy it and tap Add link.	Bis dahin teilen Sie einen Link aus einem beliebigen Browser mit Mister Download Manager, oder kopieren Sie ihn und tippen Sie auf Link hinzufügen.
-#, machine
-	Version {version}	Version {version}
-#, machine
-	View	Ansicht
-#, machine
-	{theme} · follows the phone's light or dark	{theme} · folgt dem hellen oder dunklen Modus des Telefons
-#, machine
-@plural	{n} choice|{n} choices	{n} Auswahl|{n} Auswahlmöglichkeiten
-#, machine
-	Audio only	Nur Audio
-#, machine
-	Download {choice} · {size}	{choice} herunterladen · {size}
-#, machine
-	{fps} fps	{fps} fps
