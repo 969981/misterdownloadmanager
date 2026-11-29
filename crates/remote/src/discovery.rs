@@ -9,6 +9,12 @@
 //!
 //! An announcement: instance `mdm-<id>` (the install's random id), its addresses and port, and
 //! TXT `v=1`, `id=<id>`, `n=<name>` (the name it pairs under), `ed=<edition>`.
+//!
+//! Multicast DNS listens on every address (`0.0.0.0:5353`, as the protocol needs), which is
+//! why nothing here opens a socket until the remote control listens on a local network address
+//! (an announcement) or the user looks for devices; never for a remote control on `127.0.0.1`
+//! alone, nor in a test ([`crate::loopback_only`]). Tests use [`Transport::Memory`]: the same
+//! announcements and look-ups, within the process.
 
 use std::collections::HashMap;
 use std::net::IpAddr;
@@ -33,9 +39,25 @@ pub struct Found {
     pub urls: Vec<String>,
 }
 
+/// How announcements travel.
+#[derive(Clone, Default)]
+pub enum Transport {
+    /// Multicast DNS on the local network.
+    #[default]
+    Mdns,
+    /// Within this process only, through a shared list (tests): nothing is opened.
+    Memory(Memory),
+    /// None: nothing announced, nothing found.
+    Off,
+}
+
+/// [`Transport::Memory`]'s list of announcements, by install id.
+pub type Memory = Arc<Mutex<HashMap<String, Found>>>;
+
 /// The daemon, the announcement and the look going on.
 #[derive(Default)]
 pub struct Discovery {
+    pub transport: Transport,
     daemon: Option<mdns_sd::ServiceDaemon>,
     /// The daemon couldn't start (the port taken without sharing): not tried again.
     failed: bool,
@@ -55,6 +77,13 @@ fn interfaces() -> Vec<IpAddr> {
 
 impl Discovery {
     fn daemon(&mut self) -> Option<&mdns_sd::ServiceDaemon> {
+        if !matches!(self.transport, Transport::Mdns) {
+            return None;
+        }
+        // Its sockets listen on every address: never where only this computer may be bound.
+        if self.daemon.is_none() && !self.failed && !crate::may_bind(IpAddr::from([0, 0, 0, 0])) {
+            self.failed = true;
+        }
         if self.daemon.is_none() && !self.failed {
             match mdns_sd::ServiceDaemon::new() {
                 Ok(d) => {
@@ -89,13 +118,35 @@ impl Discovery {
         port: u16,
     ) {
         self.withdraw();
+        // On the network: its local network addresses only, never for a remote control on
+        // 127.0.0.1 alone (nothing is opened then). Within the process: any of them.
+        let memory = !matches!(self.transport, Transport::Mdns);
         let addrs: Vec<IpAddr> = addrs
             .iter()
             .copied()
-            .filter(|ip| crate::client::allowed(*ip))
+            .filter(|ip| crate::client::allowed(*ip) && (memory || !ip.is_loopback()))
             .collect();
         if addrs.is_empty() {
             return;
+        }
+        match &self.transport {
+            Transport::Off => return,
+            Transport::Memory(list) => {
+                let mut ips = addrs.clone();
+                ips.sort_by_key(|ip| crate::addrs::rank(*ip));
+                list.lock().unwrap().insert(
+                    id.to_owned(),
+                    Found {
+                        id: id.to_owned(),
+                        name: crate::devices::clean_name(name),
+                        edition,
+                        urls: ips.iter().map(|ip| crate::addrs::url(*ip, port)).collect(),
+                    },
+                );
+                self.announced = Some(id.to_owned());
+                return;
+            }
+            Transport::Mdns => {}
         }
         let edition = match edition {
             Edition::Play => "play",
@@ -118,8 +169,17 @@ impl Discovery {
 
     /// Stop announcing.
     pub fn withdraw(&mut self) {
-        if let (Some(full), Some(d)) = (self.announced.take(), &self.daemon) {
-            let _ = d.unregister(&full);
+        let Some(full) = self.announced.take() else {
+            return;
+        };
+        match (&self.transport, &self.daemon) {
+            (Transport::Memory(list), _) => {
+                list.lock().unwrap().remove(&full);
+            }
+            (Transport::Mdns, Some(d)) => {
+                let _ = d.unregister(&full);
+            }
+            _ => {}
         }
     }
 
@@ -127,6 +187,22 @@ impl Discovery {
     /// ([`Discovery::start_look`]: none goes on). Nothing is opened here: it is cheap, and called
     /// from the window's thread.
     pub fn found(&mut self, own: &str) -> (Vec<Found>, bool) {
+        let source = match &self.transport {
+            Transport::Mdns => None,
+            Transport::Memory(list) => Some(list.clone()),
+            Transport::Off => return (Vec::new(), false),
+        };
+        if let Some(list) = source {
+            let mut list: Vec<Found> = list
+                .lock()
+                .unwrap()
+                .values()
+                .filter(|f| f.id != own)
+                .cloned()
+                .collect();
+            list.sort_by_key(|f| (f.name.to_lowercase(), f.id.clone()));
+            return (list, false);
+        }
         let start = {
             let mut l = self.looking.lock().unwrap();
             let start = l.is_none();

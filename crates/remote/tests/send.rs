@@ -8,6 +8,12 @@ use std::time::{Duration, Instant};
 use mdm_remote::client::{self, Error, Send};
 use mdm_remote::{Config, Edition, Remote, Status, What};
 
+/// The test's "network": the announcements of every MDM in this test process.
+fn network() -> mdm_remote::discovery::Memory {
+    static NET: std::sync::OnceLock<mdm_remote::discovery::Memory> = std::sync::OnceLock::new();
+    NET.get_or_init(Default::default).clone()
+}
+
 struct Mdm {
     remote: Remote,
     base: String,
@@ -40,7 +46,11 @@ fn mdm(rt: &tokio::runtime::Runtime, name: &str, edition: Edition) -> Mdm {
     });
     let sink = mdm_ipc::Sink::new(tx, Arc::new(|| {}));
     let texts: mdm_remote::Texts = Arc::new(|_: &str| mdm_remote::PageTexts::default());
+    // Tests listen on 127.0.0.1 only (a bind elsewhere panics), and find each other within the
+    // process: no multicast socket, no firewall question.
+    mdm_remote::loopback_only(true);
     let remote = Remote::new(rt.handle().clone(), dir.path().join("remote"), sink, texts);
+    remote.set_discovery(mdm_remote::discovery::Transport::Memory(network()));
     remote.apply(Config {
         on: true,
         port: 0,
@@ -293,4 +303,51 @@ fn only_local_network_addresses_are_paired_with() {
         wait(&desk.remote.pair_with("8.8.8.8", "12345678", None)),
         Err(Error::NotLocal)
     );
+}
+
+#[test]
+fn devices_find_each_other_and_paired_ones_leave_the_list() {
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    let desk = mdm(&rt, "Desk", Edition::Full);
+    let phone = mdm(&rt, "Phone", Edition::Play);
+    let found = desk.remote.found();
+    let it = found
+        .iter()
+        .find(|f| f.id == phone.remote.instance())
+        .expect("the phone is found");
+    assert_eq!(it.name, "Phone");
+    assert_eq!(it.edition, Edition::Play);
+    assert_eq!(it.urls, std::slice::from_ref(&phone.base));
+    assert!(
+        found.iter().all(|f| f.id != desk.remote.instance()),
+        "never itself"
+    );
+    // Found is not trusted: sending still needs a pairing.
+    assert!(desk.remote.peers().is_empty());
+    pair(&desk, &phone);
+    assert!(
+        desk.remote
+            .found()
+            .iter()
+            .all(|f| f.id != phone.remote.instance()),
+        "paired: listed with the paired ones only"
+    );
+    // Off: withdrawn.
+    phone.remote.stop();
+    assert!(
+        desk.remote
+            .found()
+            .iter()
+            .all(|f| f.id != phone.remote.instance()),
+        "stopped: no longer found"
+    );
+}
+
+/// The check every test here runs under: a test that listens anywhere but on 127.0.0.1 fails.
+#[test]
+#[should_panic(expected = "tests listen on 127.0.0.1 only")]
+fn a_test_listening_on_the_network_fails() {
+    mdm_remote::loopback_only(true);
+    assert!(mdm_remote::may_bind(std::net::IpAddr::from([127, 0, 0, 1])));
+    mdm_remote::may_bind(std::net::IpAddr::from([192, 168, 1, 20]));
 }

@@ -58,6 +58,37 @@ pub struct Config {
 /// The default port.
 pub const PORT: u16 = 8463;
 
+/// [`loopback_only`]'s state: 0 any address, 1 this computer's only (refused quietly), 2 this
+/// computer's only, and anything else is a test's mistake (a panic).
+static LOOPBACK_ONLY: std::sync::atomic::AtomicU8 = std::sync::atomic::AtomicU8::new(0);
+
+/// Bind this computer's addresses only, from now on, in this process: a test, or a test copy of
+/// the app on a developer's computer. Listening on another address (the remote control on a
+/// local network address, multicast DNS on every one) makes Windows ask whether to let the
+/// program through its firewall, a window over the user's work. `strict` (tests): such a bind
+/// panics, so the test that tries it fails; else it is refused and logged.
+pub fn loopback_only(strict: bool) {
+    LOOPBACK_ONLY.store(
+        if strict { 2 } else { 1 },
+        std::sync::atomic::Ordering::SeqCst,
+    );
+}
+
+/// Whether this process may listen on `ip` ([`loopback_only`]).
+pub fn may_bind(ip: IpAddr) -> bool {
+    if ip.is_loopback() {
+        return true;
+    }
+    match LOOPBACK_ONLY.load(std::sync::atomic::Ordering::SeqCst) {
+        0 => true,
+        1 => {
+            tracing::info!("not listening on {ip}: this copy listens on 127.0.0.1 only");
+            false
+        }
+        _ => panic!("a test tried to listen on {ip}: tests listen on 127.0.0.1 only"),
+    }
+}
+
 impl Default for Config {
     fn default() -> Self {
         Config {
@@ -282,6 +313,14 @@ impl Remote {
         }
     }
 
+    /// How discovery travels ([`discovery::Transport`]): tests find each other within the
+    /// process; `Off` for a copy that must not be found.
+    pub fn set_discovery(&self, transport: discovery::Transport) {
+        let mut d = self.inner.discovery.lock().unwrap();
+        d.withdraw();
+        d.transport = transport;
+    }
+
     /// This install's id.
     pub fn instance(&self) -> String {
         self.inner.instance.clone()
@@ -496,6 +535,9 @@ impl Inner {
         let mut bound = Vec::new();
         let mut failure = None;
         for ip in &ips {
+            if !may_bind(*ip) {
+                continue;
+            }
             match std::net::TcpListener::bind((*ip, st.config.port)) {
                 Ok(l) => bound.push(l),
                 Err(e) if e.kind() == std::io::ErrorKind::AddrInUse => {

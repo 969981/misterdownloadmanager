@@ -43,6 +43,8 @@ fn start(
         rtl: false,
         texts: [("Pair".to_owned(), "Koppeln".to_owned())].into(),
     });
+    // Tests listen on 127.0.0.1 only: anything else makes Windows ask about its firewall.
+    mdm_remote::loopback_only(true);
     let remote = Remote::new(rt.handle().clone(), dir.path().join("remote"), sink, texts);
     remote.apply(Config {
         on: true,
@@ -273,6 +275,7 @@ fn pair_then_control() {
 
 #[test]
 fn never_every_address() {
+    mdm_remote::loopback_only(true);
     let rt = tokio::runtime::Runtime::new().unwrap();
     let (tx, _rx) = std::sync::mpsc::channel();
     let dir = tempfile::tempdir().unwrap();

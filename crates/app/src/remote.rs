@@ -15,6 +15,14 @@ pub fn start(
     settings: &Settings,
 ) -> Option<mdm_remote::Remote> {
     let dir = mdm_ipc::data_dir()?.join("remote");
+    // A test copy (off the screens, or told so) listens on 127.0.0.1 only: on any other
+    // address Windows asks whether to let it through the firewall, over the user's work.
+    let test_copy = ["MDM_OFFSCREEN", "MDM_LOOPBACK_ONLY"]
+        .iter()
+        .any(|v| std::env::var(v).is_ok_and(|v| v == "1"));
+    if test_copy {
+        mdm_remote::loopback_only(false);
+    }
     let texts: mdm_remote::Texts = Arc::new(|langs: &str| page_texts(langs));
     let remote = mdm_remote::Remote::new(rt.clone(), dir, sink, texts);
     remote.apply(config(settings));
