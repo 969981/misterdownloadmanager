@@ -194,6 +194,12 @@ help make them as solid as the Windows and Linux versions.
 | `...-macos-arm64-experimental.dmg` | Mac with Apple Silicon (M1 or later). Open it and drag MDM to Applications. The first time, right-click the app and choose **Open**. |
 | `...-macos-x86_64-experimental.dmg` | Mac with an Intel processor, the same way. |
 
+### On Android: a preview, built from source
+
+MDM runs on Android phones too, with its own interface laid out for a finger, downloads that go
+on in the background with their notifications, and links shared to it from other apps. It isn't
+in the releases yet: to try it now, build it from source ([android/README.md](android/README.md)).
+
 ## 🌍 In your language
 
 Every language Windows 11 offers, **87 in all**. MDM asks on its first start, and you can change
@@ -352,14 +358,17 @@ right-to-left window.
   download in one folder** if you prefer, the categories still sorting the list
   ([how](docs/options.md#save-to)).
 - **A list laid out your way**: show, move, resize and sort its columns, **Save To** (the folder
-  each download is in) among them, choose them and their order in the **Columns** window (from
-  the keyboard too), and filter any column ([how](docs/download-list.md)).
+  each download is in) and optional **Download duration** (active time per download) among them,
+  choose them and their order in the **Columns** window (from the keyboard too), and filter any
+  column ([how](docs/download-list.md)).
 - **Downloads overnight** with queues and a scheduler that can wake the computer, then shuts it
   down if you like.
 - **Through your VPN only**, if you want: hold every download to one network adapter, with a kill
   switch, and choose an encrypted DNS. Each download shows its server's country.
 - **From your phone, or on a server**: control MDM from a phone on your home network, or run it
-  without a window on a NAS (Docker, Unraid) ([how](docs/server.md)). On a Windows Server or a
+  without a window on a NAS (Docker, Unraid) ([how](docs/server.md)). **Send to ▸** hands a
+  download, or its finished file, to another MDM on your network, found without typing an
+  address ([how](docs/remote-control.md#send-downloads-to-a-phone-or-another-computer)). On a Windows Server or a
   virtual machine with no graphics card, it offers a lighter software renderer (Mesa's llvmpipe),
   downloaded only if you say yes ([how](docs/troubleshooting.md#the-window-freezes-or-draws-wrongly)).
 - **Works from scripts too**: IDM's command-line switches, a command-line tool, and a local API for other programs ([how](docs/command-line.md)).
@@ -471,7 +480,7 @@ pieces fit.
 | [`mdm-mcp`](crates/mcp) | The MCP server, for AI assistants |
 | [`mdm-nmhost`](crates/nmhost) | The browser's native messaging host |
 | [`mdm-ipc`](crates/ipc) | Talking to a running app; shared capture rules; the extension's IDs |
-| [`mdm-remote`](crates/remote) | The remote control: the HTTPS server and page a paired phone uses |
+| [`mdm-remote`](crates/remote) | The remote control: the HTTPS server and page a paired phone uses, and Send to device (pairing with another MDM, discovery, file handover) |
 | [`mdm-crash`](crates/crash) | Crash and freeze reports: the monitor, minidumps, stacks |
 | [`mdm-debrid`](crates/debrid) | Debrid accounts through the services' official APIs |
 | [`mdm-extract`](crates/extract) | Archive extraction (zip, tar, gz, xz; 7z and RAR through 7-Zip; in place through HatchZip) |
