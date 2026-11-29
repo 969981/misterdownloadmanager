@@ -33,22 +33,40 @@ QUEUE_FILES=5
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
 fail() { echo "FAIL: $*" >&2; exit 1; }
 
-# Uninstall `$PKG`, `$1` naming the step. `adb uninstall` failed at times with "Failure calling
-# service package: Broken pipe (32)": Binder's DEAD_OBJECT, the package service gone in the middle
-# of the call. The logcat saved before it ends a second earlier, so on a failure this keeps what
-# the system said after it (every buffer, the crash one included), the app's jobs and its process,
-# then fails as before.
-uninstall_app() {
-  adb shell dumpsys jobscheduler 2>/dev/null | grep -F -A 12 "$PKG" > "$OUT/$1-jobs-before-uninstall.txt" || true
-  adb shell pidof "$PKG" > "$OUT/$1-pid-before-uninstall.txt" 2>&1 || true
-  if adb uninstall "$PKG"; then return 0; fi
+# Whatever step fails, what the system and the app said is kept (the logs below were only saved
+# at the end of each edition's part, so an early failure left none). Two failures seen in CI had
+# nothing to read: `adb uninstall` answering "Failure calling service package: Broken pipe (32)"
+# (Binder's DEAD_OBJECT, the package service gone in the middle of the call) after every check had
+# passed, and a black screen 15 s after the start, the download never asked for.
+keep_evidence() {
+  local status=$?
+  [ "$status" -eq 0 ] && return 0
+  set +e
+  echo "== the test failed (exit $status): keeping the evidence in $OUT/failed-*"
   sleep 5
-  adb logcat -b all -d > "$OUT/$1-logcat-after-uninstall.txt" 2>&1 || true
-  adb logcat -b crash -d 2>&1 | tail -n 80 || true
-  adb shell getprop sys.boot_completed > "$OUT/$1-boot-after-uninstall.txt" 2>&1 || true
-  adb shell pidof system_server >> "$OUT/$1-boot-after-uninstall.txt" 2>&1 || true
-  fail "adb uninstall failed after the $1 edition's checks (logs: $1-logcat-after-uninstall.txt)"
+  adb logcat -b all -d > "$OUT/failed-logcat.txt" 2>&1
+  echo "-- the crash buffer:"
+  adb logcat -b crash -d 2>&1 | tail -n 80
+  adb shell run-as "$PKG" cat files/mdm/logs/mdm.log > "$OUT/failed-app.log" 2>&1
+  adb shell pidof "$PKG" > "$OUT/failed-state.txt" 2>&1
+  {
+    echo "-- boot completed / system_server pid"
+    adb shell getprop sys.boot_completed
+    adb shell pidof system_server
+    echo "-- activities"
+    adb shell dumpsys activity activities | grep -E 'mResumedActivity|topResumedActivity|mFocusedApp'
+    echo "-- the app's jobs"
+    adb shell dumpsys jobscheduler | grep -F -A 12 "$PKG"
+    echo "-- the app's frames"
+    adb shell dumpsys gfxinfo "$PKG" | head -40
+  } >> "$OUT/failed-state.txt" 2>&1
+  adb exec-out screencap -p > "$OUT/failed-screen.png" 2>/dev/null
+  echo "-- the end of the app's log:"
+  tail -n 40 "$OUT/failed-app.log"
 }
+trap keep_evidence EXIT
+
+uninstall_app() { adb uninstall "$PKG" || fail "adb uninstall failed after the $1 edition's checks"; }
 
 # `$1` as one argument of a command `adb shell` hands the device's shell: in single quotes.
 device_arg() { printf "'%s'" "$(printf '%s' "$1" | sed "s/'/'\\\\''/g")"; }
