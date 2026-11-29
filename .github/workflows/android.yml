@@ -206,8 +206,11 @@ jobs:
       - name: Lab server
         run: |
           cargo build -p mdm-labserver
-          ./target/debug/mdm-labserver --bind 127.0.0.1:8090 > "$RUNNER_TEMP/labserver.log" 2>&1 &
-          for i in $(seq 30); do curl -fs http://127.0.0.1:8090/ > /dev/null && break; sleep 1; done
+          ./target/debug/labserver --bind 127.0.0.1:8090 > "$RUNNER_TEMP/labserver.log" 2>&1 &
+          for i in $(seq 30); do curl -fs http://127.0.0.1:8090/ > /dev/null && exit 0; sleep 1; done
+          echo "the lab server didn't answer" >&2
+          cat "$RUNNER_TEMP/labserver.log" >&2
+          exit 1
 
       # The emulator needs KVM: the runner's user may use it.
       - name: KVM
