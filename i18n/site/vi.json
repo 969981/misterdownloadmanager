@@ -550,10 +550,6 @@
    "source": "<g1>Crash reports</g1><g2>A crash or freeze opens a report you read first, then send on GitHub yourself if you want.</g2>",
    "text": "<g1>Báo cáo sự cố</g1><g2>Một sự cố hoặc đóng băng sẽ mở một báo cáo mà bạn đọc trước, sau đó tự gửi lên GitHub nếu muốn.</g2>"
   },
-  "06e243a1f01de7aa": {
-   "source": "<g1>Folders.</g1> From this computer, a program may choose any folder, as MDM's command line can. From the local network, <x2/> must be one of MDM's download folders or a folder inside one; a file's name is always a plain name.",
-   "text": "<g1>Thư mục.</g1> Từ máy tính này, một chương trình có thể chọn bất kỳ thư mục nào, như dòng lệnh của MDM có thể. Từ mạng cục bộ, <x2/> phải là một trong các thư mục tải xuống của MDM hoặc một thư mục bên trong một thư mục đó; tên tệp luôn là một tên đơn giản."
-  },
   "06eeabbea1b11ae5": {
    "source": "Uninstall MDM from Windows <g1>Settings → Apps</g1>. The uninstaller asks whether to delete your download list and settings too. Your downloaded files are never touched.",
    "text": "Gỡ cài đặt MDM từ <g1>Cài đặt → Ứng dụng</g1> của Windows. Trình gỡ cài đặt hỏi có xóa danh sách tải xuống và cài đặt của bạn không. Các tệp đã tải xuống của bạn không bao giờ bị chạm đến."
@@ -2314,6 +2310,10 @@
    "source": ": the user that owns those folders (MDM runs as no particular user).",
    "text": ": người dùng sở hữu các thư mục đó (MDM chạy mà không có người dùng cụ thể nào)."
   },
+  "1d0ee9eee63e6f99": {
+   "source": "<g1>Web pages kept out.</g1> A request must be sent to one of this computer's names or addresses, so a web page that points its own name at your computer (DNS rebinding) is refused. A web page of another site can't call it, nor read its answers, unless you tick <g2>Let web pages use it</g2>; even then, only with the secret. JSONP isn't answered. A WebSocket must send a call with the secret within 10 seconds or it is closed, and it is told of downloads only after it has.",
+   "text": "<g1>Các trang web bị chặn.</g1> Một yêu cầu phải được gửi đến một trong các tên hoặc địa chỉ của máy tính này, vì vậy một trang web trỏ tên riêng của nó vào máy tính của bạn (DNS rebinding) sẽ bị từ chối. Một trang web của một trang khác không thể gọi nó, cũng không đọc câu trả lời của nó, trừ khi bạn chọn <g2>Cho phép các trang web sử dụng</g2>; ngay cả khi đó, chỉ với mật khẩu. JSONP không được trả lời. Một WebSocket phải gửi một lệnh gọi với mật khẩu trong vòng 10 giây nếu không nó sẽ bị đóng, và nó chỉ được thông báo về các lượt tải xuống sau khi đã gửi."
+  },
   "1d26bf9aebfa246c": {
    "source": "The main window in Arabic, laid out right to left.",
    "text": "Cửa sổ chính bằng tiếng Ả Rập, bố cục từ phải sang trái."
@@ -2578,6 +2578,10 @@
    "source": "The download list",
    "text": "Danh sách tải xuống"
   },
+  "20e88b64287fefa7": {
+   "source": "<g1>Secret</g1> — what every call carries, aria2's \"RPC secret token\". MDM makes a long random one the first time; <g2>Copy secret</g2> copies it, <g3>New secret</g3> makes another (programs then need the new one), and you can type your own (at least 16 characters, no spaces).",
+   "text": "<g1>Mật khẩu</g1> — mỗi lệnh gọi đều mang theo, là “mã thông báo bí mật RPC” của aria2. MDM tạo một mật khẩu ngẫu nhiên dài lần đầu tiên; <g2>Sao chép mật khẩu</g2> để sao chép nó, <g3>Mật khẩu mới</g3> để tạo một mật khẩu khác (các chương trình sau đó cần mật khẩu mới), và bạn có thể tự nhập mật khẩu của mình (ít nhất 16 ký tự, không có khoảng trắng)."
+  },
   "20f267a167115451": {
    "source": "<g1>Direct3D 12, Vulkan and Metal support:</g1> MDM draws with Direct3D 12 on Windows; Vulkan on Linux and Metal on macOS are options.",
    "text": "<g1>Hỗ trợ Direct3D 12, Vulkan và Metal:</g1> MDM vẽ bằng Direct3D 12 trên Windows; Vulkan trên Linux và Metal trên macOS là các tùy chọn."
@@ -2765,6 +2769,10 @@
   "2312269bd09a89d0": {
    "source": "<g1>Linux .deb / .rpm</g1><g2>Debian, Ubuntu · Fedora, openSUSE</g2>",
    "text": "<g1>Linux .deb / .rpm</g1><g2>Debian, Ubuntu · Fedora, openSUSE</g2>"
+  },
+  "23166e908cba2fd2": {
+   "source": "<g1>Folders.</g1> A program on this computer may choose any folder, as MDM's command line can, but a network share (<x2/>) only when it is one of MDM's download folders. Everyone else (a web page, a browser add-on, a device on the local network) may only choose one of MDM's download folders or a folder inside one, never a network share or a <x3/> path. A file's name is always a plain name.",
+   "text": "<g1>Thư mục.</g1> Một chương trình trên máy tính này có thể chọn bất kỳ thư mục nào, như dòng lệnh của MDM có thể, nhưng một chia sẻ mạng (<x2/>) chỉ khi nó là một trong các thư mục tải xuống của MDM. Mọi người khác (một trang web, một tiện ích mở rộng trình duyệt, một thiết bị trên mạng cục bộ) chỉ có thể chọn một trong các thư mục tải xuống của MDM hoặc một thư mục bên trong một thư mục, không bao giờ là chia sẻ mạng hoặc đường dẫn <x3/>. Tên tệp luôn là một tên đơn giản."
   },
   "231728c894d7a9d9": {
    "source": "Changing it later",
@@ -4730,6 +4738,10 @@
    "source": "The setup or MDM won't start",
    "text": "Không khởi động được trình cài đặt hoặc MDM"
   },
+  "3c88139e800446b4": {
+   "source": "<g1>Limits.</g1> A request is at most 16 MB from this computer and 4 MB from the local network, refused by its length before it is read; a few are read at once, each within 30 seconds; a request holding too many JSON values (or a batch of more than 256 calls) is refused before it is parsed; a WebSocket message is at most 2 MB (a larger <x2/> file goes over HTTP), and at most 16 WebSockets are open at once; a connection idle for 30 seconds is closed. Anything that isn't proper JSON-RPC is answered with an error, never taken.",
+   "text": "<g1>Giới hạn.</g1> Một yêu cầu tối đa 16 MB từ máy tính này và 4 MB từ mạng cục bộ, bị từ chối bởi độ dài của nó trước khi được đọc; một vài yêu cầu được đọc cùng lúc, mỗi yêu cầu trong vòng 30 giây; một yêu cầu chứa quá nhiều giá trị JSON (hoặc một lô hơn 256 lệnh gọi) bị từ chối trước khi được phân tích cú pháp; một tin nhắn WebSocket tối đa 2 MB (một tệp <x2/> lớn hơn sẽ qua HTTP), và tối đa 16 WebSocket được mở cùng lúc; một kết nối không hoạt động trong 30 giây sẽ bị đóng. Bất cứ thứ gì không phải JSON-RPC hợp lệ đều được trả lời bằng lỗi, không bao giờ được chấp nhận."
+  },
   "3c89d1c70832ff5f": {
    "source": "MDM checks a secure server's certificate the way your browser does: with your system's trusted certificates (Windows', macOS's, or the Linux CA bundle), and with Mozilla's, the ones Firefox carries. On Windows, Mozilla's are used only when Windows' own don't complete the chain; on macOS and Linux they are added to the system's. A Windows 10 or 11 that hasn't been updated for a while fetches the roots it trusts from Windows Update only when a site first needs one, and behind a proxy that can fail: MDM then goes by Firefox's list, so such a site still downloads. One consequence: a root you removed from the system's store, or marked as not trusted, is still trusted by MDM when Mozilla's list has it, as Firefox trusts it.",
    "text": "MDM kiểm tra chứng chỉ của máy chủ bảo mật theo cách trình duyệt của bạn làm: với các chứng chỉ đáng tin cậy của hệ thống (của Windows, macOS, hoặc gói CA của Linux), và với chứng chỉ của Mozilla, những chứng chỉ mà Firefox sử dụng. Trên Windows, chứng chỉ của Mozilla chỉ được sử dụng khi chứng chỉ của Windows không hoàn thành chuỗi; trên macOS và Linux, chúng được thêm vào hệ thống. Một máy Windows 10 hoặc 11 đã lâu không cập nhật sẽ chỉ tìm nạp các gốc mà nó tin cậy từ Windows Update khi một trang web lần đầu tiên cần đến, và có thể thất bại khi đứng sau proxy: MDM sau đó sẽ sử dụng danh sách của Firefox, vì vậy trang web đó vẫn tải xuống được. Một hệ quả: một gốc mà bạn đã xóa khỏi kho lưu trữ của hệ thống, hoặc đánh dấu là không đáng tin cậy, vẫn được MDM tin cậy khi danh sách của Mozilla có nó, vì Firefox tin cậy nó."
@@ -5626,10 +5638,6 @@
    "source": "<g1>The Scheduler wakes the computer to run a queue</g1> (<g2>#142</g2>): tick <g3>Wake the computer to run this queue</g3> under the start time, and a sleeping computer is woken a minute before the queue starts and kept awake while it runs; the line under it says when. On Windows it needs <g4>Allow wake timers</g4> in the power plan: when that is off the Scheduler says so, with a link to the setting. On Linux an administrator has to allow it once (the guide shows how); on macOS only an administrator can schedule a wake, so the option says why it's greyed. MDM never asks for an administrator's password. The Scheduler is 40 pixels taller for it.",
    "text": "<g1>Bộ lập lịch đánh thức máy tính để chạy hàng đợi</g1> (<g2>#142</g2>): đánh dấu vào <g3>Đánh thức máy tính để chạy hàng đợi này</g3> bên dưới thời gian bắt đầu, và máy tính đang ngủ sẽ được đánh thức một phút trước khi hàng đợi bắt đầu và duy trì trạng thái thức trong khi hàng đợi chạy; dòng bên dưới cho biết khi nào. Trên Windows, cần <g4>Cho phép hẹn giờ đánh thức</g4> trong gói năng lượng: khi tùy chọn đó tắt, Bộ lập lịch sẽ thông báo, kèm theo liên kết đến cài đặt. Trên Linux, quản trị viên phải cho phép một lần (hướng dẫn chỉ cách thực hiện); trên macOS, chỉ quản trị viên mới có thể lên lịch đánh thức, vì vậy tùy chọn sẽ giải thích lý do bị làm mờ. MDM không bao giờ yêu cầu mật khẩu quản trị viên. Bộ lập lịch cao hơn 40 pixel vì tính năng này."
   },
-  "48a108e93f321b32": {
-   "source": "<g1>Limits.</g1> A request is at most 16 MB, a batch or a multicall 256 calls, at most 64 WebSockets at once; anything that isn't proper JSON-RPC is answered with an error, never taken.",
-   "text": "<g1>Giới hạn.</g1> Một yêu cầu tối đa 16 MB, một lô hoặc một cuộc gọi đa năng 256 cuộc gọi, tối đa 64 WebSockets cùng lúc; bất cứ thứ gì không phải JSON-RPC hợp lệ đều được trả lời bằng lỗi, không bao giờ được chấp nhận."
-  },
   "48aad3564170ee72": {
    "source": "MDM's helper serves only its own extension. The browser says this copy isn't one it knows.",
    "text": "Chương trình trợ giúp của MDM chỉ hỗ trợ tiện ích mở rộng của MDM. Trình duyệt cho biết đây không phải là bản sao mà trình duyệt nhận diện."
@@ -6306,6 +6314,10 @@
    "source": "What it shows",
    "text": "Nội dung hiển thị"
   },
+  "51e700b030bffe93": {
+   "source": "On a server without a window (<g1>Run MDM on a server</g1>), the same settings come from the environment: <x2/>, <x3/>, <x4/>, <x5/> and <x6/> (or <x7/>, <x8/>, <x9/>, <x10/>). Without <x11/>, MDM makes a secret (or keeps the one it made before) and writes it to the file <x12/> in its data folder, readable by that user only; at start it says where that file is, never the secret itself (a server's output often ends up in logs other people can read). In Docker, publish the port (<x13/>) and set <x14/>: the container's own address is a local network address.",
+   "text": "Trên một máy chủ không có cửa sổ (<g1>Chạy MDM trên máy chủ</g1>), các cài đặt tương tự đến từ môi trường: <x2/>, <x3/>, <x4/>, <x5/> và <x6/> (hoặc <x7/>, <x8/>, <x9/>, <x10/>). Nếu không có <x11/>, MDM sẽ tạo một mật khẩu (hoặc giữ mật khẩu đã tạo trước đó) và ghi vào tệp <x12/> trong thư mục dữ liệu của nó, chỉ người dùng đó mới đọc được; khi khởi động, nó sẽ cho biết vị trí của tệp đó, không bao giờ hiển thị chính mật khẩu (đầu ra của máy chủ thường kết thúc trong nhật ký mà người khác có thể đọc). Trong Docker, hãy công bố cổng (<x13/>) và đặt <x14/>: địa chỉ riêng của container là địa chỉ mạng cục bộ."
+  },
   "51f9118b92c21123": {
    "source": "Crash reports: a freeze whose window had recovered by the time its dump was taken is reported as a freeze, not as a crash in MDM's own watchdog (<g1>#420</g1>).",
    "text": "Báo cáo sự cố: một sự cố treo máy mà cửa sổ đã khôi phục vào thời điểm bản ghi nhớ của nó được tạo được báo cáo là một sự cố treo máy, không phải là một sự cố trong trình giám sát của MDM (<g1>#420</g1>)."
@@ -6878,6 +6890,10 @@
    "source": "It is off until you turn it on. Every call needs the secret, and a program that guesses wrong is slowed down. It answers only this computer unless you allow your local network, and web pages of other sites can't use it unless you say so, and even then only with the secret. Nothing it is sent ever runs a command, and its answers never show a download's cookies or headers.",
    "text": "Nó bị tắt cho đến khi bạn bật nó. Mọi lệnh gọi đều cần khóa bí mật, và một chương trình đoán sai sẽ bị làm chậm. Nó chỉ trả lời máy tính này trừ khi bạn cho phép mạng cục bộ của mình, và các trang web của các trang khác không thể sử dụng nó trừ khi bạn cho phép, và ngay cả khi đó cũng chỉ với khóa bí mật. Không có gì được gửi đến nó từng chạy một lệnh, và các câu trả lời của nó không bao giờ hiển thị cookie hoặc tiêu đề của lượt tải xuống."
   },
+  "597958441decae54": {
+   "source": "The windows are drawn with OpenGL (eframe's glow) or with the system's own graphics API through eframe's wgpu, with that one backend only: Direct3D 12 on Windows (the default there), Vulkan on Linux, Metal on macOS (choices there; OpenGL stays their default until real graphics cards have tried them, #206). View → Draw with picks one, from the next start. One code path does it on every system (<x1/>): when the chosen one can't start, the other one is tried, so the windows always open. A watched start with the system's API leaves a marker until its first frame is drawn: a start that ends before it (a crash inside the driver), one whose first frame doesn't come within 10 seconds (MDM then starts again with OpenGL), or a graphics card lost twice in 10 minutes is remembered with its reason, which the menu shows. A way that can't start within 10 minutes of a lost card isn't remembered: its driver may still be resetting (#1974: Direct3D 12 then finds only WARP), so the next start tries it again. With OpenGL, a window eframe can't paint (its context can't be made current on it, its frame can't be shown) is skipped and painted again 100 ms later; one whose paints keep failing for seconds is a lost device too (MDM starts again; twice in 10 minutes, OpenGL is remembered as failing on Windows). wgpu-core unwraps some of the driver's results instead of calling the device-lost callback (#2128: <x2/> on Direct3D 12's DXGI_ERROR_DEVICE_REMOVED): the panic hook (<x3/>) hands such a panic, from wgpu's own code, to the same loss handling (<x4/>), so it starts MDM again rather than end it with a report. On Windows, a freeze or a crash whose report shows the window's or the crashed thread inside OpenGL's driver is remembered too, by the crash report's window (<x5/>), from the stack's modules (#847, #1659). The fork's eframe tells MDM through its viewport hooks (<x6/>, #1448).",
+   "text": "Các cửa sổ được vẽ bằng OpenGL (glow của eframe) hoặc bằng API đồ họa của hệ thống thông qua wgpu của eframe, chỉ với một backend đó: Direct3D 12 trên Windows (mặc định ở đó), Vulkan trên Linux, Metal trên macOS (các lựa chọn ở đó; OpenGL vẫn là mặc định cho đến khi các card đồ họa thực đã thử chúng, #206). Xem → Vẽ bằng chọn một, từ lần khởi động tiếp theo. Một đường dẫn mã thực hiện điều đó trên mọi hệ thống (<x1/>): khi cái được chọn không thể khởi động, cái kia sẽ được thử, để các cửa sổ luôn mở. Một lần khởi động được theo dõi bằng API của hệ thống sẽ để lại một dấu hiệu cho đến khi khung hình đầu tiên của nó được vẽ: một lần khởi động kết thúc trước đó (một sự cố bên trong trình điều khiển), một lần mà khung hình đầu tiên không xuất hiện trong vòng 10 giây (MDM sau đó khởi động lại bằng OpenGL), hoặc một card đồ họa bị mất hai lần trong 10 phút được ghi nhớ cùng với lý do của nó, mà menu hiển thị. Một cách không thể khởi động trong vòng 10 phút sau khi mất card không được ghi nhớ: trình điều khiển của nó có thể vẫn đang đặt lại (#1974: Direct3D 12 sau đó chỉ tìm thấy WARP), vì vậy lần khởi động tiếp theo sẽ thử lại. Với OpenGL, một cửa sổ mà eframe không thể vẽ (ngữ cảnh của nó không thể được đặt hiện tại trên đó, khung hình của nó không thể được hiển thị) sẽ bị bỏ qua và vẽ lại sau 100 ms; một cửa sổ mà các lần vẽ liên tục thất bại trong vài giây cũng là một thiết bị bị mất (MDM khởi động lại; hai lần trong 10 phút, OpenGL được ghi nhớ là thất bại trên Windows). wgpu-core giải nén một số kết quả của trình điều khiển thay vì gọi lại hàm gọi lại thiết bị bị mất (#2128: <x2/> trên DXGI_ERROR_DEVICE_REMOVED của Direct3D 12): hook panic (<x3/>) xử lý một panic như vậy, từ mã của wgpu, đến cùng một xử lý mất mát (<x4/>), vì vậy nó khởi động lại MDM thay vì kết thúc nó bằng một báo cáo. Trên Windows, một sự cố đóng băng hoặc sự cố mà báo cáo của nó hiển thị cửa sổ hoặc luồng bị lỗi bên trong trình điều khiển của OpenGL cũng được ghi nhớ, bởi cửa sổ báo cáo sự cố (<x5/>), từ các mô-đun của stack (#847, #1659). eframe của fork thông báo cho MDM thông qua các hook viewport của nó (<x6/>, #1448)."
+  },
   "598886119cab837f": {
    "source": "<g1>A web page's address.</g1> Paste or copy the address of a page (<x2/>) and MDM reads the page and lists the links on it, as the browser's <g3>Download all links</g3> does, in a package named after the page. The page itself is left unticked. This works for addresses that came on their own (pasted, copied, typed, in a list), not for the links found on a page, so MDM never wanders off through a site. MDM reads only what the page itself holds: links a page's scripts add after it loads come only through the browser.",
    "text": "<g1>Địa chỉ của một trang web.</g1> Dán hoặc sao chép địa chỉ của một trang (<x2/>) và MDM sẽ đọc trang đó, liệt kê các liên kết trên trang, giống như tính năng <g3>Tải xuống tất cả liên kết</g3> của trình duyệt, trong một gói được đặt tên theo trang. Bản thân trang đó sẽ không được chọn. Điều này chỉ hoạt động với các địa chỉ tự đến (được dán, sao chép, gõ, trong danh sách), không phải với các liên kết tìm thấy trên một trang, vì vậy MDM không bao giờ tự động duyệt qua một trang web. MDM chỉ đọc những gì trang đó chứa: các liên kết mà tập lệnh của trang thêm vào sau khi tải chỉ đến thông qua trình duyệt."
@@ -7301,10 +7317,6 @@
   "5ef406f45fdd5c6f": {
    "source": "<g1>What were you doing when it happened?</g1> is optional. A few words, such as \"I opened Add URL\", help a lot.",
    "text": "<g1>Bạn đang làm gì khi sự cố xảy ra?</g1> là mục không bắt buộc. Một vài từ, chẳng hạn như “Tôi đã mở Thêm URL”, sẽ giúp ích rất nhiều."
-  },
-  "5efac7a88a03e26f": {
-   "source": "<g1>Nothing private in the answers.</g1> Answers never include a download's headers or cookies, and an address's password is left out.",
-   "text": "<g1>Không có gì riêng tư trong các câu trả lời.</g1> Các câu trả lời không bao giờ bao gồm tiêu đề hoặc cookie của lượt tải xuống, và mật khẩu của địa chỉ bị bỏ qua."
   },
   "5f1b601e1d32be59": {
    "source": "Crash reports: a crash monitor that can't open its connection no longer makes MDM wait five seconds at start or stays behind as a second process (<g1>#458</g1>).",
@@ -8282,6 +8294,10 @@
    "source": "<g1>UserName</g1> and <g2>Password</g2>, if it needs them (HTTP, HTTPS and SOCKS5; SOCKS4 has no login, so they are greyed).",
    "text": "<g1>Tên người dùng</g1> và <g2>Mật khẩu</g2>, nếu cần (HTTP, HTTPS và SOCKS5; SOCKS4 không có đăng nhập, nên chúng bị làm mờ)."
   },
+  "6c1c0e309b290a29": {
+   "source": "<g1>The secret on disk</g1> is kept in the system's keychain (Windows Credential Manager, the Secret Service, the macOS keychain), as MDM's other passwords. A server without a window that made its own keeps it in <x2/> in its data folder, readable by its user only.",
+   "text": "<g1>Mật khẩu trên đĩa</g1> được giữ trong chuỗi khóa của hệ thống (Windows Credential Manager, Secret Service, chuỗi khóa macOS), giống như các mật khẩu khác của MDM. Một máy chủ không có cửa sổ đã tự tạo mật khẩu sẽ giữ nó trong <x2/> trong thư mục dữ liệu của nó, chỉ người dùng của nó mới đọc được."
+  },
   "6c26b27e293ab3fe": {
    "source": "The extension now reaches MDM from Ubuntu's Snap Firefox and from Brave Origin.",
    "text": "Tiện ích giờ kết nối được với MDM từ Snap Firefox của Ubuntu và từ Brave Origin."
@@ -8701,6 +8717,10 @@
   "70fbf23edb872ed1": {
    "source": "Its border pressed",
    "text": "Viền khi được nhấn"
+  },
+  "7100bc127f86e04a": {
+   "source": "its secret (at least 16 characters); without it, MDM makes one and keeps it in <x1/> in the data folder, readable by that user only (never printed)",
+   "text": "mật khẩu bí mật (ít nhất 16 ký tự); nếu không có, MDM sẽ tạo một mật khẩu và lưu trong <x1/> trong thư mục dữ liệu, chỉ người dùng đó mới đọc được (không bao giờ in ra)"
   },
   "710eaa2a188af9f5": {
    "source": "Trackers, the DHT and other peers tell MDM where a torrent's peers are. MDM follows the same rule for them as for trackers: it only connects to a peer on the internet. An address on your own computer or your local network is left alone, whoever names it, so a list of peers can't point MDM at your router or another device at home.",
@@ -12682,10 +12702,6 @@
    "source": "<g1>Only downloads</g1>: a paired device lists, adds, pauses, starts and removes downloads, hands over finished files (into the category's folder, under a name of their own, never over another file), and starts and stops queues. It can't change settings, open windows on the computer, or see folders (the list it gets has no paths).",
    "text": "<g1>Chỉ tải xuống</g1>: một thiết bị đã ghép nối liệt kê, thêm, tạm dừng, bắt đầu và xóa các lượt tải xuống, chuyển giao các tệp đã hoàn tất (vào thư mục của danh mục, dưới một tên riêng của chúng, không bao giờ ghi đè lên tệp khác), và bắt đầu và dừng hàng đợi. Nó không thể thay đổi cài đặt, mở cửa sổ trên máy tính, hoặc xem thư mục (danh sách nó nhận được không có đường dẫn)."
   },
-  "a2b8cdf60ecce8d5": {
-   "source": "<g1>Secret</g1> — what every call carries, aria2's \"RPC secret token\". MDM makes a long random one the first time; <g2>Copy secret</g2> copies it, <g3>New secret</g3> makes another (programs then need the new one), and you can type your own (at least 8 characters, no spaces).",
-   "text": "<g1>Mật khẩu</g1> — thứ mà mọi lệnh gọi đều mang theo, “mã thông báo bí mật RPC” của aria2. MDM tạo một mã dài ngẫu nhiên lần đầu tiên; <g2>Sao chép mật khẩu</g2> sẽ sao chép nó, <g3>Mật khẩu mới</g3> sẽ tạo một mã khác (các chương trình sau đó cần mã mới), và bạn có thể tự nhập mã của mình (ít nhất 8 ký tự, không có dấu cách)."
-  },
   "a2bc0741291e5a76": {
    "source": "A freeze report will say whether MDM's window ran all along (a loop), waited (on a lock, the disk or the network), or hardly ran at all. That last kind usually means a computer too busy to run MDM, most likely not a bug in MDM, and those reports share one signature so they find one issue instead of many. macOS doesn't measure this yet. The window's title will be in MDM's language too, and the report will keep its own lines in every language, left to right in Arabic and Persian.",
    "text": "Báo cáo treo máy sẽ cho biết liệu cửa sổ của MDM có chạy liên tục (một vòng lặp), chờ đợi (trên khóa, đĩa hoặc mạng) hay hầu như không chạy chút nào. Loại cuối cùng thường có nghĩa là máy tính quá bận để chạy MDM, rất có thể không phải là lỗi trong MDM, và những báo cáo đó chia sẻ một chữ ký để chúng tìm thấy một vấn đề thay vì nhiều vấn đề. macOS chưa đo lường điều này. Tiêu đề cửa sổ cũng sẽ bằng ngôn ngữ của MDM, và báo cáo sẽ giữ các dòng riêng của nó bằng mọi ngôn ngữ, từ trái sang phải trong tiếng Ả Rập và tiếng Ba Tư."
@@ -14578,10 +14594,6 @@
    "source": "<g1>Statuses.</g1> Downloading (and a torrent sharing) is <x2/>; waiting in a queue or added for later is <x3/>; stopped is <x4/>; then <x5/>, <x6/>, and <x7/>.",
    "text": "<g1>Trạng thái.</g1> Đang tải xuống (và một torrent đang chia sẻ) là <x2/>; đang chờ trong hàng đợi hoặc được thêm để sau này là <x3/>; đã dừng là <x4/>; sau đó là <x5/>, <x6/> và <x7/>."
   },
-  "b9f86db63f421b0d": {
-   "source": "<g1>A secret on every call.</g1> Each call must carry the secret (<x2/>), each one inside <x3/> too; only <x4/> and <x5/>, which say nothing about you, don't need it. A wrong or missing secret is answered <x6/>. After a wrong one, nothing that caller sends is read for a second, so a program can't guess the secret quickly; a web page or add-on that guesses slows only itself.",
-   "text": "<g1>Một mã bí mật trong mỗi cuộc gọi.</g1> Mỗi cuộc gọi phải mang mã bí mật (<x2/>), mỗi cuộc gọi bên trong <x3/> cũng vậy; chỉ <x4/> và <x5/>, không nói gì về bạn, là không cần mã này. Một mã bí mật sai hoặc thiếu sẽ được trả lời <x6/>. Sau một mã sai, không có gì mà người gọi gửi được đọc trong một giây, vì vậy một chương trình không thể đoán mã bí mật nhanh chóng; một trang web hoặc tiện ích mở rộng đoán mã sẽ chỉ tự làm chậm chính nó."
-  },
   "ba0da96d77379606": {
    "source": "All the ways to add a download →",
    "text": "Tất cả các cách để thêm lượt tải xuống →"
@@ -16370,6 +16382,10 @@
    "source": "gallery-dl is an optional helper, like yt-dlp for <g1>videos</g1>. On Windows and Linux, MDM installs it the first time you need it, from its releases on Codeberg, and only when the release is signed by its author's key. On macOS, install it with Homebrew or pip and choose it in <g2>Helpers...</g2>, which also takes your own copy on any system, such as the gallery-dl your Linux distribution ships (version 1.20 or later).",
    "text": "gallery-dl là một trợ giúp tùy chọn, giống như yt-dlp cho <g1>video</g1>. Trên Windows và Linux, MDM cài đặt nó lần đầu tiên bạn cần, từ các bản phát hành của nó trên Codeberg, và chỉ khi bản phát hành được ký bởi khóa của tác giả. Trên macOS, cài đặt nó bằng Homebrew hoặc pip và chọn nó trong <g2>Trợ giúp...</g2>, cũng chấp nhận bản sao của riêng bạn trên bất kỳ hệ thống nào, chẳng hạn như gallery-dl mà bản phân phối Linux của bạn cung cấp (phiên bản 1.20 trở lên)."
   },
+  "d24bab9a841d229e": {
+   "source": "<g1>The secret is full control of your downloads.</g1> Whoever has it can add downloads (to MDM's folders, or, for a program on this computer, any folder), pause and remove them, change the speed limit and how many run at once, and see every download in the list, with its address whole: a signed link's query (its token, its signature) included. Only downloads from a private window are never shown. Give it only to programs you trust, as you would a password, and make a new one (<g2>New secret</g2>) if one may have leaked.",
+   "text": "<g1>Mật khẩu là quyền kiểm soát hoàn toàn các lượt tải xuống của bạn.</g1> Bất kỳ ai có mật khẩu đều có thể thêm lượt tải xuống (vào các thư mục của MDM, hoặc, đối với một chương trình trên máy tính này, bất kỳ thư mục nào), tạm dừng và xóa chúng, thay đổi giới hạn tốc độ và số lượng chạy cùng lúc, và xem mọi lượt tải xuống trong danh sách, với địa chỉ đầy đủ của nó: bao gồm truy vấn của liên kết đã ký (mã thông báo, chữ ký của nó). Chỉ các lượt tải xuống từ cửa sổ riêng tư mới không bao giờ được hiển thị. Chỉ cung cấp mật khẩu cho các chương trình bạn tin tưởng, như bạn làm với mật khẩu, và tạo một mật khẩu mới (<g2>Mật khẩu mới</g2>) nếu một mật khẩu có thể đã bị lộ."
+  },
   "d250be66b21be102": {
    "source": "The Chromium (MV3) and Firefox extension",
    "text": "Tiện ích mở rộng Chromium (MV3) và Firefox"
@@ -16589,6 +16605,10 @@
   "d4d5842bd505f598": {
    "source": "Choose the quality",
    "text": "Chọn chất lượng"
+  },
+  "d4d75f5e1f4e133d": {
+   "source": "<g1>A secret on every call.</g1> Each call must carry the secret (<x2/>), each one inside <x3/> too; only <x4/> and <x5/>, which say nothing about you, don't need it. A wrong or missing secret is answered <x6/>, and no other secret in the same request is read (a batch or a multicall tries one secret, not hundreds). After a wrong one, nothing from that address is read for a second; a web page on this computer is counted apart, so a page that guesses slows only itself. All callers together get ten wrong secrets a second at most. A secret you type needs at least 16 characters.",
+   "text": "<g1>Mật khẩu trong mỗi lệnh gọi.</g1> Mỗi lệnh gọi phải mang theo mật khẩu (<x2/>), mỗi lệnh gọi bên trong <x3/> cũng vậy; chỉ <x4/> và <x5/>, không nói gì về bạn, không cần nó. Một mật khẩu sai hoặc thiếu sẽ được trả lời <x6/>, và không có mật khẩu nào khác trong cùng một yêu cầu được đọc (một lô hoặc một lệnh gọi đa nhiệm chỉ thử một mật khẩu, không phải hàng trăm). Sau một mật khẩu sai, không có gì từ địa chỉ đó được đọc trong một giây; một trang web trên máy tính này được tính riêng, vì vậy một trang đoán mật khẩu chỉ tự làm chậm chính nó. Tất cả người gọi cùng nhau nhận tối đa mười mật khẩu sai mỗi giây. Một mật khẩu bạn nhập cần ít nhất 16 ký tự."
   },
   "d4d9745a5bb19a52": {
    "source": "Link grabber and archive extraction",
@@ -17570,10 +17590,6 @@
    "source": "<g1>Without the setup</g1> (a zip copy, Linux, macOS): the first start's setup window opens at its <g2>Language</g2> step: every language with its flag and its own name. Click yours and the window switches to it at once.",
    "text": "<g1>Không cần cài đặt</g1> (bản zip, Linux, macOS): cửa sổ cài đặt khi khởi động lần đầu sẽ mở ở bước <g2>Ngôn ngữ</g2>: mọi ngôn ngữ với cờ và tên riêng của nó. Nhấp vào ngôn ngữ của bạn và cửa sổ sẽ chuyển sang ngôn ngữ đó ngay lập tức."
   },
-  "e33e7157127b1942": {
-   "source": "<g1>Web pages kept out.</g1> A request must be sent to one of this computer's names or addresses, so a web page that points its own name at your computer (DNS rebinding) is refused. A web page of another site can't call it, nor read its answers, unless you tick <g2>Let web pages use it</g2>; even then, only with the secret. JSONP isn't answered.",
-   "text": "<g1>Các trang web bị chặn.</g1> Một yêu cầu phải được gửi đến một trong các tên hoặc địa chỉ của máy tính này, vì vậy một trang web trỏ tên của chính nó vào máy tính của bạn (DNS rebinding) sẽ bị từ chối. Một trang web của một trang khác không thể gọi nó, cũng không đọc các câu trả lời của nó, trừ khi bạn chọn <g2>Cho phép các trang web sử dụng</g2>; ngay cả khi đó, chỉ với mã bí mật. JSONP không được trả lời."
-  },
   "e34726ffae8c3bba": {
    "source": "What's new — Mister Download Manager version history",
    "text": "Có gì mới — Lịch sử phiên bản Mister Download Manager"
@@ -17741,10 +17757,6 @@
   "e52cee5fb4345953": {
    "source": "Your downloads, in your pocket",
    "text": "Tải xuống của bạn, trong túi của bạn"
-  },
-  "e53e9bd773489c82": {
-   "source": "On a server without a window (<g1>Run MDM on a server</g1>), the same settings come from the environment: <x2/>, <x3/>, <x4/>, <x5/> and <x6/> (or <x7/>, <x8/>, <x9/>, <x10/>). Without <x11/>, MDM prints the secret it uses when it starts. In Docker, publish the port (<x12/>) and set <x13/>: the container's own address is a local network address.",
-   "text": "Trên một máy chủ không có cửa sổ (<g1>Chạy MDM trên máy chủ</g1>), các cài đặt tương tự đến từ môi trường: <x2/>, <x3/>, <x4/>, <x5/> và <x6/> (hoặc <x7/>, <x8/>, <x9/>, <x10/>). Nếu không có <x11/>, MDM sẽ in mật khẩu mà nó sử dụng khi khởi động. Trong Docker, hãy công bố cổng (<x12/>) và đặt <x13/>: địa chỉ riêng của container là một địa chỉ mạng cục bộ."
   },
   "e53f516e1d759028": {
    "source": "<g1><g2>Getting started</g2></g1> — install MDM (setup, portable or zip on Windows; the packages on Linux; the .dmg on a Mac), choose a language and find your way around the main window.",
@@ -18053,6 +18065,10 @@
   "e885e3d15d37b6d1": {
    "source": "Remove my rating",
    "text": "Xóa đánh giá của tôi"
+  },
+  "e885f46a9f484872": {
+   "source": "<g1>Nothing private in the answers.</g1> Answers never include a download's headers or cookies, and an address's password is left out (its query isn't: see above).",
+   "text": "<g1>Không có gì riêng tư trong các câu trả lời.</g1> Các câu trả lời không bao giờ bao gồm tiêu đề hoặc cookie của lượt tải xuống, và mật khẩu của địa chỉ bị bỏ qua (truy vấn của nó thì không: xem ở trên)."
   },
   "e88a839b4e8d456b": {
    "source": "<g1>Command line</g1><g2>IDM's command-line switches, a terminal downloader with JSON output, and a local API for other programs.</g2>",
@@ -19353,10 +19369,6 @@
   "f9b69f7e0c72df10": {
    "source": "Intended use — Mister Download Manager",
    "text": "Mục đích sử dụng — Mister Download Manager"
-  },
-  "f9b81d2c10af8d56": {
-   "source": "its secret (at least 8 characters); without it, the one MDM made, printed at start",
-   "text": "mật khẩu của nó (ít nhất 8 ký tự); nếu không có, MDM sẽ tạo và in ra khi khởi động"
   },
   "f9c366e9c3fc0557": {
    "source": "Check <g1>Options → Connection</g1>. A low <g2>Default max. conn. number</g2>, or an exception for the server, means fewer connections. Rows marked <g3>(auto)</g3> are servers that refused more connections; MDM can't do more there.",

@@ -550,10 +550,6 @@
    "source": "<g1>Crash reports</g1><g2>A crash or freeze opens a report you read first, then send on GitHub yourself if you want.</g2>",
    "text": "<g1>クラッシュ レポート</g1><g2>クラッシュまたはフリーズが発生すると、最初に読むレポートが開き、必要に応じて GitHub に送信できます。</g2>"
   },
-  "06e243a1f01de7aa": {
-   "source": "<g1>Folders.</g1> From this computer, a program may choose any folder, as MDM's command line can. From the local network, <x2/> must be one of MDM's download folders or a folder inside one; a file's name is always a plain name.",
-   "text": "<g1>フォルダー。</g1>このコンピューターから、プログラムは MDM のコマンド ラインと同様に任意のフォルダーを選択できます。ローカル ネットワークから、<x2/> は MDM のダウンロード フォルダーのいずれか、またはその中のフォルダーである必要があります。ファイル名は常にプレーンな名前です。"
-  },
   "06eeabbea1b11ae5": {
    "source": "Uninstall MDM from Windows <g1>Settings → Apps</g1>. The uninstaller asks whether to delete your download list and settings too. Your downloaded files are never touched.",
    "text": "Windowsの<g1>設定 → アプリ</g1>からMDMをアンインストールします。アンインストーラーは、ダウンロードリストと設定も削除するかどうかを尋ねます。ダウンロードされたファイルは決して削除されません。"
@@ -2314,6 +2310,10 @@
    "source": ": the user that owns those folders (MDM runs as no particular user).",
    "text": "：これらのフォルダーを所有するユーザー（MDMは特定のユーザーとして実行されません）。"
   },
+  "1d0ee9eee63e6f99": {
+   "source": "<g1>Web pages kept out.</g1> A request must be sent to one of this computer's names or addresses, so a web page that points its own name at your computer (DNS rebinding) is refused. A web page of another site can't call it, nor read its answers, unless you tick <g2>Let web pages use it</g2>; even then, only with the secret. JSONP isn't answered. A WebSocket must send a call with the secret within 10 seconds or it is closed, and it is told of downloads only after it has.",
+   "text": "<g1>Web ページは除外されます。</g1>リクエストは、このコンピューターの名前またはアドレスのいずれかに送信される必要があります。そのため、自分の名前をコンピューターにポイントする Web ページ (DNS リバインディング) は拒否されます。<g2>Web ページの使用を許可する</g2>をオンにしない限り、別のサイトの Web ページは呼び出すことも、その応答を読み取ることもできません。その場合でも、シークレットがある場合に限ります。JSONP は応答されません。WebSocket は 10 秒以内にシークレットを含む呼び出しを送信しないと閉じられ、ダウンロードについては送信後にのみ通知されます。"
+  },
   "1d26bf9aebfa246c": {
    "source": "The main window in Arabic, laid out right to left.",
    "text": "アラビア語で表示されたメインウィンドウ（右から左へのレイアウト）。"
@@ -2578,6 +2578,10 @@
    "source": "The download list",
    "text": "ダウンロードリスト"
   },
+  "20e88b64287fefa7": {
+   "source": "<g1>Secret</g1> — what every call carries, aria2's \"RPC secret token\". MDM makes a long random one the first time; <g2>Copy secret</g2> copies it, <g3>New secret</g3> makes another (programs then need the new one), and you can type your own (at least 16 characters, no spaces).",
+   "text": "<g1>シークレット</g1> — すべての呼び出しに含まれる、aria2 の「RPC シークレット トークン」です。MDM は初回起動時に長いランダムなシークレットを作成します。<g2>シークレットをコピー</g2>でコピーし、<g3>新しいシークレット</g3>で別のシークレットを作成できます (その場合、プログラムには新しいシークレットが必要です)。また、自分で入力することもできます (16 文字以上、スペースなし)。"
+  },
   "20f267a167115451": {
    "source": "<g1>Direct3D 12, Vulkan and Metal support:</g1> MDM draws with Direct3D 12 on Windows; Vulkan on Linux and Metal on macOS are options.",
    "text": "<g1>Direct3D 12、Vulkan、Metal のサポート:</g1> MDM は Windows で Direct3D 12 を使用して描画します。Linux では Vulkan、macOS では Metal がオプションです。"
@@ -2765,6 +2769,10 @@
   "2312269bd09a89d0": {
    "source": "<g1>Linux .deb / .rpm</g1><g2>Debian, Ubuntu · Fedora, openSUSE</g2>",
    "text": "<g1>Linux .deb / .rpm</g1><g2>Debian, Ubuntu · Fedora, openSUSE</g2>"
+  },
+  "23166e908cba2fd2": {
+   "source": "<g1>Folders.</g1> A program on this computer may choose any folder, as MDM's command line can, but a network share (<x2/>) only when it is one of MDM's download folders. Everyone else (a web page, a browser add-on, a device on the local network) may only choose one of MDM's download folders or a folder inside one, never a network share or a <x3/> path. A file's name is always a plain name.",
+   "text": "<g1>フォルダー。</g1>このコンピューター上のプログラムは、MDM のコマンド ラインと同様に任意のフォルダーを選択できますが、ネットワーク共有 (<x2/>) は MDM のダウンロード フォルダーのいずれかである場合に限ります。その他のすべて (Web ページ、ブラウザー アドオン、ローカル ネットワーク上のデバイス) は、MDM のダウンロード フォルダーのいずれか、またはその中のフォルダーのみを選択でき、ネットワーク共有や <x3/> パスは選択できません。ファイル名は常にプレーンな名前です。"
   },
   "231728c894d7a9d9": {
    "source": "Changing it later",
@@ -4730,6 +4738,10 @@
    "source": "The setup or MDM won't start",
    "text": "セットアップまたはMDMが起動しない"
   },
+  "3c88139e800446b4": {
+   "source": "<g1>Limits.</g1> A request is at most 16 MB from this computer and 4 MB from the local network, refused by its length before it is read; a few are read at once, each within 30 seconds; a request holding too many JSON values (or a batch of more than 256 calls) is refused before it is parsed; a WebSocket message is at most 2 MB (a larger <x2/> file goes over HTTP), and at most 16 WebSockets are open at once; a connection idle for 30 seconds is closed. Anything that isn't proper JSON-RPC is answered with an error, never taken.",
+   "text": "<g1>制限。</g1>リクエストは、このコンピューターからは最大 16 MB、ローカル ネットワークからは最大 4 MB で、読み取られる前に長さによって拒否されます。いくつか同時に読み取られ、それぞれ 30 秒以内です。あまりにも多くの JSON 値を含むリクエスト (または 256 を超える呼び出しのバッチ) は、解析される前に拒否されます。WebSocket メッセージは最大 2 MB (より大きな <x2/> ファイルは HTTP 経由で送信されます) で、同時に開かれる WebSocket は最大 16 個です。30 秒間アイドル状態の接続は閉じられます。適切な JSON-RPC ではないものはすべてエラーで応答され、決して受け入れられません。"
+  },
   "3c89d1c70832ff5f": {
    "source": "MDM checks a secure server's certificate the way your browser does: with your system's trusted certificates (Windows', macOS's, or the Linux CA bundle), and with Mozilla's, the ones Firefox carries. On Windows, Mozilla's are used only when Windows' own don't complete the chain; on macOS and Linux they are added to the system's. A Windows 10 or 11 that hasn't been updated for a while fetches the roots it trusts from Windows Update only when a site first needs one, and behind a proxy that can fail: MDM then goes by Firefox's list, so such a site still downloads. One consequence: a root you removed from the system's store, or marked as not trusted, is still trusted by MDM when Mozilla's list has it, as Firefox trusts it.",
    "text": "MDM は、セキュアサーバーの証明書をブラウザと同じ方法で確認します。システムの信頼された証明書 (Windows、macOS、または Linux CA バンドル) と、Firefox が持つ Mozilla の証明書を使用します。Windows では、Windows 自身の証明書がチェーンを完了しない場合にのみ Mozilla の証明書が使用されます。macOS と Linux では、システムの証明書に追加されます。しばらく更新されていない Windows 10 または 11 は、サイトが最初に必要とする場合にのみ Windows Update から信頼するルートを取得し、プロキシの背後では失敗する可能性があります。MDM は Firefox のリストに従うため、そのようなサイトでもダウンロードが可能です。結果として、システムストアから削除されたルート、または信頼されていないとマークされたルートは、Mozilla のリストに存在する場合、Firefox が信頼するため MDM によって引き続き信頼されます。"
@@ -5626,10 +5638,6 @@
    "source": "<g1>The Scheduler wakes the computer to run a queue</g1> (<g2>#142</g2>): tick <g3>Wake the computer to run this queue</g3> under the start time, and a sleeping computer is woken a minute before the queue starts and kept awake while it runs; the line under it says when. On Windows it needs <g4>Allow wake timers</g4> in the power plan: when that is off the Scheduler says so, with a link to the setting. On Linux an administrator has to allow it once (the guide shows how); on macOS only an administrator can schedule a wake, so the option says why it's greyed. MDM never asks for an administrator's password. The Scheduler is 40 pixels taller for it.",
    "text": "<g1>スケジューラがキューを実行するためにコンピューターをスリープ解除する</g1> (<g2>#142</g2>): 開始時刻の下にある<g3>このキューを実行するためにコンピューターをスリープ解除する</g3>をオンにすると、キューが開始する 1 分前にスリープ中のコンピューターが起動し、実行中はスリープ状態になりません。その下の行に時期が表示されます。Windows では、電源プランで<g4>スリープ解除タイマーの許可</g4>が必要です。これがオフの場合、スケジューラはその旨を通知し、設定へのリンクを表示します。Linux では、管理者が一度許可する必要があります (ガイドに方法が示されています)。macOS では、管理者のみがスリープ解除をスケジュールできるため、オプションはグレー表示される理由を示しています。MDM は管理者のパスワードを要求することはありません。この機能により、スケジューラの高さが 40 ピクセル高くなりました。"
   },
-  "48a108e93f321b32": {
-   "source": "<g1>Limits.</g1> A request is at most 16 MB, a batch or a multicall 256 calls, at most 64 WebSockets at once; anything that isn't proper JSON-RPC is answered with an error, never taken.",
-   "text": "<g1>制限。</g1>リクエストは最大 16 MB、バッチまたはマルチコールは最大 256 呼び出し、同時に最大 64 WebSockets です。適切な JSON-RPC ではないものはすべてエラーで応答され、受け入れられることはありません。"
-  },
   "48aad3564170ee72": {
    "source": "MDM's helper serves only its own extension. The browser says this copy isn't one it knows.",
    "text": "MDMのヘルパーが使用できるのは、MDMの拡張機能だけです。ブラウザーは、この拡張機能を認識していません。"
@@ -6306,6 +6314,10 @@
    "source": "What it shows",
    "text": "表示内容"
   },
+  "51e700b030bffe93": {
+   "source": "On a server without a window (<g1>Run MDM on a server</g1>), the same settings come from the environment: <x2/>, <x3/>, <x4/>, <x5/> and <x6/> (or <x7/>, <x8/>, <x9/>, <x10/>). Without <x11/>, MDM makes a secret (or keeps the one it made before) and writes it to the file <x12/> in its data folder, readable by that user only; at start it says where that file is, never the secret itself (a server's output often ends up in logs other people can read). In Docker, publish the port (<x13/>) and set <x14/>: the container's own address is a local network address.",
+   "text": "ウィンドウのないサーバー (<g1>サーバーで MDM を実行する</g1>) では、同じ設定が環境変数から取得されます: <x2/>、<x3/>、<x4/>、<x5/>、<x6/> (または <x7/>、<x8/>、<x9/>、<x10/>)。<x11/> がない場合、MDM はシークレットを作成 (または以前に作成したものを保持) し、データ フォルダー内の <x12/> ファイルに、そのユーザーのみが読み取り可能に書き込みます。起動時にそのファイルの場所は表示されますが、シークレット自体は表示されません (サーバーの出力は、他の人が読み取れるログに残ることが多いため)。Docker では、ポートを公開し (<x13/>)、<x14/> を設定します。コンテナー自身の IP アドレスはローカル ネットワーク アドレスです。"
+  },
   "51f9118b92c21123": {
    "source": "Crash reports: a freeze whose window had recovered by the time its dump was taken is reported as a freeze, not as a crash in MDM's own watchdog (<g1>#420</g1>).",
    "text": "クラッシュ レポート: ダンプが取得された時点でウィンドウが回復していたフリーズは、MDM 自身のウォッチドッグでのクラッシュではなく、フリーズとして報告されるようになりました (<g1>#420</g1>)。"
@@ -6874,6 +6886,10 @@
    "source": "It is off until you turn it on. Every call needs the secret, and a program that guesses wrong is slowed down. It answers only this computer unless you allow your local network, and web pages of other sites can't use it unless you say so, and even then only with the secret. Nothing it is sent ever runs a command, and its answers never show a download's cookies or headers.",
    "text": "オンにするまでオフになっています。すべての呼び出しにはシークレットが必要で、間違った推測をするプログラムは速度が低下します。ローカル ネットワークを許可しない限り、このコンピューターにのみ応答し、許可しない限り、他のサイトの Web ページは使用できません。許可した場合でも、シークレットが必要です。送信されたものはコマンドを実行せず、応答にダウンロードの Cookie やヘッダーが表示されることもありません。"
   },
+  "597958441decae54": {
+   "source": "The windows are drawn with OpenGL (eframe's glow) or with the system's own graphics API through eframe's wgpu, with that one backend only: Direct3D 12 on Windows (the default there), Vulkan on Linux, Metal on macOS (choices there; OpenGL stays their default until real graphics cards have tried them, #206). View → Draw with picks one, from the next start. One code path does it on every system (<x1/>): when the chosen one can't start, the other one is tried, so the windows always open. A watched start with the system's API leaves a marker until its first frame is drawn: a start that ends before it (a crash inside the driver), one whose first frame doesn't come within 10 seconds (MDM then starts again with OpenGL), or a graphics card lost twice in 10 minutes is remembered with its reason, which the menu shows. A way that can't start within 10 minutes of a lost card isn't remembered: its driver may still be resetting (#1974: Direct3D 12 then finds only WARP), so the next start tries it again. With OpenGL, a window eframe can't paint (its context can't be made current on it, its frame can't be shown) is skipped and painted again 100 ms later; one whose paints keep failing for seconds is a lost device too (MDM starts again; twice in 10 minutes, OpenGL is remembered as failing on Windows). wgpu-core unwraps some of the driver's results instead of calling the device-lost callback (#2128: <x2/> on Direct3D 12's DXGI_ERROR_DEVICE_REMOVED): the panic hook (<x3/>) hands such a panic, from wgpu's own code, to the same loss handling (<x4/>), so it starts MDM again rather than end it with a report. On Windows, a freeze or a crash whose report shows the window's or the crashed thread inside OpenGL's driver is remembered too, by the crash report's window (<x5/>), from the stack's modules (#847, #1659). The fork's eframe tells MDM through its viewport hooks (<x6/>, #1448).",
+   "text": "ウィンドウは、OpenGL (eframe の glow) または eframe の wgpu を介してシステムのグラフィック API で描画されます。使用されるバックエンドは 1 つだけです。Windows では Direct3D 12 (既定)、Linux では Vulkan、macOS では Metal (選択肢はありますが、実際のグラフィック カードで試されるまでは OpenGL が既定のままです。#206)。［表示］→［描画方法］で、次回の起動時から使用するものを選択します。すべてのシステムで 1 つのコード パスが実行されます (<x1/>)。選択したものが起動できない場合、別のものが試行されるため、ウィンドウは常に開きます。システムの API で監視された起動は、最初のフレームが描画されるまでマーカーを残します。それより前に終了する起動 (ドライバー内部でのクラッシュ)、最初のフレームが 10 秒以内に表示されない起動 (MDM は OpenGL で再起動します)、または 10 分以内にグラフィック カードが 2 回失われた場合は、その理由が記憶され、メニューに表示されます。カードが失われてから 10 分以内に起動できない方法は記憶されません。そのドライバーはまだリセット中である可能性があるため (#1974: Direct3D 12 は WARP のみを見つけます)、次回の起動時に再度試行されます。OpenGL の場合、eframe が描画できないウィンドウ (そのコンテキストを現在のものにできない、そのフレームを表示できない) はスキップされ、100 ミリ秒後に再度描画されます。数秒間描画に失敗し続けるウィンドウもデバイスの喪失と見なされます (MDM は再起動します。10 分以内に 2 回発生した場合、OpenGL は Windows で失敗したと記憶されます)。wgpu-core は、デバイス喪失コールバックを呼び出す代わりに、ドライバーの結果の一部をアンラップします (#2128: Direct3D 12 の DXGI_ERROR_DEVICE_REMOVED での <x2/>)。パニック フック (<x3/>) は、wgpu 自身のコードからのそのようなパニックを同じ喪失処理 (<x4/>) に渡し、レポートで終了するのではなく MDM を再起動させます。Windows では、クラッシュ レポートのウィンドウ (<x5/>) によって、OpenGL のドライバー内部でのフリーズまたはクラッシュ (そのレポートにウィンドウまたはクラッシュしたスレッドが表示されるもの) も、スタックのモジュールから記憶されます (#847、#1659)。フォークの eframe は、そのビューポート フック (<x6/>、#1448) を介して MDM に通知します。"
+  },
   "598886119cab837f": {
    "source": "<g1>A web page's address.</g1> Paste or copy the address of a page (<x2/>) and MDM reads the page and lists the links on it, as the browser's <g3>Download all links</g3> does, in a package named after the page. The page itself is left unticked. This works for addresses that came on their own (pasted, copied, typed, in a list), not for the links found on a page, so MDM never wanders off through a site. MDM reads only what the page itself holds: links a page's scripts add after it loads come only through the browser.",
    "text": "<g1>Web ページのアドレス。</g1> ページのアドレス (<x2/>) を貼り付けるかコピーすると、MDM はそのページを読み込み、ブラウザの <g3>すべてのリンクをダウンロード</g3> と同様に、ページの名前が付いたパッケージにそのページのリンクを一覧表示します。ページ自体はチェックされません。これは、単独で取得されたアドレス (貼り付け、コピー、入力、リスト内) に機能し、ページで見つかったリンクには機能しないため、MDM がサイト内をさまようことはありません。MDM はページ自体に含まれるもののみを読み取ります。ページが読み込まれた後にスクリプトが追加するリンクは、ブラウザを介してのみ取得されます。"
@@ -7297,10 +7313,6 @@
   "5ef406f45fdd5c6f": {
    "source": "<g1>What were you doing when it happened?</g1> is optional. A few words, such as \"I opened Add URL\", help a lot.",
    "text": "<g1>発生時に何をしていたか？</g1> はオプションです。「URL を追加を開いた」など、数語で構いません。"
-  },
-  "5efac7a88a03e26f": {
-   "source": "<g1>Nothing private in the answers.</g1> Answers never include a download's headers or cookies, and an address's password is left out.",
-   "text": "<g1>応答にプライベートな情報は含まれません。</g1>応答にはダウンロードのヘッダーや Cookie は含まれず、アドレスのパスワードは省略されます。"
   },
   "5f1b601e1d32be59": {
    "source": "Crash reports: a crash monitor that can't open its connection no longer makes MDM wait five seconds at start or stays behind as a second process (<g1>#458</g1>).",
@@ -8278,6 +8290,10 @@
    "source": "<g1>UserName</g1> and <g2>Password</g2>, if it needs them (HTTP, HTTPS and SOCKS5; SOCKS4 has no login, so they are greyed).",
    "text": "<g1>ユーザー名</g1>と<g2>パスワード</g2> (必要な場合) (HTTP、HTTPS、SOCKS5)。SOCKS4 にはログインがないため、これらはグレー表示されます。"
   },
+  "6c1c0e309b290a29": {
+   "source": "<g1>The secret on disk</g1> is kept in the system's keychain (Windows Credential Manager, the Secret Service, the macOS keychain), as MDM's other passwords. A server without a window that made its own keeps it in <x2/> in its data folder, readable by its user only.",
+   "text": "<g1>ディスク上のシークレット</g1>は、MDM の他のパスワードと同様に、システムのキーチェーン (Windows 資格情報マネージャー、Secret Service、macOS キーチェーン) に保持されます。独自のシークレットを作成したウィンドウのないサーバーは、データ フォルダー内の <x2/> に、そのユーザーのみが読み取り可能に保持します。"
+  },
   "6c26b27e293ab3fe": {
    "source": "The extension now reaches MDM from Ubuntu's Snap Firefox and from Brave Origin.",
    "text": "拡張機能が Ubuntu の Snap Firefox と Brave Origin から MDM に到達するようになりました。"
@@ -8697,6 +8713,10 @@
   "70fbf23edb872ed1": {
    "source": "Its border pressed",
    "text": "押された境界線"
+  },
+  "7100bc127f86e04a": {
+   "source": "its secret (at least 16 characters); without it, MDM makes one and keeps it in <x1/> in the data folder, readable by that user only (never printed)",
+   "text": "秘密の文字列 (16 文字以上)。指定しない場合、MDM が自動生成し、データ フォルダー内の <x1/> に保存します。このファイルは、そのユーザーのみが読み取り可能で、内容が出力されることはありません。"
   },
   "710eaa2a188af9f5": {
    "source": "Trackers, the DHT and other peers tell MDM where a torrent's peers are. MDM follows the same rule for them as for trackers: it only connects to a peer on the internet. An address on your own computer or your local network is left alone, whoever names it, so a list of peers can't point MDM at your router or another device at home.",
@@ -12678,10 +12698,6 @@
    "source": "<g1>Only downloads</g1>: a paired device lists, adds, pauses, starts and removes downloads, hands over finished files (into the category's folder, under a name of their own, never over another file), and starts and stops queues. It can't change settings, open windows on the computer, or see folders (the list it gets has no paths).",
    "text": "<g1>ダウンロードのみ:</g1> ペアリングされたデバイスは、ダウンロードの一覧表示、追加、一時停止、開始、削除、完了したファイルの転送 (カテゴリのフォルダーに固有の名前で、他のファイルに上書きされることはありません)、キューの開始と停止を行うことができます。設定の変更、コンピューター上のウィンドウの開閉、フォルダーの表示 (取得するリストにはパスが含まれません) はできません。"
   },
-  "a2b8cdf60ecce8d5": {
-   "source": "<g1>Secret</g1> — what every call carries, aria2's \"RPC secret token\". MDM makes a long random one the first time; <g2>Copy secret</g2> copies it, <g3>New secret</g3> makes another (programs then need the new one), and you can type your own (at least 8 characters, no spaces).",
-   "text": "<g1>シークレット</g1> — すべての呼び出しが運ぶ、aria2 の「RPC シークレット トークン」です。MDM は初回に長いランダムなシークレットを作成します。<g2>シークレットをコピー</g2>でコピーし、<g3>新しいシークレット</g3>で別のシークレットを作成します (その場合、プログラムは新しいシークレットを必要とします)。また、自分で入力することもできます (8 文字以上、スペースなし)。"
-  },
   "a2bc0741291e5a76": {
    "source": "A freeze report will say whether MDM's window ran all along (a loop), waited (on a lock, the disk or the network), or hardly ran at all. That last kind usually means a computer too busy to run MDM, most likely not a bug in MDM, and those reports share one signature so they find one issue instead of many. macOS doesn't measure this yet. The window's title will be in MDM's language too, and the report will keep its own lines in every language, left to right in Arabic and Persian.",
    "text": "フリーズ レポートには、MDM のウィンドウが常に実行されていたか (ループ)、待機していたか (ロック、ディスク、またはネットワーク)、ほとんど実行されていなかったか、が示されます。最後の種類は通常、MDM を実行するにはコンピューターが忙しすぎることを意味し、MDM のバグである可能性は低く、これらのレポートは多くのイシューではなく 1 つのイシューを見つけるために 1 つの署名を共有します。macOS ではまだこれは測定されていません。ウィンドウのタイトルも MDM の言語になり、レポートはアラビア語とペルシャ語では左から右に、すべての言語で独自の行を保持します。"
@@ -14574,10 +14590,6 @@
    "source": "<g1>Statuses.</g1> Downloading (and a torrent sharing) is <x2/>; waiting in a queue or added for later is <x3/>; stopped is <x4/>; then <x5/>, <x6/>, and <x7/>.",
    "text": "<g1>ステータス。</g1> ダウンロード中 (および torrent 共有中) は <x2/>。キューで待機中または後で追加された場合は <x3/>。停止中は <x4/>。その後、<x5/>、<x6/>、<x7/>。"
   },
-  "b9f86db63f421b0d": {
-   "source": "<g1>A secret on every call.</g1> Each call must carry the secret (<x2/>), each one inside <x3/> too; only <x4/> and <x5/>, which say nothing about you, don't need it. A wrong or missing secret is answered <x6/>. After a wrong one, nothing that caller sends is read for a second, so a program can't guess the secret quickly; a web page or add-on that guesses slows only itself.",
-   "text": "<g1>すべての呼び出しにシークレット</g1>が必要です。各呼び出しにはシークレット (<x2/>) が含まれている必要があり、<x3/> 内の各呼び出しにも必要です。ただし、あなたに関する情報を含まない <x4/> と <x5/> は必要ありません。シークレットが間違っているか欠落している場合、<x6/> が返されます。間違ったシークレットの後、その呼び出し元が送信するものは 1 秒間読み取られないため、プログラムがシークレットをすばやく推測することはできません。推測する Web ページやアドオンは、それ自体を遅くするだけです。"
-  },
   "ba0da96d77379606": {
    "source": "All the ways to add a download →",
    "text": "ダウンロードを追加するすべての方法 →"
@@ -16366,6 +16378,10 @@
    "source": "gallery-dl is an optional helper, like yt-dlp for <g1>videos</g1>. On Windows and Linux, MDM installs it the first time you need it, from its releases on Codeberg, and only when the release is signed by its author's key. On macOS, install it with Homebrew or pip and choose it in <g2>Helpers...</g2>, which also takes your own copy on any system, such as the gallery-dl your Linux distribution ships (version 1.20 or later).",
    "text": "gallery-dl は、<g1>動画</g1>用の yt-dlp と同様に、オプションのヘルパーです。Windows と Linux では、MDM は Codeberg のリリースから、その作者のキーで署名されたリリースの場合にのみ、初回使用時にインストールします。macOS では、Homebrew または pip でインストールし、［<g2>ヘルパー...</g2>］で選択します。これは、Linux ディストリビューションに付属の gallery-dl (バージョン 1.20 以降) など、任意のシステム上の独自のコピーも受け入れます。"
   },
+  "d24bab9a841d229e": {
+   "source": "<g1>The secret is full control of your downloads.</g1> Whoever has it can add downloads (to MDM's folders, or, for a program on this computer, any folder), pause and remove them, change the speed limit and how many run at once, and see every download in the list, with its address whole: a signed link's query (its token, its signature) included. Only downloads from a private window are never shown. Give it only to programs you trust, as you would a password, and make a new one (<g2>New secret</g2>) if one may have leaked.",
+   "text": "<g1>シークレットはダウンロードを完全に制御します。</g1>シークレットを持っている人は誰でも、ダウンロードを追加したり (MDM のフォルダー、またはこのコンピューター上のプログラムの場合は任意のフォルダー)、一時停止したり削除したり、速度制限や同時実行数を変更したり、リスト内のすべてのダウンロードをアドレス全体 (署名付きリンクのクエリ (トークン、署名) を含む) で表示したりできます。プライベート ウィンドウからのダウンロードのみは表示されません。パスワードと同様に、信頼できるプログラムにのみ提供し、漏洩した可能性がある場合は新しいものを作成してください (<g2>新しいシークレット</g2>)。"
+  },
   "d250be66b21be102": {
    "source": "The Chromium (MV3) and Firefox extension",
    "text": "Chromium (MV3) およびFirefox拡張機能"
@@ -16585,6 +16601,10 @@
   "d4d5842bd505f598": {
    "source": "Choose the quality",
    "text": "品質を選択する"
+  },
+  "d4d75f5e1f4e133d": {
+   "source": "<g1>A secret on every call.</g1> Each call must carry the secret (<x2/>), each one inside <x3/> too; only <x4/> and <x5/>, which say nothing about you, don't need it. A wrong or missing secret is answered <x6/>, and no other secret in the same request is read (a batch or a multicall tries one secret, not hundreds). After a wrong one, nothing from that address is read for a second; a web page on this computer is counted apart, so a page that guesses slows only itself. All callers together get ten wrong secrets a second at most. A secret you type needs at least 16 characters.",
+   "text": "<g1>すべての呼び出しにシークレットを含めます。</g1>各呼び出しにはシークレット (<x2/>) を含める必要があり、<x3/> 内の各呼び出しにも同様です。あなたに関する情報を含まない <x4/> と <x5/> のみは必要ありません。間違ったシークレットまたは欠落したシークレットは <x6/> で応答され、同じリクエスト内の他のシークレットは読み取られません (バッチまたはマルチコールは 1 つのシークレットを試行し、数百は試行しません)。間違ったシークレットの後、そのアドレスからのものは 1 秒間読み取られません。このコンピューター上の Web ページは個別にカウントされるため、推測するページはそれ自体を遅くするだけです。すべての呼び出し元を合わせても、1 秒あたり最大 10 個の間違ったシークレットしか受け付けません。入力するシークレットは 16 文字以上である必要があります。"
   },
   "d4d9745a5bb19a52": {
    "source": "Link grabber and archive extraction",
@@ -17566,10 +17586,6 @@
    "source": "<g1>Without the setup</g1> (a zip copy, Linux, macOS): the first start's setup window opens at its <g2>Language</g2> step: every language with its flag and its own name. Click yours and the window switches to it at once.",
    "text": "<g1>セットアップなし</g1> (zip コピー、Linux、macOS) の場合: 最初の起動時にセットアップ ウィンドウが開き、<g2>言語</g2>のステップが表示されます。各言語がその旗と自国語名で表示されます。目的の言語をクリックすると、すぐにウィンドウがその言語に切り替わります。"
   },
-  "e33e7157127b1942": {
-   "source": "<g1>Web pages kept out.</g1> A request must be sent to one of this computer's names or addresses, so a web page that points its own name at your computer (DNS rebinding) is refused. A web page of another site can't call it, nor read its answers, unless you tick <g2>Let web pages use it</g2>; even then, only with the secret. JSONP isn't answered.",
-   "text": "<g1>Web ページは除外されます。</g1>リクエストは、このコンピューターの名前またはアドレスのいずれかに送信される必要があります。そのため、自身の名前をコンピューターに向ける Web ページ (DNS リバインディング) は拒否されます。別のサイトの Web ページは、<g2>Web ページによる使用を許可する</g2>をオンにしない限り、呼び出すことも、その応答を読み取ることもできません。その場合でも、シークレットがある場合に限ります。JSONP は応答されません。"
-  },
   "e34726ffae8c3bba": {
    "source": "What's new — Mister Download Manager version history",
    "text": "更新情報 — Mister Download Manager のバージョン履歴"
@@ -17737,10 +17753,6 @@
   "e52cee5fb4345953": {
    "source": "Your downloads, in your pocket",
    "text": "ポケットの中のダウンロード"
-  },
-  "e53e9bd773489c82": {
-   "source": "On a server without a window (<g1>Run MDM on a server</g1>), the same settings come from the environment: <x2/>, <x3/>, <x4/>, <x5/> and <x6/> (or <x7/>, <x8/>, <x9/>, <x10/>). Without <x11/>, MDM prints the secret it uses when it starts. In Docker, publish the port (<x12/>) and set <x13/>: the container's own address is a local network address.",
-   "text": "ウィンドウのないサーバー (<g1>MDM をサーバーで実行</g1>) では、同じ設定が環境から取得されます: <x2/>、<x3/>、<x4/>、<x5/>、<x6/> (または <x7/>、<x8/>、<x9/>、<x10/>)。<x11/> がない場合、MDM は起動時に使用するシークレットを出力します。Docker では、ポートを公開し (<x12/>)、<x13/> を設定します。コンテナー自身の IP アドレスはローカル ネットワーク アドレスです。"
   },
   "e53f516e1d759028": {
    "source": "<g1><g2>Getting started</g2></g1> — install MDM (setup, portable or zip on Windows; the packages on Linux; the .dmg on a Mac), choose a language and find your way around the main window.",
@@ -18049,6 +18061,10 @@
   "e885e3d15d37b6d1": {
    "source": "Remove my rating",
    "text": "評価を削除"
+  },
+  "e885f46a9f484872": {
+   "source": "<g1>Nothing private in the answers.</g1> Answers never include a download's headers or cookies, and an address's password is left out (its query isn't: see above).",
+   "text": "<g1>応答にプライベートな情報は含めません。</g1>応答にはダウンロードのヘッダーや Cookie は決して含まれず、アドレスのパスワードは除外されます (クエリは除外されません: 上記を参照)。"
   },
   "e88a839b4e8d456b": {
    "source": "<g1>Command line</g1><g2>IDM's command-line switches, a terminal downloader with JSON output, and a local API for other programs.</g2>",
@@ -19349,10 +19365,6 @@
   "f9b69f7e0c72df10": {
    "source": "Intended use — Mister Download Manager",
    "text": "Mister Download Manager の目的"
-  },
-  "f9b81d2c10af8d56": {
-   "source": "its secret (at least 8 characters); without it, the one MDM made, printed at start",
-   "text": "シークレット (8 文字以上)。指定しない場合、MDM が作成し起動時に表示されるものを使用します。"
   },
   "f9c366e9c3fc0557": {
    "source": "Check <g1>Options → Connection</g1>. A low <g2>Default max. conn. number</g2>, or an exception for the server, means fewer connections. Rows marked <g3>(auto)</g3> are servers that refused more connections; MDM can't do more there.",

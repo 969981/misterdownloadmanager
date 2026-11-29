@@ -550,10 +550,6 @@
    "source": "<g1>Crash reports</g1><g2>A crash or freeze opens a report you read first, then send on GitHub yourself if you want.</g2>",
    "text": "<g1>تقارير الأعطال</g1><g2>يفتح أي عطل أو تجميد تقريرا تقرأه أولا، ثم ترسله بنفسك على GitHub إذا أردت.</g2>"
   },
-  "06e243a1f01de7aa": {
-   "source": "<g1>Folders.</g1> From this computer, a program may choose any folder, as MDM's command line can. From the local network, <x2/> must be one of MDM's download folders or a folder inside one; a file's name is always a plain name.",
-   "text": "<g1>المجلدات.</g1> من هذا الكمبيوتر، يمكن لبرنامج اختيار أي مجلد، كما يمكن لسطر أوامر MDM. من الشبكة المحلية، يجب أن يكون <x2/> أحد مجلدات تنزيل MDM أو مجلدا داخل أحدها؛ اسم الملف دائما اسم عادي."
-  },
   "06eeabbea1b11ae5": {
    "source": "Uninstall MDM from Windows <g1>Settings → Apps</g1>. The uninstaller asks whether to delete your download list and settings too. Your downloaded files are never touched.",
    "text": "قم بإلغاء تثبيت MDM من <g1>إعدادات ← التطبيقات</g1> في Windows. يسألك برنامج إلغاء التثبيت عما إذا كنت تريد حذف قائمة التنزيلات والإعدادات الخاصة بك أيضا. لا يتم المساس بملفاتك التي تم تنزيلها أبدا."
@@ -2314,6 +2310,10 @@
    "source": ": the user that owns those folders (MDM runs as no particular user).",
    "text": ": المستخدم الذي يملك هذه المجلدات (MDM يعمل بدون مستخدم معين)."
   },
+  "1d0ee9eee63e6f99": {
+   "source": "<g1>Web pages kept out.</g1> A request must be sent to one of this computer's names or addresses, so a web page that points its own name at your computer (DNS rebinding) is refused. A web page of another site can't call it, nor read its answers, unless you tick <g2>Let web pages use it</g2>; even then, only with the secret. JSONP isn't answered. A WebSocket must send a call with the secret within 10 seconds or it is closed, and it is told of downloads only after it has.",
+   "text": "<g1>استبعاد صفحات الويب.</g1> يجب إرسال الطلب إلى أحد أسماء أو عناوين هذا الكمبيوتر، لذا ترفض صفحة الويب التي توجه اسمها الخاص إلى جهاز الكمبيوتر الخاص بك (إعادة ربط DNS). لا يمكن لصفحة ويب من موقع آخر الاتصال به، ولا قراءة ردوده، إلا إذا قمت بتحديد <g2>السماح لصفحات الويب باستخدامه</g2>؛ وحتى في هذه الحالة، فقط بالمفتاح السري. لا يتم الرد على JSONP. يجب أن يرسل WebSocket مكالمة بالمفتاح السري في غضون 10 ثوان وإلا فسيتم إغلاقه، ولا يتم إخباره بالتنزيلات إلا بعد ذلك."
+  },
   "1d26bf9aebfa246c": {
    "source": "The main window in Arabic, laid out right to left.",
    "text": "النافذة الرئيسية باللغة العربية، مصممة من اليمين إلى اليسار."
@@ -2578,6 +2578,10 @@
    "source": "The download list",
    "text": "قائمة التنزيلات"
   },
+  "20e88b64287fefa7": {
+   "source": "<g1>Secret</g1> — what every call carries, aria2's \"RPC secret token\". MDM makes a long random one the first time; <g2>Copy secret</g2> copies it, <g3>New secret</g3> makes another (programs then need the new one), and you can type your own (at least 16 characters, no spaces).",
+   "text": "<g1>المفتاح السري</g1> — ما تحمله كل مكالمة، وهو «رمز RPC السري» الخاص بـ aria2. ينشئ MDM مفتاحا عشوائيا طويلا في المرة الأولى؛ <g2>نسخ المفتاح السري</g2> ينسخه، و<g3>مفتاح سري جديد</g3> ينشئ آخر (تحتاج البرامج حينئذ إلى المفتاح الجديد)، ويمكنك كتابة مفتاحك الخاص (16 حرفا على الأقل، بدون مسافات)."
+  },
   "20f267a167115451": {
    "source": "<g1>Direct3D 12, Vulkan and Metal support:</g1> MDM draws with Direct3D 12 on Windows; Vulkan on Linux and Metal on macOS are options.",
    "text": "<g1>دعم Direct3D 12 و Vulkan و Metal:</g1> يرسم MDM باستخدام Direct3D 12 على Windows؛ و Vulkan على Linux و Metal على macOS هي خيارات."
@@ -2765,6 +2769,10 @@
   "2312269bd09a89d0": {
    "source": "<g1>Linux .deb / .rpm</g1><g2>Debian, Ubuntu · Fedora, openSUSE</g2>",
    "text": "<g1>Linux .deb / .rpm</g1><g2>Debian, Ubuntu · Fedora, openSUSE</g2>"
+  },
+  "23166e908cba2fd2": {
+   "source": "<g1>Folders.</g1> A program on this computer may choose any folder, as MDM's command line can, but a network share (<x2/>) only when it is one of MDM's download folders. Everyone else (a web page, a browser add-on, a device on the local network) may only choose one of MDM's download folders or a folder inside one, never a network share or a <x3/> path. A file's name is always a plain name.",
+   "text": "<g1>المجلدات.</g1> يمكن لبرنامج على هذا الكمبيوتر اختيار أي مجلد، كما يمكن لسطر أوامر MDM، ولكن مشاركة الشبكة (<x2/>) فقط عندما تكون أحد مجلدات تنزيل MDM. يمكن لأي شخص آخر (صفحة ويب، إضافة مستعرض، جهاز على الشبكة المحلية) اختيار أحد مجلدات تنزيل MDM فقط أو مجلد داخل أحدها، وليس مشاركة شبكة أو مسار <x3/> أبدا. اسم الملف هو دائما اسم عادي."
   },
   "231728c894d7a9d9": {
    "source": "Changing it later",
@@ -4730,6 +4738,10 @@
    "source": "The setup or MDM won't start",
    "text": "فشل بدء التشغيل أو MDM"
   },
+  "3c88139e800446b4": {
+   "source": "<g1>Limits.</g1> A request is at most 16 MB from this computer and 4 MB from the local network, refused by its length before it is read; a few are read at once, each within 30 seconds; a request holding too many JSON values (or a batch of more than 256 calls) is refused before it is parsed; a WebSocket message is at most 2 MB (a larger <x2/> file goes over HTTP), and at most 16 WebSockets are open at once; a connection idle for 30 seconds is closed. Anything that isn't proper JSON-RPC is answered with an error, never taken.",
+   "text": "<g1>الحدود.</g1> يبلغ حجم الطلب 16 ميغابايت كحد أقصى من هذا الكمبيوتر و4 ميغابايت من الشبكة المحلية، ويرفض بطوله قبل قراءته؛ تقرأ بضعة طلبات في وقت واحد، كل منها في غضون 30 ثانية؛ يرفض الطلب الذي يحتوي على عدد كبير جدا من قيم JSON (أو دفعة تتجاوز 256 مكالمة) قبل تحليله؛ تبلغ رسالة WebSocket 2 ميغابايت كحد أقصى (ملف <x2/> أكبر يمر عبر HTTP)، ويفتح 16 WebSocket كحد أقصى في وقت واحد؛ يغلق الاتصال الخامل لمدة 30 ثانية. يتم الرد على أي شيء ليس JSON-RPC صحيحا بخطأ، ولا يقبل أبدا."
+  },
   "3c89d1c70832ff5f": {
    "source": "MDM checks a secure server's certificate the way your browser does: with your system's trusted certificates (Windows', macOS's, or the Linux CA bundle), and with Mozilla's, the ones Firefox carries. On Windows, Mozilla's are used only when Windows' own don't complete the chain; on macOS and Linux they are added to the system's. A Windows 10 or 11 that hasn't been updated for a while fetches the roots it trusts from Windows Update only when a site first needs one, and behind a proxy that can fail: MDM then goes by Firefox's list, so such a site still downloads. One consequence: a root you removed from the system's store, or marked as not trusted, is still trusted by MDM when Mozilla's list has it, as Firefox trusts it.",
    "text": "يتحقق MDM من شهادة الخادم الآمن بالطريقة التي يتحقق بها مستعرضك: باستخدام الشهادات الموثوقة في نظامك (Windows أو macOS أو حزمة Linux CA)، وباستخدام شهادات Mozilla، وهي تلك التي يحملها Firefox. على Windows، تستخدم شهادات Mozilla فقط عندما لا تكمل شهادات Windows السلسلة؛ على macOS وLinux تضاف إلى شهادات النظام. نظام Windows 10 أو 11 الذي لم يتم تحديثه منذ فترة يجلب الجذور التي يثق بها من Windows Update فقط عندما يحتاج موقع ما إلى واحدة لأول مرة، وقد يفشل ذلك خلف وكيل: عندئذ يعتمد MDM على قائمة Firefox، لذلك لا يزال هذا الموقع يقوم بالتنزيل. إحدى النتائج: الجذر الذي أزلته من مخزن النظام، أو وضعته كغير موثوق به، لا يزال موثوقا به من قبل MDM عندما يكون موجودا في قائمة Mozilla، حيث يثق به Firefox."
@@ -5626,10 +5638,6 @@
    "source": "<g1>The Scheduler wakes the computer to run a queue</g1> (<g2>#142</g2>): tick <g3>Wake the computer to run this queue</g3> under the start time, and a sleeping computer is woken a minute before the queue starts and kept awake while it runs; the line under it says when. On Windows it needs <g4>Allow wake timers</g4> in the power plan: when that is off the Scheduler says so, with a link to the setting. On Linux an administrator has to allow it once (the guide shows how); on macOS only an administrator can schedule a wake, so the option says why it's greyed. MDM never asks for an administrator's password. The Scheduler is 40 pixels taller for it.",
    "text": "<g1>المجدول يوقظ الكمبيوتر لتشغيل قائمة انتظار</g1> (<g2>#142</g2>): ضع علامة في مربع <g3>إيقاظ الكمبيوتر لتشغيل قائمة الانتظار هذه</g3> أسفل وقت البدء، وسيتم إيقاظ الكمبيوتر النائم قبل دقيقة واحدة من بدء قائمة الانتظار ويبقى مستيقظا أثناء تشغيلها؛ يوضح السطر الموجود أسفله متى. في Windows، يتطلب ذلك <g4>السماح بمؤقتات الإيقاظ</g4> في خطة الطاقة: عندما يكون هذا الخيار معطلا، يخبرك المجدول بذلك، مع رابط إلى الإعداد. في Linux، يجب على المسؤول السماح بذلك مرة واحدة (يوضح الدليل كيفية القيام بذلك)؛ في macOS، يمكن للمسؤول فقط جدولة الإيقاظ، لذا يوضح الخيار سبب كونه رماديا. لا يطلب MDM كلمة مرور المسؤول أبدا. المجدول أطول بـ 40 بكسل لهذا الغرض."
   },
-  "48a108e93f321b32": {
-   "source": "<g1>Limits.</g1> A request is at most 16 MB, a batch or a multicall 256 calls, at most 64 WebSockets at once; anything that isn't proper JSON-RPC is answered with an error, never taken.",
-   "text": "<g1>الحدود.</g1> يبلغ حجم الطلب 16 ميغابايت كحد أقصى، والدفعة أو المكالمة المتعددة 256 مكالمة، وبحد أقصى 64 WebSocket في وقت واحد؛ أي شيء ليس JSON-RPC صحيحا يتم الرد عليه بخطأ، ولا يتم قبوله أبدا."
-  },
   "48aad3564170ee72": {
    "source": "MDM's helper serves only its own extension. The browser says this copy isn't one it knows.",
    "text": "يخدم البرنامج المساعد الخاص بـ MDM إضافته فقط. ويشير المستعرض إلى أنه لا يتعرف على هذه النسخة."
@@ -6305,6 +6313,10 @@
   "51e27b7270cba82d": {
    "source": "What it shows",
    "text": "ما يعرضه"
+  },
+  "51e700b030bffe93": {
+   "source": "On a server without a window (<g1>Run MDM on a server</g1>), the same settings come from the environment: <x2/>, <x3/>, <x4/>, <x5/> and <x6/> (or <x7/>, <x8/>, <x9/>, <x10/>). Without <x11/>, MDM makes a secret (or keeps the one it made before) and writes it to the file <x12/> in its data folder, readable by that user only; at start it says where that file is, never the secret itself (a server's output often ends up in logs other people can read). In Docker, publish the port (<x13/>) and set <x14/>: the container's own address is a local network address.",
+   "text": "على الخادم بدون نافذة (<g1>تشغيل MDM على خادم</g1>)، تأتي نفس الإعدادات من البيئة: <x2/>، <x3/>، <x4/>، <x5/>، و<x6/> (أو <x7/>، <x8/>، <x9/>، <x10/>). بدون <x11/>، ينشئ MDM مفتاحا سريا (أو يحتفظ بالذي أنشأه من قبل) ويكتبه في الملف <x12/> في مجلد بياناته، ولا يقرؤه غير ذلك المستخدم؛ عند البدء يقول أين يوجد ذلك الملف، وليس المفتاح السري نفسه أبدا (غالبا ما ينتهي إخراج الخادم في سجلات يمكن للآخرين قراءتها). في Docker، انشر المنفذ (<x13/>) واضبط <x14/>: عنوان الحاوية الخاص بها هو عنوان شبكة محلية."
   },
   "51f9118b92c21123": {
    "source": "Crash reports: a freeze whose window had recovered by the time its dump was taken is reported as a freeze, not as a crash in MDM's own watchdog (<g1>#420</g1>).",
@@ -7306,10 +7318,6 @@
    "source": "<g1>What were you doing when it happened?</g1> is optional. A few words, such as \"I opened Add URL\", help a lot.",
    "text": "<g1>ماذا كنت تفعل عندما حدث ذلك؟</g1> هذا اختياري. بضع كلمات، مثل \"فتحت إضافة URL\"، تساعد كثيرا."
   },
-  "5efac7a88a03e26f": {
-   "source": "<g1>Nothing private in the answers.</g1> Answers never include a download's headers or cookies, and an address's password is left out.",
-   "text": "<g1>لا شيء خاص في الإجابات.</g1> لا تتضمن الإجابات أبدا رؤوس التنزيل أو ملفات تعريف الارتباط، ويتم حذف كلمة مرور العنوان."
-  },
   "5f1b601e1d32be59": {
    "source": "Crash reports: a crash monitor that can't open its connection no longer makes MDM wait five seconds at start or stays behind as a second process (<g1>#458</g1>).",
    "text": "تقارير الأعطال: مراقب الأعطال الذي لا يستطيع فتح اتصاله لم يعد يجعل MDM ينتظر خمس ثوان عند البدء أو يبقى كعملية ثانية (<g1>#458</g1>)."
@@ -8286,6 +8294,10 @@
    "source": "<g1>UserName</g1> and <g2>Password</g2>, if it needs them (HTTP, HTTPS and SOCKS5; SOCKS4 has no login, so they are greyed).",
    "text": "<g1>اسم المستخدم</g1> و<g2>كلمة المرور</g2>، إذا كان يحتاجهما (HTTP وHTTPS وSOCKS5؛ SOCKS4 ليس لديه تسجيل دخول، لذا تظهر باهتة)."
   },
+  "6c1c0e309b290a29": {
+   "source": "<g1>The secret on disk</g1> is kept in the system's keychain (Windows Credential Manager, the Secret Service, the macOS keychain), as MDM's other passwords. A server without a window that made its own keeps it in <x2/> in its data folder, readable by its user only.",
+   "text": "<g1>يتم الاحتفاظ بالمفتاح السري على القرص</g1> في سلسلة مفاتيح النظام (Windows Credential Manager، Secret Service، سلسلة مفاتيح macOS)، مثل كلمات مرور MDM الأخرى. يحتفظ الخادم بدون نافذة الذي أنشأ مفتاحه الخاص به في <x2/> في مجلد بياناته، ولا يقرؤه غير مستخدمه."
+  },
   "6c26b27e293ab3fe": {
    "source": "The extension now reaches MDM from Ubuntu's Snap Firefox and from Brave Origin.",
    "text": "يصل الامتداد الآن إلى MDM من Snap Firefox على Ubuntu ومن Brave Origin."
@@ -8705,6 +8717,10 @@
   "70fbf23edb872ed1": {
    "source": "Its border pressed",
    "text": "حده عند الضغط عليه"
+  },
+  "7100bc127f86e04a": {
+   "source": "its secret (at least 16 characters); without it, MDM makes one and keeps it in <x1/> in the data folder, readable by that user only (never printed)",
+   "text": "سرها (16 حرفا على الأقل)؛ وبدونه، ينشئ MDM واحدا ويحفظه في <x1/> في مجلد البيانات، ولا يقرؤه غير ذلك المستخدم (لا يطبع أبدا)"
   },
   "710eaa2a188af9f5": {
    "source": "Trackers, the DHT and other peers tell MDM where a torrent's peers are. MDM follows the same rule for them as for trackers: it only connects to a peer on the internet. An address on your own computer or your local network is left alone, whoever names it, so a list of peers can't point MDM at your router or another device at home.",
@@ -12686,10 +12702,6 @@
    "source": "<g1>Only downloads</g1>: a paired device lists, adds, pauses, starts and removes downloads, hands over finished files (into the category's folder, under a name of their own, never over another file), and starts and stops queues. It can't change settings, open windows on the computer, or see folders (the list it gets has no paths).",
    "text": "<g1>التنزيلات فقط</g1>: يسرد الجهاز المقترن التنزيلات ويضيفها ويوقفها مؤقتا ويبدأها ويزيلها، ويسلم الملفات المكتملة (إلى مجلد الفئة، تحت اسم خاص بها، لا يحل أبدا محل ملف آخر)، ويبدأ قوائم الانتظار ويوقفها. لا يمكنه تغيير الإعدادات، أو فتح النوافذ على الكمبيوتر، أو رؤية المجلدات (القائمة التي يحصل عليها لا تحتوي على مسارات)."
   },
-  "a2b8cdf60ecce8d5": {
-   "source": "<g1>Secret</g1> — what every call carries, aria2's \"RPC secret token\". MDM makes a long random one the first time; <g2>Copy secret</g2> copies it, <g3>New secret</g3> makes another (programs then need the new one), and you can type your own (at least 8 characters, no spaces).",
-   "text": "<g1>المفتاح السري</g1> — ما تحمله كل مكالمة، وهو \"رمز RPC السري\" الخاص بـ aria2. ينشئ MDM رمزا عشوائيا طويلا في المرة الأولى؛ <g2>نسخ المفتاح السري</g2> ينسخه، <g3>مفتاح سري جديد</g3> ينشئ آخر (تحتاج البرامج حينها إلى المفتاح الجديد)، ويمكنك كتابة مفتاحك الخاص (8 أحرف على الأقل، بدون مسافات)."
-  },
   "a2bc0741291e5a76": {
    "source": "A freeze report will say whether MDM's window ran all along (a loop), waited (on a lock, the disk or the network), or hardly ran at all. That last kind usually means a computer too busy to run MDM, most likely not a bug in MDM, and those reports share one signature so they find one issue instead of many. macOS doesn't measure this yet. The window's title will be in MDM's language too, and the report will keep its own lines in every language, left to right in Arabic and Persian.",
    "text": "سيخبر تقرير التوقف ما إذا كانت نافذة MDM تعمل طوال الوقت (حلقة)، أو تنتظر (على قفل، القرص أو الشبكة)، أو بالكاد تعمل على الإطلاق. النوع الأخير يعني عادة أن الكمبيوتر مشغول جدا لتشغيل MDM، وعلى الأرجح ليس خطأ في MDM، وتشارك هذه التقارير توقيعا واحدا بحيث تجد مشكلة واحدة بدلا من العديد. لا يقيس macOS هذا بعد. سيكون عنوان النافذة بلغة MDM أيضا، وسيحافظ التقرير على أسطره الخاصة بكل لغة، من اليسار إلى اليمين في العربية والفارسية."
@@ -14582,10 +14594,6 @@
    "source": "<g1>Statuses.</g1> Downloading (and a torrent sharing) is <x2/>; waiting in a queue or added for later is <x3/>; stopped is <x4/>; then <x5/>, <x6/>, and <x7/>.",
    "text": "<g1>الحالات.</g1> قيد التنزيل (والتورنت قيد البذر) هو <x2/>؛ الانتظار في قائمة أو المضاف لوقت لاحق هو <x3/>؛ المتوقف هو <x4/>؛ ثم <x5/>، <x6/>، و<x7/>."
   },
-  "b9f86db63f421b0d": {
-   "source": "<g1>A secret on every call.</g1> Each call must carry the secret (<x2/>), each one inside <x3/> too; only <x4/> and <x5/>, which say nothing about you, don't need it. A wrong or missing secret is answered <x6/>. After a wrong one, nothing that caller sends is read for a second, so a program can't guess the secret quickly; a web page or add-on that guesses slows only itself.",
-   "text": "<g1>سر في كل مكالمة.</g1> يجب أن تحمل كل مكالمة السر (<x2/>)، وكل واحدة داخل <x3/> أيضا؛ فقط <x4/> و<x5/>، اللذان لا يقولان شيئا عنك، لا يحتاجان إليه. يتم الرد على السر الخاطئ أو المفقود بـ <x6/>. بعد سر خاطئ، لا تتم قراءة أي شيء يرسله المتصل لمدة ثانية، لذلك لا يمكن لبرنامج تخمين السر بسرعة؛ صفحة ويب أو إضافة تخمن تبطئ نفسها فقط."
-  },
   "ba0da96d77379606": {
    "source": "All the ways to add a download →",
    "text": "جميع طرق إضافة تنزيل ←"
@@ -16374,6 +16382,10 @@
    "source": "gallery-dl is an optional helper, like yt-dlp for <g1>videos</g1>. On Windows and Linux, MDM installs it the first time you need it, from its releases on Codeberg, and only when the release is signed by its author's key. On macOS, install it with Homebrew or pip and choose it in <g2>Helpers...</g2>, which also takes your own copy on any system, such as the gallery-dl your Linux distribution ships (version 1.20 or later).",
    "text": "gallery-dl هو برنامج مساعد اختياري، مثل yt-dlp لـ <g1>مقاطع الفيديو</g1>. على نظامي التشغيل Windows وLinux، يقوم MDM بتثبيته في المرة الأولى التي تحتاجه فيها، من إصداراته على Codeberg، وفقط عندما يكون الإصدار موقعا بمفتاح مؤلفه. على نظام macOS، ثبته باستخدام Homebrew أو pip واختره في <g2>البرامج المساعدة...</g2>، والذي يقبل أيضا نسختك الخاصة على أي نظام، مثل gallery-dl الذي توفره توزيعة Linux الخاصة بك (الإصدار 1.20 أو أحدث)."
   },
+  "d24bab9a841d229e": {
+   "source": "<g1>The secret is full control of your downloads.</g1> Whoever has it can add downloads (to MDM's folders, or, for a program on this computer, any folder), pause and remove them, change the speed limit and how many run at once, and see every download in the list, with its address whole: a signed link's query (its token, its signature) included. Only downloads from a private window are never shown. Give it only to programs you trust, as you would a password, and make a new one (<g2>New secret</g2>) if one may have leaked.",
+   "text": "<g1>المفتاح السري هو تحكم كامل في تنزيلاتك.</g1> من يملكه يمكنه إضافة تنزيلات (إلى مجلدات MDM، أو، لبرنامج على هذا الكمبيوتر، أي مجلد)، وإيقافها مؤقتا وإزالتها، وتغيير حد السرعة وعدد التنزيلات التي تعمل في وقت واحد، ورؤية كل تنزيل في القائمة، مع عنوانه كاملا: بما في ذلك استعلام الرابط الموقع (رمزه، توقيعه). لا تعرض أبدا إلا التنزيلات من نافذة خاصة. لا تعطه إلا للبرامج التي تثق بها، كما تفعل مع كلمة المرور، وأنشئ مفتاحا جديدا (<g2>مفتاح سري جديد</g2>) إذا كان قد تسرب."
+  },
   "d250be66b21be102": {
    "source": "The Chromium (MV3) and Firefox extension",
    "text": "إضافة Chromium (MV3) و Firefox."
@@ -16593,6 +16605,10 @@
   "d4d5842bd505f598": {
    "source": "Choose the quality",
    "text": "اختيار الجودة"
+  },
+  "d4d75f5e1f4e133d": {
+   "source": "<g1>A secret on every call.</g1> Each call must carry the secret (<x2/>), each one inside <x3/> too; only <x4/> and <x5/>, which say nothing about you, don't need it. A wrong or missing secret is answered <x6/>, and no other secret in the same request is read (a batch or a multicall tries one secret, not hundreds). After a wrong one, nothing from that address is read for a second; a web page on this computer is counted apart, so a page that guesses slows only itself. All callers together get ten wrong secrets a second at most. A secret you type needs at least 16 characters.",
+   "text": "<g1>مفتاح سري في كل مكالمة.</g1> يجب أن تحمل كل مكالمة المفتاح السري (<x2/>)، وكل واحدة داخل <x3/> أيضا؛ فقط <x4/> و<x5/>، اللتان لا تقولان شيئا عنك، لا تحتاجان إليه. يتم الرد على مفتاح سري خاطئ أو مفقود بـ <x6/>، ولا يقرأ أي مفتاح سري آخر في نفس الطلب (تحاول دفعة أو مكالمة متعددة مفتاحا سريا واحدا، وليس المئات). بعد مفتاح خاطئ، لا يقرأ أي شيء من ذلك العنوان لمدة ثانية؛ تحسب صفحة الويب على هذا الكمبيوتر بشكل منفصل، لذا فإن الصفحة التي تخمن تبطئ نفسها فقط. يحصل جميع المتصلين معا على عشرة مفاتيح سرية خاطئة في الثانية على الأكثر. يحتاج المفتاح السري الذي تكتبه إلى 16 حرفا على الأقل."
   },
   "d4d9745a5bb19a52": {
    "source": "Link grabber and archive extraction",
@@ -17574,10 +17590,6 @@
    "source": "<g1>Without the setup</g1> (a zip copy, Linux, macOS): the first start's setup window opens at its <g2>Language</g2> step: every language with its flag and its own name. Click yours and the window switches to it at once.",
    "text": "<g1>بدون تثبيت</g1> (نسخة مضغوطة، Linux، macOS): تفتح نافذة الإعداد عند التشغيل الأول على خطوة <g2>اللغة</g2>: كل لغة مع علمها واسمها. انقر على لغتك وستتحول النافذة إليها فورا."
   },
-  "e33e7157127b1942": {
-   "source": "<g1>Web pages kept out.</g1> A request must be sent to one of this computer's names or addresses, so a web page that points its own name at your computer (DNS rebinding) is refused. A web page of another site can't call it, nor read its answers, unless you tick <g2>Let web pages use it</g2>; even then, only with the secret. JSONP isn't answered.",
-   "text": "<g1>صفحات الويب مستبعدة.</g1> يجب إرسال الطلب إلى أحد أسماء أو عناوين هذا الكمبيوتر، لذلك يتم رفض صفحة ويب توجه اسمها الخاص إلى جهاز الكمبيوتر الخاص بك (إعادة ربط DNS). لا يمكن لصفحة ويب من موقع آخر الاتصال به، ولا قراءة إجاباته، ما لم تحدد <g2>السماح لصفحات الويب باستخدامه</g2>؛ وحتى في هذه الحالة، فقط بالسر. لا يتم الرد على JSONP."
-  },
   "e34726ffae8c3bba": {
    "source": "What's new — Mister Download Manager version history",
    "text": "ما الجديد — سجل إصدارات Mister Download Manager"
@@ -17745,10 +17757,6 @@
   "e52cee5fb4345953": {
    "source": "Your downloads, in your pocket",
    "text": "تنزيلاتك، في جيبك"
-  },
-  "e53e9bd773489c82": {
-   "source": "On a server without a window (<g1>Run MDM on a server</g1>), the same settings come from the environment: <x2/>, <x3/>, <x4/>, <x5/> and <x6/> (or <x7/>, <x8/>, <x9/>, <x10/>). Without <x11/>, MDM prints the secret it uses when it starts. In Docker, publish the port (<x12/>) and set <x13/>: the container's own address is a local network address.",
-   "text": "على خادم بدون نافذة (<g1>تشغيل MDM على خادم</g1>)، تأتي نفس الإعدادات من البيئة: <x2/>، <x3/>، <x4/>، <x5/> و<x6/> (أو <x7/>، <x8/>، <x9/>، <x10/>). بدون <x11/>، يطبع MDM المفتاح السري الذي يستخدمه عند البدء. في Docker، انشر المنفذ (<x12/>) واضبط <x13/>: عنوان الحاوية الخاص هو عنوان شبكة محلية."
   },
   "e53f516e1d759028": {
    "source": "<g1><g2>Getting started</g2></g1> — install MDM (setup, portable or zip on Windows; the packages on Linux; the .dmg on a Mac), choose a language and find your way around the main window.",
@@ -18057,6 +18065,10 @@
   "e885e3d15d37b6d1": {
    "source": "Remove my rating",
    "text": "إزالة تقييمي"
+  },
+  "e885f46a9f484872": {
+   "source": "<g1>Nothing private in the answers.</g1> Answers never include a download's headers or cookies, and an address's password is left out (its query isn't: see above).",
+   "text": "<g1>لا شيء خاص في الردود.</g1> لا تتضمن الردود أبدا رؤوس أو ملفات تعريف الارتباط الخاصة بالتنزيل، ويتم حذف كلمة مرور العنوان (لا يتم حذف استعلامه: انظر أعلاه)."
   },
   "e88a839b4e8d456b": {
    "source": "<g1>Command line</g1><g2>IDM's command-line switches, a terminal downloader with JSON output, and a local API for other programs.</g2>",
@@ -19357,10 +19369,6 @@
   "f9b69f7e0c72df10": {
    "source": "Intended use — Mister Download Manager",
    "text": "الاستخدام المقصود — Mister Download Manager"
-  },
-  "f9b81d2c10af8d56": {
-   "source": "its secret (at least 8 characters); without it, the one MDM made, printed at start",
-   "text": "كلمة المرور السرية (8 أحرف على الأقل)؛ بدونها، تستخدم الكلمة التي أنشأها MDM وتطبع عند البدء"
   },
   "f9c366e9c3fc0557": {
    "source": "Check <g1>Options → Connection</g1>. A low <g2>Default max. conn. number</g2>, or an exception for the server, means fewer connections. Rows marked <g3>(auto)</g3> are servers that refused more connections; MDM can't do more there.",

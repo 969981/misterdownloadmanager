@@ -550,10 +550,6 @@
    "source": "<g1>Crash reports</g1><g2>A crash or freeze opens a report you read first, then send on GitHub yourself if you want.</g2>",
    "text": "<g1>گزارش‌های خرابی</g1><g2>یک خرابی یا فریز، گزارشی را باز می‌کند که ابتدا آن را می‌خوانید، سپس در صورت تمایل خودتان آن را در GitHub ارسال می‌کنید.</g2>"
   },
-  "06e243a1f01de7aa": {
-   "source": "<g1>Folders.</g1> From this computer, a program may choose any folder, as MDM's command line can. From the local network, <x2/> must be one of MDM's download folders or a folder inside one; a file's name is always a plain name.",
-   "text": "<g1>پوشه‌ها.</g1> از این رایانه، یک برنامه می‌تواند هر پوشه‌ای را انتخاب کند، همانطور که خط فرمان MDM می‌تواند. از شبکه محلی، <x2/> باید یکی از پوشه‌های بارگیری MDM یا یک پوشه در داخل یکی از آن‌ها باشد؛ نام یک فایل همیشه یک نام ساده است."
-  },
   "06eeabbea1b11ae5": {
    "source": "Uninstall MDM from Windows <g1>Settings → Apps</g1>. The uninstaller asks whether to delete your download list and settings too. Your downloaded files are never touched.",
    "text": "MDM را از <g1>تنظیمات → برنامه‌ها</g1> در Windows حذف نصب کنید. برنامه حذف نصب می‌پرسد آیا فهرست بارگیری‌ها و تنظیمات شما هم حذف شوند. فایل‌های بارگیری‌شده هرگز دست‌کاری نمی‌شوند."
@@ -2314,6 +2310,10 @@
    "source": ": the user that owns those folders (MDM runs as no particular user).",
    "text": ": کاربری که مالک آن پوشه‌ها است (MDM به عنوان هیچ کاربر خاصی اجرا نمی‌شود)."
   },
+  "1d0ee9eee63e6f99": {
+   "source": "<g1>Web pages kept out.</g1> A request must be sent to one of this computer's names or addresses, so a web page that points its own name at your computer (DNS rebinding) is refused. A web page of another site can't call it, nor read its answers, unless you tick <g2>Let web pages use it</g2>; even then, only with the secret. JSONP isn't answered. A WebSocket must send a call with the secret within 10 seconds or it is closed, and it is told of downloads only after it has.",
+   "text": "<g1>صفحات وب دور نگه داشته می‌شوند.</g1> یک درخواست باید به یکی از نام‌ها یا آدرس‌های این رایانه ارسال شود، بنابراین یک صفحه وب که نام خود را به رایانه شما اشاره می‌کند (DNS rebinding) رد می‌شود. یک صفحه وب از سایت دیگر نمی‌تواند آن را فراخوانی کند، و نه پاسخ‌های آن را بخواند، مگر اینکه شما <g2>اجازه استفاده صفحات وب از آن</g2> را علامت بزنید؛ حتی در این صورت، فقط با رمز عبور. JSONP پاسخ داده نمی‌شود. یک WebSocket باید یک فراخوانی با رمز عبور را ظرف 10 ثانیه ارسال کند وگرنه بسته می‌شود، و فقط پس از آن از بارگیری‌ها مطلع می‌شود."
+  },
   "1d26bf9aebfa246c": {
    "source": "The main window in Arabic, laid out right to left.",
    "text": "پنجره اصلی به زبان عربی، با چیدمان راست به چپ."
@@ -2578,6 +2578,10 @@
    "source": "The download list",
    "text": "لیست دانلود"
   },
+  "20e88b64287fefa7": {
+   "source": "<g1>Secret</g1> — what every call carries, aria2's \"RPC secret token\". MDM makes a long random one the first time; <g2>Copy secret</g2> copies it, <g3>New secret</g3> makes another (programs then need the new one), and you can type your own (at least 16 characters, no spaces).",
+   "text": "<g1>رمز عبور</g1> — هر فراخوانی آن را حمل می‌کند، «توکن رمز عبور RPC» مربوط به aria2. MDM اولین بار یک رمز عبور تصادفی طولانی ایجاد می‌کند؛ <g2>کپی رمز عبور</g2> آن را کپی می‌کند، <g3>رمز عبور جدید</g3> رمز عبور دیگری می‌سازد (برنامه‌ها به رمز عبور جدید نیاز دارند)، و می‌توانید رمز عبور خود را تایپ کنید (حداقل 16 کاراکتر، بدون فاصله)."
+  },
   "20f267a167115451": {
    "source": "<g1>Direct3D 12, Vulkan and Metal support:</g1> MDM draws with Direct3D 12 on Windows; Vulkan on Linux and Metal on macOS are options.",
    "text": "<g1>پشتیبانی از Direct3D 12، Vulkan و Metal:</g1> MDM با Direct3D 12 در Windows، Vulkan در Linux و Metal در macOS گزینه‌هایی برای ترسیم دارد."
@@ -2765,6 +2769,10 @@
   "2312269bd09a89d0": {
    "source": "<g1>Linux .deb / .rpm</g1><g2>Debian, Ubuntu · Fedora, openSUSE</g2>",
    "text": "<g1>Linux .deb / .rpm</g1><g2>Debian, Ubuntu · Fedora, openSUSE</g2>"
+  },
+  "23166e908cba2fd2": {
+   "source": "<g1>Folders.</g1> A program on this computer may choose any folder, as MDM's command line can, but a network share (<x2/>) only when it is one of MDM's download folders. Everyone else (a web page, a browser add-on, a device on the local network) may only choose one of MDM's download folders or a folder inside one, never a network share or a <x3/> path. A file's name is always a plain name.",
+   "text": "<g1>پوشه‌ها.</g1> یک برنامه روی این رایانه می‌تواند هر پوشه‌ای را انتخاب کند، همانطور که خط فرمان MDM می‌تواند، اما یک اشتراک شبکه (<x2/>) فقط زمانی که یکی از پوشه‌های بارگیری MDM باشد. هر کس دیگری (یک صفحه وب، یک افزونه مرورگر، یک دستگاه در شبکه محلی) فقط می‌تواند یکی از پوشه‌های بارگیری MDM یا پوشه‌ای در داخل آن را انتخاب کند، هرگز یک اشتراک شبکه یا یک مسیر <x3/> را انتخاب نمی‌کند. نام فایل همیشه یک نام ساده است."
   },
   "231728c894d7a9d9": {
    "source": "Changing it later",
@@ -4730,6 +4738,10 @@
    "source": "The setup or MDM won't start",
    "text": "نصب‌کننده یا MDM اجرا نمی‌شود"
   },
+  "3c88139e800446b4": {
+   "source": "<g1>Limits.</g1> A request is at most 16 MB from this computer and 4 MB from the local network, refused by its length before it is read; a few are read at once, each within 30 seconds; a request holding too many JSON values (or a batch of more than 256 calls) is refused before it is parsed; a WebSocket message is at most 2 MB (a larger <x2/> file goes over HTTP), and at most 16 WebSockets are open at once; a connection idle for 30 seconds is closed. Anything that isn't proper JSON-RPC is answered with an error, never taken.",
+   "text": "<g1>محدودیت‌ها.</g1> یک درخواست حداکثر 16 مگابایت از این رایانه و 4 مگابایت از شبکه محلی است، که قبل از خوانده شدن به دلیل طول آن رد می‌شود؛ چند درخواست همزمان خوانده می‌شوند، هر کدام ظرف 30 ثانیه؛ درخواستی که حاوی مقادیر JSON بیش از حد باشد (یا یک دسته با بیش از 256 فراخوانی) قبل از تجزیه شدن رد می‌شود؛ یک پیام WebSocket حداکثر 2 مگابایت است (یک فایل <x2/> بزرگتر از طریق HTTP ارسال می‌شود)، و حداکثر 16 WebSocket همزمان باز هستند؛ یک اتصال که به مدت 30 ثانیه بیکار باشد بسته می‌شود. هر چیزی که JSON-RPC مناسب نباشد با خطا پاسخ داده می‌شود، هرگز پذیرفته نمی‌شود."
+  },
   "3c89d1c70832ff5f": {
    "source": "MDM checks a secure server's certificate the way your browser does: with your system's trusted certificates (Windows', macOS's, or the Linux CA bundle), and with Mozilla's, the ones Firefox carries. On Windows, Mozilla's are used only when Windows' own don't complete the chain; on macOS and Linux they are added to the system's. A Windows 10 or 11 that hasn't been updated for a while fetches the roots it trusts from Windows Update only when a site first needs one, and behind a proxy that can fail: MDM then goes by Firefox's list, so such a site still downloads. One consequence: a root you removed from the system's store, or marked as not trusted, is still trusted by MDM when Mozilla's list has it, as Firefox trusts it.",
    "text": "MDM گواهی سرور امن را همانند مرورگر شما بررسی می‌کند: با گواهی‌های مورد اعتماد سیستم شما (Windows، macOS، یا بسته CA Linux) و با گواهی‌های موزیلا که Firefox از آن‌ها استفاده می‌کند. در Windows، گواهی‌های موزیلا فقط زمانی استفاده می‌شوند که گواهی‌های خود Windows زنجیره را کامل نکنند؛ در macOS و Linux آن‌ها به گواهی‌های سیستم اضافه می‌شوند. Windows 10 یا 11 که برای مدتی به‌روزرسانی نشده باشد، ریشه‌های مورد اعتماد خود را از Windows Update فقط زمانی دریافت می‌کند که سایتی برای اولین بار به یکی از آن‌ها نیاز داشته باشد، و این کار ممکن است پشت یک پروکسی ناموفق باشد: در این صورت MDM از لیست Firefox استفاده می‌کند، بنابراین چنین سایتی همچنان بارگیری می‌شود. یک نتیجه: ریشه‌ای که از مخزن سیستم حذف کرده‌اید، یا آن را غیرقابل اعتماد علامت زده‌اید، همچنان توسط MDM مورد اعتماد است اگر در لیست موزیلا باشد، زیرا Firefox به آن اعتماد دارد."
@@ -5626,10 +5638,6 @@
    "source": "<g1>The Scheduler wakes the computer to run a queue</g1> (<g2>#142</g2>): tick <g3>Wake the computer to run this queue</g3> under the start time, and a sleeping computer is woken a minute before the queue starts and kept awake while it runs; the line under it says when. On Windows it needs <g4>Allow wake timers</g4> in the power plan: when that is off the Scheduler says so, with a link to the setting. On Linux an administrator has to allow it once (the guide shows how); on macOS only an administrator can schedule a wake, so the option says why it's greyed. MDM never asks for an administrator's password. The Scheduler is 40 pixels taller for it.",
    "text": "<g1>زمان‌بند رایانه را برای اجرای یک صف بیدار می‌کند</g1> (<g2>#142</g2>): گزینه <g3>بیدار نگه‌داشتن رایانه برای اجرای این صف</g3> را زیر زمان شروع علامت بزنید تا رایانه در حال خواب یک دقیقه پیش از شروع صف بیدار شود و در طول اجرای آن بیدار بماند؛ خط زیر آن زمان را نشان می‌دهد. در Windows به <g4>اجازه زمان‌سنج‌های بیدارباش</g4> در طرح برق نیاز دارد: وقتی این گزینه خاموش باشد، زمان‌بند با پیوندی به تنظیمات، این موضوع را اطلاع می‌دهد. در Linux یک مدیر باید یک بار آن را اجازه دهد (راهنما نحوه انجام آن را نشان می‌دهد)؛ در macOS فقط یک مدیر می‌تواند بیدارباش را زمان‌بندی کند، بنابراین گزینه دلیل خاکستری بودن خود را توضیح می‌دهد. MDM هرگز رمز عبور مدیر را نمی‌خواهد. زمان‌بند برای این کار 40 پیکسل بلندتر شده است."
   },
-  "48a108e93f321b32": {
-   "source": "<g1>Limits.</g1> A request is at most 16 MB, a batch or a multicall 256 calls, at most 64 WebSockets at once; anything that isn't proper JSON-RPC is answered with an error, never taken.",
-   "text": "<g1>محدودیت‌ها.</g1> یک درخواست حداکثر 16 مگابایت، یک دسته یا یک فراخوانی چندگانه 256 تماس، حداکثر 64 WebSocket به یکباره؛ هر چیزی که JSON-RPC مناسب نباشد با خطا پاسخ داده می‌شود، هرگز پذیرفته نمی‌شود."
-  },
   "48aad3564170ee72": {
    "source": "MDM's helper serves only its own extension. The browser says this copy isn't one it knows.",
    "text": "برنامه کمکی MDM فقط به افزونه خود MDM سرویس می‌دهد. مرورگر می‌گوید این نسخه را نمی‌شناسد."
@@ -6305,6 +6313,10 @@
   "51e27b7270cba82d": {
    "source": "What it shows",
    "text": "آنچه نمایش می‌دهد"
+  },
+  "51e700b030bffe93": {
+   "source": "On a server without a window (<g1>Run MDM on a server</g1>), the same settings come from the environment: <x2/>, <x3/>, <x4/>, <x5/> and <x6/> (or <x7/>, <x8/>, <x9/>, <x10/>). Without <x11/>, MDM makes a secret (or keeps the one it made before) and writes it to the file <x12/> in its data folder, readable by that user only; at start it says where that file is, never the secret itself (a server's output often ends up in logs other people can read). In Docker, publish the port (<x13/>) and set <x14/>: the container's own address is a local network address.",
+   "text": "در یک سرور بدون پنجره (<g1>اجرای MDM روی سرور</g1>)، همین تنظیمات از محیط می‌آیند: <x2/>، <x3/>، <x4/>، <x5/> و <x6/> (یا <x7/>، <x8/>، <x9/>، <x10/>). بدون <x11/>، MDM یک رمز عبور می‌سازد (یا رمز عبوری که قبلا ساخته بود را نگه می‌دارد) و آن را در فایل <x12/> در پوشه داده‌های خود می‌نویسد، که فقط توسط همان کاربر قابل خواندن است؛ در شروع، مکان آن فایل را می‌گوید، نه خود رمز عبور را (خروجی سرور اغلب در گزارش‌هایی قرار می‌گیرد که دیگران می‌توانند بخوانند). در Docker، پورت را منتشر کنید (<x13/>) و <x14/> را تنظیم کنید: آدرس خود کانتینر یک آدرس شبکه محلی است."
   },
   "51f9118b92c21123": {
    "source": "Crash reports: a freeze whose window had recovered by the time its dump was taken is reported as a freeze, not as a crash in MDM's own watchdog (<g1>#420</g1>).",
@@ -7306,10 +7318,6 @@
    "source": "<g1>What were you doing when it happened?</g1> is optional. A few words, such as \"I opened Add URL\", help a lot.",
    "text": "<g1>هنگام وقوع این مشکل چه کاری انجام می‌دادید؟</g1> اختیاری است. نوشتن چند کلمه، مانند «من گزینه افزودن URL را باز کردم»، بسیار کمک می‌کند."
   },
-  "5efac7a88a03e26f": {
-   "source": "<g1>Nothing private in the answers.</g1> Answers never include a download's headers or cookies, and an address's password is left out.",
-   "text": "<g1>هیچ چیز خصوصی در پاسخ‌ها.</g1> پاسخ‌ها هرگز شامل سربرگ‌ها یا کوکی‌های بارگیری نمی‌شوند، و رمز عبور یک نشانی حذف می‌شود."
-  },
   "5f1b601e1d32be59": {
    "source": "Crash reports: a crash monitor that can't open its connection no longer makes MDM wait five seconds at start or stays behind as a second process (<g1>#458</g1>).",
    "text": "گزارش‌های کرش: یک مانیتور کرش که نمی‌تواند اتصال خود را باز کند، دیگر MDM را پنج ثانیه در شروع منتظر نمی‌گذارد یا به‌عنوان یک فرآیند دوم باقی نمی‌ماند (<g1>#458</g1>)."
@@ -8286,6 +8294,10 @@
    "source": "<g1>UserName</g1> and <g2>Password</g2>, if it needs them (HTTP, HTTPS and SOCKS5; SOCKS4 has no login, so they are greyed).",
    "text": "<g1>نام کاربری</g1> و <g2>گذرواژه</g2>، اگر پراکسی به آنها نیاز داشته باشد (HTTP، HTTPS و SOCKS5؛ SOCKS4 ورود به سیستم ندارد، بنابراین این گزینه‌ها خاکستری هستند)."
   },
+  "6c1c0e309b290a29": {
+   "source": "<g1>The secret on disk</g1> is kept in the system's keychain (Windows Credential Manager, the Secret Service, the macOS keychain), as MDM's other passwords. A server without a window that made its own keeps it in <x2/> in its data folder, readable by its user only.",
+   "text": "<g1>رمز عبور روی دیسک</g1> در keychain سیستم (Windows Credential Manager، Secret Service، macOS keychain) نگهداری می‌شود، مانند سایر رمزهای عبور MDM. یک سرور بدون پنجره که رمز عبور خود را ساخته است، آن را در <x2/> در پوشه داده‌های خود نگهداری می‌کند، که فقط توسط کاربر آن قابل خواندن است."
+  },
   "6c26b27e293ab3fe": {
    "source": "The extension now reaches MDM from Ubuntu's Snap Firefox and from Brave Origin.",
    "text": "اکنون افزونه از Snap Firefox اوبونتو و از Brave Origin به MDM می‌رسد."
@@ -8705,6 +8717,10 @@
   "70fbf23edb872ed1": {
    "source": "Its border pressed",
    "text": "حاشیه آن فشرده‌شده"
+  },
+  "7100bc127f86e04a": {
+   "source": "its secret (at least 16 characters); without it, MDM makes one and keeps it in <x1/> in the data folder, readable by that user only (never printed)",
+   "text": "رمز آن (حداقل 16 کاراکتر)؛ بدون آن، MDM یک رمز می‌سازد و آن را در <x1/> در پوشه داده‌ها نگهداری می‌کند که فقط توسط همان کاربر قابل خواندن است (هرگز چاپ نمی‌شود)"
   },
   "710eaa2a188af9f5": {
    "source": "Trackers, the DHT and other peers tell MDM where a torrent's peers are. MDM follows the same rule for them as for trackers: it only connects to a peer on the internet. An address on your own computer or your local network is left alone, whoever names it, so a list of peers can't point MDM at your router or another device at home.",
@@ -12686,10 +12702,6 @@
    "source": "<g1>Only downloads</g1>: a paired device lists, adds, pauses, starts and removes downloads, hands over finished files (into the category's folder, under a name of their own, never over another file), and starts and stops queues. It can't change settings, open windows on the computer, or see folders (the list it gets has no paths).",
    "text": "<g1>فقط بارگیری‌ها</g1>: یک دستگاه جفت‌شده، بارگیری‌ها را فهرست، اضافه، متوقف، شروع و حذف می‌کند، فایل‌های کامل‌شده را تحویل می‌دهد (به پوشه دسته، با نام خودشان، هرگز روی فایل دیگری)، و صف‌ها را شروع و متوقف می‌کند. نمی‌تواند تنظیمات را تغییر دهد، پنجره‌ها را روی رایانه باز کند، یا پوشه‌ها را ببیند (لیستی که دریافت می‌کند هیچ مسیری ندارد)."
   },
-  "a2b8cdf60ecce8d5": {
-   "source": "<g1>Secret</g1> — what every call carries, aria2's \"RPC secret token\". MDM makes a long random one the first time; <g2>Copy secret</g2> copies it, <g3>New secret</g3> makes another (programs then need the new one), and you can type your own (at least 8 characters, no spaces).",
-   "text": "<g1>رمز عبور</g1> — آنچه هر تماس حمل می‌کند، «توکن رمز عبور RPC» مربوط به aria2. MDM اولین بار یک رمز عبور تصادفی طولانی ایجاد می‌کند؛ <g2>کپی رمز عبور</g2> آن را کپی می‌کند، <g3>رمز عبور جدید</g3> رمز عبور دیگری می‌سازد (برنامه‌ها سپس به رمز عبور جدید نیاز دارند)، و شما می‌توانید رمز عبور خود را تایپ کنید (حداقل 8 کاراکتر، بدون فاصله)."
-  },
   "a2bc0741291e5a76": {
    "source": "A freeze report will say whether MDM's window ran all along (a loop), waited (on a lock, the disk or the network), or hardly ran at all. That last kind usually means a computer too busy to run MDM, most likely not a bug in MDM, and those reports share one signature so they find one issue instead of many. macOS doesn't measure this yet. The window's title will be in MDM's language too, and the report will keep its own lines in every language, left to right in Arabic and Persian.",
    "text": "یک گزارش توقف نشان می‌دهد که آیا پنجره MDM تمام مدت در حال اجرا بوده (یک حلقه)، منتظر بوده (روی یک قفل، دیسک یا شبکه)، یا تقریبا اصلا اجرا نشده است. نوع آخر معمولا به معنای رایانه‌ای است که بیش از حد مشغول اجرای MDM است، به احتمال زیاد یک اشکال در MDM نیست، و این گزارش‌ها یک امضا را به اشتراک می‌گذارند تا به جای چندین مشکل، یک مشکل را پیدا کنند. macOS هنوز این را اندازه‌گیری نمی‌کند. عنوان پنجره نیز به زبان MDM خواهد بود و گزارش خطوط خود را در هر زبان، از چپ به راست در عربی و فارسی، حفظ خواهد کرد."
@@ -14582,10 +14594,6 @@
    "source": "<g1>Statuses.</g1> Downloading (and a torrent sharing) is <x2/>; waiting in a queue or added for later is <x3/>; stopped is <x4/>; then <x5/>, <x6/>, and <x7/>.",
    "text": "<g1>وضعیت‌ها.</g1> در حال بارگیری (و یک تورنت در حال اشتراک‌گذاری) <x2/> است؛ در انتظار در صف یا اضافه شده برای بعد <x3/> است؛ متوقف شده <x4/> است؛ سپس <x5/>، <x6/> و <x7/>."
   },
-  "b9f86db63f421b0d": {
-   "source": "<g1>A secret on every call.</g1> Each call must carry the secret (<x2/>), each one inside <x3/> too; only <x4/> and <x5/>, which say nothing about you, don't need it. A wrong or missing secret is answered <x6/>. After a wrong one, nothing that caller sends is read for a second, so a program can't guess the secret quickly; a web page or add-on that guesses slows only itself.",
-   "text": "<g1>یک رمز در هر تماس.</g1> هر تماس باید رمز (<x2/>) را حمل کند، هر یک در داخل <x3/> نیز؛ فقط <x4/> و <x5/>، که چیزی درباره شما نمی‌گویند، به آن نیازی ندارند. یک رمز اشتباه یا گمشده با <x6/> پاسخ داده می‌شود. پس از یک رمز اشتباه، هیچ چیز که تماس‌گیرنده می‌فرستد برای یک ثانیه خوانده نمی‌شود، بنابراین یک برنامه نمی‌تواند رمز را به سرعت حدس بزند؛ یک صفحه وب یا افزونه که حدس می‌زند، فقط خودش را کند می‌کند."
-  },
   "ba0da96d77379606": {
    "source": "All the ways to add a download →",
    "text": "همه راه‌های افزودن یک بارگیری ←"
@@ -16374,6 +16382,10 @@
    "source": "gallery-dl is an optional helper, like yt-dlp for <g1>videos</g1>. On Windows and Linux, MDM installs it the first time you need it, from its releases on Codeberg, and only when the release is signed by its author's key. On macOS, install it with Homebrew or pip and choose it in <g2>Helpers...</g2>, which also takes your own copy on any system, such as the gallery-dl your Linux distribution ships (version 1.20 or later).",
    "text": "gallery-dl یک کمک‌کننده اختیاری است، مانند yt-dlp برای <g1>ویدیوها</g1>. در Windows و Linux، MDM آن را اولین بار که به آن نیاز دارید، از نسخه‌های آن در Codeberg نصب می‌کند، و فقط زمانی که نسخه توسط کلید نویسنده آن امضا شده باشد. در macOS، آن را با Homebrew یا pip نصب کنید و آن را در <g2>کمک‌کننده‌ها...</g2> انتخاب کنید، که همچنین نسخه خود شما را در هر سیستمی، مانند gallery-dl که توزیع Linux شما ارائه می‌دهد (نسخه 1.20 یا بالاتر)، می‌پذیرد."
   },
+  "d24bab9a841d229e": {
+   "source": "<g1>The secret is full control of your downloads.</g1> Whoever has it can add downloads (to MDM's folders, or, for a program on this computer, any folder), pause and remove them, change the speed limit and how many run at once, and see every download in the list, with its address whole: a signed link's query (its token, its signature) included. Only downloads from a private window are never shown. Give it only to programs you trust, as you would a password, and make a new one (<g2>New secret</g2>) if one may have leaked.",
+   "text": "<g1>رمز عبور به معنای کنترل کامل بارگیری‌های شماست.</g1> هر کسی که آن را داشته باشد می‌تواند بارگیری اضافه کند (به پوشه‌های MDM، یا برای برنامه‌ای روی این رایانه، به هر پوشه‌ای)، آن‌ها را متوقف و حذف کند، محدودیت سرعت و تعداد بارگیری‌های همزمان را تغییر دهد، و هر بارگیری را در لیست با آدرس کامل آن ببیند: از جمله کوئری (توکن، امضا) یک پیوند امضاشده. فقط بارگیری‌های از یک پنجره خصوصی هرگز نمایش داده نمی‌شوند. آن را فقط به برنامه‌هایی که به آن‌ها اعتماد دارید، مانند یک رمز عبور، بدهید و اگر احتمال نشت آن وجود دارد، یک رمز عبور جدید (<g2>رمز عبور جدید</g2>) بسازید."
+  },
   "d250be66b21be102": {
    "source": "The Chromium (MV3) and Firefox extension",
    "text": "افزونه Chromium (MV3) و Firefox"
@@ -16593,6 +16605,10 @@
   "d4d5842bd505f598": {
    "source": "Choose the quality",
    "text": "انتخاب کیفیت"
+  },
+  "d4d75f5e1f4e133d": {
+   "source": "<g1>A secret on every call.</g1> Each call must carry the secret (<x2/>), each one inside <x3/> too; only <x4/> and <x5/>, which say nothing about you, don't need it. A wrong or missing secret is answered <x6/>, and no other secret in the same request is read (a batch or a multicall tries one secret, not hundreds). After a wrong one, nothing from that address is read for a second; a web page on this computer is counted apart, so a page that guesses slows only itself. All callers together get ten wrong secrets a second at most. A secret you type needs at least 16 characters.",
+   "text": "<g1>یک رمز عبور در هر فراخوانی.</g1> هر فراخوانی باید رمز عبور (<x2/>) را حمل کند، هر کدام در داخل <x3/> نیز؛ فقط <x4/> و <x5/>، که هیچ اطلاعاتی درباره شما نمی‌گویند، به آن نیاز ندارند. یک رمز عبور اشتباه یا گم‌شده با <x6/> پاسخ داده می‌شود، و هیچ رمز عبور دیگری در همان درخواست خوانده نمی‌شود (یک دسته یا یک فراخوانی چندگانه یک رمز عبور را امتحان می‌کند، نه صدها رمز عبور). پس از یک رمز عبور اشتباه، هیچ چیز از آن آدرس برای یک ثانیه خوانده نمی‌شود؛ یک صفحه وب در این رایانه جداگانه شمارش می‌شود، بنابراین صفحه‌ای که حدس می‌زند فقط خودش را کند می‌کند. همه تماس‌گیرندگان با هم حداکثر ده رمز عبور اشتباه در ثانیه دریافت می‌کنند. یک رمز عبور که شما تایپ می‌کنید حداقل به 16 کاراکتر نیاز دارد."
   },
   "d4d9745a5bb19a52": {
    "source": "Link grabber and archive extraction",
@@ -17574,10 +17590,6 @@
    "source": "<g1>Without the setup</g1> (a zip copy, Linux, macOS): the first start's setup window opens at its <g2>Language</g2> step: every language with its flag and its own name. Click yours and the window switches to it at once.",
    "text": "<g1>بدون نصب</g1> (نسخه فشرده، Linux، macOS): پنجره تنظیمات اولیه در مرحله <g2>زبان</g2> باز می‌شود. هر زبان با پرچم و نام خودش نمایش داده شده است. روی زبان مورد نظر کلیک کنید تا پنجره بلافاصله به آن زبان تغییر کند."
   },
-  "e33e7157127b1942": {
-   "source": "<g1>Web pages kept out.</g1> A request must be sent to one of this computer's names or addresses, so a web page that points its own name at your computer (DNS rebinding) is refused. A web page of another site can't call it, nor read its answers, unless you tick <g2>Let web pages use it</g2>; even then, only with the secret. JSONP isn't answered.",
-   "text": "<g1>صفحات وب دور نگه داشته می‌شوند.</g1> یک درخواست باید به یکی از نام‌ها یا نشانی‌های این رایانه ارسال شود، بنابراین یک صفحه وب که نام خود را به رایانه شما اشاره می‌کند (DNS rebinding) رد می‌شود. یک صفحه وب از سایت دیگر نمی‌تواند آن را فراخوانی کند، و نه پاسخ‌های آن را بخواند، مگر اینکه <g2>اجازه استفاده به صفحات وب</g2> را علامت بزنید؛ حتی در این صورت، فقط با رمز. JSONP پاسخ داده نمی‌شود."
-  },
   "e34726ffae8c3bba": {
    "source": "What's new — Mister Download Manager version history",
    "text": "تازه‌های Mister Download Manager — تاریخچه نسخه‌ها"
@@ -17745,10 +17757,6 @@
   "e52cee5fb4345953": {
    "source": "Your downloads, in your pocket",
    "text": "بارگیری‌های شما، در جیب شما"
-  },
-  "e53e9bd773489c82": {
-   "source": "On a server without a window (<g1>Run MDM on a server</g1>), the same settings come from the environment: <x2/>, <x3/>, <x4/>, <x5/> and <x6/> (or <x7/>, <x8/>, <x9/>, <x10/>). Without <x11/>, MDM prints the secret it uses when it starts. In Docker, publish the port (<x12/>) and set <x13/>: the container's own address is a local network address.",
-   "text": "در یک سرور بدون پنجره (<g1>اجرای MDM روی سرور</g1>)، همین تنظیمات از محیط می‌آیند: <x2/>، <x3/>، <x4/>، <x5/> و <x6/> (یا <x7/>، <x8/>، <x9/>، <x10/>). بدون <x11/>، MDM رمز عبوری را که هنگام شروع استفاده می‌کند، چاپ می‌کند. در Docker، درگاه را منتشر کنید (<x12/>) و <x13/> را تنظیم کنید: نشانی خود کانتینر یک نشانی شبکه محلی است."
   },
   "e53f516e1d759028": {
    "source": "<g1><g2>Getting started</g2></g1> — install MDM (setup, portable or zip on Windows; the packages on Linux; the .dmg on a Mac), choose a language and find your way around the main window.",
@@ -18057,6 +18065,10 @@
   "e885e3d15d37b6d1": {
    "source": "Remove my rating",
    "text": "حذف امتیاز من"
+  },
+  "e885f46a9f484872": {
+   "source": "<g1>Nothing private in the answers.</g1> Answers never include a download's headers or cookies, and an address's password is left out (its query isn't: see above).",
+   "text": "<g1>هیچ چیز خصوصی در پاسخ‌ها نیست.</g1> پاسخ‌ها هرگز شامل هدرها یا کوکی‌های بارگیری نیستند، و رمز عبور یک آدرس حذف می‌شود (کوئری آن حذف نمی‌شود: به بالا مراجعه کنید)."
   },
   "e88a839b4e8d456b": {
    "source": "<g1>Command line</g1><g2>IDM's command-line switches, a terminal downloader with JSON output, and a local API for other programs.</g2>",
@@ -19357,10 +19369,6 @@
   "f9b69f7e0c72df10": {
    "source": "Intended use — Mister Download Manager",
    "text": "کاربرد مورد نظر — Mister Download Manager"
-  },
-  "f9b81d2c10af8d56": {
-   "source": "its secret (at least 8 characters); without it, the one MDM made, printed at start",
-   "text": "رمز عبور آن (حداقل 8 کاراکتر)؛ در صورت عدم وجود، رمز عبوری که MDM ساخته و در ابتدا نمایش داده می‌شود"
   },
   "f9c366e9c3fc0557": {
    "source": "Check <g1>Options → Connection</g1>. A low <g2>Default max. conn. number</g2>, or an exception for the server, means fewer connections. Rows marked <g3>(auto)</g3> are servers that refused more connections; MDM can't do more there.",

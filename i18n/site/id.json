@@ -550,10 +550,6 @@
    "source": "<g1>Crash reports</g1><g2>A crash or freeze opens a report you read first, then send on GitHub yourself if you want.</g2>",
    "text": "<g1>Laporan crash</g1><g2>Crash atau freeze membuka laporan yang Anda baca terlebih dahulu, lalu kirim sendiri di GitHub jika Anda mau.</g2>"
   },
-  "06e243a1f01de7aa": {
-   "source": "<g1>Folders.</g1> From this computer, a program may choose any folder, as MDM's command line can. From the local network, <x2/> must be one of MDM's download folders or a folder inside one; a file's name is always a plain name.",
-   "text": "<g1>Folder.</g1> Dari komputer ini, program dapat memilih folder apa pun, seperti yang dapat dilakukan baris perintah MDM. Dari jaringan lokal, <x2/> harus menjadi salah satu folder unduhan MDM atau folder di dalamnya; nama file selalu merupakan nama biasa."
-  },
   "06eeabbea1b11ae5": {
    "source": "Uninstall MDM from Windows <g1>Settings → Apps</g1>. The uninstaller asks whether to delete your download list and settings too. Your downloaded files are never touched.",
    "text": "Copot pemasangan MDM melalui <g1>Pengaturan → Aplikasi</g1> di Windows. Program pencopot pemasangan akan menanyakan apakah daftar unduhan dan pengaturan Anda juga perlu dihapus. File yang sudah diunduh tidak akan dihapus."
@@ -2314,6 +2310,10 @@
    "source": ": the user that owns those folders (MDM runs as no particular user).",
    "text": ": pengguna yang memiliki folder-folder tersebut (MDM berjalan tanpa pengguna tertentu)."
   },
+  "1d0ee9eee63e6f99": {
+   "source": "<g1>Web pages kept out.</g1> A request must be sent to one of this computer's names or addresses, so a web page that points its own name at your computer (DNS rebinding) is refused. A web page of another site can't call it, nor read its answers, unless you tick <g2>Let web pages use it</g2>; even then, only with the secret. JSONP isn't answered. A WebSocket must send a call with the secret within 10 seconds or it is closed, and it is told of downloads only after it has.",
+   "text": "<g1>Halaman web tidak diizinkan.</g1> Permintaan harus dikirim ke salah satu nama atau alamat komputer ini, jadi halaman web yang mengarahkan namanya sendiri ke komputer Anda (DNS rebinding) ditolak. Halaman web dari situs lain tidak dapat memanggilnya, juga tidak dapat membaca jawabannya, kecuali Anda mencentang <g2>Izinkan halaman web menggunakannya</g2>; bahkan kemudian, hanya dengan rahasia. JSONP tidak dijawab. WebSocket harus mengirim panggilan dengan rahasia dalam waktu 10 detik atau akan ditutup, dan ia diberi tahu tentang unduhan hanya setelah itu."
+  },
   "1d26bf9aebfa246c": {
    "source": "The main window in Arabic, laid out right to left.",
    "text": "Jendela utama dalam bahasa Arab, ditata dari kanan ke kiri."
@@ -2578,6 +2578,10 @@
    "source": "The download list",
    "text": "Daftar unduhan"
   },
+  "20e88b64287fefa7": {
+   "source": "<g1>Secret</g1> — what every call carries, aria2's \"RPC secret token\". MDM makes a long random one the first time; <g2>Copy secret</g2> copies it, <g3>New secret</g3> makes another (programs then need the new one), and you can type your own (at least 16 characters, no spaces).",
+   "text": "<g1>Rahasia</g1> — yang dibawa setiap panggilan, \"token rahasia RPC\" aria2. MDM membuat rahasia acak yang panjang pertama kali; <g2>Salin rahasia</g2> menyalinnya, <g3>Rahasia baru</g3> membuat yang lain (program kemudian memerlukan yang baru), dan Anda dapat mengetik sendiri (minimal 16 karakter, tanpa spasi)."
+  },
   "20f267a167115451": {
    "source": "<g1>Direct3D 12, Vulkan and Metal support:</g1> MDM draws with Direct3D 12 on Windows; Vulkan on Linux and Metal on macOS are options.",
    "text": "<g1>Dukungan Direct3D 12, Vulkan, dan Metal:</g1> MDM menggambar dengan Direct3D 12 di Windows; Vulkan di Linux dan Metal di macOS adalah pilihan."
@@ -2765,6 +2769,10 @@
   "2312269bd09a89d0": {
    "source": "<g1>Linux .deb / .rpm</g1><g2>Debian, Ubuntu · Fedora, openSUSE</g2>",
    "text": "<g1>Linux .deb / .rpm</g1><g2>Debian, Ubuntu · Fedora, openSUSE</g2>"
+  },
+  "23166e908cba2fd2": {
+   "source": "<g1>Folders.</g1> A program on this computer may choose any folder, as MDM's command line can, but a network share (<x2/>) only when it is one of MDM's download folders. Everyone else (a web page, a browser add-on, a device on the local network) may only choose one of MDM's download folders or a folder inside one, never a network share or a <x3/> path. A file's name is always a plain name.",
+   "text": "<g1>Folder.</g1> Program di komputer ini dapat memilih folder apa pun, seperti yang dapat dilakukan baris perintah MDM, tetapi berbagi jaringan (<x2/>) hanya jika itu adalah salah satu folder unduhan MDM. Semua orang lain (halaman web, add-on browser, perangkat di jaringan lokal) hanya dapat memilih salah satu folder unduhan MDM atau folder di dalamnya, tidak pernah berbagi jaringan atau jalur <x3/>. Nama file selalu nama biasa."
   },
   "231728c894d7a9d9": {
    "source": "Changing it later",
@@ -4730,6 +4738,10 @@
    "source": "The setup or MDM won't start",
    "text": "Penginstal atau MDM tidak dapat dijalankan"
   },
+  "3c88139e800446b4": {
+   "source": "<g1>Limits.</g1> A request is at most 16 MB from this computer and 4 MB from the local network, refused by its length before it is read; a few are read at once, each within 30 seconds; a request holding too many JSON values (or a batch of more than 256 calls) is refused before it is parsed; a WebSocket message is at most 2 MB (a larger <x2/> file goes over HTTP), and at most 16 WebSockets are open at once; a connection idle for 30 seconds is closed. Anything that isn't proper JSON-RPC is answered with an error, never taken.",
+   "text": "<g1>Batas.</g1> Permintaan paling banyak 16 MB dari komputer ini dan 4 MB dari jaringan lokal, ditolak berdasarkan panjangnya sebelum dibaca; beberapa dibaca sekaligus, masing-masing dalam waktu 30 detik; permintaan yang berisi terlalu banyak nilai JSON (atau batch lebih dari 256 panggilan) ditolak sebelum diurai; pesan WebSocket paling banyak 2 MB (file <x2/> yang lebih besar melewati HTTP), dan paling banyak 16 WebSocket terbuka sekaligus; koneksi yang tidak aktif selama 30 detik ditutup. Apa pun yang bukan JSON-RPC yang benar dijawab dengan kesalahan, tidak pernah diterima."
+  },
   "3c89d1c70832ff5f": {
    "source": "MDM checks a secure server's certificate the way your browser does: with your system's trusted certificates (Windows', macOS's, or the Linux CA bundle), and with Mozilla's, the ones Firefox carries. On Windows, Mozilla's are used only when Windows' own don't complete the chain; on macOS and Linux they are added to the system's. A Windows 10 or 11 that hasn't been updated for a while fetches the roots it trusts from Windows Update only when a site first needs one, and behind a proxy that can fail: MDM then goes by Firefox's list, so such a site still downloads. One consequence: a root you removed from the system's store, or marked as not trusted, is still trusted by MDM when Mozilla's list has it, as Firefox trusts it.",
    "text": "MDM memeriksa sertifikat server aman seperti yang dilakukan peramban Anda: dengan sertifikat tepercaya sistem Anda (Windows, macOS, atau bundel CA Linux), dan dengan sertifikat Mozilla, yang dibawa Firefox. Di Windows, sertifikat Mozilla hanya digunakan jika sertifikat Windows sendiri tidak melengkapi rantai; di macOS dan Linux, sertifikat tersebut ditambahkan ke sertifikat sistem. Windows 10 atau 11 yang belum diperbarui untuk sementara waktu mengambil akar yang dipercayainya dari Pembaruan Windows hanya saat situs pertama kali memerlukannya, dan di belakang proksi yang dapat gagal: MDM kemudian menggunakan daftar Firefox, sehingga situs tersebut tetap mengunduh. Salah satu konsekuensinya: akar yang Anda hapus dari penyimpanan sistem, atau ditandai sebagai tidak tepercaya, masih dipercaya oleh MDM saat daftar Mozilla memilikinya, karena Firefox mempercayainya."
@@ -5626,10 +5638,6 @@
    "source": "<g1>The Scheduler wakes the computer to run a queue</g1> (<g2>#142</g2>): tick <g3>Wake the computer to run this queue</g3> under the start time, and a sleeping computer is woken a minute before the queue starts and kept awake while it runs; the line under it says when. On Windows it needs <g4>Allow wake timers</g4> in the power plan: when that is off the Scheduler says so, with a link to the setting. On Linux an administrator has to allow it once (the guide shows how); on macOS only an administrator can schedule a wake, so the option says why it's greyed. MDM never asks for an administrator's password. The Scheduler is 40 pixels taller for it.",
    "text": "<g1>Penjadwal membangunkan komputer untuk menjalankan antrean</g1> (<g2>#142</g2>): centang <g3>Bangunkan komputer untuk menjalankan antrean ini</g3> di bawah waktu mulai, dan komputer yang tidur akan dibangunkan satu menit sebelum antrean dimulai dan tetap terjaga selama antrean berjalan; baris di bawahnya menunjukkan kapan. Di Windows, ini memerlukan <g4>Izinkan pengatur waktu bangun</g4> di rencana daya: jika itu mati, Penjadwal akan memberi tahu, dengan tautan ke pengaturan. Di Linux, administrator harus mengizinkannya sekali (panduan menunjukkan caranya); di macOS, hanya administrator yang dapat menjadwalkan bangun, jadi opsi tersebut menjelaskan mengapa opsi itu berwarna abu-abu. MDM tidak pernah meminta kata sandi administrator. Penjadwal 40 piksel lebih tinggi untuk ini."
   },
-  "48a108e93f321b32": {
-   "source": "<g1>Limits.</g1> A request is at most 16 MB, a batch or a multicall 256 calls, at most 64 WebSockets at once; anything that isn't proper JSON-RPC is answered with an error, never taken.",
-   "text": "<g1>Batasan.</g1> Sebuah permintaan paling banyak 16 MB, sebuah batch atau multicall 256 panggilan, paling banyak 64 WebSockets sekaligus; apa pun yang bukan JSON-RPC yang benar akan dijawab dengan kesalahan, tidak pernah diterima."
-  },
   "48aad3564170ee72": {
    "source": "MDM's helper serves only its own extension. The browser says this copy isn't one it knows.",
    "text": "Program perantara MDM hanya melayani ekstensi milik MDM. Browser menyatakan bahwa salinan ini tidak dikenalnya."
@@ -6305,6 +6313,10 @@
   "51e27b7270cba82d": {
    "source": "What it shows",
    "text": "Apa yang ditampilkan"
+  },
+  "51e700b030bffe93": {
+   "source": "On a server without a window (<g1>Run MDM on a server</g1>), the same settings come from the environment: <x2/>, <x3/>, <x4/>, <x5/> and <x6/> (or <x7/>, <x8/>, <x9/>, <x10/>). Without <x11/>, MDM makes a secret (or keeps the one it made before) and writes it to the file <x12/> in its data folder, readable by that user only; at start it says where that file is, never the secret itself (a server's output often ends up in logs other people can read). In Docker, publish the port (<x13/>) and set <x14/>: the container's own address is a local network address.",
+   "text": "Pada server tanpa jendela (<g1>Jalankan MDM di server</g1>), pengaturan yang sama berasal dari lingkungan: <x2/>, <x3/>, <x4/>, <x5/>, dan <x6/> (atau <x7/>, <x8/>, <x9/>, <x10/>). Tanpa <x11/>, MDM membuat rahasia (atau menyimpan yang dibuat sebelumnya) dan menuliskannya ke file <x12/> di folder datanya, hanya dapat dibaca oleh pengguna tersebut; saat dimulai, ia mengatakan di mana file itu berada, tidak pernah rahasianya sendiri (output server sering berakhir di log yang dapat dibaca orang lain). Di Docker, publikasikan port (<x13/>) dan atur <x14/>: alamat kontainer sendiri adalah alamat jaringan lokal."
   },
   "51f9118b92c21123": {
    "source": "Crash reports: a freeze whose window had recovered by the time its dump was taken is reported as a freeze, not as a crash in MDM's own watchdog (<g1>#420</g1>).",
@@ -7306,10 +7318,6 @@
    "source": "<g1>What were you doing when it happened?</g1> is optional. A few words, such as \"I opened Add URL\", help a lot.",
    "text": "<g1>Apa yang Anda lakukan saat itu terjadi?</g1> bersifat opsional. Beberapa kata, seperti \"Saya membuka Tambah URL\", sangat membantu."
   },
-  "5efac7a88a03e26f": {
-   "source": "<g1>Nothing private in the answers.</g1> Answers never include a download's headers or cookies, and an address's password is left out.",
-   "text": "<g1>Tidak ada yang pribadi dalam jawaban.</g1> Jawaban tidak pernah menyertakan header atau cookie unduhan, dan kata sandi alamat dihilangkan."
-  },
   "5f1b601e1d32be59": {
    "source": "Crash reports: a crash monitor that can't open its connection no longer makes MDM wait five seconds at start or stays behind as a second process (<g1>#458</g1>).",
    "text": "Laporan crash: monitor crash yang tidak dapat membuka koneksinya tidak lagi membuat MDM menunggu lima detik saat memulai atau tetap berjalan sebagai proses kedua (<g1>#458</g1>)."
@@ -8286,6 +8294,10 @@
    "source": "<g1>UserName</g1> and <g2>Password</g2>, if it needs them (HTTP, HTTPS and SOCKS5; SOCKS4 has no login, so they are greyed).",
    "text": "<g1>Nama Pengguna</g1> dan <g2>Kata Sandi</g2>, jika diperlukan (HTTP, HTTPS, dan SOCKS5; SOCKS4 tidak memiliki login, jadi berwarna abu-abu)."
   },
+  "6c1c0e309b290a29": {
+   "source": "<g1>The secret on disk</g1> is kept in the system's keychain (Windows Credential Manager, the Secret Service, the macOS keychain), as MDM's other passwords. A server without a window that made its own keeps it in <x2/> in its data folder, readable by its user only.",
+   "text": "<g1>Rahasia di disk</g1> disimpan dalam rantai kunci sistem (Windows Credential Manager, Secret Service, rantai kunci macOS), seperti kata sandi MDM lainnya. Server tanpa jendela yang membuat sendiri menyimpannya di <x2/> di folder datanya, hanya dapat dibaca oleh penggunanya."
+  },
   "6c26b27e293ab3fe": {
    "source": "The extension now reaches MDM from Ubuntu's Snap Firefox and from Brave Origin.",
    "text": "Ekstensi kini mencapai MDM dari Snap Firefox Ubuntu dan dari Brave Origin."
@@ -8705,6 +8717,10 @@
   "70fbf23edb872ed1": {
    "source": "Its border pressed",
    "text": "Batasnya saat ditekan"
+  },
+  "7100bc127f86e04a": {
+   "source": "its secret (at least 16 characters); without it, MDM makes one and keeps it in <x1/> in the data folder, readable by that user only (never printed)",
+   "text": "rahasianya (minimal 16 karakter); tanpanya, MDM akan membuatnya dan menyimpannya di <x1/> di folder data, hanya dapat dibaca oleh pengguna tersebut (tidak pernah dicetak)"
   },
   "710eaa2a188af9f5": {
    "source": "Trackers, the DHT and other peers tell MDM where a torrent's peers are. MDM follows the same rule for them as for trackers: it only connects to a peer on the internet. An address on your own computer or your local network is left alone, whoever names it, so a list of peers can't point MDM at your router or another device at home.",
@@ -12686,10 +12702,6 @@
    "source": "<g1>Only downloads</g1>: a paired device lists, adds, pauses, starts and removes downloads, hands over finished files (into the category's folder, under a name of their own, never over another file), and starts and stops queues. It can't change settings, open windows on the computer, or see folders (the list it gets has no paths).",
    "text": "<g1>Hanya unduhan</g1>: perangkat yang dipasangkan mencantumkan, menambahkan, menjeda, memulai, dan menghapus unduhan, menyerahkan file yang sudah selesai (ke folder kategori, dengan nama sendiri, tidak pernah menimpa file lain), serta memulai dan menghentikan antrean. Ia tidak dapat mengubah pengaturan, membuka jendela di komputer, atau melihat folder (daftar yang didapatnya tidak memiliki jalur)."
   },
-  "a2b8cdf60ecce8d5": {
-   "source": "<g1>Secret</g1> — what every call carries, aria2's \"RPC secret token\". MDM makes a long random one the first time; <g2>Copy secret</g2> copies it, <g3>New secret</g3> makes another (programs then need the new one), and you can type your own (at least 8 characters, no spaces).",
-   "text": "<g1>Rahasia</g1> — apa yang dibawa setiap panggilan, \"token rahasia RPC\" aria2. MDM membuat yang acak dan panjang pertama kali; <g2>Salin rahasia</g2> menyalinnya, <g3>Rahasia baru</g3> membuat yang lain (program kemudian memerlukan yang baru), dan Anda dapat mengetik sendiri (minimal 8 karakter, tanpa spasi)."
-  },
   "a2bc0741291e5a76": {
    "source": "A freeze report will say whether MDM's window ran all along (a loop), waited (on a lock, the disk or the network), or hardly ran at all. That last kind usually means a computer too busy to run MDM, most likely not a bug in MDM, and those reports share one signature so they find one issue instead of many. macOS doesn't measure this yet. The window's title will be in MDM's language too, and the report will keep its own lines in every language, left to right in Arabic and Persian.",
    "text": "Laporan macet akan menyatakan apakah jendela MDM berjalan terus-menerus (loop), menunggu (pada kunci, disk, atau jaringan), atau hampir tidak berjalan sama sekali. Jenis terakhir biasanya berarti komputer terlalu sibuk untuk menjalankan MDM, kemungkinan besar bukan bug di MDM, dan laporan-laporan tersebut memiliki satu tanda tangan sehingga mereka menemukan satu masalah alih-alih banyak. macOS belum mengukur ini. Judul jendela juga akan dalam bahasa MDM, dan laporan akan menyimpan barisnya sendiri dalam setiap bahasa, dari kiri ke kanan dalam bahasa Arab dan Persia."
@@ -14582,10 +14594,6 @@
    "source": "<g1>Statuses.</g1> Downloading (and a torrent sharing) is <x2/>; waiting in a queue or added for later is <x3/>; stopped is <x4/>; then <x5/>, <x6/>, and <x7/>.",
    "text": "<g1>Status.</g1> Mengunduh (dan torrent berbagi) adalah <x2/>; menunggu dalam antrean atau ditambahkan untuk nanti adalah <x3/>; dihentikan adalah <x4/>; lalu <x5/>, <x6/>, dan <x7/>."
   },
-  "b9f86db63f421b0d": {
-   "source": "<g1>A secret on every call.</g1> Each call must carry the secret (<x2/>), each one inside <x3/> too; only <x4/> and <x5/>, which say nothing about you, don't need it. A wrong or missing secret is answered <x6/>. After a wrong one, nothing that caller sends is read for a second, so a program can't guess the secret quickly; a web page or add-on that guesses slows only itself.",
-   "text": "<g1>Rahasia pada setiap panggilan.</g1> Setiap panggilan harus membawa rahasia (<x2/>), setiap panggilan juga di dalam <x3/>; hanya <x4/> dan <x5/>, yang tidak mengatakan apa pun tentang Anda, tidak memerlukannya. Rahasia yang salah atau hilang akan dijawab <x6/>. Setelah yang salah, tidak ada yang dikirim pemanggil yang dibaca selama satu detik, sehingga program tidak dapat menebak rahasia dengan cepat; halaman web atau add-on yang menebak hanya memperlambat dirinya sendiri."
-  },
   "ba0da96d77379606": {
    "source": "All the ways to add a download →",
    "text": "Semua cara untuk menambahkan unduhan →"
@@ -16374,6 +16382,10 @@
    "source": "gallery-dl is an optional helper, like yt-dlp for <g1>videos</g1>. On Windows and Linux, MDM installs it the first time you need it, from its releases on Codeberg, and only when the release is signed by its author's key. On macOS, install it with Homebrew or pip and choose it in <g2>Helpers...</g2>, which also takes your own copy on any system, such as the gallery-dl your Linux distribution ships (version 1.20 or later).",
    "text": "gallery-dl adalah pembantu opsional, seperti yt-dlp untuk <g1>video</g1>. Di Windows dan Linux, MDM menginstalnya pertama kali Anda membutuhkannya, dari rilisnya di Codeberg, dan hanya jika rilis tersebut ditandatangani oleh kunci penulisnya. Di macOS, instal dengan Homebrew atau pip dan pilih di <g2>Pembantu...</g2>, yang juga dapat menggunakan salinan Anda sendiri di sistem apa pun, seperti gallery-dl yang disertakan distribusi Linux Anda (versi 1.20 atau lebih baru)."
   },
+  "d24bab9a841d229e": {
+   "source": "<g1>The secret is full control of your downloads.</g1> Whoever has it can add downloads (to MDM's folders, or, for a program on this computer, any folder), pause and remove them, change the speed limit and how many run at once, and see every download in the list, with its address whole: a signed link's query (its token, its signature) included. Only downloads from a private window are never shown. Give it only to programs you trust, as you would a password, and make a new one (<g2>New secret</g2>) if one may have leaked.",
+   "text": "<g1>Rahasia adalah kendali penuh atas unduhan Anda.</g1> Siapa pun yang memilikinya dapat menambahkan unduhan (ke folder MDM, atau, untuk program di komputer ini, folder apa pun), menjeda dan menghapusnya, mengubah batas kecepatan dan berapa banyak yang berjalan sekaligus, dan melihat setiap unduhan dalam daftar, dengan alamat lengkapnya: kueri tautan yang ditandatangani (tokennya, tanda tangannya) disertakan. Hanya unduhan dari jendela pribadi yang tidak pernah ditampilkan. Berikan hanya kepada program yang Anda percayai, seperti Anda memberikan kata sandi, dan buat yang baru (<g2>Rahasia baru</g2>) jika ada yang mungkin bocor."
+  },
   "d250be66b21be102": {
    "source": "The Chromium (MV3) and Firefox extension",
    "text": "Ekstensi Chromium (MV3) dan Firefox"
@@ -16593,6 +16605,10 @@
   "d4d5842bd505f598": {
    "source": "Choose the quality",
    "text": "Pilih kualitas"
+  },
+  "d4d75f5e1f4e133d": {
+   "source": "<g1>A secret on every call.</g1> Each call must carry the secret (<x2/>), each one inside <x3/> too; only <x4/> and <x5/>, which say nothing about you, don't need it. A wrong or missing secret is answered <x6/>, and no other secret in the same request is read (a batch or a multicall tries one secret, not hundreds). After a wrong one, nothing from that address is read for a second; a web page on this computer is counted apart, so a page that guesses slows only itself. All callers together get ten wrong secrets a second at most. A secret you type needs at least 16 characters.",
+   "text": "<g1>Rahasia pada setiap panggilan.</g1> Setiap panggilan harus membawa rahasia (<x2/>), setiap panggilan di dalam <x3/> juga; hanya <x4/> dan <x5/>, yang tidak mengatakan apa-apa tentang Anda, tidak memerlukannya. Rahasia yang salah atau hilang dijawab <x6/>, dan tidak ada rahasia lain dalam permintaan yang sama yang dibaca (batch atau multicall mencoba satu rahasia, bukan ratusan). Setelah yang salah, tidak ada dari alamat itu yang dibaca selama satu detik; halaman web di komputer ini dihitung terpisah, jadi halaman yang menebak hanya memperlambat dirinya sendiri. Semua pemanggil bersama-sama mendapatkan paling banyak sepuluh rahasia yang salah per detik. Rahasia yang Anda ketik memerlukan setidaknya 16 karakter."
   },
   "d4d9745a5bb19a52": {
    "source": "Link grabber and archive extraction",
@@ -17574,10 +17590,6 @@
    "source": "<g1>Without the setup</g1> (a zip copy, Linux, macOS): the first start's setup window opens at its <g2>Language</g2> step: every language with its flag and its own name. Click yours and the window switches to it at once.",
    "text": "<g1>Tanpa program pemasangan</g1> (salinan zip, Linux, macOS): jendela pengaturan saat pertama kali dibuka akan menampilkan langkah <g2>Bahasa</g2>: setiap bahasa dengan benderanya dan namanya sendiri. Klik bahasa Anda dan jendela akan langsung beralih ke bahasa tersebut."
   },
-  "e33e7157127b1942": {
-   "source": "<g1>Web pages kept out.</g1> A request must be sent to one of this computer's names or addresses, so a web page that points its own name at your computer (DNS rebinding) is refused. A web page of another site can't call it, nor read its answers, unless you tick <g2>Let web pages use it</g2>; even then, only with the secret. JSONP isn't answered.",
-   "text": "<g1>Halaman web tidak diizinkan.</g1> Permintaan harus dikirim ke salah satu nama atau alamat komputer ini, sehingga halaman web yang mengarahkan namanya sendiri ke komputer Anda (DNS rebinding) ditolak. Halaman web dari situs lain tidak dapat memanggilnya, atau membaca jawabannya, kecuali Anda mencentang <g2>Izinkan halaman web menggunakannya</g2>; bahkan saat itu, hanya dengan rahasia. JSONP tidak dijawab."
-  },
   "e34726ffae8c3bba": {
    "source": "What's new — Mister Download Manager version history",
    "text": "Yang baru — riwayat versi Mister Download Manager"
@@ -17745,10 +17757,6 @@
   "e52cee5fb4345953": {
    "source": "Your downloads, in your pocket",
    "text": "Unduhan Anda, di saku Anda"
-  },
-  "e53e9bd773489c82": {
-   "source": "On a server without a window (<g1>Run MDM on a server</g1>), the same settings come from the environment: <x2/>, <x3/>, <x4/>, <x5/> and <x6/> (or <x7/>, <x8/>, <x9/>, <x10/>). Without <x11/>, MDM prints the secret it uses when it starts. In Docker, publish the port (<x12/>) and set <x13/>: the container's own address is a local network address.",
-   "text": "Pada server tanpa jendela (<g1>Jalankan MDM di server</g1>), pengaturan yang sama berasal dari lingkungan: <x2/>, <x3/>, <x4/>, <x5/>, dan <x6/> (atau <x7/>, <x8/>, <x9/>, <x10/>). Tanpa <x11/>, MDM mencetak rahasia yang digunakannya saat dimulai. Di Docker, publikasikan port (<x12/>) dan atur <x13/>: alamat kontainer sendiri adalah alamat jaringan lokal."
   },
   "e53f516e1d759028": {
    "source": "<g1><g2>Getting started</g2></g1> — install MDM (setup, portable or zip on Windows; the packages on Linux; the .dmg on a Mac), choose a language and find your way around the main window.",
@@ -18057,6 +18065,10 @@
   "e885e3d15d37b6d1": {
    "source": "Remove my rating",
    "text": "Hapus penilaian saya"
+  },
+  "e885f46a9f484872": {
+   "source": "<g1>Nothing private in the answers.</g1> Answers never include a download's headers or cookies, and an address's password is left out (its query isn't: see above).",
+   "text": "<g1>Tidak ada yang pribadi dalam jawaban.</g1> Jawaban tidak pernah menyertakan header atau cookie unduhan, dan kata sandi alamat dihilangkan (kuerinya tidak: lihat di atas)."
   },
   "e88a839b4e8d456b": {
    "source": "<g1>Command line</g1><g2>IDM's command-line switches, a terminal downloader with JSON output, and a local API for other programs.</g2>",
@@ -19357,10 +19369,6 @@
   "f9b69f7e0c72df10": {
    "source": "Intended use — Mister Download Manager",
    "text": "Tujuan Penggunaan — Mister Download Manager"
-  },
-  "f9b81d2c10af8d56": {
-   "source": "its secret (at least 8 characters); without it, the one MDM made, printed at start",
-   "text": "rahasianya (minimal 8 karakter); tanpa itu, yang dibuat MDM, dicetak saat dimulai"
   },
   "f9c366e9c3fc0557": {
    "source": "Check <g1>Options → Connection</g1>. A low <g2>Default max. conn. number</g2>, or an exception for the server, means fewer connections. Rows marked <g3>(auto)</g3> are servers that refused more connections; MDM can't do more there.",
