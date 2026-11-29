@@ -505,6 +505,8 @@ enum Setting {
     Options(usize),
     /// The themes, in the menu sheet.
     Look,
+    /// The privacy policy, in the browser (`help::open_privacy`).
+    Privacy,
 }
 
 impl App {
@@ -541,6 +543,7 @@ impl App {
                         self.options = self.options.take().map(|o| o.on_page(n));
                     }
                     Some(Setting::Look) => self.open_phone_menu(Popup::PhoneLook, vec![0], &ctx),
+                    Some(Setting::Privacy) => crate::help::open_privacy(),
                     None => {}
                 }
                 false
@@ -1348,6 +1351,12 @@ impl App {
                         crate::i18n::t("About Mister Download Manager"),
                         version,
                         Setting::Cmd(Cmd::About),
+                    ),
+                    (
+                        // i18n: About's link: the website's privacy policy (what MDM sends and keeps)
+                        crate::i18n::t("Privacy policy"),
+                        String::new(),
+                        Setting::Privacy,
                     ),
                     (
                         // i18n: the phone's Settings page: opens the whole Options window

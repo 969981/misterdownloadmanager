@@ -90,6 +90,22 @@ fn contributors_page(lang: &str) -> String {
     format!("{SITE}{folder}/contributors.html")
 }
 
+/// The website's privacy policy (what MDM sends and keeps), in the language `lang` when the site
+/// has it: About's **Privacy policy** and the phone's Settings → Help. Google Play asks for it
+/// inside the app, not only on the store's listing.
+pub fn privacy_page(lang: &str) -> String {
+    let folder = site_lang(lang).map(|l| format!("/{l}")).unwrap_or_default();
+    format!("{SITE}{folder}/privacy.html")
+}
+
+/// [`privacy_page`] in the browser, in the interface language. Never in an off-screen test run
+/// (MDM_OFFSCREEN), whose clicks come from scripts.
+pub fn open_privacy() {
+    if !crate::offscreen() {
+        crate::launch::open(privacy_page(crate::i18n::code()));
+    }
+}
+
 /// Open a page of the user guide on the website, in the interface language when the site has
 /// it (`doc` as page_url takes it: `"video.md"`, `"README.md#tutorials"`, `""` the home page).
 /// Never in an off-screen test run (MDM_OFFSCREEN), whose clicks come from scripts, not from a
@@ -1003,11 +1019,13 @@ impl About {
                     x += w + 18.0;
                     at
                 };
-                let (home, source, people, credits) = (
+                let (home, source, people, credits, privacy) = (
                     place("Home page"),
                     place("Source code"),
                     place("Contributors"),
                     place("Licenses and credits"),
+                    // i18n: About's link: the website's privacy policy (what MDM sends and keeps)
+                    place("Privacy policy"),
                 );
                 if winui::link(ui, &p, home.0, home.1, "Home page", "home") {
                     open_page("");
@@ -1031,6 +1049,9 @@ impl About {
                     "credits",
                 ) {
                     crate::launch::open(format!("{REPO}/blob/main/ATTRIBUTION.md"));
+                }
+                if winui::link(ui, &p, privacy.0, privacy.1, "Privacy policy", "privacy") {
+                    open_privacy();
                 }
                 // Its own row under them: the creator's Sponsors page (Help → Support MDM).
                 y += 22.0;
