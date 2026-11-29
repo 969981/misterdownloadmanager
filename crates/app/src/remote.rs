@@ -57,7 +57,7 @@ pub fn config(settings: &Settings) -> mdm_remote::Config {
         listen: settings.remote_listen.clone(),
         hosts,
         name: device_name(),
-        edition: mdm_remote::Edition::Full,
+        edition: crate::edition::EDITION,
     }
 }
 

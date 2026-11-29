@@ -180,8 +180,7 @@ after a restart of either side; one left a week is removed with its part file.
 
 ### On Android (the next step)
 
-The Android app (its shell, phone layout and notifications are coming) runs this same remote
-control, from the same code:
+The Android app's side comes next, on the same code: the phone runs this same remote control.
 
 - **Phone → computer:** the phone pairs with a computer's remote control by scanning its QR
   code (the pin comes with it), then **Send to ▸ <computer>** on a download, or on a link shared
