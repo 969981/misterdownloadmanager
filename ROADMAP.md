@@ -569,6 +569,7 @@ Bug fixes from the first days of 0.5.0, a Safari extension, and more file types.
 
 Everything below ships together, in version 0.6.0, the next release.
 
+- ✅ Magnet links clicked in the browser reach MDM's **Add torrent** window while Torrent settings take torrents, even without OS protocol association; right-click **Download with Mister Download Manager** sends a magnet link regardless of that setting ([#2025](https://github.com/anefzaoui/misterdownloadmanager/issues/2025))
 - ✅ **Tasks → Torrent settings... → Own trackers...** opens a window for your own trackers (one address a line, `http`,
   `https`, or `udp`), added after a new public torrent's own trackers (never to private torrents,
   and local-network trackers are refused). Existing torrents keep their trackers, it works beside
@@ -643,6 +644,8 @@ Everything below ships together, in version 0.6.0, the next release.
   adapter chosen in Options → Connection, and don't start while it isn't connected
   ([#2050](https://github.com/anefzaoui/misterdownloadmanager/issues/2050); thanks to
   [@abdul-karim-mia](https://github.com/abdul-karim-mia))
+- ✅ macOS: a download from the browser brings up its Download File Info window alone, not the
+  main window with it
 - ✅ The video button follows the pointer smoothly while dragged and stays where it is dropped
   (it snapped back to its corner or middle from up to 100 px away on a wide player)
 - ✅ Every pull request and every change to main is scanned for signs of a tampered commit: code
@@ -2446,8 +2449,20 @@ These ship in a later version, when they're ready.
 - 🔄 The Safari extension (in 0.5.2): still to check in Safari itself, signed with a Developer ID
 - 🔄 **An Android app** on MDM's own engine and interface, landing in three parts
   ([PR #1259](https://github.com/anefzaoui/misterdownloadmanager/pull/1259)): the shared crates
-  building for Android, the desktop unchanged (in review); the app itself, MDM's interface in a
-  phone layout with its downloads kept running in the background; then its build and releases
+  building for Android, the desktop unchanged (done,
+  [#1765](https://github.com/anefzaoui/misterdownloadmanager/pull/1765)); the app itself, MDM's
+  interface in a phone layout with its downloads kept running in the background (in review,
+  from [@pavan-98](https://github.com/pavan-98)'s work: the download list with selection, search
+  and sort, every window as a page laid out for a phone, the notifications kept up to date with
+  the app in the background, links and `.torrent` files shared to MDM, Open / Open with / Share
+  through Android's apps, Android's pickers, a full edition and a Google Play one); the
+  phone's own design in MDM's colours (in review: the Downloads page with its summary, chips
+  and bottom bar, Settings, Add a link as a sheet, a download's page with the segment bar,
+  Download video's choices as rows, touch-sized everywhere, light and dark as the phone is;
+  the Browser page waits for the phone's browser); its release
+  build and signing (in review: the Google Play edition's app bundle and the full edition's
+  APKs for each processor, signed, their version code from git, checked as the stores read
+  them, and built unsigned in CI); then its releases
 
 ### Bugs being looked into
 
