@@ -145,12 +145,12 @@ class MainActivity : GameActivity() {
     /** In front: the window draws, and does the app's work again. */
     override fun onStart() {
         super.onStart()
-        nativeVisible(true)
+        nativeVisible(1)
     }
 
     /** In the background: the app's work (queues, a download's end) goes on without a window. */
     override fun onStop() {
-        nativeVisible(false)
+        nativeVisible(0)
         super.onStop()
     }
 
@@ -179,7 +179,8 @@ class MainActivity : GameActivity() {
 
     private external fun nativeDisplay(density: Float, fontScale: Float)
 
-    private external fun nativeVisible(visible: Boolean)
+    /** 1 in front, 0 not (an Int: libmdm.so reads it the same with any JNI binding). */
+    private external fun nativeVisible(visible: Int)
 
     private companion object {
         /** A debug build's test extra: the address to download at once. */

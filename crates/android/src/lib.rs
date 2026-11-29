@@ -420,8 +420,8 @@ pub extern "system" fn Java_com_misterdownloadmanager_android_MainActivity_nativ
 pub extern "system" fn Java_com_misterdownloadmanager_android_MainActivity_nativeVisible(
     _env: *mut jni::sys::JNIEnv,
     _this: jni::sys::jobject,
-    visible: jni::sys::jboolean,
+    visible: jni::sys::jint,
 ) {
-    // A bool or a u8 by jni-sys version: anything but false is true.
-    mdm_app::android::visible_changed(visible != Default::default());
+    // An int (1 in front, 0 not): jboolean's Rust type differs between jni-sys versions.
+    mdm_app::android::visible_changed(visible != 0);
 }
