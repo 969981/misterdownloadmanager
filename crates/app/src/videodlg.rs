@@ -1514,7 +1514,7 @@ impl VideoDialog {
         let pad = 16.0;
         let inner = w - 2.0 * pad;
         let at = |x: f32, y: f32, ww: f32, h: f32| {
-            egui::Rect::from_min_size(o + vec2(x, y), vec2(ww, h))
+            egui::Rect::from_min_size(o + egui::vec2(x, y), egui::vec2(ww, h))
         };
         let Some((video, choices)) = self.video.clone() else {
             return Outcome::Open;
@@ -1541,12 +1541,12 @@ impl VideoDialog {
             };
             let g = p.layout_no_wrap(length, font_bold(11.0), egui::Color32::WHITE);
             let chip = egui::Rect::from_min_size(
-                thumb.max - vec2(g.size().x + 10.0 + 5.0, 16.0 + 5.0),
-                vec2(g.size().x + 10.0, 16.0),
+                thumb.max - egui::vec2(g.size().x + 10.0 + 5.0, 16.0 + 5.0),
+                egui::vec2(g.size().x + 10.0, 16.0),
             );
             p.rect_filled(chip, 3.0, egui::Color32::from_black_alpha(190));
             p.galley(
-                chip.min + vec2(5.0, (16.0 - g.size().y) / 2.0),
+                chip.min + egui::vec2(5.0, (16.0 - g.size().y) / 2.0),
                 g,
                 egui::Color32::WHITE,
             );
@@ -1590,7 +1590,7 @@ impl VideoDialog {
         let line = elide(ui, &line, font(13.0), tw);
         lead_text(
             ui,
-            o + vec2(tx, 10.0 + title_h + 12.0),
+            o + egui::vec2(tx, 10.0 + title_h + 12.0),
             &line,
             font(13.0),
             pal.phone_muted,
@@ -1713,7 +1713,7 @@ impl VideoDialog {
             let y0 = row.min.y - o.y;
             lead_text(
                 ui,
-                o + vec2(lx, y0 + 21.0),
+                o + egui::vec2(lx, y0 + 21.0),
                 &shown_label,
                 font_bold(16.0),
                 pal.phone_text,
@@ -1735,7 +1735,7 @@ impl VideoDialog {
             let detail = elide(ui, &detail.join(" · "), font(13.0), room);
             lead_text(
                 ui,
-                o + vec2(lx, y0 + 42.0),
+                o + egui::vec2(lx, y0 + 42.0),
                 &detail,
                 font(13.0),
                 pal.phone_muted,
@@ -1784,9 +1784,9 @@ impl VideoDialog {
                 p.rect_filled(bx, 4.0, pal.phone_accent);
                 let c = bx.center();
                 let tick = [
-                    c + vec2(-5.0, 0.0),
-                    c + vec2(-1.5, 3.5),
-                    c + vec2(5.0, -4.0),
+                    c + egui::vec2(-5.0, 0.0),
+                    c + egui::vec2(-1.5, 3.5),
+                    c + egui::vec2(5.0, -4.0),
                 ];
                 p.line_segment(
                     [tick[0], tick[1]],
@@ -1807,7 +1807,7 @@ impl VideoDialog {
             let shown = elide(ui, caption, font(15.0), inner - 34.0);
             lead_text(
                 ui,
-                o + vec2(pad + 34.0, y + 24.0),
+                o + egui::vec2(pad + 34.0, y + 24.0),
                 &shown,
                 font(15.0),
                 if enabled {
