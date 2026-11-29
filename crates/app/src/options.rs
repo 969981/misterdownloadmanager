@@ -4422,11 +4422,11 @@ impl OptionsDialog {
                     "Let web pages use it (AriaNg in a browser tab)",
                     on,
                 );
-                // i18n: Options → Remote → aria2 RPC: label before the secret box (aria2's "RPC secret token")
                 text(
                     &p,
                     o.x + 14.0,
                     o.y + 203.0,
+                    // i18n: Options → Remote → aria2 RPC: label before the secret box (aria2's "RPC secret token")
                     crate::i18n::t("Secret:"),
                     color,
                 );
@@ -4472,11 +4472,11 @@ impl OptionsDialog {
                 {
                     self.s.aria2_secret = crate::app::aria2::new_secret();
                 }
-                // i18n: Options → Remote → aria2 RPC: label before the address programs are given
                 text(
                     &p,
                     o.x + 14.0,
                     o.y + 263.0,
+                    // i18n: Options → Remote → aria2 RPC: label before the address programs are given
                     crate::i18n::t("Address:"),
                     color,
                 );
