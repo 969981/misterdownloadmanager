@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "서버에 연결할 수 없음"
+  },
+  "popup_ask_target": {
+    "message": "각 다운로드를 보낼 위치 묻기"
+  },
+  "popup_pending_title": {
+    "message": "다운로드할 위치 선택"
+  },
+  "popup_pending_links": {
+    "message": "링크 $COUNT$개",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "닫기"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$개 다운로드 대기 중 — 클릭하여 보낼 위치 선택",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

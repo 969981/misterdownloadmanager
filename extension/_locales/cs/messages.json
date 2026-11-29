@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "Server není dostupný"
+  },
+  "popup_ask_target": {
+    "message": "Zeptat se, kam odeslat každé stahování"
+  },
+  "popup_pending_title": {
+    "message": "Vyberte, kam stáhnout"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ odkazů",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "Zahodit"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ stahování čeká — kliknutím vyberte cíl",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

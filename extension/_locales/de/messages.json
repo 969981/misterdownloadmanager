@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "Server nicht erreichbar"
+  },
+  "popup_ask_target": {
+    "message": "Bei jedem Download fragen, wohin er gesendet werden soll"
+  },
+  "popup_pending_title": {
+    "message": "Download-Ziel wählen"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ Links",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "Verwerfen"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ Download(s) warten — klicken, um Ziel zu wählen",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

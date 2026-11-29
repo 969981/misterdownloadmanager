@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "Serveris nepasiektas"
+  },
+  "popup_ask_target": {
+    "message": "Klausti, kur siųsti kiekvieną atsisiuntimą"
+  },
+  "popup_pending_title": {
+    "message": "Pasirinkite, kur atsisiųsti"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ nuorodų",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "Atmesti"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ atsisiuntimas(-ai) laukia — spustelėkite, kad pasirinktumėte vietą",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

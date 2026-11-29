@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "Sunucuya ulaşılamadı"
+  },
+  "popup_ask_target": {
+    "message": "Her indirmenin nereye gönderileceğini sor"
+  },
+  "popup_pending_title": {
+    "message": "Nereye indirileceğini seçin"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ bağlantı",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "Kapat"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ indirme bekliyor — hedefi seçmek için tıklayın",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

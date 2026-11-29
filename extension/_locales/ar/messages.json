@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "لم يتم الوصول إلى الخادم"
+  },
+  "popup_ask_target": {
+    "message": "السؤال عن مكان إرسال كل تنزيل"
+  },
+  "popup_pending_title": {
+    "message": "اختر مكان التنزيل"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ روابط",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "تجاهل"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ تنزيل(ات) بانتظار الإرسال — انقر لاختيار الوجهة",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

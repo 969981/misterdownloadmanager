@@ -144,7 +144,131 @@ async function noteLinksNotice(result) {
 }
 
 // A download (`kind`, one of REMOTE_ADD) for MDM: to the other MDM when one is chosen, else to
-// this computer's. Never throws.
+// this computer's; when `askTarget` is on, queue it and blink the toolbar icon until the user
+// picks a destination. Never throws.
+const PENDING_CAP = 25;
+let blinkTimer = null;
+let blinkPhase = false;
+
+async function readPending() {
+  const { pendingDownloads } = await ext.storage.local.get({ pendingDownloads: [] });
+  return Array.isArray(pendingDownloads) ? pendingDownloads : [];
+}
+
+function describePending(kind, message) {
+  if (kind === "links") {
+    const first = Array.isArray(message.links) && message.links[0] ? String(message.links[0]) : "";
+    return {
+      file: t("popup_pending_links", String(message.links.length)),
+      url: first,
+      count: message.links.length,
+    };
+  }
+  const url = String(message.url || "");
+  let file = String(message.name || message.title || "").trim();
+  if (!file) {
+    try {
+      const seg = new URL(url).pathname.split("/").filter(Boolean).pop() || "";
+      file = decodeURIComponent(seg);
+    } catch {
+      file = "";
+    }
+  }
+  return { file: file || url, url, count: 1 };
+}
+
+async function drawBlink(count) {
+  blinkPhase = !blinkPhase;
+  try {
+    await action.setBadgeBackgroundColor({ color: blinkPhase ? "#D97706" : "#0078D4" });
+    if (action.setBadgeTextColor) await action.setBadgeTextColor({ color: "#FFFFFF" }).catch(() => {});
+    await action.setBadgeText({ text: blinkPhase ? (count > 99 ? "99+" : String(count)) : "" });
+    await action.setTitle({ title: t("status_ask_target", String(count)) });
+  } catch {
+    // No toolbar button in this environment.
+  }
+}
+
+async function syncBlink() {
+  const pending = await readPending();
+  if (!pending.length) {
+    if (blinkTimer) {
+      clearInterval(blinkTimer);
+      blinkTimer = null;
+    }
+    blinkPhase = false;
+    return false;
+  }
+  await drawBlink(pending.length);
+  if (!blinkTimer) {
+    blinkTimer = setInterval(() => {
+      readPending()
+        .then((list) => (list.length ? drawBlink(list.length) : syncBlink().then(() => showStatus())))
+        .catch(() => {});
+    }, 550);
+  }
+  return true;
+}
+
+async function deliverToRemote(target, kind, message) {
+  const isSingle = (kind === "file" || kind === "video") && typeof message.url === "string" && Boolean(message.url);
+  let toSend = [];
+  let leftOut = 0;
+  if (isSingle) {
+    toSend = [message.url];
+  } else {
+    const r = (await currentRules()) || { types: DEFAULT_TYPES };
+    const patterns = typePatterns(r.types || DEFAULT_TYPES);
+    const isCapturable = (u) => {
+      if (typeof u !== "string" || !u) return false;
+      let ext = "";
+      try {
+        ext = extensionOf(new URL(u).pathname);
+      } catch {
+        ext = extensionOf(u.split(/[?#]/)[0]);
+      }
+      return Boolean(ext && patterns.some((p) => p.test(ext)));
+    };
+    const matching = message.links.filter(isCapturable);
+    toSend = matching.slice(0, REMOTE_LINKS_CAP);
+    leftOut = message.links.length - toSend.length;
+    if (!toSend.length) {
+      const result = { ok: false, sent: 0, refused: 0, leftOut, why: "file-type" };
+      await noteLinksNotice(result);
+      return result;
+    }
+  }
+  let sent = 0;
+  let refused = 0;
+  let unreachable = false;
+  for (const url of toSend) {
+    const res = await remoteSend(target, { ...message, url });
+    if (isSingle) return res;
+    if (res.ok) {
+      sent++;
+    } else if (res.why === "unreachable") {
+      unreachable = true;
+      break;
+    } else if (res.why === "refused" && !(await remoteTarget())) {
+      refused++;
+      break;
+    } else {
+      refused++;
+    }
+  }
+  const why = unreachable ? "unreachable" : (sent > 0 ? null : "refused");
+  const result = { ok: sent > 0, sent, refused, leftOut, why };
+  await noteLinksNotice(result);
+  return result;
+}
+
+async function deliverLocal(kind, message) {
+  const reply = kind === "links" ? await sendLinks(message) : await native(message);
+  // A download handed over: the toolbar button counts it while it runs (#1496).
+  if (reply.ok) watchRecent();
+  return reply;
+}
+
 async function download(kind, message) {
   const prev = await readStatus();
   if (prev && prev.notice) {
@@ -154,62 +278,20 @@ async function download(kind, message) {
   const isSingle = (kind === "file" || kind === "video") && typeof message.url === "string" && Boolean(message.url);
   const isLinks = kind === "links" && Array.isArray(message.links) && message.links.length > 0;
   if (isSingle || isLinks) {
-    const target = await remoteTarget();
-    if (target) {
-      let toSend = [];
-      let leftOut = 0;
-      if (isSingle) {
-        toSend = [message.url];
-      } else {
-        const r = (await currentRules()) || { types: DEFAULT_TYPES };
-        const patterns = typePatterns(r.types || DEFAULT_TYPES);
-        const isCapturable = (u) => {
-          if (typeof u !== "string" || !u) return false;
-          let ext = "";
-          try {
-            ext = extensionOf(new URL(u).pathname);
-          } catch {
-            ext = extensionOf(u.split(/[?#]/)[0]);
-          }
-          return Boolean(ext && patterns.some((p) => p.test(ext)));
-        };
-        const matching = message.links.filter(isCapturable);
-        toSend = matching.slice(0, REMOTE_LINKS_CAP);
-        leftOut = message.links.length - toSend.length;
-        if (!toSend.length) {
-          const result = { ok: false, sent: 0, refused: 0, leftOut, why: "file-type" };
-          await noteLinksNotice(result);
-          return result;
-        }
-      }
-      let sent = 0;
-      let refused = 0;
-      let unreachable = false;
-      for (const url of toSend) {
-        const res = await remoteSend(target, { ...message, url });
-        if (isSingle) return res;
-        if (res.ok) {
-          sent++;
-        } else if (res.why === "unreachable") {
-          unreachable = true;
-          break;
-        } else if (res.why === "refused" && !(await remoteTarget())) {
-          refused++;
-          break;
-        } else {
-          refused++;
-        }
-      }
-      const why = unreachable ? "unreachable" : (sent > 0 ? null : "refused");
-      const result = { ok: sent > 0, sent, refused, leftOut, why };
-      await noteLinksNotice(result);
-      return result;
+    const { askTarget } = await ext.storage.local.get({ askTarget: false });
+    if (askTarget) {
+      const list = await readPending();
+      const id = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
+      const entry = { id, kind, message, ...describePending(kind, message), at: Date.now() };
+      const next = [...list.slice(-(PENDING_CAP - 1)), entry];
+      await ext.storage.local.set({ pendingDownloads: next });
+      await syncBlink();
+      return { ok: true, pending: true };
     }
+    const target = await remoteTarget();
+    if (target) return deliverToRemote(target, kind, message);
   }
-  const reply = kind === "links" ? await sendLinks(message) : await native(message);
-  // A download handed over: the toolbar button counts it while it runs (#1496).
-  if (reply.ok) watchRecent();
-  return reply;
+  return deliverLocal(kind, message);
 }
 
 // ---- another MDM (#157): a server's, through its remote control ------------------------------
@@ -689,6 +771,7 @@ async function noteLookup(on) {
 // The badge: "!" while MDM can't be reached, "II" while paused, else how many downloads run in
 // this computer's MDM (#1496), in MDM's blue.
 async function showStatus() {
+  if (await syncBlink()) return;
   const remote = await remoteTarget();
   const s = await readStatus();
   const NOTICE_TTL_MS = 10000;
@@ -4230,13 +4313,32 @@ async function pageMessage(m, sender) {
 async function popupMessage(m) {
   if (m.type === "state") {
     const r = await refreshRules();
-    const { paused } = await ext.storage.local.get({ paused: false });
+    const { paused, askTarget } = await ext.storage.local.get({ paused: false, askTarget: false });
     const s = await readStatus();
     const { declined } = await ext.storage.local.get({ declined: null });
     const remote = await remoteTarget();
     const remotes = (await readRemotes()).map((x) => x.url);
-    if (remote) return { connected: true, why: null, remote: remote.url, remotes, version: VERSION, paused, declined };
-    return { connected: Boolean(r) && (!s.why || s.why === "update-app"), why: s.why, app: s.app, remote: null, remotes, version: VERSION, paused, declined };
+    const pending = (await readPending()).map(({ id, kind, file, url, count, at }) => ({ id, kind, file, url, count, at }));
+    if (remote) return { connected: true, why: null, remote: remote.url, remotes, version: VERSION, paused, declined, askTarget: Boolean(askTarget), pending };
+    return { connected: Boolean(r) && (!s.why || s.why === "update-app"), why: s.why, app: s.app, remote: null, remotes, version: VERSION, paused, declined, askTarget: Boolean(askTarget), pending };
+  }
+  if (m.type === "ask-target") {
+    await ext.storage.local.set({ askTarget: Boolean(m.askTarget) });
+    return { ok: true };
+  }
+  if (m.type === "pending-send" && typeof m.id === "string" && typeof m.target === "string") {
+    const list = await readPending();
+    const item = list.find((x) => x.id === m.id);
+    if (!item) return { ok: false, why: "gone" };
+    const next = list.filter((x) => x.id !== m.id);
+    await ext.storage.local.set({ pendingDownloads: next });
+    if (!(await syncBlink())) await showStatus();
+    if (m.target === "dismiss") return { ok: true };
+    if (m.target === "local") return deliverLocal(item.kind, item.message);
+    const remotes = await readRemotes();
+    const remote = remotes.find((x) => x.url === m.target);
+    if (!remote) return { ok: false, why: "not-found" };
+    return deliverToRemote(remote, item.kind, item.message);
   }
   if (m.type === "remote-pair" && typeof m.url === "string" && typeof m.code === "string") return remotePair(m.url, m.code);
   if (m.type === "remote-select" && typeof m.url === "string") return remoteSelect(m.url);

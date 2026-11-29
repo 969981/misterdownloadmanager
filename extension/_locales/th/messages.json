@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "ไม่สามารถเข้าถึงเซิร์ฟเวอร์ได้"
+  },
+  "popup_ask_target": {
+    "message": "ถามว่าจะส่งการดาวน์โหลดแต่ละรายการไปที่ใด"
+  },
+  "popup_pending_title": {
+    "message": "เลือกตำแหน่งที่จะดาวน์โหลด"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ ลิงก์",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "ปิด"
+  },
+  "status_ask_target": {
+    "message": "รอการดาวน์โหลด $COUNT$ รายการ — คลิกเพื่อเลือกปลายทาง",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "Serveris nav sasniedzams"
+  },
+  "popup_ask_target": {
+    "message": "Jautāt, kur sūtīt katru lejupielādi"
+  },
+  "popup_pending_title": {
+    "message": "Izvēlieties, kur lejupielādēt"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ saites",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "Noraidīt"
+  },
+  "status_ask_target": {
+    "message": "Gaida $COUNT$ lejupielāde(-es) — noklikšķiniet, lai izvēlētos galamērķi",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

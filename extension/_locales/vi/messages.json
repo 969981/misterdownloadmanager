@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "Không thể kết nối với máy chủ"
+  },
+  "popup_ask_target": {
+    "message": "Hỏi nơi gửi từng tệp tải xuống"
+  },
+  "popup_pending_title": {
+    "message": "Chọn nơi tải xuống"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ liên kết",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "Bỏ qua"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ mục tải xuống đang chờ — nhấp để chọn đích đến",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

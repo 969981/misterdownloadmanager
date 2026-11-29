@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "Strežnik ni dosegljiv"
+  },
+  "popup_ask_target": {
+    "message": "Vprašaj, kam poslati vsak prenos"
+  },
+  "popup_pending_title": {
+    "message": "Izberite, kam želite prenesti"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ povezav",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "Opusti"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ prenos(ov) čaka — kliknite za izbiro cilja",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

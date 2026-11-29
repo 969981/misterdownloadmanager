@@ -569,6 +569,9 @@ Bug fixes from the first days of 0.5.0, a Safari extension, and more file types.
 
 Everything below ships together, in version 0.6.0, the next release.
 
+- ✅ Browser add-on: **Ask where to send each download** queues caught downloads, blinks the
+  toolbar badge, and lets you pick **This computer**, any paired MDM server, or **Dismiss** to
+  discard unwanted downloads when clicked
 - ✅ **Send to device**: right-click a download → **Send to ▸** a paired phone or computer (and
   **Send to** in Download File Info and Download video); devices on the network found with
   DNS-SD, paired with the code they show; an unfinished download goes as its address with its

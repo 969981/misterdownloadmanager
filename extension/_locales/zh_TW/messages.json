@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "無法連線至伺服器"
+  },
+  "popup_ask_target": {
+    "message": "詢問每個下載的傳送位置"
+  },
+  "popup_pending_title": {
+    "message": "選擇下載位置"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ 個連結",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "忽略"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ 個下載等待中 — 點擊選擇傳送位置",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

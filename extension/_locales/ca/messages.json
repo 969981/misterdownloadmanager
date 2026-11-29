@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "No s'ha pogut contactar amb el servidor"
+  },
+  "popup_ask_target": {
+    "message": "Pregunta on enviar cada baixada"
+  },
+  "popup_pending_title": {
+    "message": "Trieu on baixar"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ enllaços",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "Descarta"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ baixades en espera — feu clic per triar on enviar",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

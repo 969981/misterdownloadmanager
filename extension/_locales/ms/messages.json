@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "Pelayan tidak dapat dicapai"
+  },
+  "popup_ask_target": {
+    "message": "Tanya ke mana setiap muat turun dihantar"
+  },
+  "popup_pending_title": {
+    "message": "Pilih tempat untuk memuat turun"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ pautan",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "Abai"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ muat turun menunggu — klik untuk memilih destinasi",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

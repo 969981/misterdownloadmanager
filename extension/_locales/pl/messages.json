@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "Serwer nieosiągalny"
+  },
+  "popup_ask_target": {
+    "message": "Pytaj, gdzie wysłać każde pobieranie"
+  },
+  "popup_pending_title": {
+    "message": "Wybierz miejsce pobierania"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ linków",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "Odrzuć"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ pobieranie(-a) oczekuje — kliknij, aby wybrać miejsce docelowe",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

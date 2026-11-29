@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "Server nebol dosiahnutý"
+  },
+  "popup_ask_target": {
+    "message": "Opýtať sa, kam odoslať každé sťahovanie"
+  },
+  "popup_pending_title": {
+    "message": "Vyberte, kam stiahnuť"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ odkazov",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "Zahodiť"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ sťahovanie(-ia) čaká — kliknutím vyberte cieľ",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

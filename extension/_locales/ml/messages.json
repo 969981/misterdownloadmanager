@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "സെർവറിൽ എത്തിച്ചേരാനായില്ല"
+  },
+  "popup_ask_target": {
+    "message": "ഓരോ ഡൗൺലോഡും എവിടേക്ക് അയയ്ക്കണമെന്ന് ചോദിക്കുക"
+  },
+  "popup_pending_title": {
+    "message": "എവിടെ ഡൗൺലോഡ് ചെയ്യണമെന്ന് തിരഞ്ഞെടുക്കുക"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ ലിങ്കുകൾ",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "ഒഴിവാക്കുക"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ ഡൗൺലോഡ് കാത്തിരിക്കുന്നു — എവിടേക്ക് അയയ്ക്കണമെന്ന് തിരഞ്ഞെടുക്കാൻ ക്ലിക്ക് ചെയ്യുക",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

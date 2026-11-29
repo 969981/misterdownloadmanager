@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "சேவையகம் அடையப்படவில்லை"
+  },
+  "popup_ask_target": {
+    "message": "ஒவ்வொரு பதிவிறக்கத்தையும் எங்கே அனுப்ப வேண்டும் எனக் கேள்"
+  },
+  "popup_pending_title": {
+    "message": "எங்கே பதிவிறக்க வேண்டும் என்பதைத் தேர்ந்தெடுக்கவும்"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ இணைப்புகள்",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "நிராகரி"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ பதிவிறக்கம் காத்திருக்கிறது — இலக்கைத் தேர்ந்தெடுக்க கிளிக் செய்யவும்",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

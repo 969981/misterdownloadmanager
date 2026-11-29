@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "Serveur non atteint"
+  },
+  "popup_ask_target": {
+    "message": "Demander où envoyer chaque téléchargement"
+  },
+  "popup_pending_title": {
+    "message": "Choisir où télécharger"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ liens",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "Ignorer"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ téléchargement(s) en attente — cliquez pour choisir la destination",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

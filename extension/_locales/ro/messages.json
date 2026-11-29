@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "Serverul nu a fost accesibil"
+  },
+  "popup_ask_target": {
+    "message": "Întreabă unde să trimită fiecare descărcare"
+  },
+  "popup_pending_title": {
+    "message": "Alegeți unde să descărcați"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ linkuri",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "Respinge"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ descărcare(ări) în așteptare — faceți clic pentru a alege destinația",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

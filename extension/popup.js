@@ -136,6 +136,8 @@ async function show() {
   $("version").textContent = s.version ? `v${s.version}` : "";
   // Send downloads to: this computer, or another MDM (#157).
   const remotes = Array.isArray(s.remotes) ? s.remotes : [];
+  if ($("ask-target")) $("ask-target").checked = Boolean(s.askTarget);
+  renderPending(Array.isArray(s.pending) ? s.pending : [], remotes);
   renderRemotes(remotes, s.remote);
   $("to-here").checked = !s.remote && $("remote-form").hidden;
   $("to-remote").checked = (remotes.length === 0 ? Boolean(s.remote) : false) || !$("remote-form").hidden;
@@ -497,6 +499,11 @@ $("take").addEventListener("change", async (e) => {
   await ask({ type: "pause", paused: !e.target.checked });
   show();
 });
+if ($("ask-target")) {
+  $("ask-target").addEventListener("change", async (e) => {
+    await ask({ type: "ask-target", askTarget: e.target.checked });
+  });
+}
 $("open").addEventListener("click", async () => {
   await ask({ type: "open-app" });
   window.close();
@@ -507,6 +514,78 @@ for (const id of ["options", "gear"]) {
     await ask({ type: "open-options" });
     window.close();
   });
+}
+
+function renderPending(pending, remotes) {
+  const box = $("pending-box");
+  const list = $("pending-list");
+  const said = $("pending-said");
+  if (!box || !list) return;
+  list.textContent = "";
+  if (said) said.hidden = true;
+  box.hidden = pending.length === 0;
+  for (const item of pending) {
+    const row = document.createElement("div");
+    row.className = "pending-item";
+
+    const name = document.createElement("div");
+    name.className = "pending-name";
+    name.textContent = item.file || item.url || "";
+    name.dir = "auto";
+
+    const url = document.createElement("div");
+    url.className = "pending-url";
+    url.textContent = item.url || "";
+    url.title = item.url || "";
+    url.dir = "ltr";
+
+    const targets = document.createElement("div");
+    targets.className = "pending-targets";
+
+    const sendTo = async (target) => {
+      for (const b of targets.querySelectorAll("button")) b.disabled = true;
+      if (said) said.hidden = true;
+      const r = await ask({ type: "pending-send", id: item.id, target });
+      if (r && !r.ok && said) {
+        said.textContent = t(`status_${String(r.why || "host_failed").replace(/-/g, "_")}`);
+        said.hidden = false;
+      }
+      await show();
+      Downloads.ask();
+    };
+
+    const here = document.createElement("button");
+    here.type = "button";
+    here.className = "btn small accent";
+    here.textContent = t("popup_send_here");
+    here.addEventListener("click", () => sendTo("local"));
+    targets.append(here);
+
+    for (const remoteUrl of remotes) {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn small";
+      try {
+        btn.textContent = new URL(remoteUrl).host;
+      } catch {
+        btn.textContent = remoteUrl;
+      }
+      btn.title = remoteUrl;
+      btn.dir = "ltr";
+      btn.addEventListener("click", () => sendTo(remoteUrl));
+      targets.append(btn);
+    }
+
+    const dismiss = document.createElement("button");
+    dismiss.type = "button";
+    dismiss.className = "btn small subtle";
+    dismiss.textContent = t("popup_pending_dismiss");
+    dismiss.addEventListener("click", () => sendTo("dismiss"));
+    targets.append(dismiss);
+
+    row.append(name, url, targets);
+    list.append(row);
+  }
 }
 
 function renderRemotes(remotes, activeUrl) {

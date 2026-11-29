@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "サーバーに到達できません"
+  },
+  "popup_ask_target": {
+    "message": "ダウンロードごとに送信先を確認する"
+  },
+  "popup_pending_title": {
+    "message": "ダウンロード先を選択"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ 件のリンク",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "閉じる"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ 件のダウンロードが待機中 — クリックして送信先を選択",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "Palvelimeen ei saatu yhteyttä"
+  },
+  "popup_ask_target": {
+    "message": "Kysy, minne kukin lataus lähetetään"
+  },
+  "popup_pending_title": {
+    "message": "Valitse latauskohde"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ linkkiä",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "Hylkää"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ lataus(ta) odottaa — valitse kohde napsauttamalla",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

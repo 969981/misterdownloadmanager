@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "Сървърът не е достигнат"
+  },
+  "popup_ask_target": {
+    "message": "Питай къде да се изпрати всяко изтегляне"
+  },
+  "popup_pending_title": {
+    "message": "Изберете къде да се изтегли"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ връзки",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "Отхвърли"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ изтегляния чакат — щракнете, за да изберете къде да изпратите",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

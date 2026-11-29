@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "服务器未响应"
+  },
+  "popup_ask_target": {
+    "message": "询问每个下载的发送位置"
+  },
+  "popup_pending_title": {
+    "message": "选择下载位置"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ 个链接",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "忽略"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ 个下载等待中 — 点击选择发送位置",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }

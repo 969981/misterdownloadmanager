@@ -923,5 +923,30 @@
   },
   "status_unreachable": {
     "message": "Serveren blev ikke nået"
+  },
+  "popup_ask_target": {
+    "message": "Spørg, hvor hver download skal sendes hen"
+  },
+  "popup_pending_title": {
+    "message": "Vælg, hvor der skal downloades"
+  },
+  "popup_pending_links": {
+    "message": "$COUNT$ links",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
+  },
+  "popup_pending_dismiss": {
+    "message": "Afvis"
+  },
+  "status_ask_target": {
+    "message": "$COUNT$ download(s) venter — klik for at vælge destination",
+    "placeholders": {
+      "count": {
+        "content": "$1"
+      }
+    }
   }
 }
