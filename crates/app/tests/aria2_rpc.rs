@@ -317,3 +317,68 @@ async fn aria2_programs_drive_mdm() {
     quit(app, data.path());
     assert!(file.exists(), "a cleared result keeps its file");
 }
+
+/// Without `MDM_ARIA2_SECRET`, a headless run makes a secret and keeps it in the data folder's
+/// `aria2-secret`, readable by its user only, and says where it is: its output, often kept in a
+/// server's logs, never holds the secret itself.
+#[tokio::test(flavor = "multi_thread")]
+async fn a_server_keeps_its_secret_out_of_its_output() {
+    let data = tempfile::tempdir().unwrap();
+    let downloads = tempfile::tempdir().unwrap();
+    let port = free_port();
+    let app = Command::new(APP)
+        .args(["--headless", "--data"])
+        .arg(data.path())
+        .arg("--downloads")
+        .arg(downloads.path())
+        .env("MDM_DATA_DIR", data.path())
+        .env("MDM_REMOTE", "off")
+        .env("MDM_LOOPBACK_ONLY", "1")
+        .env("MDM_OFFSCREEN", "1")
+        .env("MDM_ARIA2", "on")
+        .env("MDM_ARIA2_PORT", port.to_string())
+        .env_remove("MDM_ARIA2_SECRET")
+        .stdout(std::process::Stdio::piped())
+        .spawn()
+        .unwrap();
+    let file = data.path().join("aria2-secret");
+    let until = Instant::now() + Duration::from_secs(60);
+    while !file.exists() {
+        assert!(Instant::now() < until, "no aria2-secret");
+        tokio::time::sleep(Duration::from_millis(100)).await;
+    }
+    let secret = std::fs::read_to_string(&file).unwrap();
+    assert!(secret.len() >= 32, "a long secret");
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        let mode = std::fs::metadata(&file).unwrap().permissions().mode() & 0o777;
+        assert_eq!(mode, 0o600);
+    }
+    // It works with that secret.
+    let http = reqwest::Client::new();
+    let url = format!("http://127.0.0.1:{port}/jsonrpc");
+    let until = Instant::now() + Duration::from_secs(60);
+    loop {
+        let body = json!({"jsonrpc":"2.0","id":1,"method":"aria2.getVersion","params":[format!("token:{secret}")]});
+        if let Ok(r) = http.post(&url).body(body.to_string()).send().await
+            && let Ok(v) = r.json::<Value>().await
+            && v["result"].is_object()
+        {
+            break;
+        }
+        assert!(Instant::now() < until, "the aria2 RPC never answered");
+        tokio::time::sleep(Duration::from_millis(200)).await;
+    }
+    let _ = Command::new(APP)
+        .arg("/exit")
+        .env("MDM_DATA_DIR", data.path())
+        .env("MDM_OFFSCREEN", "1")
+        .status();
+    let out = tokio::task::spawn_blocking(move || app.wait_with_output().unwrap())
+        .await
+        .unwrap();
+    let said = String::from_utf8_lossy(&out.stdout);
+    assert!(said.contains("aria2-secret"), "{said}");
+    assert!(!said.contains(&secret), "the secret was printed");
+}

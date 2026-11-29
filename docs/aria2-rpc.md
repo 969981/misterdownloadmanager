@@ -39,8 +39,10 @@ The changes apply when you click **OK** in Options.
 On a server without a window ([Run MDM on a server](server.md)), the same settings come from the
 environment: `MDM_ARIA2=on`, `MDM_ARIA2_PORT=6800`, `MDM_ARIA2_SECRET=…`,
 `MDM_ARIA2_NETWORK=on` and `MDM_ARIA2_PAGES=on` (or `--aria2 on`, `--aria2-port`,
-`--aria2-network on`, `--aria2-pages on`). Without `MDM_ARIA2_SECRET`, MDM prints the secret it
-uses when it starts. In Docker, publish the port (`-p 6800:6800`) and set `MDM_ARIA2_NETWORK=on`:
+`--aria2-network on`, `--aria2-pages on`). Without `MDM_ARIA2_SECRET`, MDM makes a secret (or
+keeps the one it made before) and writes it to the file `aria2-secret` in its data folder,
+readable by that user only; at start it says where that file is, never the secret itself (a
+server's output often ends up in logs other people can read). In Docker, publish the port (`-p 6800:6800`) and set `MDM_ARIA2_NETWORK=on`:
 the container's own address is a local network address.
 
 ## AriaNg

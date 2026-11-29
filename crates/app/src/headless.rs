@@ -17,7 +17,7 @@
 //! | `--categories <list>` | `MDM_CATEGORIES` | comma-separated custom categories (`Name` or `Name:EXT1 EXT2` or `Name:EXT1:/dir`) |
 //! | `--aria2 on` | `MDM_ARIA2` | the aria2 RPC (#2171): `on` (off by default) |
 //! | `--aria2-port <n>` | `MDM_ARIA2_PORT` | its port (6800) |
-//! | | `MDM_ARIA2_SECRET` | its secret (else the one saved, else a new one, printed) |
+//! | | `MDM_ARIA2_SECRET` | its secret (else the one saved, else a new one): see [`ARIA2_SECRET_FILE`] |
 //! | `--aria2-network on` | `MDM_ARIA2_NETWORK` | it takes calls from the local network too |
 //! | `--aria2-pages on` | `MDM_ARIA2_PAGES` | web pages of other sites may call it (AriaNg) |
 //!
@@ -155,6 +155,20 @@ pub fn main(args: Vec<String>) -> ExitCode {
             return ExitCode::FAILURE;
         }
         s.aria2_secret = secret.to_owned();
+    } else if s.aria2_on {
+        // No secret given: the one saved, else a new one, kept in a file only this user can
+        // read. It is never printed: a server's output is often kept in logs others can read.
+        if s.aria2_secret.trim().len() < crate::app::aria2::MIN_SECRET {
+            s.aria2_secret = crate::app::aria2::new_secret();
+        }
+        let file = data.join(ARIA2_SECRET_FILE);
+        if let Err(e) = mdm_ipc::private_write(&file, s.aria2_secret.as_bytes()) {
+            eprintln!(
+                "The aria2 RPC's secret could not be written to {}: {e}",
+                file.display()
+            );
+            return ExitCode::FAILURE;
+        }
     }
     let downloads = setting(&args, "downloads", "MDM_DOWNLOADS").map(PathBuf::from);
     if let Some(d) = &downloads
@@ -246,7 +260,13 @@ fn tell(app: &mut crate::app::App) -> bool {
     said
 }
 
-/// Say where the aria2 RPC listens (#2171), and its secret unless the environment gave it.
+/// The file in the data folder that holds the aria2 RPC's secret a headless run made (#2171),
+/// written readable by its owner only (`mdm_ipc::private_write`), when `MDM_ARIA2_SECRET` doesn't
+/// give one.
+pub const ARIA2_SECRET_FILE: &str = "aria2-secret";
+
+/// Say where the aria2 RPC listens (#2171), and where its secret is unless the environment gave
+/// it (never the secret itself).
 fn tell_aria2(app: &crate::app::App) {
     let Some(server) = &app.aria2_server else {
         return;
@@ -259,10 +279,13 @@ fn tell_aria2(app: &crate::app::App) {
                 .map(|a| format!("http://{a}/jsonrpc"))
                 .collect();
             println!("The aria2 RPC listens at: {}", list.join("  "));
-            if std::env::var("MDM_ARIA2_SECRET").is_err() {
+            if std::env::var("MDM_ARIA2_SECRET").is_err()
+                && let Some(data) = mdm_ipc::data_dir()
+            {
                 println!(
-                    "Its secret (aria2's RPC secret token): {}",
-                    app.aria2_secret()
+                    "Its secret (aria2's RPC secret token) is in {}, readable by this user only; \
+                     set MDM_ARIA2_SECRET to choose your own.",
+                    data.join(ARIA2_SECRET_FILE).display()
                 );
             }
         }

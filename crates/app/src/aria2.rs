@@ -741,11 +741,6 @@ impl App {
         Answer::Ok
     }
 
-    /// The aria2 RPC's secret now (a headless run prints it).
-    pub fn aria2_secret(&self) -> String {
-        self.settings.aria2_secret.clone()
-    }
-
     /// The aria2 RPC as Options say now (started, stopped, moved or given a new secret).
     pub(super) fn aria2_apply(&mut self) {
         if self.settings.aria2_on && self.settings.aria2_secret.trim().len() < MIN_SECRET {
