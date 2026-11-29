@@ -2807,7 +2807,7 @@ impl FileInfo {
                         .font(crate::app::phone::font(16.0))
                         .text_color(pal.phone_text)
                         .frame(egui::Frame::NONE)
-                        .vertical_align(egui::Align::Center)
+                        .align(egui::Align2::LEFT_CENTER)
                         .id(egui::Id::unique((own("file-info-url"), "phone"))),
                 );
                 if url_box.changed() {
@@ -2991,11 +2991,7 @@ impl FileInfo {
                     crate::app::phone::font(16.0),
                     pal.phone_text,
                 );
-                let folder = self
-                    .dest()
-                    .parent()
-                    .map(|d| display_path(d))
-                    .unwrap_or_default();
+                let folder = self.dest().parent().map(display_path).unwrap_or_default();
                 let where_to = crate::app::phone::elide(
                     ui,
                     &crate::i18n::ltr(&folder),

@@ -2971,11 +2971,11 @@ fn phone_segments(p: &egui::Painter, at: egui::Rect, item: &Item, segments: &[(u
         egui::Rangef::new(top, bottom)
     };
     let clip = p.with_clip_rect(inner.intersect(p.clip_rect()));
-    for k in 0..13 {
+    for (k, c) in s.missing.iter().enumerate() {
         clip.rect_filled(
             egui::Rect::from_x_y_ranges(inner.x_range(), band(k)),
             0.0,
-            s.missing[k],
+            *c,
         );
     }
     if let Some(total) = item.size.filter(|t| *t > 0) {
@@ -2991,11 +2991,11 @@ fn phone_segments(p: &egui::Painter, at: egui::Rect, item: &Item, segments: &[(u
         for &(first, got) in segments {
             if let Some((a, b)) = segment_columns(first, got, total, w) {
                 let (l, r) = (x(a - 1.0), x(b + 1.0));
-                for k in 0..13 {
+                for (k, c) in s.done.iter().enumerate() {
                     clip.rect_filled(
                         egui::Rect::from_x_y_ranges(l.min(r)..=l.max(r), band(k)),
                         0.0,
-                        s.done[k],
+                        *c,
                     );
                 }
             }
@@ -3007,8 +3007,8 @@ fn phone_segments(p: &egui::Painter, at: egui::Rect, item: &Item, segments: &[(u
             } else {
                 (sx, sx + 2.0)
             };
-            for k in 0..13 {
-                clip.rect_filled(egui::Rect::from_x_y_ranges(l..=r, band(k)), 0.0, s.start[k]);
+            for (k, c) in s.start.iter().enumerate() {
+                clip.rect_filled(egui::Rect::from_x_y_ranges(l..=r, band(k)), 0.0, *c);
             }
         }
     }

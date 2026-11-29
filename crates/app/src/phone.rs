@@ -487,6 +487,9 @@ pub(crate) fn set_tab(ctx: &egui::Context, tab: Tab) {
     ctx.request_repaint();
 }
 
+/// A row of the Settings page: its label, its value (none: empty), what it opens.
+type SettingRow<'a> = (&'a str, String, Setting);
+
 /// What a row of the Settings page opens.
 #[derive(Clone, Copy)]
 enum Setting {
@@ -1274,7 +1277,7 @@ impl App {
             crate::i18n::t("Version {version}"),
             &[("version", &crate::i18n::ltr(crate::help::VERSION))],
         );
-        let groups: Vec<(&str, Vec<(&str, String, Setting)>)> = vec![
+        let groups: Vec<(&str, Vec<SettingRow>)> = vec![
             (
                 crate::i18n::t("Downloads"),
                 vec![
