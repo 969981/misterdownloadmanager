@@ -307,7 +307,14 @@ export function keystoreProps() {
  */
 export function buildEnv({ jdk, sdk }) {
   const env = { ...process.env };
-  const pathKey = Object.keys(env).find((k) => k.toUpperCase() === "PATH") || "PATH";
+  // One PATH: a shell such as Git Bash can hand over both `Path` and `PATH`, and Windows would
+  // pick one of them for the child.
+  const pathKeys = Object.keys(env).filter((k) => k.toUpperCase() === "PATH");
+  const pathKey = pathKeys[0] || "PATH";
+  if (pathKeys.length > 1) {
+    env[pathKey] = pathKeys.map((k) => env[k]).join(path.delimiter);
+    for (const k of pathKeys.slice(1)) delete env[k];
+  }
   const prepend = [];
   if (jdk) {
     env.JAVA_HOME = jdk.home;
@@ -326,7 +333,8 @@ export function buildEnv({ jdk, sdk }) {
     const cmake = sdkCmake(sdkDir);
     if (cmake) {
       prepend.push(cmake);
-      env.CMAKE = path.join(cmake, "cmake.exe");
+      // A CMAKE already set (another CMake) is kept; Ninja comes from here either way.
+      env.CMAKE ||= path.join(cmake, "cmake.exe");
       env.CMAKE_GENERATOR = "Ninja";
     }
     const posix = posixBin();

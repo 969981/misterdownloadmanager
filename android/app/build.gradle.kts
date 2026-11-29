@@ -81,6 +81,13 @@ if (releasing && releaseKeystore == null && (findProperty("mdm.requireSigning") 
 /** The ABIs libmdm.so is built for: `-Pmdm.abis=arm64-v8a,armeabi-v7a,x86_64` (arm64 alone by default). */
 val abis: List<String> = (findProperty("mdm.abis") as String? ?: "arm64-v8a").split(',').map(String::trim)
 
+/** Rust's target for each ABI. */
+val rustTriple = mapOf(
+    "arm64-v8a" to "aarch64-linux-android",
+    "armeabi-v7a" to "armv7-linux-androideabi",
+    "x86_64" to "x86_64-linux-android",
+)
+
 /** rustls-platform-verifier's Android component must be the version Cargo.lock has. */
 val verifierVersion: String = repoRoot.resolve("Cargo.lock").readLines().let { lines ->
     val at = lines.indexOfFirst { it.trim() == "name = \"rustls-platform-verifier-android\"" }
@@ -241,6 +248,29 @@ editions.forEach { (name, edition) ->
         args += listOf("-o", out.path, "build", "-p", "mdm-android")
         if (edition.cargoFeatures.isNotEmpty()) args += listOf("--features", edition.cargoFeatures.joinToString(","))
         if (cargoProfile == "release") args += "--release" else args += listOf("--profile", cargoProfile)
+        // Windows: cargo-ndk names the NDK's compilers without their .exe (CC_<target>, enough
+        // for the cc crate), and CMake refuses that path when BoringSSL's build (btls-sys) hands
+        // it on as CMAKE_C_COMPILER, as clang-sys does for CLANG_PATH. The same compilers with
+        // their .exe, over cargo-ndk's.
+        if (System.getProperty("os.name").startsWith("Windows")) {
+            // The canonical path (no 8.3 short names), as the NDK's CMake toolchain names its
+            // compilers: any other spelling of them makes BoringSSL's second CMake run (its
+            // crypto target after ssl) see "changed" compilers, wipe its cache and configure
+            // for Windows.
+            val ndkBin = androidComponents.sdkComponents.ndkDirectory.get()
+                .dir("toolchains/llvm/prebuilt/windows-x86_64/bin").asFile.canonicalPath.replace('\\', '/')
+            // cargo-ndk sets CC_aarch64-linux-android (the triple as it is), which build scripts
+            // read before CC_aarch64_linux_android: both forms.
+            // CLANG_PATH too (bindgen's clang-sys, which finds clang's own headers through it).
+            args += listOf("--config", "env.CLANG_PATH.value='$ndkBin/clang.exe'", "--config", "env.CLANG_PATH.force=true")
+            abis.mapNotNull { rustTriple[it] }.forEach { triple ->
+                listOf(triple, triple.replace('-', '_')).forEach { key ->
+                    listOf("CC" to "clang.exe", "CXX" to "clang++.exe").forEach { (tool, exe) ->
+                        args += listOf("--config", "env.${tool}_$key.value='$ndkBin/$exe'", "--config", "env.${tool}_$key.force=true")
+                    }
+                }
+            }
+        }
         // Each edition in its own target folder: their features differ, and one build mustn't
         // leave its libmdm.so for the other. Under CARGO_TARGET_DIR when it is set (a build
         // folder outside the checkout), else under the repository's target/.
