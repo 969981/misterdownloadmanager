@@ -266,6 +266,8 @@ fn apply_categories(settings: &mut crate::settings::Settings, spec: &str) {
         "video",
         "torrents",
     ];
+    settings.publish_categories();
+    let shown_names = crate::categories::names();
     for raw in spec.split(',') {
         let entry = raw.trim();
         if entry.is_empty() {
@@ -273,7 +275,7 @@ fn apply_categories(settings: &mut crate::settings::Settings, spec: &str) {
         }
         let mut parts = entry.splitn(3, ':');
         let name = parts.next().unwrap_or("").trim();
-        if name.is_empty() || BUILTIN.iter().any(|b| b.eq_ignore_ascii_case(name)) {
+        if name.is_empty() {
             continue;
         }
         let types = parts.next().map(crate::categories::normalize_types);
@@ -294,6 +296,10 @@ fn apply_categories(settings: &mut crate::settings::Settings, spec: &str) {
             if folder.is_some() {
                 existing.folder = folder;
             }
+        } else if BUILTIN.iter().any(|b| b.eq_ignore_ascii_case(name))
+            || shown_names.iter().any(|n| n.eq_ignore_ascii_case(name))
+        {
+            continue;
         } else {
             let id = settings
                 .custom_categories
@@ -301,12 +307,14 @@ fn apply_categories(settings: &mut crate::settings::Settings, spec: &str) {
                 .map(|c| c.id + 1)
                 .max()
                 .unwrap_or(1);
-            settings.custom_categories.push(crate::model::CustomCategory {
-                id,
-                name: name.to_owned(),
-                types: types.unwrap_or_default(),
-                folder,
-            });
+            settings
+                .custom_categories
+                .push(crate::model::CustomCategory {
+                    id,
+                    name: name.to_owned(),
+                    types: types.unwrap_or_default(),
+                    folder,
+                });
         }
     }
     settings.publish_categories();
@@ -354,15 +362,18 @@ mod tests {
     #[test]
     fn categories_from_spec() {
         let mut s = crate::settings::Settings::default();
-        apply_categories(&mut s, "Movies, Books:pdf epub, ISOs:iso:/downloads/ISOs, Video");
+        apply_categories(
+            &mut s,
+            "Movies, Books:pdf epub, ISOs:iso:/downloads/ISOs, Video",
+        );
         assert_eq!(s.custom_categories.len(), 3);
         assert_eq!(s.custom_categories[0].name, "Movies");
         assert_eq!(s.custom_categories[0].types, "");
         assert_eq!(s.custom_categories[0].folder, None);
         assert_eq!(s.custom_categories[1].name, "Books");
-        assert_eq!(s.custom_categories[1].types, "PDF EPUB");
+        assert_eq!(s.custom_categories[1].types, "pdf epub");
         assert_eq!(s.custom_categories[2].name, "ISOs");
-        assert_eq!(s.custom_categories[2].types, "ISO");
+        assert_eq!(s.custom_categories[2].types, "iso");
         assert_eq!(
             s.custom_categories[2].folder.as_deref(),
             Some("/downloads/ISOs")
@@ -372,5 +383,15 @@ mod tests {
         apply_categories(&mut s, "movies:MKV MP4");
         assert_eq!(s.custom_categories.len(), 3);
         assert_eq!(s.custom_categories[0].types, "MKV MP4");
+
+        // A renamed built-in category is matched by its shown name and skipped.
+        s.builtin_categories.push(crate::model::BuiltinEdit {
+            category: crate::model::Category::Video,
+            name: Some("Clips".into()),
+            types: None,
+            deleted: false,
+        });
+        apply_categories(&mut s, "clips");
+        assert_eq!(s.custom_categories.len(), 3);
     }
 }
