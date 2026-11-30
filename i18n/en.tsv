@@ -358,6 +358,9 @@
 #. text in phonebrowser.rs
 #. the phone's browser: the shield's sheet when blocking is off in Settings
 	Ad blocking is off in Settings.	Ad blocking is off in Settings.
+#. text in phonebrowser.rs
+#. the phone's browser: the shield's sheet and the settings while no block list has ever loaded (no blocking yet)
+	Ad blocking starts once its lists have downloaded.	Ad blocking starts once its lists have downloaded.
 #. text in remote.rs
 #. remote control page (on a phone): button: add the download
 	Add	Add
@@ -4601,9 +4604,6 @@
 #. in Download video, on macOS and Linux (no button: the system installs it)
 	The best qualities, MP3, Opus and FLAC need ffmpeg: install it with your system's package manager (or Homebrew).	The best qualities, MP3, Opus and FLAC need ffmpeg: install it with your system's package manager (or Homebrew).
 #. text in phonebrowser.rs
-#. the phone's browser: the shield's sheet while the block lists are being downloaded
-	The block lists are being downloaded.	The block lists are being downloaded.
-#. text in phonebrowser.rs
 #. the phone's browser's settings: a section, the block lists' licences
 	The block lists are EasyList and EasyPrivacy (easylist.to), downloaded by the app; the blocker is Brave's adblock-rust (MPL-2.0).	The block lists are EasyList and EasyPrivacy (easylist.to), downloaded by the app; the blocker is Brave's adblock-rust (MPL-2.0).
 #. text in phonebrowser.rs
@@ -5434,8 +5434,9 @@
 #. text in phonebrowser.rs
 #. the phone's browser's settings: a button, download the block lists again
 	Update block lists	Update block lists
-#. button in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. button in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phonebrowser.rs
 #. button: download and install the new version, then restart
+#. the phone's browser: a button, download the block lists now
 	Update now	Update now
 #. text in helpers.rs
 #. Helpers: the Update button's name for a screen reader; {name} = the helper (yt-dlp, ffmpeg, gallery-dl, Node.js)

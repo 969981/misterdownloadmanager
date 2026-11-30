@@ -35,21 +35,24 @@ class Tokens(val context: Context) {
         return if (id != 0) context.getColor(id) else if (dark) night else light
     }
 
-    // palette.rs: phone.window, phone.surface, phone.line, phone.text, phone.muted, phone.accent…
-    val window = color("mdm_background", 0xFFF0F0F0.toInt(), 0xFF081226.toInt())
+    // The design tokens (res/values/mdm_tokens.xml and colors.xml, written by
+    // tools/android/phone-tokens.py from phonekit.rs and palette.rs); the values after each name
+    // are the same tokens', for a build without the files.
+    val window = color("mdm_page", 0xFFFFFFFF.toInt(), 0xFF0C1A33.toInt())
     val surface = color("mdm_surface", 0xFFFFFFFF.toInt(), 0xFF0C1A33.toInt())
-    val sheet = color("mdm_surface_container", 0xFFF3F3F3.toInt(), 0xFF0C1A33.toInt())
+    val sheet = color("mdm_container", 0xFFF5F5F5.toInt(), 0xFF1B2941.toInt())
     val line = color("mdm_outline_variant", 0xFFDCDCDC.toInt(), 0xFF2A3D63.toInt())
-    val grid = color("mdm_surface_container_high", 0xFFEDEDED.toInt(), 0xFF16264A.toInt())
+    val grid = color("mdm_container_high", 0xFFE5E5E5.toInt(), 0xFF2B3850.toInt())
     val text = color("mdm_on_surface", 0xFF1A1A1A.toInt(), 0xFFF2F5FB.toInt())
     val muted = color("mdm_on_surface_variant", 0xFF5F5F5F.toInt(), 0xFFB7C3DA.toInt())
     val accent = color("mdm_primary", 0xFF0078D4.toInt(), 0xFF60CDFF.toInt())
     val accentText = color("mdm_primary_text", 0xFF0067C0.toInt(), 0xFF60CDFF.toInt())
     val onAccent = color("mdm_on_primary", 0xFFFFFFFF.toInt(), 0xFF000000.toInt())
-    val field = color("mdm_surface_container_highest", 0xFFF0F0F0.toInt(), 0xFF081226.toInt())
+    val field = color("mdm_container", 0xFFF5F5F5.toInt(), 0xFF1B2941.toInt())
     val go = color("mdm_go", 0xFF57CC5A.toInt(), 0xFF57CC5A.toInt())
-    val warn = color("mdm_error", 0xFFC42B1C.toInt(), 0xFFFF99A4.toInt())
-    val handle = color("mdm_handle", 0xFFBDBDBD.toInt(), 0xFF3A4E78.toInt())
+    val onGo = color("mdm_on_go", 0xFF08200B.toInt(), 0xFF08200B.toInt())
+    val warn = color("mdm_error", 0xFFC42B1C.toInt(), 0xFFFF9999.toInt())
+    val handle = color("mdm_outline", 0xFF868686.toInt(), 0xFFB7C3DA.toInt())
 
     fun dp(v: Float): Int = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, context.resources.displayMetrics).toInt()
     fun dp(v: Int): Int = dp(v.toFloat())

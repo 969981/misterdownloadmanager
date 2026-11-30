@@ -100,6 +100,7 @@ object Browser {
         "home" -> prefs.getString("home", "").orEmpty()
         "listsUpdated" -> prefs.getLong("listsUpdated", 0).takeIf { it > 0 }?.toString()
         "listRules" -> prefs.getInt("listRules", 0).takeIf { it > 0 }?.toString()
+        "listsStatus" -> Lists.status
         else -> null
     }
 
@@ -279,9 +280,14 @@ object Browser {
 
     /**
      * EasyList and EasyPrivacy (easylist.to; GPL-3.0 or CC BY-SA 3.0, their own licences):
-     * downloaded by the app, never carried in the APK, and brought up to date every four days in
-     * the background. The blocker (Rust, mdm_adblock) compiles them once and keeps the result
-     * beside them, so a start loads it in milliseconds.
+     * downloaded by the app with MDM's own engine, never carried in the APK, and brought up to
+     * date every four days in the background. The blocker (Rust, mdm_adblock) compiles them once
+     * and keeps the result beside them, so a start loads it in milliseconds.
+     *
+     * A list that can't be downloaded never fails silently: each is tried three times (5 s, then
+     * 20 s apart), the whole update again after 2, 5, 15 and 30 minutes while the app runs, and
+     * until a list has ever loaded the shield and the settings say that blocking waits for them,
+     * with Update now ([status]).
      */
     object Lists {
         private val SOURCES = listOf(
@@ -289,6 +295,8 @@ object Browser {
             "easyprivacy.txt" to "https://easylist.to/easylist/easyprivacy.txt",
         )
         private const val EVERY_MS = 4L * 24 * 3600 * 1000
+        private val TRIES_MS = longArrayOf(0, 5_000, 20_000)
+        private val AGAIN_MS = longArrayOf(2 * 60_000L, 5 * 60_000L, 15 * 60_000L, 30 * 60_000L)
 
         @Volatile
         var ready = false
@@ -302,8 +310,24 @@ object Browser {
         var failed = false
             private set
 
+        /** The failed updates in a row (the next one waits longer, [AGAIN_MS]). */
+        private var failures = 0
+
         private val busy = AtomicBoolean(false)
         private lateinit var dir: File
+
+        /**
+         * Where the lists are, as Settings → Browser and the shield say it: `ready` (loaded),
+         * `updating`, `failed` (none ever loaded and the last try failed: retried by itself) or
+         * `none` (not downloaded yet).
+         */
+        val status: String
+            get() = when {
+                ready -> "ready"
+                updating -> "updating"
+                failed -> "failed"
+                else -> "none"
+            }
 
         /** The blocker loaded, and its lists brought up to date if due: when the browser opens. */
         fun start() = run(force = false)
@@ -314,15 +338,20 @@ object Browser {
             if (!::dir.isInitialized) dir = File(app.filesDir, "adblock").apply { mkdirs() }
             if (!busy.compareAndSet(false, true)) return
             Thread({
+                var retry = false
                 try {
-                    if (!ready && BrowserNative.nativeAdblockLoad(dir.path, 0) >= 0) {
-                        ready = true
-                        changed()
+                    if (!ready) {
+                        val rules = BrowserNative.nativeAdblockLoad(dir.path, 0)
+                        if (rules >= 0) {
+                            ready = true
+                            // Compiled from lists already here (not the saved engine): their count.
+                            if (rules > 0) prefs.edit().putInt("listRules", rules).apply()
+                            changed()
+                        }
                     }
                     val last = prefs.getLong("listsUpdated", 0) * 1000
                     if (force || !ready || System.currentTimeMillis() - last > EVERY_MS) {
                         updating = true
-                        failed = false
                         changed()
                         val got = SOURCES.count { (name, url) -> fetch(url, File(dir, name)) }
                         if (got > 0) {
@@ -336,22 +365,38 @@ object Browser {
                             }
                         }
                         failed = got < SOURCES.size
+                        retry = failed
                     }
                 } catch (e: Throwable) {
                     Log.w(TAG, "the block lists", e)
                     failed = true
+                    retry = true
                 } finally {
                     updating = false
                     busy.set(false)
+                    if (retry) {
+                        val wait = AGAIN_MS[minOf(failures, AGAIN_MS.size - 1)]
+                        failures++
+                        Log.w(TAG, "the block lists: tried again in ${wait / 1000} s")
+                        main.postDelayed({ run(force = false) }, wait)
+                    } else {
+                        failures = 0
+                    }
                     changed()
                 }
             }, "mdm-blocklists").apply { priority = Thread.MIN_PRIORITY }.start()
         }
 
-        /** `url` into `to` with MDM's own engine (its connections, its proxy); false if it couldn't be. */
+        /**
+         * `url` into `to` with MDM's own engine (its connections, its proxy), tried three times;
+         * false if it couldn't be. The list already there stays until a new one is complete.
+         */
         private fun fetch(url: String, to: File): Boolean {
-            val why = BrowserNative.nativeFetchList(url, to.path) ?: return true
-            Log.w(TAG, "the block list $url: $why")
+            for ((i, wait) in TRIES_MS.withIndex()) {
+                if (wait > 0) Thread.sleep(wait)
+                val why = BrowserNative.nativeFetchList(url, to.path) ?: return true
+                Log.w(TAG, "the block list $url (try ${i + 1} of ${TRIES_MS.size}): $why")
+            }
             return false
         }
     }

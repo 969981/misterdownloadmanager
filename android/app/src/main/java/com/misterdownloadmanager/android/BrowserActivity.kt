@@ -298,10 +298,10 @@ class BrowserActivity : AppCompatActivity(), TabScreen {
         content.addView(errorView, k.frameMatch())
         chip = TextView(this).apply {
             text = tr("Video found")
-            setTextColor(0xFF000000.toInt())
+            setTextColor(k.onGo)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 14f)
             setTypeface(typeface, android.graphics.Typeface.BOLD)
-            setCompoundDrawablesRelativeWithIntrinsicBounds(Glyph(Glyph.Kind.VIDEO, 0xFF000000.toInt(), k.dp(20)), null, null, null)
+            setCompoundDrawablesRelativeWithIntrinsicBounds(Glyph(Glyph.Kind.VIDEO, k.onGo, k.dp(20)), null, null, null)
             compoundDrawablePadding = k.dp(8)
             background = k.ripple(k.round(k.go, 24f), k.round(-1, 24f))
             setPaddingRelative(k.dp(16), k.dp(12), k.dp(20), k.dp(12))
@@ -516,7 +516,7 @@ class BrowserActivity : AppCompatActivity(), TabScreen {
         privateBadge.visibility = if (tab.private) View.VISIBLE else View.GONE
         // The shield: its count while blocking, struck out when down for this site.
         val host = Browser.host(tab.url)
-        val up = Browser.adBlock && Browser.shieldUp(host)
+        val up = Browser.adBlock && Browser.shieldUp(host) && Browser.Lists.ready
         shield.setCompoundDrawablesRelativeWithIntrinsicBounds(
             null, Glyph(if (up) Glyph.Kind.SHIELD else Glyph.Kind.SHIELD_OFF, if (up) k.accent else k.muted, k.dp(24)), null, null,
         )
@@ -645,14 +645,14 @@ class BrowserActivity : AppCompatActivity(), TabScreen {
         }, 1, k.matchWrap())
         val frame = FrameLayout(this)
         frame.addView(p, k.frameMatch())
-        frame.addView(pillButton(if (private) tr("New private tab") else tr("New tab"), k.go, 0xFF000000.toInt()) {
+        frame.addView(pillButton(if (private) tr("New private tab") else tr("New tab"), k.go, k.onGo) {
             closeOverlay()
             val t = openTab(if (private) "" else Browser.home, private, null)
             show(t)
             if (private) { address.requestFocus(); getSystemService(InputMethodManager::class.java)?.showSoftInput(address, 0) }
         }.apply {
             minHeight = k.dp(56)
-            setCompoundDrawablesRelativeWithIntrinsicBounds(Glyph(Glyph.Kind.ADD, 0xFF000000.toInt(), k.dp(24)), null, null, null)
+            setCompoundDrawablesRelativeWithIntrinsicBounds(Glyph(Glyph.Kind.ADD, k.onGo, k.dp(24)), null, null, null)
             compoundDrawablePadding = k.dp(8)
             elevation = k.dp(6).toFloat()
         }, FrameLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, Gravity.BOTTOM or Gravity.END).apply {
@@ -726,13 +726,17 @@ class BrowserActivity : AppCompatActivity(), TabScreen {
             Browser.set("adblock", if (Browser.adBlock) "0" else "1")
         }, k.matchWrap())
         val updated = Browser.get("listsUpdated")?.toLongOrNull()
+        val rules = Browser.get("listRules")
         val listsLine = when {
             Browser.Lists.updating -> tr("Updating…")
-            Browser.Lists.failed && updated == null -> tr("The block lists couldn't be downloaded. They are tried again later.")
-            updated == null -> tr("Not downloaded yet")
-            else -> tr("Updated {when}, {n} rules", "when" to DateUtils.getRelativeTimeSpanString(updated * 1000), "n" to (Browser.get("listRules") ?: "0"))
+            !Browser.Lists.ready && Browser.Lists.failed -> tr("Ad blocking starts once its lists have downloaded.") + " " +
+                tr("The block lists couldn't be downloaded. They are tried again later.")
+            !Browser.Lists.ready -> tr("Ad blocking starts once its lists have downloaded.")
+            updated != null -> tr("Updated {when}, {n} rules", "when" to DateUtils.getRelativeTimeSpanString(updated * 1000), "n" to (rules ?: "0"))
+            else -> tr("Not downloaded yet")
         }
-        body.addView(k.row(Glyph.Kind.RELOAD, tr("Update block lists"), listsLine) { Browser.Lists.update(force = true) }, k.matchWrap())
+        val now = if (Browser.Lists.updating) null else pillButton(tr("Update now"), k.grid, k.text) { Browser.Lists.update(force = true) }
+        body.addView(k.row(Glyph.Kind.RELOAD, tr("Update block lists"), listsLine, now) { Browser.Lists.update(force = true) }, k.matchWrap())
         header(tr("Search engine"))
         for (e in Browser.engines) {
             val on = e.id == Browser.engine.id
@@ -882,7 +886,12 @@ class BrowserActivity : AppCompatActivity(), TabScreen {
             s.addView(k.label(host, 22f).apply { setPaddingRelative(k.dp(24), 0, k.dp(24), k.dp(8)); textDirection = View.TEXT_DIRECTION_LTR })
             when {
                 !Browser.adBlock -> s.addView(k.label(tr("Ad blocking is off in Settings."), 14f, k.muted).apply { setPaddingRelative(k.dp(24), 0, k.dp(24), k.dp(8)) })
-                !Browser.Lists.ready -> s.addView(k.label(tr("The block lists are being downloaded."), 14f, k.muted).apply { setPaddingRelative(k.dp(24), 0, k.dp(24), k.dp(8)) })
+                !Browser.Lists.ready -> {
+                    // Blocking waits for its lists: said plainly, with Update now.
+                    val why = if (Browser.Lists.updating) tr("Updating…") else if (Browser.Lists.failed) tr("The block lists couldn't be downloaded. They are tried again later.") else null
+                    s.addView(k.label(tr("Ad blocking starts once its lists have downloaded.") + (why?.let { " $it" } ?: ""), 14f, k.warn).apply { setPaddingRelative(k.dp(24), 0, k.dp(24), k.dp(8)) })
+                    if (!Browser.Lists.updating) sheetRow(s, Glyph.Kind.RELOAD, tr("Update now")) { Browser.Lists.update(force = true) }
+                }
             }
             val up = Browser.shieldUp(host)
             val sw = Switch(this).apply { isChecked = up && Browser.adBlock; isClickable = false; isEnabled = Browser.adBlock }
@@ -939,7 +948,7 @@ class BrowserActivity : AppCompatActivity(), TabScreen {
             s.addView(k.row(Glyph.Kind.DOWNLOAD, name, if (length > 0) Formatter.formatFileSize(this, length) else tr("Size unknown"), null, null), k.matchWrap())
             val buttons = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.END; setPaddingRelative(k.dp(24), k.dp(16), k.dp(24), 0) }
             buttons.addView(pillButton(tr("Cancel"), k.grid, k.text) { (s.tag as? Dialog)?.dismiss() })
-            buttons.addView(pillButton(tr("Download"), k.go, 0xFF000000.toInt()) {
+            buttons.addView(pillButton(tr("Download"), k.go, k.onGo) {
                 (s.tag as? Dialog)?.dismiss()
                 val json = JSONObject()
                     .put("url", url)

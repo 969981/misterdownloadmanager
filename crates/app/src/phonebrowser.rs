@@ -104,6 +104,11 @@ pub enum Setting {
     ListsUpdated,
     /// How many rules the block lists hold, read only.
     ListRules,
+    /// Where the lists are, read only: `ready` (loaded), `updating`, `failed` (none ever loaded,
+    /// and the last try failed; tried again by itself) or `none` (not downloaded yet). Until
+    /// `ready`, nothing is blocked, and Settings → Browser says so ("Ad blocking starts once its
+    /// lists have downloaded.") with Update now ([`Action::UpdateLists`]).
+    ListsStatus,
 }
 
 impl Setting {
@@ -114,6 +119,7 @@ impl Setting {
             Setting::Home => "home",
             Setting::ListsUpdated => "listsUpdated",
             Setting::ListRules => "listRules",
+            Setting::ListsStatus => "listsStatus",
         }
     }
 }
@@ -127,7 +133,10 @@ pub fn setting(which: Setting) -> Option<String> {
 
 /// Changes a setting; the browser uses the new value at once (its next request, its next tab).
 pub fn set_setting(which: Setting, value: &str) -> Result<(), String> {
-    if matches!(which, Setting::ListsUpdated | Setting::ListRules) {
+    if matches!(
+        which,
+        Setting::ListsUpdated | Setting::ListRules | Setting::ListsStatus
+    ) {
         return Err("read only".into());
     }
     crate::android::browser_call("set", Some(which.key()), Some(value)).map(|_| ())
@@ -409,8 +418,10 @@ pub fn texts_json() -> String {
         "Block ads and trackers on this site",
         // i18n: the phone's browser: the shield's sheet when blocking is off in Settings
         "Ad blocking is off in Settings.",
-        // i18n: the phone's browser: the shield's sheet while the block lists are being downloaded
-        "The block lists are being downloaded.",
+        // i18n: the phone's browser: the shield's sheet and the settings while no block list has ever loaded (no blocking yet)
+        "Ad blocking starts once its lists have downloaded.",
+        // i18n: the phone's browser: a button, download the block lists now
+        "Update now",
         // i18n: the phone's browser: the shield's sheet: the counts; {ads} = ads and trackers blocked on this page
         "Ads and trackers blocked: {ads}",
         // i18n: the phone's browser: the shield's sheet: requests the page made; {n} = how many
