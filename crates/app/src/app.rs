@@ -14559,6 +14559,19 @@ impl App {
                         && crate::extension::worth_asking(&self.settings),
                 };
                 tracing::info!("first start's setup: {need:?}");
+                // On the phone, the desktop's setup window doesn't fit (a small list, Back and
+                // Finish, "View → Language"): the first start opens the phone's own language
+                // page instead (System default first, searchable), and that is the setup.
+                if phone::active(ctx) {
+                    if need.language {
+                        self.phone_open(phone::PhonePage::Language(
+                            phonesettings::LanguagePage::default(),
+                        ));
+                    }
+                    self.extension_weighed = true;
+                    self.setup_done();
+                    return;
+                }
                 self.setup = crate::setup::Setup::new(need);
                 self.extension_weighed = true;
                 if self.setup.is_none() {
