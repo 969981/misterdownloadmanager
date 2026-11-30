@@ -80,6 +80,33 @@ pub fn set_text_scale(scale: f32) {
     TEXT_SCALE.store(s.to_bits(), Ordering::Relaxed);
 }
 
+/// The keyboard the text box that has the keys wants: Android's soft keyboard is asked for it
+/// (`android.rs`), a number's digits, an address's slash and dot.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
+pub enum Keyboard {
+    #[default]
+    Text,
+    Number,
+    Url,
+}
+
+static KEYBOARD: AtomicU32 = AtomicU32::new(0);
+
+/// The box with the keys wants `k` (said each frame it has them).
+pub fn want_keyboard(k: Keyboard) {
+    KEYBOARD.store(k as u32, Ordering::Relaxed);
+}
+
+/// The keyboard wanted since it was last taken, and back to Text for the next frame.
+#[cfg_attr(not(target_os = "android"), allow(dead_code))]
+pub fn take_keyboard() -> Keyboard {
+    match KEYBOARD.swap(0, Ordering::Relaxed) {
+        1 => Keyboard::Number,
+        2 => Keyboard::Url,
+        _ => Keyboard::Text,
+    }
+}
+
 /// Whether animations are off (Android's "Remove animations": its animator scale 0): the
 /// shimmer and the bars' motion stand still, transitions are instant.
 static REDUCED_MOTION: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
@@ -190,7 +217,26 @@ pub fn tones() -> Tones {
     let c = crate::theme::colors();
     let dark = c.dark;
     let mix = crate::derive::mix;
+    // Material's model: the theme's own accent is the seed. Every theme (Classic, Metro,
+    // Emerald, Aero...) sets it, in light and in dark, so the phone's primary colour and its
+    // tonal containers (the navigation bar's indicator, a chosen chip, a switch) follow the
+    // theme chosen; the neutrals are the phone's own (palette.rs phone.*), light or dark as the
+    // theme is, and the page is exactly the launch screen's colour (mdm_tokens.xml).
+    let primary = c.accent;
     let surface = c.phone_surface;
+    let on_primary = if luminance(primary) > 0.4 {
+        Color32::BLACK
+    } else {
+        Color32::WHITE
+    };
+    // Text in the accent, dark enough on a light page (4.5:1) and light enough on a dark one.
+    let primary_text = if dark {
+        mix(primary, Color32::WHITE, 0.15)
+    } else if luminance(primary) > 0.2 {
+        mix(primary, Color32::BLACK, 0.35)
+    } else {
+        primary
+    };
     Tones {
         surface,
         container: mix(surface, c.phone_text, if dark { 0.08 } else { 0.04 }),
@@ -199,10 +245,10 @@ pub fn tones() -> Tones {
         on_surface_variant: c.phone_muted,
         outline: c.phone_switch_off,
         outline_variant: c.phone_line,
-        primary: c.phone_accent,
-        on_primary: c.phone_on_accent,
-        primary_text: c.phone_accent_text,
-        secondary_container: mix(surface, c.phone_accent, if dark { 0.30 } else { 0.16 }),
+        primary,
+        on_primary,
+        primary_text,
+        secondary_container: mix(surface, primary, if dark { 0.30 } else { 0.16 }),
         error: c.error,
         go: c.go,
         on_go: c.go_ink,
@@ -213,11 +259,24 @@ pub fn tones() -> Tones {
         },
         on_inverse: if dark { c.phone_window } else { surface },
         inverse_primary: if dark {
-            mix(c.phone_accent, Color32::BLACK, 0.35)
+            mix(primary, Color32::BLACK, 0.35)
         } else {
-            mix(c.phone_accent, Color32::WHITE, 0.45)
+            mix(primary, Color32::WHITE, 0.45)
         },
     }
+}
+
+/// A colour's relative luminance (WCAG's), 0 to 1.
+fn luminance(c: Color32) -> f32 {
+    let lin = |v: u8| {
+        let v = f32::from(v) / 255.0;
+        if v <= 0.04045 {
+            v / 12.92
+        } else {
+            ((v + 0.055) / 1.055).powf(2.4)
+        }
+    };
+    0.2126 * lin(c.r()) + 0.7152 * lin(c.g()) + 0.0722 * lin(c.b())
 }
 
 /// Content greyed for a control that can't be used now: 38 % of its colour.
@@ -458,6 +517,18 @@ pub fn row(ui: &mut Ui, id: Id, r: &Row) -> Response {
             w.min(width * 0.4) + dp::MARGIN
         }
     };
+    // A value too long for the row's end (a large font, a long unit) goes under the title, as
+    // its summary, rather than being cut.
+    let (trailing, moved_value) = match r.trailing {
+        Trailing::Value(v) if trail_w > width * 0.3 => (Trailing::None, Some(v)),
+        t => (t, None),
+    };
+    let trail_w = if moved_value.is_some() { 0.0 } else { trail_w };
+    let summary_text = match (r.summary, moved_value) {
+        (Some(s), Some(v)) => Some(format!("{s} · {v}")),
+        (None, Some(v)) => Some(v.to_owned()),
+        (s, None) => s.map(str::to_owned),
+    };
     let text_w = (width - lead - dp::MARGIN - trail_w).max(40.0);
     let ink = |c: Color32| if r.enabled { c } else { disabled(c) };
     let title_ink = if r.danger { t.error } else { t.on_surface };
@@ -469,7 +540,7 @@ pub fn row(ui: &mut Ui, id: Id, r: &Row) -> Response {
         text_w,
         0,
     );
-    let summary = r.summary.map(|s| {
+    let summary = summary_text.as_deref().map(|s| {
         layout(
             ui,
             s,
@@ -511,7 +582,7 @@ pub fn row(ui: &mut Ui, id: Id, r: &Row) -> Response {
     }
     let end = end_x(rect, dp::MARGIN);
     let mid = |w: f32| pos2(if rtl() { end + w / 2.0 } else { end - w / 2.0 }, cy);
-    match r.trailing {
+    match trailing {
         Trailing::None => {}
         Trailing::Chevron => icon(
             ui.painter(),
@@ -1462,16 +1533,22 @@ pub fn dialog(ctx: &egui::Context, id: Id, d: &mut Dialog) -> DialogOut {
             let inner = rect.shrink2(vec2(0.0, 24.0));
             let mut ui = ui.new_child(egui::UiBuilder::new().max_rect(inner));
             ui.set_clip_rect(inner.intersect(ui.clip_rect()));
-            let g = layout(
-                &ui,
-                &title_text,
-                Type::HeadlineSmall.font(),
-                t.on_surface,
-                w - 48.0,
-                0,
-            );
-            let gh = g.size().y;
-            draw_from_start(&ui, g, start_x(rect, 24.0), inner.min.y);
+            // A choice without a title (a box's choices): its options from the top.
+            let gh = if title_text.is_empty() {
+                -16.0
+            } else {
+                let g = layout(
+                    &ui,
+                    &title_text,
+                    Type::HeadlineSmall.font(),
+                    t.on_surface,
+                    w - 48.0,
+                    0,
+                );
+                let gh = g.size().y;
+                draw_from_start(&ui, g, start_x(rect, 24.0), inner.min.y);
+                gh
+            };
             ui.add_space(gh + 16.0);
             let mut total = gh + 16.0;
             match d {
@@ -1595,6 +1672,9 @@ pub fn dialog(ctx: &egui::Context, id: Id, d: &mut Dialog) -> DialogOut {
                     if !*focused {
                         edit.request_focus();
                         *focused = true;
+                    }
+                    if *number && edit.has_focus() {
+                        want_keyboard(Keyboard::Number);
                     }
                     if *number {
                         text.retain(|c| c.is_ascii_digit() || c == '.' || c == ',');
@@ -1874,6 +1954,447 @@ pub fn snackbar(ui: &mut Ui, above: Rect, s: &mut Snack) -> SnackOut {
     SnackOut::Shown
 }
 
+// ---- chips, FAB, tabs, slider, stepper, search bar, empty state -------------------------------
+
+/// A filter chip at `rect` (32 dp tall; its touch target 48): outlined while off, the tonal
+/// container with a check while chosen.
+pub fn chip(ui: &mut Ui, rect: Rect, id: Id, label: &str, on: bool) -> Response {
+    let t = tones();
+    let hit = rect.expand2(vec2(0.0, (dp::TOUCH - rect.height()).max(0.0) / 2.0));
+    let resp = ui.interact(hit, id, Sense::click());
+    let p = ui.painter();
+    if on {
+        p.rect_filled(rect, 8.0, t.secondary_container);
+    } else {
+        p.rect_stroke(
+            rect,
+            8.0,
+            egui::Stroke::new(1.0, t.outline),
+            egui::StrokeKind::Inside,
+        );
+    }
+    pressed(ui, rect, &resp, 8.0, t.on_surface);
+    let check = if on { 18.0 + 8.0 } else { 0.0 };
+    let g = label_galley(
+        ui,
+        label,
+        Type::LabelLarge.font(),
+        t.on_surface,
+        rect.width() - 24.0 - check,
+    );
+    let gh = g.size().y;
+    let (gx, cx) = if rtl() {
+        (
+            rect.max.x - 12.0 - check - g.size().x,
+            rect.max.x - 12.0 - 9.0,
+        )
+    } else {
+        (rect.min.x + 12.0 + check, rect.min.x + 12.0 + 9.0)
+    };
+    if on {
+        icon(
+            ui.painter(),
+            pos2(cx, rect.center().y),
+            18.0,
+            Ico::Check,
+            t.on_surface,
+            2.2,
+        );
+    }
+    ui.painter()
+        .galley(pos2(gx, rect.center().y - gh / 2.0), g, t.on_surface);
+    crate::winui::expose(&resp, egui::Role::Button, label, true, Some(on));
+    resp
+}
+
+/// The width a [`chip`] with `label` takes.
+pub fn chip_width(ui: &Ui, label: &str, on: bool) -> f32 {
+    ui.painter()
+        .layout_no_wrap(label.to_owned(), Type::LabelLarge.font(), Color32::WHITE)
+        .size()
+        .x
+        + 24.0
+        + if on { 26.0 } else { 0.0 }
+}
+
+/// An extended floating action button whose end and bottom are at `corner` (screen): 56 dp
+/// tall, 16 dp corners, MDM's green go face with its icon and label, and its shadow. Returns its
+/// response and its rect.
+pub fn fab(ui: &mut Ui, corner: Pos2, id: Id, ico: Ico, label: &str) -> (Response, Rect) {
+    let t = tones();
+    let font = Type::LabelLarge.font_capped(1.5);
+    let w = ui
+        .painter()
+        .layout_no_wrap(label.to_owned(), font.clone(), t.on_go)
+        .size()
+        .x
+        + 16.0
+        + 24.0
+        + 12.0
+        + 20.0;
+    let h = 56.0;
+    let rect = if rtl() {
+        Rect::from_min_size(pos2(corner.x, corner.y - h), vec2(w, h))
+    } else {
+        Rect::from_min_size(pos2(corner.x - w, corner.y - h), vec2(w, h))
+    };
+    let resp = ui.interact(rect, id, Sense::click());
+    let shadow = egui::epaint::Shadow {
+        offset: [0, 3],
+        blur: 10,
+        spread: 0,
+        color: Color32::from_black_alpha(60),
+    };
+    ui.painter().add(shadow.as_shape(rect, 16.0));
+    ui.painter().rect_filled(rect, 16.0, t.go);
+    pressed(ui, rect, &resp, 16.0, t.on_go);
+    let ix = start_x(rect, 16.0 + 12.0);
+    icon(
+        ui.painter(),
+        pos2(ix, rect.center().y),
+        dp::ICON,
+        ico,
+        t.on_go,
+        2.4,
+    );
+    let g = label_galley(ui, label, font, t.on_go, w);
+    let gh = g.size().y;
+    let gx = if rtl() {
+        rect.max.x - 16.0 - 24.0 - 12.0 - g.size().x
+    } else {
+        rect.min.x + 16.0 + 24.0 + 12.0
+    };
+    ui.painter()
+        .galley(pos2(gx, rect.center().y - gh / 2.0), g, t.on_go);
+    crate::winui::expose(&resp, egui::Role::Button, label, true, None);
+    (resp, rect)
+}
+
+/// Primary tabs across `rect` (48 dp tall): each label in Title Small, the chosen one in the
+/// accent with its indicator under it. The tab a tap asks for. (A page under it moves to the
+/// next tab with a swipe sideways, [`swipe_tab`].)
+pub fn tabs(ui: &mut Ui, rect: Rect, id: Id, labels: &[&str], chosen: usize) -> Option<usize> {
+    let t = tones();
+    ui.painter().rect_filled(rect, 0.0, t.surface);
+    ui.painter().hline(
+        rect.x_range(),
+        rect.max.y - 0.5,
+        egui::Stroke::new(1.0, t.outline_variant),
+    );
+    let n = labels.len().max(1);
+    let w = rect.width() / n as f32;
+    let mut picked = None;
+    for (k, label) in labels.iter().enumerate() {
+        let i = if rtl() { n - 1 - k } else { k };
+        let cell = Rect::from_min_size(
+            pos2(rect.min.x + w * i as f32, rect.min.y),
+            vec2(w, rect.height()),
+        );
+        let resp = ui.interact(cell, id.with(k), Sense::click());
+        pressed(ui, cell, &resp, 0.0, t.on_surface);
+        let on = k == chosen;
+        let ink = if on {
+            t.primary_text
+        } else {
+            t.on_surface_variant
+        };
+        let g = label_galley(ui, label, Type::TitleSmall.font_capped(1.5), ink, w - 16.0);
+        let (gw, gh) = (g.size().x, g.size().y);
+        ui.painter().galley(
+            pos2(cell.center().x - gw / 2.0, cell.center().y - gh / 2.0),
+            g,
+            ink,
+        );
+        if on {
+            let bar = Rect::from_center_size(
+                pos2(cell.center().x, cell.max.y - 1.5),
+                vec2(gw.max(24.0), 3.0),
+            );
+            ui.painter().rect_filled(bar, 1.5, t.primary);
+        }
+        crate::winui::expose(&resp, egui::Role::Tab, label, true, Some(on));
+        if resp.clicked() && !on {
+            picked = Some(k);
+        }
+    }
+    picked
+}
+
+/// A sideways swipe over `resp` (a tabbed page's body): the next tab (+1) or the previous
+/// (-1), in the reading's direction, once the finger has moved a third of the width.
+pub fn swipe_tab(ui: &Ui, resp: &Response) -> i32 {
+    if !resp.drag_stopped() {
+        return 0;
+    }
+    let d = ui.input(|i| {
+        i.pointer
+            .press_origin()
+            .zip(i.pointer.interact_pos())
+            .map_or(0.0, |(a, b)| b.x - a.x)
+    });
+    let d = if rtl() { -d } else { d };
+    if d < -resp.rect.width() / 3.0 {
+        1
+    } else if d > resp.rect.width() / 3.0 {
+        -1
+    } else {
+        0
+    }
+}
+
+/// A slider across `rect` (its touch target its whole height, at least 48 dp): Material's
+/// track (16 dp, the active part in the accent), its handle (4 × 44 dp) and the value's label
+/// over the handle while it is dragged. `value` moves in `range` by `step`.
+pub fn slider(
+    ui: &mut Ui,
+    rect: Rect,
+    id: Id,
+    value: &mut f32,
+    range: std::ops::RangeInclusive<f32>,
+    step: f32,
+    shown: &dyn Fn(f32) -> String,
+) -> Response {
+    let t = tones();
+    let resp = ui.interact(rect, id, Sense::click_and_drag());
+    let (lo, hi) = (*range.start(), *range.end());
+    let track = rect.shrink2(vec2(10.0, 0.0));
+    if let Some(p) = resp.interact_pointer_pos()
+        && (resp.dragged() || resp.clicked() || resp.is_pointer_button_down_on())
+    {
+        let mut f = ((p.x - track.min.x) / track.width()).clamp(0.0, 1.0);
+        if rtl() {
+            f = 1.0 - f;
+        }
+        let v = lo + (hi - lo) * f;
+        *value = ((v / step).round() * step).clamp(lo, hi);
+    }
+    let f = ((*value - lo) / (hi - lo).max(f32::EPSILON)).clamp(0.0, 1.0);
+    let x = if rtl() {
+        track.max.x - track.width() * f
+    } else {
+        track.min.x + track.width() * f
+    };
+    let cy = rect.center().y;
+    let p = ui.painter();
+    let full = Rect::from_min_max(pos2(track.min.x, cy - 8.0), pos2(track.max.x, cy + 8.0));
+    let (active, rest) = if rtl() {
+        (
+            Rect::from_min_max(pos2(x + 6.0, full.min.y), full.max),
+            Rect::from_min_max(full.min, pos2(x - 6.0, full.max.y)),
+        )
+    } else {
+        (
+            Rect::from_min_max(full.min, pos2(x - 6.0, full.max.y)),
+            Rect::from_min_max(pos2(x + 6.0, full.min.y), full.max),
+        )
+    };
+    if active.width() > 0.0 {
+        p.rect_filled(active, 8.0, t.primary);
+    }
+    if rest.width() > 0.0 {
+        p.rect_filled(rest, 8.0, t.secondary_container);
+    }
+    let w = if resp.is_pointer_button_down_on() {
+        2.0
+    } else {
+        4.0
+    };
+    p.rect_filled(
+        Rect::from_center_size(pos2(x, cy), vec2(w, 44.0)),
+        2.0,
+        t.primary,
+    );
+    if resp.is_pointer_button_down_on() {
+        let text = shown(*value);
+        let g = label_galley(ui, &text, Type::LabelLarge.font(), t.on_inverse, 200.0);
+        let b = Rect::from_center_size(
+            pos2(x, cy - 44.0),
+            vec2(g.size().x + 24.0, g.size().y + 16.0),
+        );
+        ui.painter().rect_filled(b, b.height() / 2.0, t.inverse);
+        let gs = g.size();
+        ui.painter().galley(b.center() - gs / 2.0, g, t.on_inverse);
+    }
+    crate::winui::expose(&resp, egui::Role::Slider, &shown(*value), true, None);
+    resp
+}
+
+/// A stepper at `rect` (48 dp tall): − and + buttons around the number, which a tap on
+/// opens for typing (the caller's number dialog: true when the number was tapped).
+pub fn stepper(ui: &mut Ui, rect: Rect, id: Id, value: &mut u32, min: u32, max: u32) -> bool {
+    let t = tones();
+    ui.painter().rect_stroke(
+        rect,
+        rect.height() / 2.0,
+        egui::Stroke::new(1.0, t.outline),
+        egui::StrokeKind::Inside,
+    );
+    let b = dp::TOUCH;
+    let (minus_c, plus_c) = (
+        pos2(start_x(rect, b / 2.0), rect.center().y),
+        pos2(end_x(rect, b / 2.0), rect.center().y),
+    );
+    let less = icon_button(ui, minus_c, id.with("minus"), Ico::Minus, "−", t.on_surface);
+    let more = icon_button(ui, plus_c, id.with("plus"), Ico::Plus, "+", t.on_surface);
+    if less.clicked() && *value > min {
+        *value -= 1;
+        haptic();
+    }
+    if more.clicked() && *value < max {
+        *value += 1;
+        haptic();
+    }
+    let mid = Rect::from_min_max(
+        pos2(rect.min.x + b, rect.min.y),
+        pos2(rect.max.x - b, rect.max.y),
+    );
+    let num = ui.interact(mid, id.with("number"), Sense::click());
+    pressed(ui, mid, &num, 0.0, t.on_surface);
+    let text = crate::i18n::integer(u64::from(*value));
+    let g = label_galley(
+        ui,
+        &text,
+        Type::TitleMedium.font(),
+        t.on_surface,
+        mid.width(),
+    );
+    let gs = g.size();
+    ui.painter()
+        .galley(mid.center() - gs / 2.0, g, t.on_surface);
+    crate::winui::expose(&num, egui::Role::SpinButton, &text, true, None);
+    num.clicked()
+}
+
+/// Material's search bar at `rect` (56 dp tall, fully rounded, filled): the search icon, the
+/// field with its hint, a clear button once something is typed. The field's response.
+pub fn search_bar(ui: &mut Ui, rect: Rect, id: Id, query: &mut String, hint: &str) -> Response {
+    let t = tones();
+    ui.painter()
+        .rect_filled(rect, rect.height() / 2.0, t.container_high);
+    icon(
+        ui.painter(),
+        pos2(start_x(rect, 28.0), rect.center().y),
+        dp::ICON,
+        Ico::Search,
+        t.on_surface_variant,
+        1.8,
+    );
+    let clear = !query.is_empty();
+    let end_room = if clear { 52.0 } else { 16.0 };
+    let field = if rtl() {
+        Rect::from_min_max(
+            pos2(rect.min.x + end_room, rect.min.y),
+            pos2(rect.max.x - 52.0, rect.max.y),
+        )
+    } else {
+        Rect::from_min_max(
+            pos2(rect.min.x + 52.0, rect.min.y),
+            pos2(rect.max.x - end_room, rect.max.y),
+        )
+    };
+    let resp = ui.put(
+        field,
+        egui::TextEdit::singleline(query)
+            .font(Type::BodyLarge.font())
+            .text_color(t.on_surface)
+            .frame(egui::Frame::NONE)
+            .hint_text(hint)
+            .align(egui::Align2([
+                if rtl() {
+                    egui::Align::RIGHT
+                } else {
+                    egui::Align::LEFT
+                },
+                egui::Align::Center,
+            ]))
+            .id(id.with("field")),
+    );
+    if clear
+        && icon_button(
+            ui,
+            pos2(end_x(rect, 28.0), rect.center().y),
+            id.with("clear"),
+            Ico::Close,
+            crate::i18n::t("Clear"),
+            t.on_surface_variant,
+        )
+        .clicked()
+    {
+        query.clear();
+    }
+    resp
+}
+
+/// An empty list's state in `rect`: its icon (72 dp), a title (Title Medium), a line of help
+/// (Body Medium), and one filled button for the next step. True when the button was tapped.
+pub fn empty_state(
+    ui: &mut Ui,
+    rect: Rect,
+    ico: Ico,
+    title: &str,
+    body: &str,
+    action: Option<&str>,
+) -> bool {
+    let t = tones();
+    let w = (rect.width() - 64.0).max(120.0);
+    let tg = layout_centered(ui, title, Type::TitleMedium.font(), t.on_surface, w);
+    let bg = layout_centered(ui, body, Type::BodyMedium.font(), t.on_surface_variant, w);
+    let bw = action.map_or(0.0, |a| button_width(ui, a));
+    let total = 72.0
+        + 16.0
+        + tg.size().y
+        + 8.0
+        + bg.size().y
+        + if action.is_some() { 24.0 + 40.0 } else { 0.0 };
+    let mut y = rect.center().y - total / 2.0;
+    icon(
+        ui.painter(),
+        pos2(rect.center().x, y + 36.0),
+        72.0,
+        ico,
+        t.on_surface_variant,
+        1.4,
+    );
+    y += 72.0 + 16.0;
+    let th = tg.size().y;
+    ui.painter()
+        .galley(pos2(rect.center().x, y), tg, t.on_surface);
+    y += th + 8.0;
+    let bh = bg.size().y;
+    ui.painter()
+        .galley(pos2(rect.center().x, y), bg, t.on_surface_variant);
+    y += bh + 24.0;
+    match action {
+        Some(a) => {
+            let b = Rect::from_min_size(pos2(rect.center().x - bw / 2.0, y), vec2(bw, 40.0));
+            button(
+                ui,
+                b,
+                Id::unique(("kit-empty", title)),
+                a,
+                Style::Filled,
+                true,
+                false,
+            )
+            .clicked()
+        }
+        None => false,
+    }
+}
+
+/// `text` wrapped at `width` and centred on the x it is drawn at.
+fn layout_centered(
+    ui: &Ui,
+    text: &str,
+    font: FontId,
+    color: Color32,
+    width: f32,
+) -> std::sync::Arc<egui::Galley> {
+    let mut job = egui::text::LayoutJob::simple(text.to_owned(), font, color, width);
+    job.halign = egui::Align::Center;
+    ui.painter().layout_job(job)
+}
+
 // ---- the parts' review page -----------------------------------------------------------------
 
 /// Every part above on one page, as the phone's pages use them: their review page (`/show
@@ -1888,12 +2409,19 @@ pub struct Parts {
     sheet: bool,
     snack: Option<Snack>,
     chosen: Option<usize>,
+    slider: f32,
+    stepper: u32,
+    tab: usize,
+    query: String,
+    chip: usize,
 }
 
 impl Parts {
     pub fn new() -> Self {
         Parts {
             switch_on: true,
+            slider: 512.0,
+            stepper: 8,
             ..Default::default()
         }
     }
@@ -1963,6 +2491,7 @@ impl Parts {
                 ui.spacing_mut().item_spacing.y = 0.0;
                 self.rows(ui);
                 self.buttons(ui);
+                self.more(ui);
                 section_header(ui, "Loaders");
                 let w = ui.available_width();
                 let (r, _) = ui.allocate_exact_size(vec2(w, 40.0), Sense::hover());
@@ -2173,6 +2702,83 @@ impl Parts {
                 }
             }
         }
+        divider(ui, dp::MARGIN);
+    }
+
+    /// Tabs, chips, the search bar, a slider, a stepper and an empty state.
+    fn more(&mut self, ui: &mut Ui) {
+        let tr = crate::i18n::t;
+        let w = ui.available_width();
+        section_header(ui, "Tabs, chips, search");
+        let (r, _) = ui.allocate_exact_size(vec2(w, 48.0), Sense::hover());
+        let labels = [tr("General"), tr("Torrents"), tr("Videos")];
+        if let Some(k) = tabs(ui, r, Id::unique("parts-tabs"), &labels, self.tab) {
+            self.tab = k;
+        }
+        let (r, _) = ui.allocate_exact_size(vec2(w, 56.0), Sense::hover());
+        let mut x = dp::MARGIN;
+        for (k, label) in [tr("All"), tr("Video"), tr("Torrents")]
+            .into_iter()
+            .enumerate()
+        {
+            let cw = chip_width(ui, label, self.chip == k);
+            let cr = from_start(start_x(r, x), r.center().y - 16.0, cw, 32.0);
+            if chip(ui, cr, Id::unique(("parts-chip", k)), label, self.chip == k).clicked() {
+                self.chip = k;
+            }
+            x += cw + 8.0;
+        }
+        let (r, _) = ui.allocate_exact_size(vec2(w, 72.0), Sense::hover());
+        let bar = r.shrink2(vec2(dp::MARGIN, 8.0));
+        let _ = search_bar(
+            ui,
+            bar,
+            Id::unique("parts-search"),
+            &mut self.query,
+            tr("Find"),
+        );
+        section_header(ui, "Slider, stepper");
+        let (r, _) = ui.allocate_exact_size(vec2(w, 56.0), Sense::hover());
+        let unit = tr("KBytes/sec");
+        let _ = slider(
+            ui,
+            r.shrink2(vec2(dp::MARGIN, 0.0)),
+            Id::unique("parts-slider"),
+            &mut self.slider,
+            0.0..=2048.0,
+            64.0,
+            &|v| format!("{} {unit}", v as u32),
+        );
+        let (r, _) = ui.allocate_exact_size(vec2(w, 64.0), Sense::hover());
+        let sr = from_start(start_x(r, dp::MARGIN), r.min.y + 8.0, 160.0, 48.0);
+        let _ = stepper(
+            ui,
+            sr,
+            Id::unique("parts-stepper"),
+            &mut self.stepper,
+            1,
+            32,
+        );
+        section_header(ui, "Empty state, FAB");
+        let (r, _) = ui.allocate_exact_size(vec2(w, 300.0), Sense::hover());
+        let _ = empty_state(
+            ui,
+            r,
+            Ico::Download,
+            tr("No downloads yet"),
+            tr(
+                "Share a link to Mister Download Manager from any app, or copy it and tap Add link.",
+            ),
+            Some(tr("Add link")),
+        );
+        let (r, _) = ui.allocate_exact_size(vec2(w, 88.0), Sense::hover());
+        let _ = fab(
+            ui,
+            pos2(end_x(r, dp::MARGIN), r.max.y - 16.0),
+            Id::unique("parts-fab"),
+            Ico::Plus,
+            tr("Add link"),
+        );
         divider(ui, dp::MARGIN);
     }
 

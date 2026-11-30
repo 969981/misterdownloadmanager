@@ -1231,13 +1231,15 @@ enum Popup {
     Node(Option<View>),
     /// The phone layout's "more" button: the commands its bars don't show (phone.rs).
     PhoneMore,
-    /// The phone's Settings page, Look: the themes (phone.rs).
-    PhoneLook,
 }
 
 // The main window in a phone's layout (Android).
 #[path = "phone.rs"]
 pub(crate) mod phone;
+#[path = "phonesettings.rs"]
+pub(crate) mod phonesettings;
+#[path = "phonetorrent.rs"]
+pub(crate) mod phonetorrent;
 
 // The aria2 RPC's questions (#2171), answered from the list.
 #[path = "aria2.rs"]
@@ -3766,6 +3768,35 @@ impl App {
                 self.phone_pages.push(phone::PhonePage::Parts(Box::new(
                     crate::phonekit::Parts::new().with(tab),
                 )));
+            }
+            // The phone's page of the first torrent in the list, on one of its tabs
+            // (`phone-torrent:peers`).
+            "phone-torrent" => {
+                if let Some(id) = self
+                    .items
+                    .iter()
+                    .find(|i| i.torrent.is_some())
+                    .map(|i| i.id)
+                {
+                    self.phone_pages.clear();
+                    self.phone_pages.push(phone::PhonePage::Torrent(
+                        phonetorrent::TorrentPage::new(id).on(tab),
+                    ));
+                }
+            }
+            // The phone's Settings on one of its pages (`phone-settings:torrents`), or its
+            // language page (`phone-settings:language`).
+            "phone-settings" => {
+                self.phone_pages.clear();
+                phone::set_tab(ctx, phone::Tab::Settings);
+                if tab == "language" {
+                    self.phone_pages
+                        .push(phone::PhonePage::Language(Default::default()));
+                } else if let Some(sec) = phonesettings::Section::named(tab) {
+                    self.phone_pages.push(phone::PhonePage::Settings(
+                        phonesettings::SettingsPage::new(sec),
+                    ));
+                }
             }
             // Zip preview (#1775) from the newest Download File Info, as its Preview opens it.
             "zip-preview" => self.zip_preview_asked = Some(tab.parse().unwrap_or(0)),
@@ -11776,7 +11807,6 @@ impl App {
             ),
             Popup::Node(node) => (self.node_entries(node), None),
             Popup::PhoneMore => (self.phone_more_entries(), None),
-            Popup::PhoneLook => (vec![self.theme_menu()], None),
             Popup::DropTarget => (
                 vec![
                     MenuEntry::Item("Show Mister Download Manager", Cmd::ShowMain, true, false),
@@ -14615,7 +14645,7 @@ impl App {
                 Outcome::Closed => {
                     self.lang_picker = None;
                     crate::theme::interface_fonts(ctx);
-                    // Cancelled on the first start: Windows' language, and don't ask again.
+                    // Cancelled on the first start: the system's language, and don't ask again.
                     if first {
                         self.settings.language_asked = true;
                         self.dirty = true;
