@@ -166,6 +166,7 @@ These changes come in version 0.6.0.
 
 ### Fixed
 
+- **macOS dates and times follow the system region** ([#2154](https://github.com/anefzaoui/misterdownloadmanager/issues/2154)): **Options → Regional** uses the Mac’s date order, clock format and first day of the week when set to follow the system.
 - **A video chosen in Download video starts at once** ([#2201](https://github.com/anefzaoui/misterdownloadmanager/issues/2201)): the download now starts from the look-up the window just made, as one chosen from the browser's Download video button already did, instead of having yt-dlp read the page a second time while its row sat at 0 bytes (about 9 seconds on a phone's emulator, more on a phone).
 - **The video tool's errors in plain words** ([#2205](https://github.com/anefzaoui/misterdownloadmanager/issues/2205)): a page that came cut short (Instagram's "IncompleteRead") is read once more, and if it fails again Download video says so plainly; a site that wants a sign-in (Vimeo's "Use --cookies...") is said as such; and yt-dlp's "please report this issue" and command-line advice are left out of what's shown.
 - **TikTok videos download again** ([#2204](https://github.com/anefzaoui/misterdownloadmanager/issues/2204)): they failed at 0 bytes with "server answered 403 Forbidden". yt-dlp hands MDM a video's cookies with some values in quotes, as Python writes them, and MDM sent those quotes to the site's video servers, which refused them. The cookies now go as the site set them.
