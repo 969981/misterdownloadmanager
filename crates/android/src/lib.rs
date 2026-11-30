@@ -10,6 +10,8 @@
 
 use std::path::PathBuf;
 
+mod browser;
+
 use egui_winit::winit::platform::android::activity::AndroidApp;
 use jni::objects::{JObject, JString, JValue};
 use jni::{Env, JavaVM, jni_sig, jni_str};
@@ -313,6 +315,15 @@ impl mdm_app::android::Host for JavaHost {
         if let Err(e) = self.call("restart", [None; 4]) {
             log::warn!("starting the app again: {e}");
         }
+    }
+
+    fn browser(
+        &self,
+        op: &str,
+        a: Option<&str>,
+        b: Option<&str>,
+    ) -> Result<Option<String>, String> {
+        self.call("browser", [Some(op), a, b, None])
     }
 
     fn ui(&self, what: &str, arg: Option<&str>) {
