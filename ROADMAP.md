@@ -571,6 +571,11 @@ Bug fixes from the first days of 0.5.0, a Safari extension, and more file types.
 
 Everything below ships together, in version 0.6.0, the next release.
 
+- ✅ **aria2's RPC**: AriaNg, browser add-ons made for aria2, NAS tools and scripts send their
+  downloads to MDM over aria2's JSON-RPC (HTTP and WebSocket, with its notifications), off by
+  default, with a secret, this computer only unless the local network is allowed
+  (**Options → Remote → aria2 RPC...**, `MDM_ARIA2=on` on a server)
+  ([#2171](https://github.com/anefzaoui/misterdownloadmanager/issues/2171))
 - ✅ **Send to device**: right-click a download → **Send to ▸** a paired phone or computer (and
   **Send to** in Download File Info and Download video); devices on the network found with
   DNS-SD, paired with the code they show; an unfinished download goes as its address with its
@@ -2457,6 +2462,9 @@ Everything below ships together, in version 0.6.0, the next release.
   or the page's own controls or header are there, inside only where neither fits (full screen); a
   spot chosen for a site stays, and **Put the button back in its corner** returns it outside
   ([#2170](https://github.com/anefzaoui/misterdownloadmanager/issues/2170))
+- ✅ TikTok videos downloading again: the cookies yt-dlp hands over sent as the site set them,
+  not in the quotes Python writes them with, which TikTok's video servers refused
+  ([#2204](https://github.com/anefzaoui/misterdownloadmanager/issues/2204))
 
 ## Being worked on
 
@@ -2490,7 +2498,12 @@ These ship in a later version, when they're ready.
   phone's own design in MDM's colours (in review: the Downloads page with its summary, chips
   and bottom bar, Settings, Add a link as a sheet, a download's page with the segment bar,
   Download video's choices as rows, touch-sized everywhere, light and dark as the phone is;
-  the Browser page waits for the phone's browser); its release
+  the Browser page waits for the phone's browser); the phone's own browser (in review: tabs
+  in a grid or a list, private tabs, find in page, desktop site, history, the page's downloads
+  and videos handed to MDM, never YouTube in the Google Play edition, and an ad and tracker
+  blocker on by default, adblock-rust over EasyList and EasyPrivacy, with a shield per site,
+  [#2211](https://github.com/anefzaoui/misterdownloadmanager/issues/2211));
+  its release
   build and signing (in review: the Google Play edition's app bundle and the full edition's
   APKs for each processor, signed, their version code from git, checked as the stores read
   them, and built unsigned in CI); faster Android builds (in review: a test build for a phone
@@ -2502,6 +2515,27 @@ These ship in a later version, when they're ready.
   privacy policy link in the app, an emulator run on Android 16 in CI); the video tool started
   once in the background after the app's start, so a first look-up doesn't pay its cold start
   (in review); then its releases. With
+  privacy policy link in the app, an emulator run on Android 16 in CI); the phone's interface
+  rebuilt as a native Android app's, in three steps (in review: its shared parts first, as
+  Material 3 measures them: full-width rows a thumb can hit, top and bottom bars, sheets,
+  dialogs, a snackbar with Undo, and loaders that show only for a real wait; edge to edge
+  behind the system bars; text that follows Android's font size; a launch screen in the app's
+  own colours until its first frame; then Settings as pages of rows with a searchable language
+  list, then the Downloads screens); then its releases. With
+  privacy policy link in the app, an emulator run on Android 16 in CI); a video chosen in
+  Download video starting from its look-up instead of reading the page again, its stages
+  (getting the video, merging, finishing) for the phone's rows to name, and the video tool's
+  errors in plain words (in review); what the 0.6.0 preview's test pass found (in review:
+  downloads going on when the app is swiped away from Recents, nothing downloading before Start
+  download, and Download later's queue panel cancelled leaving a download running as it was);
+  the phone's interface rebuilt as a native Android app's, in three steps (in review: its shared
+  parts first, as Material 3 measures them: full-width rows a thumb can hit, top and bottom
+  bars, sheets, dialogs, a snackbar with Undo, and loaders that show only for a real wait; edge
+  to edge behind the system bars; text that follows Android's font size; a launch screen in the
+  app's own colours until its first frame; then Settings as pages of rows with a searchable
+  language list, choices as dialogs and menus as sheets, the colours following the theme; then
+  the Downloads list with honest stages, failed rows with Retry, and a torrent's tabs); then its
+  releases. With
   it, Send to device from and to the phone
   ([#2141](https://github.com/anefzaoui/misterdownloadmanager/issues/2141))
 
