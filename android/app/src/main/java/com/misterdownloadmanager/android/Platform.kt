@@ -49,6 +49,9 @@ object Platform {
 
     private var listening = false
 
+    /** Whether MainActivity started the app in this process (the browser needs it running). */
+    fun ready(): Boolean = this::app.isInitialized
+
     fun init(activity: Activity) {
         app = activity.applicationContext
         this.activity = WeakReference(activity)
@@ -113,6 +116,8 @@ object Platform {
                 Restart.now(activity.get() ?: app, null)
                 "ok:"
             }
+            // The phone's browser (crates/app/src/phonebrowser.rs): open it, its settings.
+            "browser" -> Browser.call(activity.get() ?: app, a.orEmpty(), b, c)
             // No screen and nothing runs any more (MainActivity.onDestroy kept the app for its
             // downloads): the process ends, the running downloads' notifications with it.
             "exit" -> {

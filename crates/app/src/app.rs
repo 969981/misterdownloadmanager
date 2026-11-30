@@ -4315,7 +4315,7 @@ impl App {
     }
 
     /// A command from the command line, a second launch, or the browser (ipc.rs).
-    fn handle_command(&mut self, cmd: ipc::Command, ctx: &egui::Context) {
+    pub(crate) fn handle_command(&mut self, cmd: ipc::Command, ctx: &egui::Context) {
         if cmd.exit {
             self.run(Cmd::Exit, None, ctx);
             return;
