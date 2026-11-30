@@ -44,7 +44,7 @@
   },
   "008a1228b5d2abb6": {
    "source": "MDM remembers the columns, their widths and the sort order. A list from an earlier version gets <g1>Save To</g1> at its end (shown) and <g2>Download duration</g2> after <g3>Time left</g3> (hidden by default); right-click any column title or open <g4>Columns...</g4> to show or hide them.",
-   "text": "O MDM memoriza as colunas, as suas larguras e a ordem de organização. Uma lista de uma versão anterior obtém <g1>Guardar em</g1> no seu fim (mostrado) e <g2>Duração da transferência</g2> após <g3>Tempo restante</g3> (oculto por predefinição); clique com o botão direito do rato em qualquer título de coluna ou abra <g4>Colunas...</g4> para as mostrar ou ocultar."
+   "text": "O MDM memoriza as colunas, as suas larguras e a ordem de organização. Uma lista de uma versão anterior tem <g1>Guardar em</g1> no fim (visível) e <g2>Duração da transferência</g2> depois de <g3>Tempo restante</g3> (oculto por predefinição); clique com o botão direito do rato em qualquer título de coluna ou abra <g4>Colunas...</g4> para as mostrar ou ocultar."
   },
   "00a7253abb008136": {
    "source": "Report a problem with a translation →",
@@ -304,7 +304,7 @@
   },
   "03f69ec578a8eefc": {
    "source": "<g1>AriaNg</g1>, the web page many people use to control aria2, shows MDM's downloads and adds to them: point its RPC settings at MDM and tick <g2>Let web pages use it</g2>. Browser add-ons that send their downloads to aria2 send them to MDM the same way, and a script needs a few lines of JSON. NAS users set it with <x3/> on <g4>a server without a window</g4>.",
-   "text": "<g1>AriaNg</g1>, a página web que muitas pessoas usam para controlar o aria2, mostra as transferências do MDM e adiciona-lhes: aponte as suas definições de RPC para o MDM e selecione <g2>Permitir que as páginas web o usem</g2>. Os suplementos do navegador que enviam as suas transferências para o aria2 enviam-nas para o MDM da mesma forma, e um script precisa de algumas linhas de JSON. Os utilizadores de NAS configuram-no com <x3/> num <g4>servidor sem janela</g4>."
+   "text": "<g1>AriaNg</g1>, a página web que muitas pessoas usam para controlar o aria2, mostra as transferências do MDM e adiciona-as: aponte as suas definições de RPC para o MDM e selecione <g2>Permitir que as páginas web o usem</g2>. Os suplementos do navegador que enviam as suas transferências para o aria2 enviam-nas para o MDM da mesma forma, e um script precisa de algumas linhas de JSON. Os utilizadores de NAS configuram-no com <x3/> num <g4>servidor sem janela</g4>."
   },
   "03f8c46be74abce4": {
    "source": "<g1>Where a download's server is</g1> (<g2>#140</g2>): <g3>Download File Info</g3>, the progress window and <g4>Properties</g4> show the server's country, with its flag, and its round trip, such as <g5>about 24 ms (near)</g5>, in green, amber or red. The country comes from a table that ships with MDM (<g6>IP to Country Lite by DB-IP</g6>, CC BY 4.0, refreshed with each release), looked up on the computer: no address is sent anywhere. The time is measured from the download's own connections, with nothing extra sent. Through a proxy MDM says so instead of guessing, and a CDN's server (Cloudflare, CloudFront, Fastly, Akamai and others) is said to be the CDN's, not the site owner's. Properties keeps what the last run saw. MDM is about 770 KB larger (the table 674 KB, the flags 95 KB).",
@@ -992,7 +992,7 @@
   },
   "0bc792cb600aca13": {
    "source": "The options an add takes, as aria2 writes them:",
-   "text": "As opções que uma adição aceita, como o aria2 as escreve:"
+   "text": "As opções que uma adição recebe, como o aria2 as escreve:"
   },
   "0bf05d42ffbd0dfa": {
    "source": "<g1>The DNS you choose.</g1> With a DNS other than the system's in <g2>Options → Connection → DNS</g2> (Cloudflare, Google, Quad9, AdGuard, NextDNS or your own), MDM asks it, over HTTPS, TLS or TCP, for the addresses of the servers it downloads from. That service sees those names and your IP address, under its own privacy terms.",
@@ -1080,7 +1080,7 @@
   },
   "0ced7f462d56f19b": {
    "source": "Many programs hand downloads to aria2 over its JSON-RPC. MDM answers the same calls, so AriaNg, the add-ons and userscripts made for aria2, NAS dashboards and your scripts send their downloads to MDM instead, with nothing to change on their side but the address and the secret.",
-   "text": "Muitos programas entregam transferências ao aria2 através do seu JSON-RPC. O MDM responde às mesmas chamadas, pelo que o AriaNg, os suplementos e scripts de utilizador criados para o aria2, os painéis de NAS e os seus scripts enviam as suas transferências para o MDM, sem que seja necessário alterar nada do seu lado, a não ser o endereço e o segredo."
+   "text": "Muitos programas entregam transferências ao aria2 através do seu JSON-RPC. O MDM responde às mesmas chamadas, por isso o AriaNg, os suplementos e scripts de utilizador criados para o aria2, os painéis de NAS e os seus scripts enviam as suas transferências para o MDM, sem que seja preciso mudar nada do seu lado, a não ser o endereço e o segredo."
   },
   "0d03d14add627780": {
    "source": "That is already your rating. Pick another number of stars to change it.",
@@ -1284,7 +1284,7 @@
   },
   "100d4e493d69a8c6": {
    "source": "MDM for Android comes in two editions: the full one (GitHub, F-Droid), which downloads every address as the desktop does, and the Google Play one, which <g1>never downloads from YouTube or its video servers</g1> (<x2/>, <x3/>, <x4/>, <x5/>), whoever sends the address. A computer sending such a download to a Play edition knows it (each MDM says its edition when asked) and downloads it itself, then hands the finished file over: the phone receives a file from your own paired computer and never contacts YouTube. If the address is sent anyway, the phone refuses it.",
-   "text": "O MDM para Android vem em duas edições: a completa (GitHub, F-Droid), que transfere todos os endereços como a versão para computador, e a do Google Play, que <g1>nunca transfere do YouTube ou dos seus servidores de vídeo</g1> (<x2/>, <x3/>, <x4/>, <x5/>), independentemente de quem envia o endereço. Um computador que envia tal transferência para uma edição Play sabe disso (cada MDM diz a sua edição quando perguntado) e transfere-a ele próprio, depois entrega o ficheiro concluído: o telemóvel recebe um ficheiro do seu próprio computador emparelhado e nunca contacta o YouTube. Se o endereço for enviado de qualquer forma, o telemóvel recusa-o."
+   "text": "O MDM para Android vem em duas edições: a completa (GitHub, F-Droid), que transfere todos os endereços como a versão para computador, e a do Google Play, que <g1>nunca transfere do YouTube ou dos seus servidores de vídeo</g1> (<x2/>, <x3/>, <x4/>, <x5/>), independentemente de quem envia o endereço. Um computador que envia tal transferência para uma edição Play sabe disso (cada MDM diz a sua edição quando questionado) e transfere-a ele próprio, depois entrega o ficheiro concluído: o telemóvel recebe um ficheiro do seu próprio computador emparelhado e nunca contacta o YouTube. Se o endereço for enviado de qualquer forma, o telemóvel recusa-o."
   },
   "101d3ce9bd048a45": {
    "source": "<g1>Check for updates</g1>: the release notes scroll (the wheel, a trackpad, their scroll bar, and the arrow, Page and Home/End keys); their lines no longer break mid-sentence, and links show as their text (issue #5).",
@@ -1296,7 +1296,7 @@
   },
   "107b184bab0a201e": {
    "source": "As aria2 (MDM saves its list by itself).",
-   "text": "Como o aria2 (o MDM guarda a sua lista por si mesmo)."
+   "text": "Como o aria2 (o MDM guarda a sua lista por si só)."
   },
   "10825ce1e4e377bf": {
    "source": "Tasks → Import → From IDM export file",
@@ -1708,7 +1708,7 @@
   },
   "156effe48a5051f6": {
    "source": "<g1>Videos' sound</g1> — the language a video's sound comes in when the site has it in several (dubbed videos): <g2>Each video's original</g2> (the default), or a language, which every video looked up and every playlist downloads with when it has it. A video without it comes with its original sound, and <g3>Download video</g3> can choose another for one video (<g4>The sound's language</g4>).",
-   "text": "<g1>Som dos vídeos</g1> — o idioma em que o som de um vídeo é apresentado quando o site o tem em vários (vídeos dobrados): <g2>Original de cada vídeo</g2> (a predefinição), ou um idioma, que cada vídeo pesquisado e cada lista de reprodução transfere quando o tem. Um vídeo sem ele vem com o seu som original, e <g3>Transferir vídeo</g3> pode escolher outro para um vídeo (<g4>Idioma do som</g4>)."
+   "text": "<g1>Som dos vídeos</g1> — o idioma do som de um vídeo quando o site o tem em vários (vídeos dobrados): <g2>Original de cada vídeo</g2> (a predefinição), ou um idioma, que cada vídeo pesquisado e cada lista de reprodução transfere quando o tem. Um vídeo sem ele vem com o seu som original, e <g3>Transferir vídeo</g3> pode escolher outro para um vídeo (<g4>Idioma do som</g4>)."
   },
   "1570f55bb1a43ac7": {
    "source": "Queue big files during the day and let MDM download them at night, when nobody needs the connection. It can turn the computer off when it is done.",
@@ -1996,7 +1996,7 @@
   },
   "1943ab260b03b984": {
    "source": "A download takes your cookies with it, as the browser sends them: those of the link's site, and of every site the link sent the browser on to (a sign-in step, a file host's download server), the one the download ended at included, with the page's partitioned cookies. Cookies a site sets along the way are kept for the next step, as a browser keeps them. Each site only ever gets its own cookies, and none go from a secure (https) address down to a plain http one.",
-   "text": "Uma transferência leva os seus cookies consigo, tal como o navegador os envia: os do site do link e de todos os sites para os quais o link enviou o navegador (um passo de início de sessão, um servidor de transferência de um anfitrião de ficheiros), incluindo aquele onde a transferência terminou, com os cookies particionados da página. Os cookies que um site define ao longo do caminho são mantidos para o próximo passo, tal como um navegador os mantém. Cada site só recebe os seus próprios cookies, e nenhum passa de um endereço seguro (https) para um endereço http simples."
+   "text": "Uma transferência leva os seus cookies consigo, tal como o navegador os envia: os do site do link e de todos os sites para os quais o link enviou o navegador (um passo de início de sessão, um servidor de transferência de um anfitrião de ficheiros), incluindo aquele onde a transferência terminou, com os cookies particionados da página. Os cookies que um site define ao longo do caminho são mantidos para o passo seguinte, tal como um navegador os mantém. Cada site só recebe os seus próprios cookies, e nenhum passa de um endereço seguro (HTTPS) para um endereço HTTP simples."
   },
   "1958a01b370ca326": {
    "source": "It is most likely a false alarm. Some antivirus programs judge a program they don't know by an educated guess, not by a known virus: detection names such as <x1/>, <x2/>, <x3/> or <x4/> mean such a guess. What they flag most is a new download few people have run yet, from a small project, without a publisher's signature; MDM's installer isn't code-signed yet. On VirusTotal, a handful of engines flagging a new setup while most stay clean is the usual sign of a false positive.",
@@ -2312,7 +2312,7 @@
   },
   "1d0ee9eee63e6f99": {
    "source": "<g1>Web pages kept out.</g1> A request must be sent to one of this computer's names or addresses, so a web page that points its own name at your computer (DNS rebinding) is refused. A web page of another site can't call it, nor read its answers, unless you tick <g2>Let web pages use it</g2>; even then, only with the secret. JSONP isn't answered. A WebSocket must send a call with the secret within 10 seconds or it is closed, and it is told of downloads only after it has.",
-   "text": "<g1>Páginas web excluídas.</g1> Uma solicitação deve ser enviada para um dos nomes ou endereços deste computador, então uma página web que aponta o seu próprio nome para o seu computador (DNS rebinding) é recusada. Uma página web de outro site não pode chamá-lo, nem ler as suas respostas, a menos que selecione <g2>Permitir que as páginas web o utilizem</g2>; mesmo assim, apenas com a palavra-passe. JSONP não é respondido. Um WebSocket deve enviar uma chamada com a palavra-passe dentro de 10 segundos ou é fechado, e é informado das transferências apenas depois de o fazer."
+   "text": "<g1>Páginas web excluídas.</g1> Uma solicitação deve ser enviada para um dos nomes ou endereços deste computador, para que uma página web que aponte o seu próprio nome para o seu computador (DNS rebinding) seja recusada. Uma página web de outro site não pode chamá-lo, nem ler as suas respostas, a menos que selecione <g2>Permitir que páginas web o usem</g2>; mesmo assim, apenas com o segredo. JSONP não é respondido. Um WebSocket deve enviar uma chamada com o segredo em 10 segundos ou é fechado, e é informado das transferências apenas depois de o ter feito."
   },
   "1d26bf9aebfa246c": {
    "source": "The main window in Arabic, laid out right to left.",
@@ -2514,6 +2514,10 @@
    "source": "Download Mister Download Manager 0.5.2 — free for Windows, macOS and Linux",
    "text": "Transferir Mister Download Manager 0.5.2 — grátis para Windows, macOS e Linux"
   },
+  "200ca60723e2fbc1": {
+   "source": "<g1>Move it</g1>: drag it by its dots to any spot over the video, to a corner or edge, or elsewhere outside the player, above, under or beside it (for a site that covers its player or draws its own controls where the button would be); near an edge or outside, the edge and the spots it snaps to (the corners and the middle) show. Outside the player it stays inside on that edge when the window has no room there (a player at the top of the window, full screen). It stays where you put it on that site; the menu's <g2>Put the button back in its corner</g2> brings it back to its own place outside the player, and the add-on's popup has <g3>Settings → Download button over videos → Reset</g3> for every site (its filters too).",
+   "text": "<g1>Mover</g1>: arraste-o pelos seus pontos para qualquer local sobre o vídeo, para um canto ou borda, ou para outro local fora do leitor, acima, abaixo ou ao lado (para um site que cobre o seu leitor ou desenha os seus próprios controlos onde o botão estaria); perto de uma borda ou fora, a borda e os pontos a que se ajusta (os cantos e o meio) são mostrados. Fora do leitor, permanece dentro dessa borda quando a janela não tem espaço lá (um leitor no topo da janela, ecrã completo). Permanece onde o colocou nesse site; o menu <g2>Colocar o botão de volta no seu canto</g2> fá-lo regressar ao seu próprio lugar fora do leitor, e o pop-up do suplemento tem <g3>Definições → Botão de transferência sobre vídeos → Repor</g3> para cada site (os seus filtros também)."
+  },
   "205082935db97950": {
    "source": "It works with assistants that support MCP, the Model Context Protocol: Claude Desktop, Claude Code, Cursor, VS Code and others.",
    "text": "Funciona com assistentes que suportam MCP, o Model Context Protocol: Claude Desktop, Claude Code, Cursor, VS Code e outros."
@@ -2524,7 +2528,7 @@
   },
   "2059c6bd482215a1": {
    "source": "<g1>aria2 RPC...</g1> — programs made for aria2 (AriaNg, browser add-ons, scripts) send their downloads to MDM: on or off (off by default), its port (6800), whether the local network and web pages may call it, and its secret. Beside the button, what it does now. See <g2>Use MDM as an aria2 RPC server</g2>.",
-   "text": "<g1>RPC aria2...</g1> — programas feitos para aria2 (AriaNg, suplementos de navegador, scripts) enviam as suas transferências para o MDM: ativado ou desativado (desativado por predefinição), a sua porta (6800), se a rede local e as páginas web podem chamá-lo, e o seu segredo. Ao lado do botão, o que faz agora. Consulte <g2>Usar o MDM como um servidor RPC aria2</g2>."
+   "text": "<g1>RPC aria2...</g1> — os programas feitos para aria2 (AriaNg, suplementos de navegador, scripts) enviam as suas transferências para o MDM: ativado ou desativado (desativado por predefinição), a sua porta (6800), se a rede local e as páginas web podem chamá-lo e o seu segredo. Ao lado do botão, o que faz agora. Consulte <g2>Utilizar o MDM como um servidor RPC aria2</g2>."
   },
   "20614bb35ecf2799": {
    "source": "It notes where page loads' redirects started and ended (in memory, for two minutes), so MDM gets the address you clicked, not only where it led.",
@@ -2564,7 +2568,7 @@
   },
   "20b8ddc4a8565539": {
    "source": "<g1>Let web pages use it (AriaNg in a browser tab)</g1> — off: programs, scripts and browser add-ons can call MDM, but a web page of another site can't (as aria2 without its <x2/>). Tick it to use AriaNg in a browser tab.",
-   "text": "<g1>Permitir que as páginas web o utilizem (AriaNg num separador do navegador)</g1> — desativado: programas, scripts e suplementos do navegador podem chamar o MDM, mas uma página web de outro site não pode (como o aria2 sem o seu <x2/>). Marque-o para usar o AriaNg num separador do navegador."
+   "text": "<g1>Permitir que as páginas web o utilizem (AriaNg num separador do navegador)</g1> — desativado: programas, scripts e suplementos de navegador podem chamar o MDM, mas uma página web de outro site não pode (como o aria2 sem o seu <x2/>). Marque esta opção para usar o AriaNg num separador do navegador."
   },
   "20bfe390ea3f70e6": {
    "source": "Can I use it without installing it?",
@@ -2580,7 +2584,7 @@
   },
   "20e88b64287fefa7": {
    "source": "<g1>Secret</g1> — what every call carries, aria2's \"RPC secret token\". MDM makes a long random one the first time; <g2>Copy secret</g2> copies it, <g3>New secret</g3> makes another (programs then need the new one), and you can type your own (at least 16 characters, no spaces).",
-   "text": "<g1>Palavra-passe</g1> — o que cada chamada transporta, o «token secreto RPC» do aria2. O MDM gera uma palavra-passe aleatória longa na primeira vez; <g2>Copiar palavra-passe</g2> copia-a, <g3>Nova palavra-passe</g3> gera outra (os programas precisarão da nova) e pode introduzir a sua (pelo menos 16 carateres, sem espaços)."
+   "text": "<g1>Segredo</g1> — o que cada chamada transporta, o \"token secreto RPC\" do aria2. O MDM cria um longo e aleatório na primeira vez; <g2>Copiar segredo</g2> copia-o, <g3>Novo segredo</g3> cria outro (os programas precisarão então do novo), e pode digitar o seu próprio (pelo menos 16 caracteres, sem espaços)."
   },
   "20f267a167115451": {
    "source": "<g1>Direct3D 12, Vulkan and Metal support:</g1> MDM draws with Direct3D 12 on Windows; Vulkan on Linux and Metal on macOS are options.",
@@ -2772,7 +2776,7 @@
   },
   "23166e908cba2fd2": {
    "source": "<g1>Folders.</g1> A program on this computer may choose any folder, as MDM's command line can, but a network share (<x2/>) only when it is one of MDM's download folders. Everyone else (a web page, a browser add-on, a device on the local network) may only choose one of MDM's download folders or a folder inside one, never a network share or a <x3/> path. A file's name is always a plain name.",
-   "text": "<g1>Pastas.</g1> Um programa neste computador pode escolher qualquer pasta, como a linha de comandos do MDM pode, mas uma partilha de rede (<x2/>) apenas quando é uma das pastas de transferência do MDM. Todos os outros (uma página web, um suplemento de navegador, um dispositivo na rede local) só podem escolher uma das pastas de transferência do MDM ou uma pasta dentro de uma, nunca uma partilha de rede ou um caminho <x3/>. O nome de um ficheiro é sempre um nome simples."
+   "text": "<g1>Pastas.</g1> Um programa neste computador pode escolher qualquer pasta, como a linha de comandos do MDM pode, mas uma partilha de rede (<x2/>) apenas quando for uma das pastas de transferência do MDM. Todos os outros (uma página web, um suplemento de navegador, um dispositivo na rede local) só podem escolher uma das pastas de transferência do MDM ou uma pasta dentro de uma, nunca uma partilha de rede ou um caminho <x3/>. O nome de um ficheiro é sempre um nome simples."
   },
   "231728c894d7a9d9": {
    "source": "Changing it later",
@@ -2828,7 +2832,7 @@
   },
   "23a0195755db8cf1": {
    "source": "MDM's own browser add-on does more for MDM than these can: it hands over the cookies and page a download needs, the browser's own download once MDM has it, and videos and link lists. See <g1>Browser integration</g1>.",
-   "text": "O próprio suplemento de navegador do MDM faz mais pelo MDM do que estes podem: entrega os cookies e a página de que uma transferência precisa, a própria transferência do navegador assim que o MDM a tem, e vídeos e listas de ligações. Consulte <g1>Integração com o navegador</g1>."
+   "text": "O próprio suplemento de navegador do MDM faz mais pelo MDM do que estes podem: entrega os cookies e a página que uma transferência precisa, a própria transferência do navegador assim que o MDM a tem, e vídeos e listas de ligações. Consulte <g1>Integração com o navegador</g1>."
   },
   "23a248be6a89bd47": {
    "source": "<g1>All questions</g1><g2>Troubleshooting</g2><g3>Report an issue</g3>",
@@ -2900,7 +2904,7 @@
   },
   "2467f9b3a3d789dc": {
    "source": "Right-click a download, choose <g1>Send to</g1>, and pick a paired phone or computer: it downloads there instead. Pair once in <g2>Options → Remote → Send to devices...</g2>: the MDMs on your network are listed, no address to type, and you enter the code the other one shows. A download that isn't finished goes as its address, with its cookies and file name; a finished one goes as its file, checked at the end, and goes on where it stopped if the Wi-Fi drops. Finding a device only lists it: sending always needs the pairing.",
-   "text": "Clique com o botão direito do rato numa transferência, escolha <g1>Enviar para</g1> e selecione um telemóvel ou computador emparelhado: a transferência será feita nesse dispositivo. Emparelhe uma vez em <g2>Opções → Remoto → Enviar para dispositivos...</g2>: os MDM na sua rede são listados, sem necessidade de introduzir um endereço, e introduz o código que o outro dispositivo mostra. Uma transferência que não está concluída é enviada com o seu endereço, cookies e nome de ficheiro; uma concluída é enviada como o seu ficheiro, verificado no final, e continua de onde parou se a ligação Wi-Fi cair. Encontrar um dispositivo apenas o lista: o envio requer sempre o emparelhamento."
+   "text": "Clique com o botão direito do rato numa transferência, escolha <g1>Enviar para</g1> e selecione um telemóvel ou computador emparelhado: a transferência será feita para lá. Emparelhe uma vez em <g2>Opções → Remoto → Enviar para dispositivos...</g2>: os MDM na sua rede são listados, sem necessidade de digitar o endereço, e introduz o código que o outro dispositivo mostra. Uma transferência que não está concluída é enviada como o seu endereço, com os seus cookies e nome de ficheiro; uma concluída é enviada como o seu ficheiro, verificado no final, e continua de onde parou se a ligação Wi-Fi cair. Encontrar um dispositivo apenas o lista: o envio requer sempre o emparelhamento."
   },
   "246896eedd2eb25a": {
    "source": "<g1>Mister Download Manager</g1> appears. Make sure it is turned on.",
@@ -2956,7 +2960,7 @@
   },
   "24f19c529a71d5ab": {
    "source": "<g1>Folders shared with your account only.</g1> Sign in to Google in your browser, right-click the folder's link there and choose <g2>Download with Mister Download Manager</g2>: the browser add-on passes your Google sign-in with it, and MDM uses it for the folder's pages and its files, on Google Drive only. Pasted without one, the folder's row says <g3>Needs a sign-in</g3>.",
-   "text": "<g1>Pastas partilhadas apenas com a sua conta.</g1> Inicie sessão no Google no seu navegador, clique com o botão direito do rato na ligação da pasta e escolha <g2>Transferir com o Mister Download Manager</g2>: o suplemento do navegador passa o seu início de sessão do Google com ela, e o MDM usa-o para as páginas da pasta e os seus ficheiros, apenas no Google Drive. Colado sem um, a linha da pasta indica <g3>Requer início de sessão</g3>."
+   "text": "<g1>Pastas partilhadas apenas com a sua conta.</g1> Inicie sessão na Google no seu navegador, clique com o botão direito do rato na ligação da pasta e escolha <g2>Transferir com o Mister Download Manager</g2>: o suplemento do navegador passa o seu início de sessão da Google com ela, e o MDM usa-o para as páginas da pasta e os seus ficheiros, apenas no Google Drive. Colada sem um, a linha da pasta indica <g3>Requer início de sessão</g3>."
   },
   "24fd327a01fbb7a5": {
    "source": "An old torrent whose trackers went quiet can sit at zero peers. Turn on <g1>Add the trackers of this public list to public torrents</g1> in <g2>Tasks → Torrent settings...</g2>, and your public torrents, those already in your list and each one you add, also ask the trackers of <g3>ngosang/trackerslist</g3>'s best list, or of a list at an address you choose. MDM fetches the list once a day, through your proxy and network adapter, and keeps the last good copy, so adding a torrent never waits for it. Private torrents never get them: they may only ask their own trackers. The command line's <x4/> follows the same switch.",
@@ -3292,7 +3296,7 @@
   },
   "28f5e2c314ef25d5": {
    "source": ": <x1/> is <x2/> or <x3/> (an unknown one is taken as the strictest), <x4/> the install's id (said to paired MDMs only)",
-   "text": ": <x1/> é <x2/> ou <x3/> (um desconhecido é considerado o mais rigoroso), <x4/> o ID da instalação (dito apenas aos MDM emparelhados)"
+   "text": ": <x1/> é <x2/> ou <x3/> (um desconhecido é considerado o mais rigoroso), <x4/> o ID da instalação (dito apenas a MDMs emparelhados)"
   },
   "291af5108373e0c4": {
    "source": "MDM downloads yt-dlp, ffmpeg and gallery-dl from their official releases on GitHub. Where GitHub can't be reached or is very slow, as often in mainland…",
@@ -3324,7 +3328,7 @@
   },
   "29c0b6d1e224fa3a": {
    "source": "Send to device (automation API): the MDMs the running app sends to and those found on the network; pair with another MDM's remote control with the code it shows; send it downloads of the list (a finished one as its file) or an address; unpair, on both sides. See <g1>Send downloads to a phone or another computer</g1>.",
-   "text": "Enviar para dispositivo (API de automação): os MDM para os quais a aplicação em execução envia e os encontrados na rede; emparelhar com o controlo remoto de outro MDM com o código que este mostra; enviar-lhe transferências da lista (uma concluída como o seu ficheiro) ou um endereço; desemparelhar, em ambos os lados. Consulte <g1>Enviar transferências para um telemóvel ou outro computador</g1>."
+   "text": "Enviar para dispositivo (API de automação): os MDM para os quais a aplicação em execução envia e os que são encontrados na rede; emparelhar com o controlo remoto de outro MDM com o código que este mostra; enviar-lhe transferências da lista (uma concluída como o seu ficheiro) ou um endereço; desemparelhar, em ambos os lados. Consulte <g1>Enviar transferências para um telemóvel ou outro computador</g1>."
   },
   "29c62272ce90056c": {
    "source": "Archive extraction (#37): zip, tar, gz and xz in process; 7z and RAR through an installed 7-Zip, run as its own program; in place through HatchZip when asked. Archive tests (<x1/>, #1661): <x2/>, a ZIP in process without it, and a ZIP's damaged entries placed in the file",
@@ -3356,7 +3360,7 @@
   },
   "2a1ab6796e42f2d0": {
    "source": "If the site no longer offers that language when the download starts, the video comes with its original sound.",
-   "text": "Se o site já não oferecer esse idioma quando a transferência começar, o vídeo vem com o seu som original."
+   "text": "Se o site já não oferecer esse idioma quando a transferência começar, o vídeo virá com o seu som original."
   },
   "2a1c06f26ea84eee": {
    "source": "<g1>pywal itself:</g1> once <x2/> has run, <g3>View → Theme</g3> lists <g4>pywal</g4>, read straight from where pywal writes its colours: <x5/> (on Windows <x6/>, where winwal and pywal write it; <x7/> or <x8/> when you set them). Pick it and MDM follows your wallpaper: each time <x9/> writes new colours, MDM takes them within two seconds. It looks only at the file's date and size, every two seconds, and only while pywal is the theme. A copy added with <g10>Add a theme file…</g10> keeps the colours it had.",
@@ -3608,7 +3612,7 @@
   },
   "2d4ad5a90e57aed8": {
    "source": "<g1>Which files</g1>: an M4A as the site has it (<g2>Audio only, original M4A</g2>), and an MP3, Opus or FLAC. A WebM (<g3>Audio only, original WEBM</g3>, YouTube's Opus as it comes) can't hold a cover: choose M4A or Opus instead. Videos are saved as they are.",
-   "text": "<g1>Que ficheiros</g1>: um M4A como o site o apresenta (<g2>Só áudio, original M4A</g2>), e um MP3, Opus ou FLAC. Um WebM (<g3>Só áudio, original WEBM</g3>, o Opus do YouTube como vem) não pode conter uma capa: escolha M4A ou Opus em vez disso. Os vídeos são guardados como estão."
+   "text": "<g1>Que ficheiros</g1>: um M4A como o site o apresenta (<g2>Só áudio, original M4A</g2>), e um MP3, Opus ou FLAC. Um WebM (<g3>Só áudio, original WEBM</g3>, Opus do YouTube como vem) não pode conter uma capa: escolha M4A ou Opus em vez disso. Os vídeos são guardados como estão."
   },
   "2d50da445abfcf69": {
    "source": "Is it a copy or a crack of Internet Download Manager?",
@@ -3812,7 +3816,7 @@
   },
   "2f7d3d8f6f279b45": {
    "source": "<g1>Names.</g1> Drive lets a name hold characters a disk doesn't take (<x2/>, <x3/>) or be a Windows device's name (<x4/>); MDM makes them plain names (<x5/>, <x6/>, <x7/>), as for any download. A name that is only dots (<x8/>) is left out, and the Source line counts it. A file's address is made from its Drive ID, never taken from the page.",
-   "text": "<g1>Nomes.</g1> O Drive permite que um nome contenha carateres que um disco não aceita (<x2/>, <x3/>) ou seja o nome de um dispositivo Windows (<x4/>); o MDM torna-os nomes simples (<x5/>, <x6/>, <x7/>), como para qualquer transferência. Um nome que seja apenas pontos (<x8/>) é omitido, e a linha Origem conta-o. O endereço de um ficheiro é criado a partir do seu ID do Drive, nunca retirado da página."
+   "text": "<g1>Nomes.</g1> O Drive permite que um nome contenha carateres que um disco não aceita (<x2/>, <x3/>) ou seja o nome de um dispositivo Windows (<x4/>); o MDM torna-os nomes simples (<x5/>, <x6/>, <x7/>), como para qualquer transferência. Um nome que seja apenas pontos (<x8/>) é omitido, e a linha Origem conta-o. O endereço de um ficheiro é feito a partir do seu ID do Drive, nunca retirado da página."
   },
   "2f8778f636a6a38d": {
    "source": "Connections and speed →",
@@ -3908,7 +3912,7 @@
   },
   "3118b89d42f99e88": {
    "source": "Programs made for aria2 (#2171) call <x1/> as they call aria2 (its manual's RPC interface, not its code). <x2/> reads a request or a batch, checks the secret on every call (each one in <x3/> too), reads each method's parameters and aria2's options (<x4/>), and asks the app through the command channel: <x5/> (every download as aria2 sees it, a <x6/>), <x7/>, <x8/> and <x9/> by GID. The app answers from its own list (<x10/>, a child module of <x11/>): an add goes through <x12/> and <x13/> as the remote control's does, with the request's own settings in <x14/>; a torrent through the same look-up as a paired device's. A download's GID is saved with it (<x15/>), or made from its id. The removed downloads' results and the torrents being looked up are kept in memory, as aria2 keeps its results.",
-   "text": "Os programas feitos para aria2 (#2171) chamam <x1/> como chamam aria2 (a interface RPC do seu manual, não o seu código). <x2/> lê um pedido ou um lote, verifica o segredo em cada chamada (cada uma em <x3/> também), lê os parâmetros de cada método e as opções do aria2 (<x4/>), e pergunta à aplicação através do canal de comando: <x5/> (cada transferência como o aria2 a vê, um <x6/>), <x7/>, <x8/> e <x9/> por GID. A aplicação responde da sua própria lista (<x10/>, um módulo filho de <x11/>): uma adição passa por <x12/> e <x13/> como a do controlo remoto, com as próprias definições do pedido em <x14/>; um torrent através da mesma pesquisa que a de um dispositivo emparelhado. O GID de uma transferência é guardado com ela (<x15/>), ou feito a partir do seu ID. Os resultados das transferências removidas e os torrents a serem pesquisados são mantidos em memória, como o aria2 mantém os seus resultados."
+   "text": "Os programas feitos para o aria2 (#2171) chamam <x1/> como chamam o aria2 (a interface RPC do seu manual, não o seu código). <x2/> lê um pedido ou um lote, verifica o segredo em cada chamada (cada uma em <x3/> também), lê os parâmetros de cada método e as opções do aria2 (<x4/>), e pergunta à aplicação através do canal de comando: <x5/> (cada transferência como o aria2 a vê, um <x6/>), <x7/>, <x8/> e <x9/> por GID. A aplicação responde da sua própria lista (<x10/>, um módulo filho de <x11/>): uma adição passa por <x12/> e <x13/> como a do controlo remoto, com as próprias definições do pedido em <x14/>; um torrent através da mesma pesquisa que a de um dispositivo emparelhado. O GID de uma transferência é guardado com ela (<x15/>), ou feito a partir do seu ID. Os resultados das transferências removidas e os torrents a serem pesquisados são mantidos em memória, como o aria2 mantém os seus resultados."
   },
   "3119a32ef52a6c93": {
    "source": "A window's headline (Tahoma Bold): the browser extension's, the helpers'",
@@ -4032,7 +4036,7 @@
   },
   "32ebfe08c9b71383": {
    "source": "checks each request before reading it: the generation (a restart, a new secret, closes what was open), <x1/> (the remote control's <x2/>, against DNS rebinding), who sends it (no <x3/>, an extension's or the server's own; another site's page only when the user lets pages in, and then with CORS for it), and a caller's pace after a wrong secret. The WebSocket answers calls the same way and carries the notifications: while one is open, the server asks for the list every second (at once after a change) and <x4/> says what moved. It is held to 127.0.0.1 in tests and test copies, as the remote control is (<x5/>).",
-   "text": "verifica cada pedido antes de o ler: a geração (um reinício, um novo segredo, fecha o que estava aberto), <x1/> (o <x2/> do controlo remoto, contra o rebinding de DNS), quem o envia (sem <x3/>, uma extensão ou o próprio servidor; a página de outro site apenas quando o utilizador permite páginas, e depois com CORS para isso), e o ritmo de um chamador após um segredo errado. O WebSocket responde às chamadas da mesma forma e transporta as notificações: enquanto um está aberto, o servidor pede a lista a cada segundo (imediatamente após uma alteração) e <x4/> diz o que se moveu. É mantido em 127.0.0.1 em testes e cópias de teste, como o controlo remoto é (<x5/>)."
+   "text": "verifica cada pedido antes de o ler: a geração (um reinício, um novo segredo, fecha o que estava aberto), <x1/> (o <x2/> do controlo remoto, contra o rebinding de DNS), quem o envia (sem <x3/>, de uma extensão ou do próprio servidor; a página de outro site apenas quando o utilizador permite páginas, e então com CORS para isso), e o ritmo de um chamador após um segredo errado. O WebSocket responde às chamadas da mesma forma e transporta as notificações: enquanto um está aberto, o servidor pede a lista a cada segundo (imediatamente após uma alteração) e <x4/> diz o que se moveu. É mantido em 127.0.0.1 em testes e cópias de teste, como o controlo remoto é (<x5/>)."
   },
   "32fb24f8fa4bd39c": {
    "source": "<g1>Type</g1>: what the proxy speaks. <g2>HTTP</g2> (the usual web proxy), <g3>HTTPS</g3> (a web proxy reached over an encrypted connection), <g4>SOCKS5</g4> or <g5>SOCKS4</g5>.",
@@ -4300,7 +4304,7 @@
   },
   "374a0bc07e8df70a": {
    "source": "Use MDM as an aria2 RPC server — Mister Download Manager help",
-   "text": "Utilizar o MDM como servidor RPC do aria2 — Ajuda do Mister Download Manager"
+   "text": "Usar o MDM como servidor RPC aria2 — Ajuda do Mister Download Manager"
   },
   "374c7ca1306e3af5": {
    "source": "Numbers your language's way, and buttons that fit",
@@ -4340,7 +4344,7 @@
   },
   "37e02ae15fc68495": {
    "source": "Its downloads leave the way the app's do: through <g1>Options → Proxy / Socks</g1> (no proxy, <g2>Use system settings</g2> with its <x3/> / <x4/> / <x5/> variables and the system's automatic configuration script, an automatic configuration script, fetched before the command starts, or a manual proxy with its login) and its <g6>Network adapter</g6>, with the DNS of <g7>Options → Connection</g7>. That covers <x8/>, <x9/>, the video, playlist and gallery commands (yt-dlp and gallery-dl too), the <x10/> commands, and torrents when Torrent settings' <g11>Use the proxy</g11> is on. For one run, <x12/> takes the place of Options' proxy: <x13/> (direct, yt-dlp and gallery-dl too, whatever the system's proxy), <x14/>, or a proxy's address, <x15/>, <x16/>, <x17/>, <x18/> (the proxy looks the sites' names up), <x19/>, <x20/>. A password is never taken on the command line, where other programs can read it: write the user name in the address (<x21/>) and put the password in the <x22/> environment variable. <x23/> and <x24/> also have <x25/> and <x26/>, and <x27/> and <x28/> <x29/> (<x30/> for none), for the same.",
-   "text": "As suas transferências saem da mesma forma que as da aplicação: através de <g1>Opções → Proxy / Socks</g1> (sem proxy, <g2>Utilizar definições do sistema</g2> com as suas variáveis <x3/> / <x4/> / <x5/> e o script de configuração automática do sistema, um script de configuração automática, obtido antes do comando iniciar, ou um proxy manual com o seu início de sessão) e o seu <g6>Adaptador de rede</g6>, com o DNS de <g7>Opções → Ligação</g7>. Isso abrange <x8/>, <x9/>, os comandos de vídeo, lista de reprodução e galeria (também yt-dlp e gallery-dl), os comandos <x10/> e os torrents quando a opção <g11>Utilizar o proxy</g11> das Definições de torrent está ativada. Para uma execução, <x12/> substitui o proxy das Opções: <x13/> (direto, também yt-dlp e gallery-dl, independentemente do proxy do sistema), <x14/>, ou um endereço de proxy, <x15/>, <x16/>, <x17/>, <x18/> (o proxy procura os nomes dos sites), <x19/>, <x20/>. Uma palavra-passe nunca é aceite na linha de comandos, onde outros programas a podem ler: escreva o nome de utilizador no endereço (<x21/>) e coloque a palavra-passe na variável de ambiente <x22/>. <x23/> e <x24/> também têm <x25/> e <x26/>, e <x27/> e <x28/> <x29/> (<x30/> para nenhum), para o mesmo."
+   "text": "As suas transferências seguem o que está definido na aplicação: através de <g1>Opções → Proxy / Socks</g1> (sem proxy, <g2>Utilizar definições do sistema</g2> com as suas variáveis <x3/> / <x4/> / <x5/> e o script de configuração automática do sistema, um script de configuração automática obtido antes do comando iniciar, ou um proxy manual com o seu login) e o seu <g6>Adaptador de rede</g6>, com o DNS de <g7>Opções → Ligação</g7>. Isso abrange <x8/>, <x9/>, os comandos de vídeo, lista de reprodução e galeria (também yt-dlp e gallery-dl), os comandos <x10/> e torrents quando a opção <g11>Utilizar o proxy</g11> das Definições de torrent está ativada. Para uma execução, <x12/> substitui o proxy das Opções: <x13/> (direto, também yt-dlp e gallery-dl, independentemente do proxy do sistema), <x14/>, ou um endereço de proxy, <x15/>, <x16/>, <x17/>, <x18/> (o proxy pesquisa os nomes dos sites), <x19/>, <x20/>. Uma palavra-passe nunca é aceite na linha de comandos, onde outros programas a podem ler: escreva o nome de utilizador no endereço (<x21/>) e coloque a palavra-passe na variável de ambiente <x22/>. <x23/> e <x24/> também têm <x25/> e <x26/>, e <x27/> e <x28/> <x29/> (<x30/> para nenhum), para o mesmo."
   },
   "37e5b61875886da6": {
    "source": "<g1>Network adapter</g1><g2>Every connection MDM opens goes out through the adapter you pick, and stops when it disconnects.</g2>",
@@ -4416,7 +4420,7 @@
   },
   "38591f4314df0fbb": {
    "source": "<g1>aria2 RPC</g1><g2>AriaNg, browser add-ons made for aria2, NAS tools and scripts send their downloads to MDM, unchanged.</g2><g3><x4/>Coming with version 0.6.0</g3>",
-   "text": "<g1>RPC aria2</g1><g2>AriaNg, suplementos de navegador feitos para aria2, ferramentas NAS e scripts enviam as suas transferências para o MDM, inalteradas.</g2><g3><x4/>A chegar com a versão 0.6.0</g3>"
+   "text": "<g1>aria2 RPC</g1><g2>AriaNg, suplementos de navegador feitos para aria2, ferramentas NAS e scripts enviam as suas transferências para o MDM, inalteradas.</g2><g3><x4/>A chegar com a versão 0.6.0</g3>"
   },
   "38984160b93de55e": {
    "source": "<g1>Options → File types → Don't start downloading automatically from the following sites</g1> must not list the site. Names are separated by spaces; a name covers its subdomains (<x2/> covers <x3/>, as <x4/> covers <x5/>; <x6/> matches anything, as in <x7/>), and the files the site's pages link to on another server (a CDN), told by the page the download came from (its referrer). <g8>Edit list ...</g8> below it lists whole addresses to leave alone, one per line (<x9/>).",
@@ -4504,7 +4508,7 @@
   },
   "397af4b043876ded": {
    "source": "Paste a shared folder's link, the one Drive's <g1>Share → Copy link</g1> gives (<x2/>), in <g3>Add URL</g3> (<g4>Ctrl+N</g4>) or in Link grabber with <g5>Ctrl+V</g5>. MDM reads the folder's page, the one your browser opens, and its subfolders' pages, one after the other, and opens Link grabber with all their files in one package, <g6>ticked</g6>, each with its name and size and the subfolder it is in. Its <g7>Save to</g7> is a folder of the Drive folder's name under your download folder (<g8>Options → Save to</g8>), and each file keeps its subfolders inside it: <x9/> of a folder named <x10/> goes to <x11/>. <g12>Start</g12> or <g13>Add to queue</g13> adds them as one group, with one summary when the last is done.",
-   "text": "Cole a ligação de uma pasta partilhada, a que a opção <g1>Partilhar → Copiar ligação</g1> do Drive fornece (<x2/>), em <g3>Adicionar URL</g3> (<g4>Ctrl+N</g4>) ou no Link grabber com <g5>Ctrl+V</g5>. O MDM lê a página da pasta, a que o seu navegador abre, e as páginas das suas subpastas, uma após a outra, e abre o Link grabber com todos os seus ficheiros num único pacote, <g6>selecionados</g6>, cada um com o seu nome e tamanho e a subpasta em que se encontra. A sua opção <g7>Guardar em</g7> é uma pasta com o nome da pasta do Drive, dentro da sua pasta de transferências (<g8>Opções → Guardar em</g8>), e cada ficheiro mantém as suas subpastas dentro dela: <x9/> de uma pasta chamada <x10/> vai para <x11/>. <g12>Iniciar</g12> ou <g13>Adicionar à fila</g13> adiciona-os como um grupo, com um resumo quando o último estiver concluído."
+   "text": "Cole a ligação de uma pasta partilhada, a que a opção <g1>Partilhar → Copiar ligação</g1> do Drive fornece (<x2/>), em <g3>Adicionar URL</g3> (<g4>Ctrl+N</g4>) ou no Link grabber com <g5>Ctrl+V</g5>. O MDM lê a página da pasta, a que o seu navegador abre, e as páginas das suas subpastas, uma após a outra, e abre o Link grabber com todos os seus ficheiros num único pacote, <g6>selecionados</g6>, cada um com o seu nome e tamanho e a subpasta em que se encontra. A sua opção <g7>Guardar em</g7> é uma pasta com o nome da pasta do Drive na sua pasta de transferências (<g8>Opções → Guardar em</g8>), e cada ficheiro mantém as suas subpastas dentro dela: <x9/> de uma pasta chamada <x10/> vai para <x11/>. <g12>Iniciar</g12> ou <g13>Adicionar à fila</g13> adiciona-os como um grupo, com um resumo quando o último estiver concluído."
   },
   "3985471191b1778f": {
    "source": "<g1>macOS Apple Silicon</g1><g2>.dmg · M1 and later · experimental</g2>",
@@ -4624,7 +4628,7 @@
   },
   "3b362aba00db7b15": {
    "source": "Starts a paused download again.",
-   "text": "Reinicia uma transferência suspensa."
+   "text": "Reinicia uma transferência em pausa."
   },
   "3b3917328052514f": {
    "source": "Browsers no longer download <x1/> links themselves. Right-click one and choose <g2>Download with Mister Download Manager</g2>, or copy it and use <g3>Add URL</g3>.",
@@ -4694,10 +4698,6 @@
    "source": "The main window in the Aero theme",
    "text": "A janela principal no tema Aero"
   },
-  "3bca89c3d77cea30": {
-   "source": "The button over a video. Drag it along the edge; it stays where you put it.",
-   "text": "O botão sobre um vídeo. Arraste-o ao longo da margem; ele permanece onde o colocar."
-  },
   "3be7c9bf17b63dcf": {
    "source": "A public tracker list",
    "text": "Uma lista de rastreadores públicos"
@@ -4740,7 +4740,7 @@
   },
   "3c88139e800446b4": {
    "source": "<g1>Limits.</g1> A request is at most 16 MB from this computer and 4 MB from the local network, refused by its length before it is read; a few are read at once, each within 30 seconds; a request holding too many JSON values (or a batch of more than 256 calls) is refused before it is parsed; a WebSocket message is at most 2 MB (a larger <x2/> file goes over HTTP), and at most 16 WebSockets are open at once; a connection idle for 30 seconds is closed. Anything that isn't proper JSON-RPC is answered with an error, never taken.",
-   "text": "<g1>Limites.</g1> Uma solicitação tem no máximo 16 MB deste computador e 4 MB da rede local, recusada pelo seu comprimento antes de ser lida; algumas são lidas de uma vez, cada uma dentro de 30 segundos; uma solicitação que contém muitos valores JSON (ou um lote de mais de 256 chamadas) é recusada antes de ser analisada; uma mensagem WebSocket tem no máximo 2 MB (um ficheiro <x2/> maior vai por HTTP), e no máximo 16 WebSockets estão abertos de uma vez; uma ligação inativa por 30 segundos é fechada. Qualquer coisa que não seja JSON-RPC adequado é respondida com um erro, nunca aceite."
+   "text": "<g1>Limites.</g1> Uma solicitação tem no máximo 16 MB deste computador e 4 MB da rede local, recusada pelo seu comprimento antes de ser lida; algumas são lidas de uma só vez, cada uma em 30 segundos; uma solicitação que contenha demasiados valores JSON (ou um lote de mais de 256 chamadas) é recusada antes de ser analisada; uma mensagem WebSocket tem no máximo 2 MB (um ficheiro <x2/> maior passa por HTTP), e no máximo 16 WebSockets estão abertos de uma só vez; uma ligação inativa por 30 segundos é fechada. Qualquer coisa que não seja JSON-RPC adequado é respondida com um erro, nunca aceite."
   },
   "3c89d1c70832ff5f": {
    "source": "MDM checks a secure server's certificate the way your browser does: with your system's trusted certificates (Windows', macOS's, or the Linux CA bundle), and with Mozilla's, the ones Firefox carries. On Windows, Mozilla's are used only when Windows' own don't complete the chain; on macOS and Linux they are added to the system's. A Windows 10 or 11 that hasn't been updated for a while fetches the roots it trusts from Windows Update only when a site first needs one, and behind a proxy that can fail: MDM then goes by Firefox's list, so such a site still downloads. One consequence: a root you removed from the system's store, or marked as not trusted, is still trusted by MDM when Mozilla's list has it, as Firefox trusts it.",
@@ -4948,7 +4948,7 @@
   },
   "3f02a6a8bbcc5128": {
    "source": "Here: <g1>Options → Remote → Send to devices...</g1> (or right-click a download → <g2>Send to ▸ Pair a device...</g2>). The MDMs on this network are listed under <g3>Found on this network</g3>: click one, or type its address. Type the code it shows and click <g4>Pair</g4>.",
-   "text": "Aqui: <g1>Opções → Remoto → Enviar para dispositivos...</g1> (ou clique com o botão direito do rato numa transferência → <g2>Enviar para ▸ Emparelhar um dispositivo...</g2>). Os MDM nesta rede são listados em <g3>Encontrados nesta rede</g3>: clique num ou digite o respetivo endereço. Digite o código que é apresentado e clique em <g4>Emparelhar</g4>."
+   "text": "Aqui: <g1>Opções → Remoto → Enviar para dispositivos...</g1> (ou clique com o botão direito do rato numa transferência → <g2>Enviar para ▸ Emparelhar um dispositivo...</g2>). Os MDM nesta rede são listados em <g3>Encontrados nesta rede</g3>: clique num, ou digite o seu endereço. Digite o código que é apresentado e clique em <g4>Emparelhar</g4>."
   },
   "3f11ebeb619b7f7f": {
    "source": "ARM64",
@@ -4980,7 +4980,7 @@
   },
   "3f52e45184e3607e": {
    "source": "Headers sent with the download's requests (<x1/> among them); a <x2/> or <x3/> header goes as those.",
-   "text": "Cabeçalhos enviados com os pedidos de transferência (<x1/> entre eles); um cabeçalho <x2/> ou <x3/> é enviado como tal."
+   "text": "Cabeçalhos enviados com os pedidos da transferência (<x1/> entre eles); um cabeçalho <x2/> ou <x3/> é enviado como tal."
   },
   "3f535cb4028857c0": {
    "source": "With the MDM extension, clicking a download link in your browser hands the download to MDM. MDM gets the address together with the page it came from (the…",
@@ -5180,7 +5180,7 @@
   },
   "41e271365480c5e4": {
    "source": "Text and glyphs on a go action",
-   "text": "Texto e símbolos numa ação de início"
+   "text": "Texto e glifos numa ação de início"
   },
   "42096c4007ec5640": {
    "source": "Then choose:",
@@ -5220,7 +5220,7 @@
   },
   "42a83f3a1e50b06c": {
    "source": "<g1>No proxy/socks</g1> — connect directly. This is the default. Chosen here (clicked, or with <g2>Use proxy/socks from a browser's request…</g2> unticked while it's on), video pages and image galleries connect directly too: yt-dlp and gallery-dl are kept off Windows' proxy and the <x3/> / <x4/> / <x5/> variables. Left at the default, they still follow those, as they always did.",
-   "text": "<g1>Sem proxy/SOCKS</g1> — ligar diretamente. Esta é a predefinição. Se for escolhida aqui (clicando, ou com <g2>Usar o proxy/SOCKS de um pedido do navegador…</g2> desmarcada enquanto está ativa), as páginas de vídeo e as galerias de imagens também ligam diretamente: yt-dlp e gallery-dl são mantidos fora do proxy do Windows e das variáveis <x3/> / <x4/> / <x5/>. Se for deixada na predefinição, continuam a seguir essas, como sempre fizeram."
+   "text": "<g1>Sem proxy/SOCKS</g1> — ligar diretamente. Esta é a predefinição. Se for escolhida aqui (clicada, ou com <g2>Usar proxy/SOCKS de um pedido do navegador…</g2> desmarcada enquanto está ativa), as páginas de vídeo e as galerias de imagens também se ligam diretamente: o yt-dlp e o gallery-dl são mantidos fora do proxy do Windows e das variáveis <x3/> / <x4/> / <x5/>. Se for deixada na predefinição, continuam a seguir essas, como sempre fizeram."
   },
   "42bd9026482d491d": {
    "source": "gallery-dl itself",
@@ -5588,7 +5588,7 @@
   },
   "47fbf6e90114ad09": {
    "source": "<g1>aria2's RPC</g1>: programs made for aria2 (AriaNg, browser add-ons, NAS tools, scripts) send their downloads to MDM with aria2's own JSON-RPC calls: see <g2>Use MDM as an aria2 RPC server</g2>.",
-   "text": "<g1>RPC do aria2</g1>: os programas feitos para o aria2 (AriaNg, suplementos de navegador, ferramentas NAS, scripts) enviam as suas transferências para o MDM com as chamadas JSON-RPC do próprio aria2: consulte <g2>Utilizar o MDM como um servidor RPC do aria2</g2>."
+   "text": "<g1>RPC do aria2</g1>: os programas criados para o aria2 (AriaNg, suplementos de navegador, ferramentas NAS, scripts) enviam as suas transferências para o MDM com as chamadas JSON-RPC do próprio aria2: consulte <g2>Usar o MDM como um servidor RPC do aria2</g2>."
   },
   "4809c370b5c131eb": {
    "source": "its picture: the one your file manager shows (Windows' thumbnail of a photo, a video, a PDF or a document, a program's own icon; on Linux your desktop's thumbnail, or one MDM makes of a photo or a video's frame), else its file type's large icon. Only a finished file has one;",
@@ -6022,6 +6022,10 @@
    "source": "Many sites hand out links that only work for a while, or only while you are signed in. Resuming then fails, because the old address no longer answers.",
    "text": "Muitos sites fornecem ligações que só funcionam por um tempo, ou apenas enquanto estiver com sessão iniciada. Retomar falha então, porque o endereço antigo já não responde."
   },
+  "4db18341411b5fbf": {
+   "source": "The button beside a video. Drag it anywhere along the player; it stays where you put it.",
+   "text": "O botão junto a um vídeo. Arraste-o para qualquer parte do leitor; ele permanece onde o colocar."
+  },
   "4db4decb0b5987fc": {
    "source": "Copied several links at once, a list or a whole forum post? Choose <g1>Tasks → Add batch download from clipboard</g1> (<g2>Ctrl+B</g2>, also in the tray icon's menu). MDM reads the clipboard then, and only then, and finds every download link in the text: <x3/>, <x4/>, <x5/> and magnet links, one per line or among other words, in Markdown (<x6/>) or between <x7/> and <x8/>. Each one is listed once in <g9>Link grabber</g9>, ticked and sorted into packages: pick a folder for each package, then <g10>Start</g10> or <g11>Add to queue</g11>. Downloads added together end with one <g12>Downloads complete</g12> summary. Magnet links are added as torrents with all their files once their files are known. <x13/>, <x14/> and <x15/> links count as the address wrapped in them, here and for a single copied link. A copied address with a number in its name, such as <x16/>, opens <g17>Batch download</g17> instead (below). If the clipboard holds no text, or no link, MDM says so.",
    "text": "Copiou várias ligações de uma vez, uma lista ou uma publicação inteira de um fórum? Escolha <g1>Tarefas → Adicionar transferência em lote da área de transferência</g1> (<g2>Ctrl+B</g2>, também no menu do ícone da bandeja). O MDM lê a área de transferência então, e só então, e encontra todas as ligações de transferência no texto: <x3/>, <x4/>, <x5/> e ligações magnet, uma por linha ou entre outras palavras, em Markdown (<x6/>) ou entre <x7/> e <x8/>. Cada uma é listada uma vez no <g9>Link grabber</g9>, marcada e organizada em pacotes: escolha uma pasta para cada pacote, depois <g10>Iniciar</g10> ou <g11>Adicionar à fila</g11>. As transferências adicionadas em conjunto terminam com um resumo de <g12>Transferências concluídas</g12>. As ligações magnet são adicionadas como torrents com todos os seus ficheiros assim que os seus ficheiros são conhecidos. As ligações <x13/>, <x14/> e <x15/> contam como o endereço envolvido nelas, aqui e para uma única ligação copiada. Um endereço copiado com um número no seu nome, como <x16/>, abre <g17>Transferência em lote</g17> em vez disso (abaixo). Se a área de transferência não contiver texto, ou nenhuma ligação, o MDM indica-o."
@@ -6116,7 +6120,7 @@
   },
   "4f2cc1bda4b3e375": {
    "source": "Music's type on its tile",
-   "text": "O tipo de música no seu mosaico"
+   "text": "O tipo de Música no seu mosaico"
   },
   "4f342424b8dab68f": {
    "source": "Every display language Windows 11 offers, chosen by flag on the first start or any time in View → Language. Arabic, Hebrew, Persian, Urdu and Uyghur are laid out right to left.",
@@ -6169,10 +6173,6 @@
   "50344e9c00abc1e4": {
    "source": "<g1>Add to queue</g1> adds the ticked links to the <g2>Main download queue</g2>, as the import always did, and <g3>Start</g3> starts the queue as well. An <x4/> file still brings each download's referrer and cookies. See <g5>Link grabber and archives</g5>.",
    "text": "<g1>Adicionar à fila</g1> adiciona as ligações marcadas à <g2>Fila de transferência principal</g2>, como a importação sempre fez, e <g3>Iniciar</g3> também inicia a fila. Um ficheiro <x4/> ainda traz a referência e os cookies de cada transferência. Consulte <g5>Link grabber e arquivos</g5>."
-  },
-  "503fb2098665fecb": {
-   "source": "Last updated 2026-11-29",
-   "text": "Última atualização: 29/11/2026"
   },
   "505a599d74a09b57": {
    "source": "The gallery gets one row in your download list. Its size grows as the pictures arrive, and its log says how many were saved.",
@@ -6310,13 +6310,17 @@
    "source": "A scroll bar's thumb and arrows",
    "text": "O cursor e as setas de uma barra de deslocamento"
   },
+  "51d3ab91f98f9960": {
+   "source": "Last updated 2026-11-30",
+   "text": "Última atualização: 30/11/2026"
+  },
   "51e27b7270cba82d": {
    "source": "What it shows",
    "text": "O que mostra"
   },
   "51e700b030bffe93": {
    "source": "On a server without a window (<g1>Run MDM on a server</g1>), the same settings come from the environment: <x2/>, <x3/>, <x4/>, <x5/> and <x6/> (or <x7/>, <x8/>, <x9/>, <x10/>). Without <x11/>, MDM makes a secret (or keeps the one it made before) and writes it to the file <x12/> in its data folder, readable by that user only; at start it says where that file is, never the secret itself (a server's output often ends up in logs other people can read). In Docker, publish the port (<x13/>) and set <x14/>: the container's own address is a local network address.",
-   "text": "Num servidor sem janela (<g1>Executar o MDM num servidor</g1>), as mesmas definições provêm do ambiente: <x2/>, <x3/>, <x4/>, <x5/> e <x6/> (ou <x7/>, <x8/>, <x9/>, <x10/>). Sem <x11/>, o MDM gera uma palavra-passe (ou mantém a que gerou antes) e escreve-a no ficheiro <x12/> na sua pasta de dados, legível apenas por esse utilizador; ao iniciar, indica onde está esse ficheiro, nunca a palavra-passe em si (a saída de um servidor muitas vezes acaba em registos que outras pessoas podem ler). No Docker, publique a porta (<x13/>) e defina <x14/>: o endereço próprio do contentor é um endereço de rede local."
+   "text": "Num servidor sem janela (<g1>Executar o MDM num servidor</g1>), as mesmas definições vêm do ambiente: <x2/>, <x3/>, <x4/>, <x5/> e <x6/> (ou <x7/>, <x8/>, <x9/>, <x10/>). Sem <x11/>, o MDM cria um segredo (ou mantém o que criou antes) e escreve-o no ficheiro <x12/> na sua pasta de dados, legível apenas por esse utilizador; no início, indica onde está esse ficheiro, nunca o próprio segredo (a saída de um servidor muitas vezes acaba em registos que outras pessoas podem ler). No Docker, publique a porta (<x13/>) e defina <x14/>: o próprio endereço do contentor é um endereço de rede local."
   },
   "51f9118b92c21123": {
    "source": "Crash reports: a freeze whose window had recovered by the time its dump was taken is reported as a freeze, not as a crash in MDM's own watchdog (<g1>#420</g1>).",
@@ -6400,7 +6404,7 @@
   },
   "5311f827c1bf3948": {
    "source": "<g1>The qualities follow it.</g1> Every line in the list is then in that language: a video line joins its picture with that language's sound and its size is theirs, and <g2>Audio only</g2> (as the site has it), <g3>MP3</g3>, <g4>Opus</g4> and <g5>FLAC</g5> take that language's sound. A video line whose file carries another language's sound (YouTube's 360p in one file) isn't offered for a dubbed language; without ffmpeg, which joins a picture and a sound, only the sound in that language is.",
-   "text": "<g1>As qualidades seguem-no.</g1> Cada linha da lista está então nesse idioma: uma linha de vídeo junta a imagem com o som desse idioma e o seu tamanho é o deles, e <g2>Só áudio</g2> (como o site o apresenta), <g3>MP3</g3>, <g4>Opus</g4> e <g5>FLAC</g5> usam o som desse idioma. Uma linha de vídeo cujo ficheiro contém o som de outro idioma (360p do YouTube num ficheiro) não é oferecida para um idioma dobrado; sem o ffmpeg, que junta uma imagem e um som, apenas o som nesse idioma é oferecido."
+   "text": "<g1>As qualidades seguem-no.</g1> Cada linha da lista está então nesse idioma: uma linha de vídeo junta a sua imagem com o som desse idioma e o seu tamanho é o deles, e <g2>Só áudio</g2> (como o site o apresenta), <g3>MP3</g3>, <g4>Opus</g4> e <g5>FLAC</g5> usam o som desse idioma. Uma linha de vídeo cujo ficheiro contém o som de outro idioma (360p do YouTube num só ficheiro) não é oferecida para um idioma dobrado; sem o ffmpeg, que junta uma imagem e um som, apenas o som nesse idioma é oferecido."
   },
   "531dcc0b52cbdb34": {
    "source": "JSON for scripts and programs",
@@ -6808,7 +6812,7 @@
   },
   "5887a9bd344b6a9d": {
    "source": "<g1>The sound's language</g1>: every video of the list downloads with <g2>Options → Regional → Videos' sound</g2>'s language when it has it, else its original (<g3>The sound's language</g3>).",
-   "text": "<g1>O idioma do som</g1>: cada vídeo da lista é transferido com o idioma de <g2>Opções → Regional → Som dos vídeos</g2> quando o tem, caso contrário o seu original (<g3>O idioma do som</g3>)."
+   "text": "<g1>O idioma do som</g1>: cada vídeo da lista é transferido com o idioma de <g2>Opções → Regional → Som dos vídeos</g2> quando o tem, caso contrário, com o seu original (<g3>O idioma do som</g3>)."
   },
   "5887d550311226da": {
    "source": "Open that menu (Windows and Linux)",
@@ -7152,7 +7156,7 @@
   },
   "5d2c7643a267b3bc": {
    "source": "The phone's progress bars' edge",
-   "text": "O limite das barras de progresso do telemóvel"
+   "text": "A margem das barras de progresso do telemóvel"
   },
   "5d308ddce7c400ff": {
    "source": "Careful with your disk",
@@ -7328,7 +7332,7 @@
   },
   "5f333c4eb29d0711": {
    "source": "AriaNg shows MDM's list: what is downloading, waiting and paused, and what finished, failed or was removed. Pause, resume and remove work on MDM's downloads, and MDM's speed limit for all downloads and its main queue's downloads at once are AriaNg's <g1>Global Download Speed Limit</g1> and <g2>Max Concurrent Downloads</g2>. Its <g3>Aria2 Status</g3> page says the version is 1.37.0, and among the features, <g4>Mister Download Manager</g4> and its version.",
-   "text": "O AriaNg mostra a lista do MDM: o que está a transferir, em espera e interrompido, e o que terminou, falhou ou foi removido. Interromper, retomar e remover funcionam nas transferências do MDM, e o limite de velocidade do MDM para todas as transferências e as transferências da sua fila principal de uma só vez são o <g1>Limite de Velocidade de Transferência Global</g1> e <g2>Máximo de Transferências Concorrentes</g2> do AriaNg. A sua página <g3>Estado do Aria2</g3> diz que a versão é 1.37.0, e entre as funcionalidades, <g4>Mister Download Manager</g4> e a sua versão."
+   "text": "O AriaNg mostra a lista do MDM: o que está a transferir, em espera e em pausa, e o que terminou, falhou ou foi removido. Pausar, retomar e remover funcionam nas transferências do MDM, e o limite de velocidade do MDM para todas as transferências e as transferências da sua fila principal de uma só vez são o <g1>Limite de Velocidade Global de Transferência</g1> e o <g2>Máximo de Transferências Concorrentes</g2> do AriaNg. A sua página <g3>Estado do Aria2</g3> diz que a versão é 1.37.0, e entre as funcionalidades, <g4>Mister Download Manager</g4> e a sua versão."
   },
   "5f3bc376c2f41291": {
    "source": "Tests and benchmarks",
@@ -7786,10 +7790,6 @@
    "source": "the programs: <x1/>, <x2/> (the browser helper), <x3/> and <x4/>;",
    "text": "os programas: <x1/>, <x2/> (o auxiliar do navegador), <x3/> e <x4/>;"
   },
-  "64cc24a1446a1da1": {
-   "source": "Point at a video and a small <g1>Download video</g1> button appears at its edge. It opens MDM's <g2>Download video from a page</g2> window with the qualities on offer (see <g3>video downloads</g3>). On many pages it finds the video before it plays, from the stream address the page wrote for its player. You can hide it on one video or one site, or turn it off in <g4>Options</g4>.",
-   "text": "Aponte para um vídeo e um pequeno botão <g1>Transferir vídeo</g1> aparece no seu limite. Abre a janela <g2>Transferir vídeo de uma página</g2> do MDM com as qualidades disponíveis (ver <g3>transferências de vídeo</g3>). Em muitas páginas, encontra o vídeo antes de este ser reproduzido, a partir do endereço de transmissão que a página escreveu para o seu leitor. Pode ocultá-lo num vídeo ou num site, ou desativá-lo nas <g4>Opções</g4>."
-  },
   "64e4c03c8252a3bc": {
    "source": "<g1>Test archives when their download completes, up to 4 GB</g1> (on by default) — a ZIP, 7z or RAR archive (a split one once its last volume is in) is read back and every file in it checked before its download counts as done, with the 7-Zip named below (a ZIP without 7-Zip by MDM itself). A larger one isn't tested by itself, as a test reads the whole file: right-click → <g2>Test archive</g2> tests it. A damaged ZIP's damaged files are downloaded again; any other damaged archive is offered for <g3>Redownload</g3>. See <g4>Testing archives</g4>.",
    "text": "<g1>Testar arquivos quando a transferência estiver concluída, até 4 GB</g1> (ativado por predefinição) — um arquivo ZIP, 7z ou RAR (um arquivo dividido, assim que o último volume estiver presente) é lido e cada ficheiro é verificado antes de a transferência ser considerada concluída, com o 7-Zip abaixo (um ZIP sem 7-Zip pelo próprio MDM). Um arquivo maior não é testado automaticamente, pois um teste lê o ficheiro inteiro: clique com o botão direito do rato → <g2>Testar arquivo</g2> para o testar. Os ficheiros danificados de um ZIP danificado são transferidos novamente; qualquer outro arquivo danificado é oferecido para <g3>Transferir novamente</g3>. Consulte <g4>Testar arquivos</g4>."
@@ -7852,7 +7852,7 @@
   },
   "65d77274f66bcf3a": {
    "source": "A torrent stopped by one of these says so in its event log, and isn't shared again when MDM starts. Raise or turn off the limit to share it again. - <g1>Limit uploading for all torrents to</g1> — off by default. Caps what all your torrents together send to other peers, while they download and while they share. A torrent's own upload limit, in its progress window, applies on top of it. - <g2>Open magnet links and .torrent files with Mister Download Manager</g2> — Windows then opens magnet links in your browser and <x3/> files in Explorer with MDM. This is for your Windows account only. It also lists MDM in Windows' <g4>Settings → Apps → Default apps</g4> for <x5/> and <x6/>. A program already chosen there (or in <g7>Open with</g7>) stays first, because Windows lets only you change that choice: when you turn the setting on and Windows still opens them with another program, MDM says which and opens its own <g8>Default apps</g8> page, where you set <g9>MAGNET</g9> and <g10>.torrent</g10> to Mister Download Manager. Firefox can keep a choice of its own for magnet links: when <g11>magnet</g11> is listed in its <g12>Settings → General → Applications</g12>, set its action to Mister Download Manager (shown as the default once Windows has it) or to <g13>Always ask</g13>. The setup can turn it on for you. It also decides whether the browser add-on hands <x14/> downloads and plain clicks on <x15/> links to MDM: off, they stay with the browser for your own torrent program, even with <x16/> in <g17>Options → File types</g17> (right-click → <g18>Download with Mister Download Manager</g18> still sends them). It starts as you chose in the setup; a portable copy, or an MDM updated from an earlier version, starts with it on when your system already opens <x19/> files with this MDM (or you had ticked it), off otherwise. From then on it stays as you leave it. On Linux it makes MDM your desktop's default app for them; on macOS, their default app (Finder offers MDM in <g20>Open With</g20> for <x21/> files either way, and a double-click opens them in MDM when no other app is their default).",
-   "text": "Um torrent parado por uma destas opções indica-o no seu registo de eventos e não é partilhado novamente quando o MDM inicia. Aumente ou desative o limite para o partilhar novamente. - <g1>Limitar o carregamento de todos os torrents a</g1> — desativado por predefinição. Limita o que todos os seus torrents, em conjunto, enviam para outros pares, enquanto transferem e enquanto partilham. O limite de carregamento de um torrent, na sua janela de progresso, aplica-se adicionalmente. - <g2>Abrir ligações magnet e ficheiros .torrent com o Mister Download Manager</g2> — o Windows abre então as ligações magnet no seu navegador e os ficheiros <x3/> no Explorador com o MDM. Isto é apenas para a sua conta do Windows. Também lista o MDM nas <g4>Definições → Aplicações → Aplicações predefinidas</g4> do Windows para <x5/> e <x6/>. Um programa já escolhido aí (ou em <g7>Abrir com</g7>) permanece em primeiro lugar, porque o Windows só permite que o utilizador altere essa escolha: quando ativa a definição e o Windows ainda os abre com outro programa, o MDM indica qual e abre a sua própria página <g8>Aplicações predefinidas</g8>, onde define <g9>MAGNET</g9> e <g10>.torrent</g10> para Mister Download Manager. O Firefox pode manter uma escolha própria para ligações magnet: quando <g11>magnet</g11> está listado nas suas <g12>Definições → Geral → Aplicações</g12>, defina a sua ação para Mister Download Manager (mostrado como predefinição assim que o Windows o tiver) ou para <g13>Perguntar sempre</g13>. A configuração pode ativá-lo para si. Também decide se o suplemento do navegador entrega transferências <x14/> e cliques simples em ligações <x15/> ao MDM: se desativado, permanecem com o navegador para o seu próprio programa de torrent, mesmo com <x16/> em <g17>Opções → Tipos de ficheiro</g17> (clicar com o botão direito → <g18>Transferir com o Mister Download Manager</g18> ainda os envia). Inicia como escolheu na configuração; uma cópia portátil, ou um MDM atualizado de uma versão anterior, inicia com ele ativado quando o seu sistema já abre ficheiros <x19/> com este MDM (ou se o tinha selecionado), desativado caso contrário. A partir daí, permanece como o deixar. No Linux, torna o MDM a aplicação predefinida do seu ambiente de trabalho para eles; no macOS, a sua aplicação predefinida (o Finder oferece o MDM em <g20>Abrir com</g20> para ficheiros <x21/> de qualquer forma, e um duplo clique abre-os no MDM quando nenhuma outra aplicação é a sua predefinida)."
+   "text": "Um torrent parado por uma destas opções indica-o no seu registo de eventos e não é partilhado novamente quando o MDM inicia. Aumente ou desative o limite para o partilhar novamente. - <g1>Limitar o carregamento de todos os torrents a</g1> — desativado por predefinição. Limita o que todos os seus torrents, em conjunto, enviam para outros pares, enquanto transferem e enquanto partilham. O limite de carregamento de um torrent, na sua janela de progresso, aplica-se adicionalmente. - <g2>Abrir ligações magnet e ficheiros .torrent com o Mister Download Manager</g2> — o Windows abre então as ligações magnet no seu navegador e os ficheiros <x3/> no Explorador com o MDM. Isto é apenas para a sua conta do Windows. Também lista o MDM nas <g4>Definições → Aplicações → Aplicações predefinidas</g4> do Windows para <x5/> e <x6/>. Um programa já escolhido aí (ou em <g7>Abrir com</g7>) permanece em primeiro lugar, porque o Windows só permite que o utilizador altere essa escolha: quando ativa a definição e o Windows ainda os abre com outro programa, o MDM indica qual e abre a sua própria página de <g8>Aplicações predefinidas</g8>, onde define <g9>MAGNET</g9> e <g10>.torrent</g10> para Mister Download Manager. O Firefox pode manter uma escolha própria para ligações magnet: quando <g11>magnet</g11> está listado nas suas <g12>Definições → Geral → Aplicações</g12>, defina a sua ação para Mister Download Manager (mostrado como predefinição assim que o Windows o tiver) ou para <g13>Perguntar sempre</g13>. A configuração pode ativá-lo para si. Também decide se o suplemento do navegador entrega transferências <x14/> e cliques simples em ligações <x15/> ao MDM: se desativado, permanecem com o navegador para o seu próprio programa de torrent, mesmo com <x16/> em <g17>Opções → Tipos de ficheiro</g17> (clicar com o botão direito → <g18>Transferir com o Mister Download Manager</g18> ainda os envia). Inicia como escolheu na configuração; uma cópia portátil, ou um MDM atualizado de uma versão anterior, inicia com ele ativado quando o seu sistema já abre ficheiros <x19/> com este MDM (ou o tinha selecionado), desativado caso contrário. A partir daí, permanece como o deixar. No Linux, torna o MDM a aplicação predefinida do seu ambiente de trabalho para eles; no macOS, a sua aplicação predefinida (o Finder oferece o MDM em <g20>Abrir com</g20> para ficheiros <x21/> de qualquer forma, e um duplo clique abre-os no MDM quando nenhuma outra aplicação é a sua predefinição)."
   },
   "662e8cdda4078826": {
    "source": "32 MiB, one connection in three crawls at 128 KB/s",
@@ -7936,7 +7936,7 @@
   },
   "671ff87e9eb44d0e": {
    "source": "A switch's edge while it is off",
-   "text": "O limite de um interruptor enquanto está desligado"
+   "text": "A margem de um interruptor enquanto está desligado"
   },
   "672bb40599be27bc": {
    "source": "Choose who looks up names",
@@ -8000,7 +8000,7 @@
   },
   "6825836dc67dd8b5": {
    "source": "Add-ons that send the browser's downloads to aria2 (such as Aria2 Explorer for Chrome and Edge) send them to MDM the same way: in the add-on's settings, set the RPC address to <x1/> and its secret to MDM's. An add-on calls from its own extension origin, so <g2>Let web pages use it</g2> isn't needed.",
-   "text": "Os suplementos que enviam as transferências do navegador para o aria2 (como o Aria2 Explorer para o Chrome e o Edge) enviam-nas para o MDM da mesma forma: nas definições do suplemento, defina o endereço RPC para <x1/> e a sua palavra-passe para a do MDM. Um suplemento chama a partir da sua própria origem de extensão, por isso <g2>Permitir que as páginas web o utilizem</g2> não é necessário."
+   "text": "Os suplementos que enviam as transferências do navegador para o aria2 (como o Aria2 Explorer para Chrome e Edge) enviam-nas para o MDM da mesma forma: nas definições do suplemento, defina o endereço RPC para <x1/> e o seu segredo para o do MDM. Um suplemento faz chamadas a partir da sua própria origem de extensão, por isso <g2>Permitir que as páginas web o utilizem</g2> não é necessário."
   },
   "6827e4a6218bda8d": {
    "source": "7z and RAR archives keep their files in blocks whose place in the file 7-Zip's test doesn't give, and a split archive's volumes are separate downloads: those are tested, and offered for <g1>Redownload</g1> when damaged, never repaired in part.",
@@ -8292,7 +8292,7 @@
   },
   "6c1c0e309b290a29": {
    "source": "<g1>The secret on disk</g1> is kept in the system's keychain (Windows Credential Manager, the Secret Service, the macOS keychain), as MDM's other passwords. A server without a window that made its own keeps it in <x2/> in its data folder, readable by its user only.",
-   "text": "<g1>A palavra-passe em disco</g1> é mantida no conjunto de chaves do sistema (Gestor de Credenciais do Windows, o Serviço Secreto, o conjunto de chaves do macOS), como as outras palavras-passe do MDM. Um servidor sem janela que gerou a sua própria mantém-na em <x2/> na sua pasta de dados, legível apenas pelo seu utilizador."
+   "text": "<g1>O segredo em disco</g1> é mantido no porta-chaves do sistema (Gestor de Credenciais do Windows, o Serviço Secreto, o porta-chaves do macOS), como as outras palavras-passe do MDM. Um servidor sem uma janela que criou o seu próprio mantém-no em <x2/> na sua pasta de dados, legível apenas pelo seu utilizador."
   },
   "6c26b27e293ab3fe": {
    "source": "The extension now reaches MDM from Ubuntu's Snap Firefox and from Brave Origin.",
@@ -8716,7 +8716,7 @@
   },
   "7100bc127f86e04a": {
    "source": "its secret (at least 16 characters); without it, MDM makes one and keeps it in <x1/> in the data folder, readable by that user only (never printed)",
-   "text": "o seu segredo (pelo menos 16 carateres); sem ele, o MDM cria um e guarda-o em <x1/> na pasta de dados, legível apenas por esse utilizador (nunca é impresso)"
+   "text": "o seu segredo (pelo menos 16 carateres); sem ele, o MDM cria um e guarda-o em <x1/> na pasta de dados, legível apenas por esse utilizador (nunca impresso)"
   },
   "710eaa2a188af9f5": {
    "source": "Trackers, the DHT and other peers tell MDM where a torrent's peers are. MDM follows the same rule for them as for trackers: it only connects to a peer on the internet. An address on your own computer or your local network is left alone, whoever names it, so a list of peers can't point MDM at your router or another device at home.",
@@ -9122,10 +9122,6 @@
    "source": "Download acceleration and crash-safe resume — Mister Download Manager",
    "text": "Aceleração de transferências e retoma segura após falha — Mister Download Manager"
   },
-  "7691b6b987bd0ca0": {
-   "source": "It stays out of the way: it shows only while you move the pointer over a video (or the player has the keyboard's focus; <g1>Tab</g1> then moves to the button), turns faint 1.5 seconds after the pointer stops, or a moment after it leaves the video, and goes 3 seconds later; faint, it is still there to find, and pointing at it brings it back whole. It never fades while its menu is open, and with the system's reduced motion it changes without the fade. It leaves out small videos and short muted loops (animated pictures, backgrounds). It doesn't cover the page's own buttons: when one lies under any part of its corner (a player's feedback or settings button, a thumbnail's watch-later button), it takes the next free corner and keeps it while the player shows and hides its buttons, so it stays put as you reach for it. Over a preview that plays while the pointer is on a thumbnail (YouTube's home page, a search, a channel), the page stops the preview as the pointer reaches the button; the button stays where it was while the pointer is on it, and a click downloads that preview's video. Playing or pausing the video doesn't bring it back. As installed (<g2>Button size: Automatic</g2> in Options, below), it is only its logo, its arrow and <g3>✕</g3> over a video in a feed (Facebook, X, LinkedIn, Instagram, Reddit, YouTube's home and the like) and over a small player, and the whole button, with its words, over a big player such as a watch page's; on a video under 360 pixels wide, or where its words wouldn't fit, it is always that round button. <g4>Full</g4> keeps its words wherever they fit; <g5>Compact</g5> makes it the round button on every video. In fullscreen it follows the video when the player allows it, and entering full screen leaves it out of the way until you move the pointer again.",
-   "text": "Fica fora do caminho: aparece apenas enquanto move o ponteiro sobre um vídeo (ou o leitor tem o foco do teclado; <g1>Tab</g1> move-se então para o botão), esbate-se 1,5 segundos depois de o ponteiro parar, ou um momento depois de sair do vídeo, e desaparece 3 segundos depois; esbatido, ainda está lá para ser encontrado, e apontar para ele fá-lo regressar por completo. Nunca esbate enquanto o seu menu está aberto, e com o movimento reduzido do sistema, muda sem o esbatimento. Exclui vídeos pequenos e loops curtos silenciados (imagens animadas, fundos). Não cobre os botões da própria página: quando um se encontra sob qualquer parte do seu canto (um botão de feedback ou de definições do leitor, um botão de ver mais tarde de uma miniatura), ocupa o próximo canto livre e mantém-no enquanto o leitor mostra e oculta os seus botões, para que permaneça no lugar quando o procura. Sobre uma pré-visualização que é reproduzida enquanto o ponteiro está numa miniatura (página inicial do YouTube, uma pesquisa, um canal), a página para a pré-visualização quando o ponteiro alcança o botão; o botão permanece onde estava enquanto o ponteiro está sobre ele, e um clique transfere o vídeo dessa pré-visualização. Reproduzir ou pausar o vídeo não o faz regressar. Tal como instalado (<g2>Tamanho do botão: Automático</g2> em Opções, abaixo), é apenas o seu logótipo, a sua seta e <g3>✕</g3> sobre um vídeo num feed (Facebook, X, LinkedIn, Instagram, Reddit, página inicial do YouTube e semelhantes) e sobre um leitor pequeno, e o botão completo, com as suas palavras, sobre um leitor grande, como o de uma página de visualização; num vídeo com menos de 360 pixels de largura, ou onde as suas palavras não caberiam, é sempre esse botão redondo. <g4>Completo</g4> mantém as suas palavras onde quer que caibam; <g5>Compacto</g5> torna-o o botão redondo em todos os vídeos. Em ecrã completo, segue o vídeo quando o leitor o permite, e entrar em ecrã completo deixa-o fora do caminho até que mova o ponteiro novamente."
-  },
   "76996fdfd38c41df": {
    "source": "<g1>The browser.</g1> Right-click a page for <g2>Download all links with Mister Download Manager</g2>, or select part of it for <g3>Download selected links with Mister Download Manager</g3>. The page's referrer and cookies go with each link. Both also send the pictures located on the page (or in the selection), hidden at first (see <g4>Hide images located on this web page</g4> below).",
    "text": "<g1>O navegador.</g1> Clique com o botão direito numa página para <g2>Descarregar todos os links com Mister Download Manager</g2>, ou selecione parte dela para <g3>Descarregar links selecionados com Mister Download Manager</g3>. O referenciador e os cookies da página acompanham cada link. Ambos também enviam as imagens localizadas na página (ou na seleção), ocultas inicialmente (ver <g4>Ocultar imagens localizadas nesta página Web</g4> abaixo)."
@@ -9228,7 +9224,7 @@
   },
   "7808c5fac823345b": {
    "source": "A handover's id is the same for the same file from the same device, so one cut off goes on after a restart of either side; one left a week is removed with its part file.",
-   "text": "O ID de uma entrega é o mesmo para o mesmo ficheiro do mesmo dispositivo, por isso, uma interrupção continua após um reinício de qualquer um dos lados; um ficheiro deixado por uma semana é removido com a sua parte do ficheiro."
+   "text": "O ID de uma entrega é o mesmo para o mesmo ficheiro do mesmo dispositivo, pelo que uma interrupção continua após um reinício de qualquer um dos lados; um ficheiro deixado por uma semana é removido com a sua parte do ficheiro."
   },
   "7814441e459d9368": {
    "source": "Answer",
@@ -9480,7 +9476,7 @@
   },
   "7bbf03f5b17c81f6": {
    "source": "A <x1/> file or a plain click on a <x2/> link goes to MDM only while <g3>Tasks → Torrent settings → Open magnet links and .torrent files with Mister Download Manager</g3> is on. Off, the browser keeps it and opens it in your own torrent program; right-click → <g4>Download with Mister Download Manager</g4> sends it either way. See <g5>Torrents</g5>.",
-   "text": "Um ficheiro <x1/> ou um simples clique num link <x2/> só é enviado para o MDM se a opção <g3>Tarefas → Definições de torrent → Abrir links magnet e ficheiros .torrent com o Mister Download Manager</g3> estiver ativada. Se estiver desativada, o navegador mantém o ficheiro e abre-o no seu programa de torrent; clicar com o botão direito → <g4>Transferir com o Mister Download Manager</g4> envia-o de qualquer forma. Consulte <g5>Torrents</g5>."
+   "text": "Um ficheiro <x1/> ou um simples clique num link <x2/> só é enviado para o MDM enquanto a opção <g3>Tarefas → Definições de torrent → Abrir links magnet e ficheiros .torrent com o Mister Download Manager</g3> estiver ativada. Se estiver desativada, o navegador mantém o ficheiro e abre-o no seu programa de torrent; clicar com o botão direito → <g4>Transferir com o Mister Download Manager</g4> envia-o de qualquer forma. Consulte <g5>Torrents</g5>."
   },
   "7bbfd6a588b5c2c4": {
    "source": "Where a tooltip's text wraps",
@@ -9512,7 +9508,7 @@
   },
   "7c066710376cf26f": {
    "source": "<g1>A finished download</g1> goes as its file: handed over in pieces, so a connection that drops goes on where it stopped when you send it again, and checked at the end against its SHA-256. It lands in the category's folder there, under a name of its own (never over another file), and joins its list as finished, <g2>Received from</g2> this computer. It is marked as coming from the internet, naming the address it was downloaded from, as every download is (<g3>Options → Save to</g3>'s \"Mark downloaded files as coming from the internet\").",
-   "text": "<g1>Uma transferência concluída</g1> é tratada como o seu ficheiro: entregue em partes, para que uma ligação que caia continue de onde parou quando a enviar novamente, e verificada no final com o seu SHA-256. Aterrará na pasta da categoria, com um nome próprio (nunca sobre outro ficheiro), e junta-se à lista como concluída, <g2>Recebido de</g2> este computador. É marcada como proveniente da Internet, indicando o endereço de onde foi transferida, como todas as transferências (<g3>Opções → Guardar em</g3> na opção «Marcar ficheiros transferidos como provenientes da Internet»)."
+   "text": "<g1>Uma transferência concluída</g1> é enviada como o seu ficheiro: entregue em partes, para que uma ligação que caia continue de onde parou quando a enviar novamente, e verificada no final com o seu SHA-256. Aterriza na pasta da categoria lá, com um nome próprio (nunca sobre outro ficheiro), e junta-se à sua lista como concluída, <g2>Recebida de</g2> este computador. É marcada como proveniente da internet, nomeando o endereço de onde foi transferida, como todas as transferências são (opção \"Marcar ficheiros transferidos como provenientes da Internet\" em <g3>Opções → Guardar em</g3>)."
   },
   "7c13b99aeb6bd7c5": {
    "source": "A playlist is listed whole, as its videos come in: the line above the list says how far it is (\"Listing the videos: 1,200 of 6,000\"). <g1>Stop listing</g1> keeps the ones listed so far, and <g2>List the rest</g2> carries on from there. If the site stops answering part-way (YouTube may, when it's asked too often), the window says after how many videos and why, and <g3>List the rest</g3> tries again from there.",
@@ -9525,10 +9521,6 @@
   "7c20476510c27bb9": {
    "source": "<g1></g1>Open (GPL-3.0)",
    "text": "<g1></g1>Código aberto (GPL-3.0)"
-  },
-  "7c262f198bfdda86": {
-   "source": "Point at a video on a web page and a small tab appears at its top corner: MDM's logo and a green <g1>Download video</g1> part, an arrow for its list and <g2>✕</g2> to hide it on this video. It follows Windows' light or dark mode. As it appears, MDM looks the video up (when MDM is running), and the button then names the best quality it found (<g3>1080p</g3>, <g4>4K</g4>). Click it and that quality downloads at once, with only its progress window; MDM's main window stays where it is (with <g5>Do not start downloading, only add files to the queue</g5> on in Options, it goes in the queue instead). Clicking while MDM is still looking works too: it takes the best quality as soon as it is known. A video that plays a plain file (not a stream) needs no look-up: the button shows its picture size and downloads the file itself. When nothing could be looked up (MDM wasn't running, yt-dlp isn't installed, the page is a playlist, or you send downloads to another MDM), a click opens the <g6>Download video from a page</g6> window, which says why and offers what to do.",
-   "text": "Aponte para um vídeo numa página web e aparecerá um pequeno separador no canto superior: o logótipo do MDM e uma parte verde <g1>Transferir vídeo</g1>, uma seta para a sua lista e <g2>✕</g2> para o ocultar neste vídeo. Segue o modo claro ou escuro do Windows. Quando aparece, o MDM procura o vídeo (quando o MDM está em execução), e o botão indica a melhor qualidade encontrada (<g3>1080p</g3>, <g4>4K</g4>). Clique nele e essa qualidade é transferida de imediato, apenas com a sua janela de progresso; a janela principal do MDM permanece onde está (com <g5>Não iniciar a transferência, apenas adicionar ficheiros à fila</g5> ativado nas Opções, vai para a fila). Clicar enquanto o MDM ainda está a procurar também funciona: assume a melhor qualidade assim que esta é conhecida. Um vídeo que reproduz um ficheiro simples (não um fluxo) não precisa de pesquisa: o botão mostra o tamanho da imagem e transfere o próprio ficheiro. Quando nada pôde ser encontrado (o MDM não estava em execução, o yt-dlp não está instalado, a página é uma lista de reprodução, ou envia transferências para outro MDM), um clique abre a janela <g6>Transferir vídeo de uma página</g6>, que explica o motivo e oferece o que fazer."
   },
   "7c4ecfb6f966c30e": {
    "source": "Emerald",
@@ -10146,6 +10138,10 @@
    "source": "In <g1>Downloads → Speed Limiter → Settings...</g1>, tick <g2>Limit all downloads together to</g2> and type a speed in KBytes/sec. However many files are downloading, together they stay under it. It works on its own: there is nothing else to turn on. About two thirds of your connection's speed is a good start.",
    "text": "Em <g1>Transferências → Limitador de Velocidade → Definições...</g1>, selecione <g2>Limitar todas as transferências em conjunto a</g2> e digite uma velocidade em KB/seg. Independentemente do número de ficheiros a transferir, em conjunto, estes mantêm-se abaixo desse limite. Funciona sozinho: não há mais nada para ativar. Cerca de dois terços da velocidade da sua ligação é um bom começo."
   },
+  "830dbbb5f1e71ae2": {
+   "source": "Last updated 2026-11-30 · applies to the app, the browser extension and misterdownloadmanager.com",
+   "text": "Última atualização: 30/11/2026 · aplica-se à aplicação, à extensão do navegador e a misterdownloadmanager.com"
+  },
   "830e6b2a6c422a1e": {
    "source": "The Download panels settings: the button on or off, its size, and the sites it never shows on",
    "text": "As definições dos Painéis de Transferência: o botão ativado ou desativado, o seu tamanho e os sites onde nunca é mostrado"
@@ -10474,6 +10470,10 @@
    "source": "<g1><x2/><x3/></g1><g4>3 stars:</g4><g5><g6></g6></g5><g7><x8/></g7><g9>Yours</g9>",
    "text": "<g1><x2/><x3/></g1><g4>3 estrelas:</g4><g5><g6></g6></g5><g7><x8/></g7><g9>A sua</g9>"
   },
+  "8737712c8c6ef5c4": {
+   "source": "Point at a video and a small <g1>Download video</g1> button appears just above it (or under it, when the page has no room above), so it never covers the picture. It opens MDM's <g2>Download video from a page</g2> window with the qualities on offer (see <g3>video downloads</g3>). On many pages it finds the video before it plays, from the stream address the page wrote for its player. It wears the page's own look, dark on a dark site and light on a light one, and switches when the site does. You can hide it on one video or one site, or turn it off in <g4>Options</g4>.",
+   "text": "Aponte para um vídeo e um pequeno botão <g1>Transferir vídeo</g1> aparece logo acima (ou abaixo, se a página não tiver espaço em cima), para nunca cobrir a imagem. Abre a janela <g2>Transferir vídeo de uma página</g2> do MDM com as qualidades disponíveis (ver <g3>transferências de vídeo</g3>). Em muitas páginas, encontra o vídeo antes de este ser reproduzido, a partir do endereço de transmissão que a página escreveu para o seu leitor. Assume o aspeto da própria página, escuro num site escuro e claro num site claro, e muda quando o site o faz. Pode ocultá-lo num vídeo ou num site, ou desativá-lo nas <g4>Opções</g4>."
+  },
   "874b7331989b01ca": {
    "source": "Can I bring my download list over from IDM? — Mister Download Manager",
    "text": "Posso importar a minha lista de transferências do IDM? — Mister Download Manager"
@@ -10516,7 +10516,7 @@
   },
   "87ece29f4c3b6033": {
    "source": "The edges of the phone's bars and cards",
-   "text": "Os limites das barras e cartões do telemóvel"
+   "text": "As margens das barras e cartões do telemóvel"
   },
   "87fdb00b527c2d1d": {
    "source": "What is different",
@@ -10552,7 +10552,7 @@
   },
   "886265d0b60e8070": {
    "source": "<g1>How pairing proves who's who.</g1> The code is never sent over the network. Both MDMs run SPAKE2, a password-authenticated key exchange, over it: each side gets the same key only if it used the same code, and each proves it holds that key with a check over the whole exchange, which names the certificate the receiving MDM serves and the one the sending MDM saw. So someone else on the network who doesn't know the code gets one guess per try (and the tries are limited as for a typed code), and someone relaying between the two, with a certificate of its own, is found out: the check names the wrong certificate, and nothing is paired. Once paired, the sending MDM keeps the other's certificate and checks it on every connection: if it ever changes, nothing is sent and MDM says so; pair again only if you trust it. A device that moved to another address (a new DHCP lease) is found again on the network by itself, recognised by that certificate.",
-   "text": "<g1>Como o emparelhamento prova quem é quem.</g1> O código nunca é enviado pela rede. Ambos os MDM executam SPAKE2, uma troca de chaves autenticada por palavra-passe, sobre ele: cada lado obtém a mesma chave apenas se usou o mesmo código, e cada um prova que possui essa chave com uma verificação sobre toda a troca, que nomeia o certificado que o MDM recetor serve e o que o MDM emissor viu. Assim, outra pessoa na rede que não sabe o código tem uma tentativa por vez (e as tentativas são limitadas como para um código digitado), e alguém a retransmitir entre os dois, com um certificado próprio, é descoberto: a verificação nomeia o certificado errado, e nada é emparelhado. Uma vez emparelhado, o MDM emissor mantém o certificado do outro e verifica-o em cada ligação: se alguma vez mudar, nada é enviado e o MDM avisa; emparelhe novamente apenas se confiar. Um dispositivo que se moveu para outro endereço (uma nova concessão DHCP) é encontrado novamente na rede por si só, reconhecido por esse certificado."
+   "text": "<g1>Como o emparelhamento prova quem é quem.</g1> O código nunca é enviado pela rede. Ambos os MDM executam SPAKE2, uma troca de chaves autenticada por palavra-passe, sobre ele: cada lado obtém a mesma chave apenas se usou o mesmo código, e cada um prova que possui essa chave com uma verificação sobre toda a troca, que nomeia o certificado que o MDM recetor serve e o que o MDM remetente viu. Assim, alguém na rede que não sabe o código tem uma tentativa por vez (e as tentativas são limitadas como para um código digitado), e alguém a retransmitir entre os dois, com um certificado próprio, é descoberto: a verificação nomeia o certificado errado, e nada é emparelhado. Uma vez emparelhado, o MDM remetente mantém o certificado do outro e verifica-o em cada ligação: se alguma vez mudar, nada é enviado e o MDM avisa; emparelhe novamente apenas se confiar. Um dispositivo que se moveu para outro endereço (uma nova concessão DHCP) é encontrado novamente na rede por si só, reconhecido por esse certificado."
   },
   "887417a3d46d42f9": {
    "source": "The same list is in MDM under <g1>Help → Keyboard shortcuts</g1>, and the menus show each command's keys beside it. On a Mac, <g2>⌘</g2> (Command) takes the place of <g3>Ctrl</g3>: <g4>⌘N</g4> adds a download.",
@@ -10628,7 +10628,7 @@
   },
   "8920490294bbbe4c": {
    "source": "A download's folder, name, connections and speed limit; changing its connections takes effect at its next start, its speed limit at once.",
-   "text": "A pasta, nome, ligações e limite de velocidade de uma transferência; a alteração das ligações tem efeito no próximo início, o limite de velocidade de imediato."
+   "text": "A pasta, o nome, as ligações e o limite de velocidade de uma transferência; a alteração das ligações tem efeito no próximo início, o limite de velocidade de imediato."
   },
   "894d2bebd4ddcc38": {
    "source": "Or tick <g1>Exit Mister Download Manager when done</g1>.",
@@ -10664,7 +10664,7 @@
   },
   "898818f2b5b4cc92": {
    "source": "Made for aria2? It works with MDM.",
-   "text": "Criado para aria2? Funciona com o MDM."
+   "text": "Criado para o aria2? Funciona com o MDM."
   },
   "89aa9cc25fd54817": {
    "source": "AriaNg, add-ons and scripts",
@@ -10732,7 +10732,7 @@
   },
   "8a9e7381b643da30": {
    "source": "Use MDM as an aria2 RPC server",
-   "text": "Utilizar o MDM como servidor RPC aria2"
+   "text": "Usar o MDM como servidor RPC aria2"
   },
   "8aa8085a4b6b5ba8": {
    "source": "Add the download as usual (<g1>Add URL</g1>, or from the browser).",
@@ -11148,7 +11148,7 @@
   },
   "90428b566bb68fff": {
    "source": "A pairing link's <x1/> (the QR code) gives the pin before the first connection. A token from this pairing is another MDM's: <x2/>, <x3/>, <x4/> and <x5/> only (<x6/> elsewhere); a browser's token (<x7/>) keeps the page's routes and adds an address alone.",
-   "text": "Um link de emparelhamento <x1/> (o código QR) fornece o pin antes da primeira ligação. Um token deste emparelhamento é de outro MDM: <x2/>, <x3/>, <x4/> e <x5/> apenas (<x6/> noutro local); um token de navegador (<x7/>) mantém as rotas da página e adiciona um endereço sozinho."
+   "text": "Um link de emparelhamento <x1/> (o código QR) fornece o pin antes da primeira ligação. Um token deste emparelhamento é de outro MDM: <x2/>, <x3/>, <x4/> e <x5/> apenas (<x6/> noutro lugar); um token de navegador (<x7/>) mantém as rotas da página e adiciona um endereço sozinho."
   },
   "9043acfd376ea96d": {
    "source": "Corner radius of egui's own widgets",
@@ -11156,7 +11156,7 @@
   },
   "904debe3867eee16": {
    "source": "When the video's sound comes in several languages, choose one in <g1>Sound</g1> (see <g2>The sound's language</g2>). Choose <g3>Subtitles</g3> if you want them (see below). <g4>Embed chapters</g4> is ticked: see <g5>Chapters</g5>. To keep only a stretch of it, tick <g6>Only a part</g6>: see <g7>Download only a part</g7>. For a sound alone, <g8>Put the video's thumbnail in the audio file as its cover</g8> is ticked: see <g9>A cover for the sound</g9>.",
-   "text": "Quando o som do vídeo está disponível em vários idiomas, escolha um em <g1>Som</g1> (ver <g2>O idioma do som</g2>). Escolha <g3>Legendas</g3> se as quiser (ver abaixo). <g4>Incorporar capítulos</g4> está selecionado: ver <g5>Capítulos</g5>. Para guardar apenas uma parte, selecione <g6>Apenas uma parte</g6>: ver <g7>Transferir apenas uma parte</g7>. Para guardar apenas o som, <g8>Colocar a miniatura do vídeo no ficheiro de áudio como capa</g8> está selecionado: ver <g9>Uma capa para o som</g9>."
+   "text": "Quando o som do vídeo está disponível em vários idiomas, escolha um em <g1>Som</g1> (consulte <g2>O idioma do som</g2>). Escolha <g3>Legendas</g3> se as quiser (consulte abaixo). <g4>Incorporar capítulos</g4> está selecionado: consulte <g5>Capítulos</g5>. Para guardar apenas uma parte, selecione <g6>Apenas uma parte</g6>: consulte <g7>Transferir apenas uma parte</g7>. Para apenas o som, <g8>Colocar a miniatura do vídeo no ficheiro de áudio como capa</g8> está selecionado: consulte <g9>Uma capa para o som</g9>."
   },
   "906a0cbc955706d5": {
    "source": "Not yet",
@@ -11352,7 +11352,7 @@
   },
   "92e7e76684e53831": {
    "source": "A sound saved alone has no picture, so music players show an empty square. With <g1>Put the video's thumbnail in the audio file as its cover</g1> ticked in <g2>Download video</g2> (under <g3>Embed chapters</g3>), the picture the site shows for that video becomes the file's cover once it is saved.",
-   "text": "Um som guardado sozinho não tem imagem, por isso os leitores de música mostram um quadrado vazio. Com <g1>Colocar a miniatura do vídeo no ficheiro de áudio como capa</g1> selecionado em <g2>Transferir vídeo</g2> (abaixo de <g3>Incorporar capítulos</g3>), a imagem que o site mostra para esse vídeo torna-se a capa do ficheiro depois de este ser guardado."
+   "text": "Um som guardado sozinho não tem imagem, por isso os leitores de música mostram um quadrado vazio. Com <g1>Colocar a miniatura do vídeo no ficheiro de áudio como capa</g1> selecionado em <g2>Transferir vídeo</g2> (sob <g3>Incorporar capítulos</g3>), a imagem que o site mostra para esse vídeo torna-se a capa do ficheiro depois de este ser guardado."
   },
   "92f5cb69284697ba": {
    "source": "The new address has to point at the same file. If it doesn't, MDM stops with <g1>the file changed on the server</g1>.",
@@ -11598,6 +11598,10 @@
    "source": "The proxy's password moves to the system's keychain: Windows Credential Manager, the keyring on Linux, the macOS keychain.",
    "text": "A palavra-passe do proxy é movida para o gestor de credenciais do sistema: o Gestor de Credenciais do Windows, o porta-chaves no Linux, o porta-chaves do macOS."
   },
+  "95c236e7f6a2de15": {
+   "source": "Point at a video on a web page and a small tab appears just outside it, above its top right corner (top left in a right-to-left language), so it never covers the picture: MDM's logo and a green <g1>Download video</g1> part, an arrow for its list and <g2>✕</g2> to hide it on this video. It wears the page's own look: dark on a dark site and light on a light one, whatever the system's setting (from what the page declares, else the colour behind the video; the system's light or dark mode only when the page says nothing), and it switches with the site's own theme switch. Its menu follows it. As it appears, MDM looks the video up (when MDM is running), and the button then names the best quality it found (<g3>1080p</g3>, <g4>4K</g4>). Click it and that quality downloads at once, with only its progress window; MDM's main window stays where it is (with <g5>Do not start downloading, only add files to the queue</g5> on in Options, it goes in the queue instead). Clicking while MDM is still looking works too: it takes the best quality as soon as it is known. A video that plays a plain file (not a stream) needs no look-up: the button shows its picture size and downloads the file itself. When nothing could be looked up (MDM wasn't running, yt-dlp isn't installed, the page is a playlist, or you send downloads to another MDM), a click opens the <g6>Download video from a page</g6> window, which says why and offers what to do.",
+   "text": "Aponte para um vídeo numa página web e aparece um pequeno separador mesmo por fora, acima do canto superior direito (superior esquerdo numa língua da direita para a esquerda), para que nunca cubra a imagem: o logótipo do MDM e uma parte verde <g1>Transferir vídeo</g1>, uma seta para a sua lista e <g2>✕</g2> para o ocultar neste vídeo. Assume o aspeto da própria página: escuro num site escuro e claro num claro, independentemente da definição do sistema (do que a página declara, caso contrário a cor por trás do vídeo; o modo claro ou escuro do sistema apenas quando a página não diz nada), e muda com o tema do próprio site. O seu menu segue-o. Assim que aparece, o MDM procura o vídeo (quando o MDM está em execução), e o botão nomeia então a melhor qualidade que encontrou (<g3>1080p</g3>, <g4>4K</g4>). Clique nele e essa qualidade é transferida de imediato, apenas com a sua janela de progresso; a janela principal do MDM permanece onde está (com <g5>Não iniciar a transferência, apenas adicionar ficheiros à fila</g5> ativado em Opções, vai para a fila em vez disso). Clicar enquanto o MDM ainda está a procurar também funciona: assume a melhor qualidade assim que esta é conhecida. Um vídeo que reproduz um ficheiro simples (não um fluxo) não precisa de pesquisa: o botão mostra o tamanho da imagem e transfere o próprio ficheiro. Quando nada pôde ser pesquisado (o MDM não estava em execução, o yt-dlp não está instalado, a página é uma lista de reprodução, ou envia transferências para outro MDM), um clique abre a janela <g6>Transferir vídeo de uma página</g6>, que explica o motivo e oferece o que fazer."
+  },
   "95cd68fe730a5e09": {
    "source": "And on the other desktops it was checked on:",
    "text": "E nos outros ambientes de trabalho em que foi verificado:"
@@ -11712,7 +11716,7 @@
   },
   "96bd80fde39b1ea5": {
    "source": "<g1>The Play edition</g1> answers <x2/> and refuses YouTube's addresses at <x3/>, as the app's own gate does for addresses typed or shared on the phone; files handed over are what it receives instead.",
-   "text": "<g1>A edição Play</g1> responde a <x2/> e recusa os endereços do YouTube em <x3/>, tal como o próprio filtro da aplicação faz para endereços digitados ou partilhados no telemóvel; os ficheiros entregues são o que recebe em vez disso."
+   "text": "<g1>A edição Play</g1> responde a <x2/> e recusa os endereços do YouTube em <x3/>, tal como o próprio gateway da aplicação faz para endereços digitados ou partilhados no telemóvel; os ficheiros entregues são o que recebe em vez disso."
   },
   "96ceaf273cda2fb2": {
    "source": "The official places to get it:",
@@ -12044,7 +12048,7 @@
   },
   "9a47c8a10255fbac": {
    "source": "The changes apply when you click <g1>OK</g1> in Options.",
-   "text": "As alterações são aplicadas quando clica em <g1>OK</g1> nas Opções."
+   "text": "As alterações são aplicadas quando clica em <g1>OK</g1> em Opções."
   },
   "9a73f9f579495b43": {
    "source": "<g1>Add</g1>: a download's address or a magnet link, or a <x2/> file from the phone. Pick a <g3>Category</g3> (or let the file's type pick it), and <g4>When</g4>: <g5>Start now</g5>, or wait in a queue. A torrent is added with all its files, once MDM has read them (a magnet link can take a moment).",
@@ -12168,7 +12172,7 @@
   },
   "9c3e0236fc4eb7ef": {
    "source": "If the graphics card is reset while MDM runs (a driver update, or a driver that resets by itself, as some older Radeon cards' do with Direct3D 12), MDM starts again by itself. Lost twice in 10 minutes, it goes back to OpenGL, and <g1>View → Draw with</g1> says why. If the card isn't back yet when MDM starts again, that start draws another way (OpenGL, or WARP), and the next start tries the card again.",
-   "text": "Se a placa gráfica for reiniciada enquanto o MDM está em execução (uma atualização de controlador, ou um controlador que se reinicia sozinho, como acontece com algumas placas Radeon mais antigas com Direct3D 12), o MDM reinicia-se automaticamente. Se se perder duas vezes em 10 minutos, volta a usar OpenGL, e <g1>Ver → Desenhar com</g1> indica o motivo. Se a placa ainda não estiver disponível quando o MDM reiniciar, esse arranque desenha de outra forma (OpenGL ou WARP), e o próximo arranque tenta usar a placa novamente."
+   "text": "Se a placa gráfica for reiniciada enquanto o MDM está em execução (uma atualização de controlador, ou um controlador que se reinicia sozinho, como acontece com algumas placas Radeon mais antigas com Direct3D 12), o MDM reinicia automaticamente. Se perder duas vezes em 10 minutos, volta a usar OpenGL, e <g1>Ver → Desenhar com</g1> indica o motivo. Se a placa ainda não estiver disponível quando o MDM reiniciar, esse arranque desenha de outra forma (OpenGL ou WARP), e o próximo arranque tenta usar a placa novamente."
   },
   "9c4861e08c9b1cf2": {
    "source": "Download manager command line and automation API",
@@ -12250,10 +12254,6 @@
    "source": "Latest",
    "text": "Mais recente"
   },
-  "9d68b46f0b3fadeb": {
-   "source": "<g1>Move it</g1>: drag it by its dots to any spot over the video, to another corner or edge, or outside the player, above, under or beside it (for a site that covers its player or draws its own controls where the button would be); near an edge or outside, the edge and the spots it snaps to (the corners and the middle) show. Outside the player it stays inside on that edge when the window has no room there (a player at the top of the window, full screen). It stays where you put it on that site; the menu's <g2>Put the button back in its corner</g2> brings it back, and the add-on's popup has <g3>Settings → Download button over videos → Reset</g3> for every site (its filters too).",
-   "text": "<g1>Mover</g1>: arraste-o pelos seus pontos para qualquer local sobre o vídeo, para outro canto ou extremidade, ou para fora do leitor, acima, abaixo ou ao lado (para um site que cobre o seu leitor ou desenha os seus próprios controlos onde o botão estaria); perto de uma extremidade ou fora, a extremidade e os pontos a que se ajusta (os cantos e o meio) são mostrados. Fora do leitor, permanece dentro dessa extremidade quando a janela não tem espaço lá (um leitor na parte superior da janela, em ecrã inteiro). Permanece onde o colocou nesse site; o menu <g2>Colocar o botão de volta no seu canto</g2> traz de volta, e o pop-up do suplemento tem <g3>Definições → Botão de transferência sobre vídeos → Repor</g3> para todos os sites (os seus filtros também)."
-  },
   "9d98aff073986aca": {
    "source": "Options → Archives",
    "text": "Opções → Arquivos"
@@ -12276,7 +12276,7 @@
   },
   "9dc2267dbe05fb45": {
    "source": "<g1>The Google Play edition</g1> of the Android app doesn't download from YouTube, whoever sends the address: such an add is refused.",
-   "text": "<g1>A edição Google Play</g1> da aplicação Android não transfere do YouTube, seja quem for que envie o endereço: esse tipo de adição é recusado."
+   "text": "A <g1>edição Google Play</g1> da aplicação Android não transfere do YouTube, seja quem for que envie o endereço: esse tipo de adição é recusado."
   },
   "9dd2cffc726c6f48": {
    "source": "Headless downloads with progress (<x1/>, <x2/>), videos, torrents and the automation API's commands: a library the app's program runs (<x3/>), and <x4/>, a small launcher that starts it with the same arguments, terminal and exit code",
@@ -12696,7 +12696,7 @@
   },
   "a2b068e202a6701d": {
    "source": "<g1>Only downloads</g1>: a paired device lists, adds, pauses, starts and removes downloads, hands over finished files (into the category's folder, under a name of their own, never over another file), and starts and stops queues. It can't change settings, open windows on the computer, or see folders (the list it gets has no paths).",
-   "text": "<g1>Apenas transferências</g1>: um dispositivo emparelhado lista, adiciona, pausa, inicia e remove transferências, entrega ficheiros concluídos (para a pasta da categoria, com um nome próprio, nunca sobre outro ficheiro), e inicia e para filas. Não pode alterar definições, abrir janelas no computador ou ver pastas (a lista que obtém não tem caminhos)."
+   "text": "<g1>Apenas transferências</g1>: um dispositivo emparelhado lista, adiciona, pausa, inicia e remove transferências, entrega ficheiros concluídos (para a pasta da categoria, com um nome próprio, nunca sobre outro ficheiro), e inicia e para filas. Não pode alterar definições, abrir janelas no computador, ou ver pastas (a lista que recebe não tem caminhos)."
   },
   "a2bc0741291e5a76": {
    "source": "A freeze report will say whether MDM's window ran all along (a loop), waited (on a lock, the disk or the network), or hardly ran at all. That last kind usually means a computer too busy to run MDM, most likely not a bug in MDM, and those reports share one signature so they find one issue instead of many. macOS doesn't measure this yet. The window's title will be in MDM's language too, and the report will keep its own lines in every language, left to right in Arabic and Persian.",
@@ -12704,7 +12704,7 @@
   },
   "a2c7adcebad9d47f": {
    "source": "Use MDM as an aria2 RPC server — Mister Download Manager",
-   "text": "Utilizar o MDM como servidor RPC aria2 — Mister Download Manager"
+   "text": "Usar o MDM como servidor RPC aria2 — Mister Download Manager"
   },
   "a2ceba74b65417fa": {
    "source": "Use a zip copy",
@@ -12792,7 +12792,7 @@
   },
   "a406494affc5416c": {
    "source": "<g1>Computer → phone:</g1> the phone's remote control listens while the app's download service runs; its <g2>Pair a device...</g2> shows the code, typed on the computer. Android may stop a background app's network: the computer then says the device doesn't answer.",
-   "text": "<g1>Computador → telemóvel:</g1> o controlo remoto do telemóvel ouve enquanto o serviço de transferência da aplicação está em execução; o seu <g2>Emparelhar um dispositivo...</g2> mostra o código, digitado no computador. O Android pode parar a rede de uma aplicação em segundo plano: o computador então diz que o dispositivo não responde."
+   "text": "<g1>Computador → telemóvel:</g1> o controlo remoto do telemóvel ouve enquanto o serviço de transferência da aplicação está em execução; a sua opção <g2>Emparelhar um dispositivo...</g2> mostra o código, digitado no computador. O Android pode parar a rede de uma aplicação em segundo plano: o computador indica então que o dispositivo não responde."
   },
   "a40812e719ece398": {
    "source": "Your rating",
@@ -12924,7 +12924,7 @@
   },
   "a55b106a39cbd484": {
    "source": "<g1>Send to device</g1>: discovery only lists devices, sending needs a pairing, the paired device's certificate is pinned when paired, and only local network addresses (and this computer's) are paired with or sent to, never through a proxy.",
-   "text": "<g1>Enviar para dispositivo</g1>: a descoberta apenas lista dispositivos, o envio precisa de um emparelhamento, o certificado do dispositivo emparelhado é fixado quando emparelhado, e apenas endereços de rede local (e os deste computador) são emparelhados ou enviados, nunca através de um proxy."
+   "text": "<g1>Enviar para dispositivo</g1>: a descoberta apenas lista dispositivos, o envio necessita de um emparelhamento, o certificado do dispositivo emparelhado é fixado quando emparelhado, e apenas endereços de rede locais (e os deste computador) são emparelhados ou enviados, nunca através de um proxy."
   },
   "a55c59b0ebf8abf9": {
    "source": "<g1>Set file creation date as provided by the server</g1> — give finished files the date the server reports, not the date you downloaded them.",
@@ -13244,7 +13244,7 @@
   },
   "a9b057138b319d38": {
    "source": "While its remote control listens on a local network address, MDM announces itself there with DNS-SD (multicast DNS, the service <x1/>), with its name and an id that changes each time MDM starts, so the others can list it without anyone typing an address and nobody can follow it from one day to the next. Looking for devices goes on while <g2>Send to devices...</g2> is open, and stops a minute after; nothing about discovery listens on the network otherwise. <g3>Found on this network</g3> only lists: pairing still needs the code the device shows, and an announcement is never trusted for anything else. Some networks (guest Wi-Fi, some office networks) block multicast: type the address there (<g4>Options → Remote</g4> on the other device shows it).",
-   "text": "Enquanto o seu controlo remoto escuta num endereço de rede local, o MDM anuncia-se lá com DNS-SD (multicast DNS, o serviço <x1/>), com o seu nome e um ID que muda cada vez que o MDM inicia, para que os outros possam listá-lo sem que ninguém digite um endereço e ninguém possa segui-lo de um dia para o outro. A procura por dispositivos continua enquanto <g2>Enviar para dispositivos...</g2> estiver aberto, e para um minuto depois; nada sobre a descoberta escuta na rede de outra forma. <g3>Encontrados nesta rede</g3> apenas lista: o emparelhamento ainda precisa do código que o dispositivo mostra, e um anúncio nunca é confiável para mais nada. Algumas redes (Wi-Fi de convidado, algumas redes de escritório) bloqueiam o multicast: digite o endereço lá (<g4>Opções → Remoto</g4> no outro dispositivo mostra-o)."
+   "text": "Enquanto o seu controlo remoto escuta num endereço de rede local, o MDM anuncia-se lá com DNS-SD (multicast DNS, o serviço <x1/>), com o seu nome e um ID que muda cada vez que o MDM inicia, para que os outros o possam listar sem que ninguém digite um endereço e ninguém o possa seguir de um dia para o outro. A procura por dispositivos continua enquanto <g2>Enviar para dispositivos...</g2> estiver aberto, e para um minuto depois; nada sobre a descoberta escuta na rede de outra forma. <g3>Encontrados nesta rede</g3> apenas lista: o emparelhamento ainda precisa do código que o dispositivo mostra, e um anúncio nunca é confiável para mais nada. Algumas redes (Wi-Fi de convidado, algumas redes de escritório) bloqueiam multicast: digite o endereço lá (em <g4>Opções → Remoto</g4> no outro dispositivo é apresentado)."
   },
   "a9b764a74de896a3": {
    "source": "Finding devices on the network",
@@ -13828,7 +13828,7 @@
   },
   "b0e2b5364539b188": {
    "source": "<g1>Each file as a single Drive file.</g1> Every file downloads the way a Drive file's own link does (<g2>Google Drive links</g2>): from Google's own servers, through MDM's connections, speed limits and proxy, past the <g3>can't scan this file for viruses</g3> page as <g4>Download anyway</g4> does. When Drive refuses one (too many downloads lately, a sign-in needed, no access), that file says so in its row, and the others go on.",
-   "text": "<g1>Cada ficheiro como um único ficheiro do Drive.</g1> Cada ficheiro é transferido da mesma forma que a ligação de um ficheiro do Drive o faz (<g2>Ligações do Google Drive</g2>): a partir dos servidores do Google, através das ligações, limites de velocidade e proxy do MDM, ignorando a página <g3>não é possível analisar este ficheiro à procura de vírus</g3> como a opção <g4>Transferir mesmo assim</g4> faz. Quando o Drive recusa um (demasiadas transferências recentemente, é necessário iniciar sessão, sem acesso), esse ficheiro indica-o na sua linha, e os outros continuam."
+   "text": "<g1>Cada ficheiro como um único ficheiro do Drive.</g1> Cada ficheiro é transferido da mesma forma que a ligação de um ficheiro do Drive o faz (<g2>Ligações do Google Drive</g2>): a partir dos próprios servidores da Google, através das ligações, limites de velocidade e proxy do MDM, ignorando a página <g3>não é possível analisar este ficheiro à procura de vírus</g3> como a opção <g4>Transferir mesmo assim</g4> faz. Quando o Drive recusa um (demasiadas transferências recentemente, é necessário iniciar sessão, sem acesso), esse ficheiro indica-o na sua linha, e os outros continuam."
   },
   "b0e63b6f1d0bd265": {
    "source": "Adds a <x1/> file (Base64), up to 10 MB.",
@@ -14384,7 +14384,7 @@
   },
   "b764b9ffc7008f2e": {
    "source": "The list's <g1>Save To</g1> column shows the folder each download is saved in, so a file you sent somewhere else is easy to spot. Click its title, or choose <g2>View → Arrange files → By Save Path</g2>, to sort the list by folder. An optional <g3>Download duration</g3> column (hidden by default) shows how long each download was actively running (<x4/> or <x5/>, excluding pauses and torrent seeding) and sorts by clicking its title. Like every column, right-click any column title to show or hide it, and drag it where you want it. <g6>Columns...</g6> in that menu (or <g7>View → Customize URL List...</g7>) opens a window to choose them all and their order at once, from the keyboard too.",
-   "text": "A coluna <g1>Guardar em</g1> da lista mostra a pasta onde cada transferência é guardada, para que um ficheiro que enviou para outro local seja fácil de identificar. Clique no título ou escolha <g2>Ver → Organizar ficheiros → Por Caminho de Guardar</g2> para ordenar a lista por pasta. Uma coluna opcional <g3>Duração da transferência</g3> (oculta por predefinição) mostra quanto tempo cada transferência esteve ativa (<x4/> ou <x5/>, excluindo pausas e partilha de torrents) e ordena ao clicar no título. Tal como em qualquer coluna, clique com o botão direito do rato no título de qualquer coluna para a mostrar ou ocultar, e arraste-a para onde quiser. <g6>Colunas...</g6> nesse menu (ou <g7>Ver → Customizar Lista de URL...</g7>) abre uma janela para escolher todas as colunas e a sua ordem de uma só vez, também a partir do teclado."
+   "text": "A coluna <g1>Guardar em</g1> da lista mostra a pasta onde cada transferência é guardada, para que um ficheiro que enviou para outro local seja fácil de identificar. Clique no título, ou escolha <g2>Ver → Organizar ficheiros → Por Caminho de Guardar</g2>, para ordenar a lista por pasta. Uma coluna opcional <g3>Duração da transferência</g3> (oculta por predefinição) mostra quanto tempo cada transferência esteve ativamente a decorrer (<x4/> ou <x5/>, excluindo pausas e partilha de torrents) e ordena ao clicar no título. Tal como em qualquer coluna, clique com o botão direito do rato no título de qualquer coluna para a mostrar ou ocultar, e arraste-a para onde quiser. <g6>Colunas...</g6> nesse menu (ou <g7>Ver → Customizar Lista de URL...</g7>) abre uma janela para escolher todas as colunas e a sua ordem de uma só vez, também a partir do teclado."
   },
   "b774439cca0b2a3c": {
    "source": "Bullets, ticks and submenu arrows",
@@ -14584,11 +14584,11 @@
   },
   "b9ee3daef729bd1e": {
    "source": "one piece (at most 4 MB) at length <x1/>: <x2/>; <x3/> <x4/> with its own",
-   "text": "uma peça (no máximo 4 MB) com comprimento <x1/>: <x2/>; <x3/> <x4/> com a sua própria"
+   "text": "uma peça (no máximo 4 MB) com comprimento <x1/>: <x2/>; <x3/> <x4/> com o seu próprio"
   },
   "b9f84de12d133e4d": {
    "source": "<g1>Statuses.</g1> Downloading (and a torrent sharing) is <x2/>; waiting in a queue or added for later is <x3/>; stopped is <x4/>; then <x5/>, <x6/>, and <x7/>.",
-   "text": "<g1>Estados.</g1> A transferir (e um torrent a partilhar) é <x2/>; em espera numa fila ou adicionado para mais tarde é <x3/>; parado é <x4/>; depois <x5/>, <x6/> e <x7/>."
+   "text": "<g1>Estados.</g1> A transferir (e um torrent a partilhar) é <x2/>; à espera numa fila ou adicionado para mais tarde é <x3/>; parado é <x4/>; depois <x5/>, <x6/> e <x7/>."
   },
   "ba0da96d77379606": {
    "source": "All the ways to add a download →",
@@ -14596,7 +14596,7 @@
   },
   "ba3676819274a544": {
    "source": "Pauses a running download; a waiting one leaves its queue until it is resumed.",
-   "text": "Suspende uma transferência em curso; uma em espera sai da fila até ser retomada."
+   "text": "Interrompe uma transferência em curso; uma em espera sai da sua fila até ser retomada."
   },
   "ba396576420ac8b0": {
    "source": "<g1>A Hugging Face model or dataset</g1>: <x2/> or <x3/>, the whole repository.",
@@ -14628,7 +14628,7 @@
   },
   "ba81b4e202405d61": {
    "source": "<g1>This computer only, unless you allow the network.</g1> It listens on <x2/>; with the local network allowed, on the remote control's local network addresses too, never on every address at once, so an adapter the internet reaches is never opened by surprise. Don't forward its port on your router: use a VPN to reach it from outside.",
-   "text": "<g1>Apenas este computador, a menos que permita a rede.</g1> Escuta em <x2/>; com a rede local permitida, também nos endereços de rede local do controlo remoto, nunca em todos os endereços de uma só vez, para que um adaptador que a internet alcança nunca seja aberto por surpresa. Não reencaminhe a sua porta no seu router: use uma VPN para aceder a partir do exterior."
+   "text": "<g1>Apenas este computador, a menos que permita a rede.</g1> Escuta em <x2/>; com a rede local permitida, também nos endereços de rede local do controlo remoto, nunca em todos os endereços de uma só vez, para que um adaptador que a internet alcança nunca seja aberto por surpresa. Não reencaminhe a sua porta no seu router: use uma VPN para aceder a ele a partir do exterior."
   },
   "ba81ef3a5c14665b": {
    "source": "<g1>Browser extension</g1>: each browser MDM found, with <g2>Add the extension</g2> for it, as in <g3>Browser integration</g3>. Left out when a browser's extension already reached MDM, or in a portable copy.",
@@ -15128,7 +15128,7 @@
   },
   "c1bb7fd6ee3a8675": {
    "source": "<g1>It needs ffmpeg.</g1> Without it, or when the picture can't be had, the file is saved as before, without a cover, and the download's log says why.",
-   "text": "<g1>Precisa de ffmpeg.</g1> Sem ele, ou quando a imagem não pode ser obtida, o ficheiro é guardado como antes, sem capa, e o registo da transferência indica o motivo."
+   "text": "<g1>Precisa do ffmpeg.</g1> Sem ele, ou quando a imagem não pode ser obtida, o ficheiro é guardado como antes, sem capa, e o registo da transferência indica o motivo."
   },
   "c1d77bb835bb6ef4": {
    "source": "Debrid service accounts",
@@ -15212,7 +15212,7 @@
   },
   "c2d3e34629589317": {
    "source": "<g1><g2>Use MDM as an aria2 RPC server</g2></g1> — AriaNg, browser add-ons made for aria2, NAS tools and scripts send their downloads to MDM over aria2's JSON-RPC.",
-   "text": "<g1><g2>Usar o MDM como servidor RPC aria2</g2></g1> — O AriaNg, os suplementos de navegador feitos para o aria2, as ferramentas NAS e os scripts enviam as suas transferências para o MDM através do JSON-RPC do aria2."
+   "text": "<g1><g2>Usar o MDM como um servidor RPC aria2</g2></g1> — O AriaNg, os suplementos de navegador feitos para o aria2, as ferramentas NAS e os scripts enviam as suas transferências para o MDM através do JSON-RPC do aria2."
   },
   "c2de271b4bf47c85": {
    "source": "Open a drop-down list",
@@ -15320,7 +15320,7 @@
   },
   "c47e6653b3ca5f4b": {
    "source": "MDM's downloads and numbers, in aria2's shapes (<x1/> and the pages of <x2/> / <x3/> as aria2 takes them). <x4/> answers an empty list.",
-   "text": "As transferências e números do MDM, nos formatos do aria2 (<x1/> e as páginas de <x2/> / <x3/> como o aria2 as entende). <x4/> responde com uma lista vazia."
+   "text": "As transferências e números do MDM, nos formatos do aria2 (<x1/> e as páginas de <x2/> / <x3/> como o aria2 as recebe). <x4/> responde com uma lista vazia."
   },
   "c48962c07ea187bc": {
    "source": "The video helpers window: yt-dlp and ffmpeg, each with its version and Use another program...",
@@ -15520,7 +15520,7 @@
   },
   "c6f69c7ae8a4c1bc": {
    "source": "More and more videos come with their sound in several languages: the one they were made in, the original, and others dubbed (YouTube's dubbed and automatically dubbed tracks, for one). When the site names each track's language, <g1>Download video</g1> has a <g2>Sound</g2> list under <g3>File name</g3>, the original first and marked: <x4/>, then <x5/>, <x6/>... (each language in its own words, and in English when that differs). A video in one language has no such list and looks as before.",
-   "text": "Cada vez mais vídeos têm o som em vários idiomas: o original, em que foram feitos, e outros dobrados (as faixas dobradas e dobradas automaticamente do YouTube, por exemplo). Quando o site indica o idioma de cada faixa, <g1>Transferir vídeo</g1> tem uma lista <g2>Som</g2> abaixo de <g3>Nome do ficheiro</g3>, com o original primeiro e marcado: <x4/>, depois <x5/>, <x6/>... (cada idioma na sua própria designação e em inglês quando esta difere). Um vídeo num só idioma não tem essa lista e aparece como antes."
+   "text": "Cada vez mais vídeos têm o som em vários idiomas: o original, em que foram feitos, e outros dobrados (por exemplo, as faixas dobradas e dobradas automaticamente do YouTube). Quando o site indica o idioma de cada faixa, <g1>Transferir vídeo</g1> tem uma lista <g2>Som</g2> sob <g3>Nome do ficheiro</g3>, com o original primeiro e marcado: <x4/>, depois <x5/>, <x6/>... (cada idioma na sua própria designação e em inglês quando diferente). Um vídeo num único idioma não tem essa lista e aparece como antes."
   },
   "c6fd6136f623cd9a": {
    "source": "Yes, from web players<g1><g2>3</g2></g1>",
@@ -15657,6 +15657,10 @@
   "c8ba363cbc97f3b4": {
    "source": "The macOS builds are fresh and still experimental: we haven't tried them on a Mac ourselves yet, so you'd be among the first. Please <g1>tell us how it went</g1>, good or bad.",
    "text": "As versões para macOS são recentes e ainda experimentais: ainda não as experimentámos num Mac, por isso seria dos primeiros. Por favor, <g1>diga-nos como correu</g1>, bem ou mal."
+  },
+  "c8d0975c4268fa20": {
+   "source": "It stays out of the way: it shows only while you move the pointer over a video (or the player has the keyboard's focus; <g1>Tab</g1> then moves to the button), turns faint 1.5 seconds after the pointer stops, or a moment after it leaves the video, and goes 3 seconds later; faint, it is still there to find, and pointing at it brings it back whole. It never fades while its menu is open, and with the system's reduced motion it changes without the fade. It leaves out small videos and short muted loops (animated pictures, backgrounds). Where there's no room above the player (a player at the top of the window) or the page has its own buttons or its header bar there, it goes just under the player's bottom corner instead; only where neither fits (full screen, a player filling the window) or both would cover the page's buttons (a thumbnail between rows of links) does it sit over the video, in its top corner. There it doesn't cover the page's own buttons either: when one lies under any part of that corner (a player's feedback or settings button, a thumbnail's watch-later button), it takes the next free corner and keeps it while the player shows and hides its buttons, so it stays put as you reach for it. Over a preview that plays while the pointer is on a thumbnail (YouTube's home page, a search, a channel), the page stops the preview as the pointer reaches the button; the button stays where it was while the pointer is on it, and a click downloads that preview's video. Playing or pausing the video doesn't bring it back. As installed (<g2>Button size: Automatic</g2> in Options, below), it is only its logo, its arrow and <g3>✕</g3> over a video in a feed (Facebook, X, LinkedIn, Instagram, Reddit, YouTube's home and the like) and over a small player, and the whole button, with its words, over a big player such as a watch page's; on a video under 360 pixels wide, or where its words wouldn't fit, it is always that round button. <g4>Full</g4> keeps its words wherever they fit; <g5>Compact</g5> makes it the round button on every video. In fullscreen it follows the video when the player allows it, and entering full screen leaves it out of the way until you move the pointer again.",
+   "text": "Mantém-se fora do caminho: só aparece enquanto move o ponteiro sobre um vídeo (ou o leitor tem o foco do teclado; <g1>Tab</g1> move-se então para o botão), fica ténue 1,5 segundos depois de o ponteiro parar, ou um momento depois de sair do vídeo, e desaparece 3 segundos depois; ténue, ainda está lá para ser encontrado, e apontar para ele fá-lo regressar por completo. Nunca esbate enquanto o seu menu está aberto, e com o movimento reduzido do sistema muda sem o esbatimento. Exclui vídeos pequenos e loops curtos silenciados (imagens animadas, fundos). Onde não há espaço acima do leitor (um leitor no topo da janela) ou a página tem os seus próprios botões ou a sua barra de cabeçalho lá, ele aparece logo abaixo do canto inferior do leitor; apenas onde nenhum dos dois se encaixa (ecrã completo, um leitor a preencher a janela) ou ambos cobririam os botões da página (uma miniatura entre linhas de ligações) é que se senta sobre o vídeo, no seu canto superior. Aí também não cobre os botões da própria página: quando um se encontra sob qualquer parte desse canto (um botão de feedback ou definições do leitor, um botão de ver mais tarde de uma miniatura), ele ocupa o próximo canto livre e mantém-no enquanto o leitor mostra e oculta os seus botões, para que permaneça no lugar enquanto o alcança. Sobre uma pré-visualização que é reproduzida enquanto o ponteiro está numa miniatura (página inicial do YouTube, uma pesquisa, um canal), a página para a pré-visualização quando o ponteiro alcança o botão; o botão permanece onde estava enquanto o ponteiro está sobre ele, e um clique transfere o vídeo dessa pré-visualização. Reproduzir ou pausar o vídeo não o faz regressar. Tal como instalado (<g2>Tamanho do botão: Automático</g2> em Opções, abaixo), é apenas o seu logótipo, a sua seta e <g3>✕</g3> sobre um vídeo num feed (Facebook, X, LinkedIn, Instagram, Reddit, página inicial do YouTube e semelhantes) e sobre um leitor pequeno, e o botão completo, com as suas palavras, sobre um leitor grande, como o de uma página de visualização; num vídeo com menos de 360 pixels de largura, ou onde as suas palavras não caberiam, é sempre esse botão redondo. <g4>Completo</g4> mantém as suas palavras onde quer que caibam; <g5>Compacto</g5> torna-o o botão redondo em todos os vídeos. Em ecrã completo, segue o vídeo quando o leitor o permite, e entrar em ecrã completo deixa-o fora do caminho até que mova o ponteiro novamente."
   },
   "c8dea75326c8ffe6": {
    "source": "Report a problem",
@@ -15836,7 +15840,7 @@
   },
   "cb2839db4eae5f73": {
    "source": "A download added this way is like any other in MDM: it goes in its category (and its folder), shows in the list, follows the speed limits and the queues, and tells you when it's done. A magnet link or a <x1/> file becomes a torrent of the list.",
-   "text": "Uma transferência adicionada desta forma é como qualquer outra no MDM: vai para a sua categoria (e para a sua pasta), aparece na lista, segue os limites de velocidade e as filas, e avisa quando está concluída. Uma ligação magnet ou um ficheiro <x1/> torna-se um torrent da lista."
+   "text": "Uma transferência adicionada desta forma é como qualquer outra no MDM: vai para a sua categoria (e para a sua pasta), aparece na lista, segue os limites de velocidade e as filas, e avisa quando está concluída. Uma ligação magnet ou um ficheiro <x1/> torna-se um torrent na lista."
   },
   "cb288ec3e9d09fc0": {
    "source": "Show a new code to pair a phone or remote browser with the running app's remote control: its web addresses, pairing code and a QR code.",
@@ -15892,7 +15896,7 @@
   },
   "cbcb61f915058647": {
    "source": "See also: <g1>Command line and automation</g1> for MDM's own automation API, and <g2>Control MDM from your phone</g2>.",
-   "text": "Consulte também: <g1>Linha de comandos e automação</g1> para a API de automação do MDM, e <g2>Controlar o MDM a partir do seu telemóvel</g2>."
+   "text": "Veja também: <g1>Linha de comandos e automação</g1> para a API de automação própria do MDM, e <g2>Controlar o MDM a partir do seu telemóvel</g2>."
   },
   "cbe8ed8b0b2feae4": {
    "source": "To save only a stretch of a video or of a sound (a scene, a song from a long mix, a few minutes of a podcast), tick <g1>Only a part</g1> on the <g2>Part</g2> row, under <g3>Subtitles</g3>, and type where it starts and where it ends.",
@@ -16190,10 +16194,6 @@
    "source": "A greyed toolbar label",
    "text": "Um rótulo acinzentado da barra de ferramentas"
   },
-  "cfcdcc878c97ef73": {
-   "source": "Last updated 2026-11-29 · applies to the app, the browser extension and misterdownloadmanager.com",
-   "text": "Última atualização: 29/11/2026 · aplica-se à aplicação, à extensão do navegador e a misterdownloadmanager.com"
-  },
   "cfddefff24fc39b6": {
    "source": "Your debrid service accounts (Real-Debrid, AllDebrid, Premiumize, TorBox, Mega-Debrid; experimental): <g1>Add...</g1> signs in by code in the browser, with your user name and password, or with your API token or key; a link from a host the service supports is then downloaded through it. The list's order is the order accounts are asked. See <g2>Debrid service accounts</g2>.",
    "text": "As suas contas de serviços debrid (Real-Debrid, AllDebrid, Premiumize, TorBox, Mega-Debrid; experimental): <g1>Adicionar...</g1> inicia sessão por código no navegador, com o seu nome de utilizador e palavra-passe, ou com o seu token ou chave de API; uma ligação de um anfitrião que o serviço suporta é então transferida através dele. A ordem da lista é a ordem pela qual as contas são solicitadas. Consulte <g2>Contas de serviços Debrid</g2>."
@@ -16248,7 +16248,7 @@
   },
   "d0542a2ec6990953": {
    "source": "Turn it on in <g1>Options → Remote → aria2 RPC...</g1>, then give a program the address (<x2/>, aria2's own port) and the secret MDM made. It adds downloads, magnet links and <x3/> files, sees the list, pauses, resumes and removes, as it would with aria2. Over a WebSocket, MDM tells it when a download starts, pauses, finishes or fails.",
-   "text": "Ative-o em <g1>Opções → Remoto → RPC aria2...</g1>, depois dê a um programa o endereço (<x2/>, a própria porta do aria2) e o segredo que o MDM criou. Adiciona transferências, ligações magnet e ficheiros <x3/>, vê a lista, pausa, retoma e remove, tal como faria com o aria2. Através de um WebSocket, o MDM informa quando uma transferência começa, pausa, termina ou falha."
+   "text": "Ative-o em <g1>Opções → Remoto → RPC aria2...</g1>, depois dê a um programa o endereço (<x2/>, a porta própria do aria2) e o segredo que o MDM criou. Adiciona transferências, ligações magnet e ficheiros <x3/>, vê a lista, pausa, retoma e remove, tal como faria com o aria2. Através de um WebSocket, o MDM informa-o quando uma transferência começa, pausa, termina ou falha."
   },
   "d05c0cdc3c0e40ce": {
    "source": "A category chip that isn't chosen",
@@ -16380,7 +16380,7 @@
   },
   "d24bab9a841d229e": {
    "source": "<g1>The secret is full control of your downloads.</g1> Whoever has it can add downloads (to MDM's folders, or, for a program on this computer, any folder), pause and remove them, change the speed limit and how many run at once, and see every download in the list, with its address whole: a signed link's query (its token, its signature) included. Only downloads from a private window are never shown. Give it only to programs you trust, as you would a password, and make a new one (<g2>New secret</g2>) if one may have leaked.",
-   "text": "<g1>A palavra-passe dá controlo total sobre as suas transferências.</g1> Quem a tiver pode adicionar transferências (para as pastas do MDM ou, para um programa neste computador, qualquer pasta), pausá-las e removê-las, alterar o limite de velocidade e quantas são executadas de uma vez, e ver todas as transferências na lista, com o seu endereço completo: a consulta de uma ligação assinada (o seu token, a sua assinatura) incluída. Apenas as transferências de uma janela privada nunca são mostradas. Dê-a apenas a programas em que confia, como faria com uma palavra-passe, e crie uma nova (<g2>Nova palavra-passe</g2>) se uma tiver sido comprometida."
+   "text": "<g1>O segredo é o controlo total das suas transferências.</g1> Quem o tiver pode adicionar transferências (para as pastas do MDM ou, para um programa neste computador, qualquer pasta), pausá-las e removê-las, alterar o limite de velocidade e o número de transferências simultâneas, e ver todas as transferências na lista, com o seu endereço completo: a consulta de uma ligação assinada (o seu token, a sua assinatura) incluída. Apenas as transferências de uma janela privada nunca são mostradas. Dê-o apenas a programas em que confia, como faria com uma palavra-passe, e crie um novo (<g2>Novo segredo</g2>) se um tiver sido comprometido."
   },
   "d250be66b21be102": {
    "source": "The Chromium (MV3) and Firefox extension",
@@ -16576,7 +16576,7 @@
   },
   "d4a7ef052eaba8e6": {
    "source": "<g1>Answer aria2 RPC calls</g1> (off by default).",
-   "text": "<g1>Responder a chamadas de RPC do aria2</g1> (desativado por predefinição)."
+   "text": "<g1>Responder a chamadas RPC aria2</g1> (desativado por predefinição)."
   },
   "d4ad3bf9b2a8e7ad": {
    "source": "Search engines may index it, AI tools may use it to answer questions, and it may be used to train AI models. Mister Download Manager is free, open-source software (GPL-3.0); its site is here to be found and understood.",
@@ -16604,7 +16604,7 @@
   },
   "d4d75f5e1f4e133d": {
    "source": "<g1>A secret on every call.</g1> Each call must carry the secret (<x2/>), each one inside <x3/> too; only <x4/> and <x5/>, which say nothing about you, don't need it. A wrong or missing secret is answered <x6/>, and no other secret in the same request is read (a batch or a multicall tries one secret, not hundreds). After a wrong one, nothing from that address is read for a second; a web page on this computer is counted apart, so a page that guesses slows only itself. All callers together get ten wrong secrets a second at most. A secret you type needs at least 16 characters.",
-   "text": "<g1>Uma palavra-passe em cada chamada.</g1> Cada chamada deve transportar a palavra-passe (<x2/>), cada uma dentro de <x3/> também; apenas <x4/> e <x5/>, que não dizem nada sobre si, não precisam dela. Uma palavra-passe errada ou em falta é respondida com <x6/>, e nenhuma outra palavra-passe na mesma solicitação é lida (um lote ou uma multicall tenta uma palavra-passe, não centenas). Após uma errada, nada desse endereço é lido por um segundo; uma página web neste computador é contada separadamente, então uma página que tenta adivinhar só a si mesma atrasa. Todos os chamadores juntos obtêm dez palavras-passe erradas por segundo no máximo. Uma palavra-passe que introduzir precisa de pelo menos 16 carateres."
+   "text": "<g1>Um segredo em cada chamada.</g1> Cada chamada deve conter o segredo (<x2/>), cada uma também dentro de <x3/>; apenas <x4/> e <x5/>, que nada dizem sobre si, não precisam dele. Um segredo errado ou em falta é respondido com <x6/>, e nenhum outro segredo na mesma solicitação é lido (um lote ou uma multicall tenta um segredo, não centenas). Após um erro, nada desse endereço é lido por um segundo; uma página web neste computador é contada separadamente, para que uma página que adivinhe apenas se atrase a si mesma. Todos os chamadores juntos recebem no máximo dez segredos errados por segundo. Um segredo que digite precisa de pelo menos 16 carateres."
   },
   "d4d9745a5bb19a52": {
    "source": "Link grabber and archive extraction",
@@ -16780,7 +16780,7 @@
   },
   "d6cafe4e7d5d0665": {
    "source": "Sending needs no remote control of its own: only the device that receives has its remote control on.",
-   "text": "O envio não precisa de controlo remoto próprio: apenas o dispositivo que recebe tem o seu controlo remoto ativado."
+   "text": "O envio não necessita de controlo remoto próprio: apenas o dispositivo que recebe tem o seu controlo remoto ativado."
   },
   "d6cb845d0276e43c": {
    "source": "<g1>Address</g1> — for an unfinished download, you can paste a new address here. See <g2>Resume a broken download</g2>.",
@@ -16828,7 +16828,7 @@
   },
   "d7858a5af05c76c4": {
    "source": "<g1>Off by default.</g1> Nothing listens until you tick <g2>Answer aria2 RPC calls</g2>.",
-   "text": "<g1>Desativado por predefinição.</g1> Nada escuta até que selecione <g2>Responder a chamadas de RPC do aria2</g2>."
+   "text": "<g1>Desativado por predefinição.</g1> Nada é escutado até que selecione <g2>Responder a chamadas RPC do aria2</g2>."
   },
   "d793ec1c1910f792": {
    "source": "2.2.1<g1>3 Nov 2026</g1>",
@@ -16960,7 +16960,7 @@
   },
   "d9da677103b0adea": {
    "source": "Many programs know how to hand a download to <g1>aria2</g1> over its JSON-RPC interface: AriaNg and other web front-ends, browser add-ons made to send downloads to aria2, NAS dashboards, scripts and userscripts. MDM answers the same calls, so all of them can send their downloads to MDM with no change on their side: give them MDM's address and secret instead of aria2's.",
-   "text": "Muitos programas sabem como entregar uma transferência ao <g1>aria2</g1> através da sua interface JSON-RPC: AriaNg e outras interfaces web, suplementos de navegador feitos para enviar transferências para o aria2, painéis NAS, scripts e userscripts. O MDM responde às mesmas chamadas, para que todos possam enviar as suas transferências para o MDM sem qualquer alteração do seu lado: basta dar-lhes o endereço e a palavra-passe do MDM em vez dos do aria2."
+   "text": "Muitos programas sabem como entregar uma transferência ao <g1>aria2</g1> através da sua interface JSON-RPC: AriaNg e outras interfaces web, suplementos de navegador feitos para enviar transferências para o aria2, painéis NAS, scripts e userscripts. O MDM responde às mesmas chamadas, para que todos possam enviar as suas transferências para o MDM sem qualquer alteração do seu lado: basta dar-lhes o endereço e o segredo do MDM em vez dos do aria2."
   },
   "d9dcf7778d51f367": {
    "source": "<g1>Through a proxy</g1>, MDM only sees the proxy, so it says <g2>through a proxy</g2> (with the proxy's country when it knows it) instead of guessing the server's. A VPN that works at the system level can't be seen: the country is then the server's, but the time includes the VPN's detour.",
@@ -17048,7 +17048,7 @@
   },
   "dae88119e0bc8682": {
    "source": "Browser add-ons made for aria2",
-   "text": "Suplementos de navegador feitos para o aria2"
+   "text": "Suplementos de navegador feitos para aria2"
   },
   "daf0900c44e24071": {
    "source": "Removes downloads from the list and keeps their files, or deletes the files too when asked. A running download must be paused first.",
@@ -17400,7 +17400,7 @@
   },
   "e0e96e96baa31e6a": {
    "source": "Clears finished, failed and removed downloads from aria2's view; MDM's list keeps the finished and failed ones.",
-   "text": "Limpa as transferências concluídas, falhadas e removidas da vista do aria2; a lista do MDM mantém as concluídas e falhadas."
+   "text": "Limpa as transferências concluídas, falhadas e removidas da vista do aria2; a lista do MDM mantém as concluídas e as falhadas."
   },
   "e0f4ab5df9c8188d": {
    "source": "A running queue starts its downloads in list order, a few at a time (four by default). When one fails, it moves to the end of the queue and is tried again 30 seconds later. The queue stops when nothing is left to download.",
@@ -17532,7 +17532,7 @@
   },
   "e249a02fc8ce0bb1": {
    "source": "A text box's border on the phone",
-   "text": "O limite de uma caixa de texto no telemóvel"
+   "text": "A borda de uma caixa de texto no telemóvel"
   },
   "e24c3cf8a9bf8c03": {
    "source": "More in Organising",
@@ -17560,7 +17560,7 @@
   },
   "e2dc3bacc74bfac1": {
    "source": "<g1>Global options</g1> MDM has no use for (aria2's log, its session file, a new folder for every download) are accepted and ignored.",
-   "text": "<g1>Opções globais</g1> de que o MDM não precisa (o registo do aria2, o seu ficheiro de sessão, uma nova pasta para cada transferência) são aceites e ignoradas."
+   "text": "<g1>Opções globais</g1> para as quais o MDM não tem utilidade (o registo do aria2, o seu ficheiro de sessão, uma nova pasta para cada transferência) são aceites e ignoradas."
   },
   "e2e30d683ce66b3d": {
    "source": "<g1>Zen on Windows:</g1> Zen 1.21.15b and later have a bug of their own that keeps add-ons from reaching their helper program (<g2>zen-browser/desktop#15432</g2>), with any add-on that uses one. Until Zen fixes it, Zen 1.21.14b works.",
@@ -17604,7 +17604,7 @@
   },
   "e36a7cf3aaf29b86": {
    "source": "<g1>A torrent</g1> goes as its magnet link.",
-   "text": "<g1>Um torrent</g1> é enviado como o seu link magnet."
+   "text": "<g1>Um torrent</g1> é enviado como o seu link magnético."
   },
   "e3742770bc9a9733": {
    "source": "Press and mentions — Mister Download Manager",
@@ -17760,7 +17760,7 @@
   },
   "e54802a7c836aa84": {
    "source": "A download added this way is like any other in MDM: its category and folder, its place in the list, the speed limits and queues, the notice when it's done. The options programs send come along: the folder and file name, the headers and cookies, the Referer and User-Agent, the number of connections, a proxy, a speed limit, a torrent's files, a checksum to check.",
-   "text": "Uma transferência adicionada desta forma é como qualquer outra no MDM: a sua categoria e pasta, o seu lugar na lista, os limites de velocidade e as filas, o aviso quando está concluída. As opções que os programas enviam são incluídas: a pasta e o nome do ficheiro, os cabeçalhos e cookies, o Referer e o User-Agent, o número de ligações, um proxy, um limite de velocidade, os ficheiros de um torrent, uma soma de verificação para verificar."
+   "text": "Uma transferência adicionada desta forma é como qualquer outra no MDM: a sua categoria e pasta, o seu lugar na lista, os limites de velocidade e as filas, o aviso quando está concluída. As opções que os programas enviam vêm incluídas: a pasta e o nome do ficheiro, os cabeçalhos e cookies, o Referer e o User-Agent, o número de ligações, um proxy, um limite de velocidade, os ficheiros de um torrent, uma soma de verificação para verificar."
   },
   "e54db90504acbb23": {
    "source": "It comes <g1>without any warranty</g1>: use it at your own risk.",
@@ -17816,7 +17816,7 @@
   },
   "e5c29bf009a21046": {
    "source": "How long the download was active (<x1/> or <x2/>, paused time and torrent seeding excluded). Hidden by default; enable it from the column header menu or <g3>Columns...</g3>.",
-   "text": "O tempo que a transferência esteve ativa (<x1/> ou <x2/>, tempo de pausa e propagação de torrents excluídos). Oculto por predefinição; ative-o no menu do cabeçalho da coluna ou em <g3>Colunas...</g3>."
+   "text": "Tempo em que a transferência esteve ativa (<x1/> ou <x2/>, tempo de pausa e partilha de torrents excluídos). Oculto por predefinição; ative-o no menu do cabeçalho da coluna ou em <g3>Colunas...</g3>."
   },
   "e5e7d99f0e0838f2": {
    "source": "#1 Rust repository of the day and of the week",
@@ -17860,7 +17860,7 @@
   },
   "e64a2b825759640a": {
    "source": "gives a folder with no file types. A category taken out of the list stays, because it is saved with the settings.",
-   "text": "dá uma pasta sem tipos de ficheiro. Uma categoria retirada da lista permanece, porque é guardada com as definições."
+   "text": "cria uma pasta sem tipos de ficheiro. Uma categoria removida da lista permanece, pois é guardada com as definições."
   },
   "e655ba486d16b2e5": {
    "source": "When the browser can't hand a download to MDM, it keeps the download itself, so nothing is lost. The extension's toolbar button then shows a red <g1>!</g1>. Click it to see what's wrong, then <g2>How to fix it</g2> brings you to the matching section below.",
@@ -17936,7 +17936,7 @@
   },
   "e73e854d90c484cc": {
    "source": "In AriaNg, open <g1>AriaNg Settings</g1>, then the <g2>RPC</g2> tab (<x3/> at the top), and set: - <g4>Aria2 RPC Address</g4>: <x5/>, port <x6/> (MDM's), path <x7/> - <g8>Aria2 RPC Protocol</g8>: <x9/> (or <x10/>) - <g11>Aria2 RPC Secret Token</g11>: MDM's secret (<g12>Copy secret</g12>)",
-   "text": "No AriaNg, abra as <g1>Definições do AriaNg</g1>, depois o separador <g2>RPC</g2> (<x3/> no topo), e defina: - <g4>Endereço RPC do Aria2</g4>: <x5/>, porta <x6/> (do MDM), caminho <x7/> - <g8>Protocolo RPC do Aria2</g8>: <x9/> (ou <x10/>) - <g11>Token Secreto RPC do Aria2</g11>: a palavra-passe do MDM (<g12>Copiar palavra-passe</g12>)"
+   "text": "No AriaNg, abra <g1>Definições do AriaNg</g1>, depois o separador <g2>RPC</g2> (<x3/> no topo), e defina: - <g4>Endereço RPC do Aria2</g4>: <x5/>, porta <x6/> (do MDM), caminho <x7/> - <g8>Protocolo RPC do Aria2</g8>: <x9/> (ou <x10/>) - <g11>Token Secreto RPC do Aria2</g11>: o segredo do MDM (<g12>Copiar segredo</g12>)"
   },
   "e74158e5348133d6": {
    "source": "<g1>Your own yt-dlp and ffmpeg</g1> (<g2>#51</g2>): <g3>Download video from a page → Helpers...</g3> shows where each comes from, and <g4>Use another program...</g4> takes a copy you already have instead of MDM's own (checked once, then used by the window and the command line alike; MDM leaves its updates to you). <g5>Use MDM's own copy</g5> goes back.",
@@ -17980,7 +17980,7 @@
   },
   "e79f6d1b41354346": {
    "source": "starts a file handover, or goes on with one: <x1/>, <x2/> the bytes it holds; <x3/> the address it came from, for its mark; <x4/> <x5/>, <x6/> <x7/> (eight at once per device)",
-   "text": "inicia uma entrega de ficheiros, ou continua com uma: <x1/>, <x2/> os bytes que contém; <x3/> o endereço de onde veio, para a sua marca; <x4/> <x5/>, <x6/> <x7/> (oito de uma vez por dispositivo)"
+   "text": "inicia uma entrega de ficheiro, ou continua uma: <x1/>, <x2/> os bytes que contém; <x3/> o endereço de onde veio, para a sua marca; <x4/> <x5/>, <x6/> <x7/> (oito de uma vez por dispositivo)"
   },
   "e7a7f415761a49e1": {
    "source": "IDM's layout, your IDM list imported, free and open source. Compared with nine other free download managers.",
@@ -18116,7 +18116,7 @@
   },
   "e90d69b94b1df2ce": {
    "source": "<g1>How</g1>: MDM brings the picture in with its own connections (your proxy and network adapter, as every download), from where the site says that video's picture is, nothing from anywhere else. ffmpeg puts it into the file as its cover (Opus files as the picture comment music players read in them), copying the sound as it is: nothing is encoded again. A WebP picture is made a JPEG first.",
-   "text": "<g1>Como</g1>: o MDM obtém a imagem com as suas próprias ligações (o seu proxy e adaptador de rede, como em todas as transferências), a partir de onde o site indica que a imagem do vídeo está, nada de outro lugar. O ffmpeg coloca-a no ficheiro como capa (ficheiros Opus como o comentário de imagem que os leitores de música leem neles), copiando o som como está: nada é codificado novamente. Uma imagem WebP é primeiro convertida para JPEG."
+   "text": "<g1>Como</g1>: o MDM obtém a imagem com as suas próprias ligações (o seu proxy e adaptador de rede, como em todas as transferências), do local onde o site indica que a imagem desse vídeo está, nada de outro lugar. O ffmpeg coloca-a no ficheiro como capa (ficheiros Opus como o comentário de imagem que os leitores de música leem neles), copiando o som como está: nada é codificado novamente. Uma imagem WebP é primeiro convertida para JPEG."
   },
   "e90f73157a673f0e": {
    "source": "Right-click a download → Verify checksum...",
@@ -18132,7 +18132,7 @@
   },
   "e96d24f952a3d123": {
    "source": "; a Play edition answers <x1/> <x2/> (with <x3/>) for YouTube's addresses",
-   "text": "; uma edição Play responde <x1/> <x2/> (com <x3/>) para os endereços do YouTube"
+   "text": "; uma edição Play responde <x1/> <x2/> (com <x3/>) para endereços do YouTube"
   },
   "e96fd5ce65ea0012": {
    "source": "Download Mister Download Manager 0.5.2, the free, open-source download manager: Windows installer and portable zip, macOS .dmg and Linux AppImage, .deb and .rpm, plus the browser extension. No ads, no bundled software.",
@@ -18552,7 +18552,7 @@
   },
   "ee95d3ce3a334418": {
    "source": "Every call is a JSON-RPC 2.0 request posted to the address, its secret first, as <x1/>:",
-   "text": "Cada chamada é um pedido JSON-RPC 2.0 enviado para o endereço, com a sua palavra-passe primeiro, como <x1/>:"
+   "text": "Cada chamada é um pedido JSON-RPC 2.0 enviado para o endereço, com o seu segredo primeiro, como <x1/>:"
   },
   "eea0683af36fb9e8": {
    "source": "Something not working? We'd like to know.",
@@ -18584,7 +18584,7 @@
   },
   "eeed8cd0967fa4ed": {
    "source": "It is ticked to begin with, and stays as you leave it for the next video. It applies to a playlist's sound too.",
-   "text": "Está selecionado por predefinição e mantém-se como o deixou para o próximo vídeo. Aplica-se também ao som de uma lista de reprodução."
+   "text": "Está selecionado de início e mantém-se como o deixou para o próximo vídeo. Aplica-se também ao som de uma lista de reprodução."
   },
   "eef7cd8b9e89ab48": {
    "source": "<g1>The app icon on macOS</g1>: the Dock showed a small, blurry icon while MDM ran; it keeps the app's own now. Elsewhere windows take their icon from a large size (sharp at any scaling).",
@@ -18884,7 +18884,7 @@
   },
   "f288e7aea60f58f8": {
    "source": "<g1>A download that isn't finished</g1> goes as its address, with what its request needs: the page it came from, the browser's cookies for it, its User-Agent and its file name. It starts there at once, in the category its type gives. The cookies go only to the paired device, inside the encrypted connection, and are never written to a log.",
-   "text": "<g1>Uma transferência que não está concluída</g1> é enviada como o seu endereço, com o que o seu pedido necessita: a página de onde veio, os cookies do navegador para ela, o seu User-Agent e o seu nome de ficheiro. Começa lá imediatamente, na categoria que o seu tipo indica. Os cookies vão apenas para o dispositivo emparelhado, dentro da ligação encriptada, e nunca são escritos num registo."
+   "text": "<g1>Uma transferência que não está concluída</g1> é enviada como o seu endereço, com o que o seu pedido necessita: a página de onde veio, os cookies do navegador para ela, o seu User-Agent e o nome do ficheiro. Começa lá de imediato, na categoria que o seu tipo indica. Os cookies vão apenas para o dispositivo emparelhado, dentro da ligação encriptada, e nunca são escritos num registo."
   },
   "f29ec92eef928d56": {
    "source": "Community packages",
@@ -18916,7 +18916,7 @@
   },
   "f2f1b3638374b330": {
    "source": "<g1>Folders:</g1> paste a shared folder's link (<x2/>) in <g3>Add URL</g3>, or right-click it in the browser and choose <g4>Download with Mister Download Manager</g4>, and Link grabber lists its files and its subfolders' to download into the same folders. See <g5>Google Drive folders</g5>.",
-   "text": "<g1>Pastas:</g1> cole a ligação de uma pasta partilhada (<x2/>) em <g3>Adicionar URL</g3>, ou clique com o botão direito do rato na pasta no navegador e escolha <g4>Transferir com o Mister Download Manager</g4>, e o Link grabber lista os ficheiros e as subpastas para transferir para as mesmas pastas. Consulte <g5>Pastas do Google Drive</g5>."
+   "text": "<g1>Pastas:</g1> cole a ligação de uma pasta partilhada (<x2/>) em <g3>Adicionar URL</g3>, ou clique com o botão direito do rato na mesma no navegador e escolha <g4>Transferir com o Mister Download Manager</g4>, e o Link grabber irá listar os seus ficheiros e os das suas subpastas para transferir para as mesmas pastas. Consulte <g5>Pastas do Google Drive</g5>."
   },
   "f2f8796d887eb2e6": {
    "source": "A page with a PDF viewer of its own (its own page numbers, zoom and buttons, while the address bar keeps the page's address) reads the file itself and draws it. MDM leaves that file to the page: if MDM took it, the page would get nothing and say the document failed to load. To download such a file, open its address in a tab of its own, or use the page's own download button if it has one.",
@@ -19076,7 +19076,7 @@
   },
   "f53f53678b8e43d7": {
    "source": "<g1>Options → Remote → aria2 RPC...</g1>:",
-   "text": "<g1>Opções → Remoto → RPC do aria2...</g1>:"
+   "text": "<g1>Opções → Remoto → aria2 RPC...</g1>:"
   },
   "f54ce429a109d5fe": {
    "source": "<g1>Metro</g1>, after Windows 8's flat look: square corners, flat buttons, boxes that take an accent border when focused, check boxes with a tick, a bordered progress bar, scroll bars with their arrows always shown, one-colour icons (Microsoft's Fluent UI System Icons, MIT) and a title bar in the theme's colour with the title centred.",
@@ -19168,7 +19168,7 @@
   },
   "f6b7864ba24c1964": {
    "source": "In MDM, tick <g1>Answer aria2 RPC calls</g1> and <g2>Let web pages use it</g2>, and click <g3>OK</g3>.",
-   "text": "No MDM, marque <g1>Responder a chamadas de RPC do aria2</g1> e <g2>Permitir que as páginas web o utilizem</g2>, e clique em <g3>OK</g3>."
+   "text": "No MDM, marque <g1>Responder a chamadas RPC aria2</g1> e <g2>Permitir que as páginas web o utilizem</g2>, e clique em <g3>OK</g3>."
   },
   "f6e7d3e76b5dcc8e": {
    "source": "What is sent:",
@@ -19200,7 +19200,7 @@
   },
   "f7843dd7eefa0a9d": {
    "source": "A button's border on the phone",
-   "text": "O limite de um botão no telemóvel"
+   "text": "A borda de um botão no telemóvel"
   },
   "f791db2a2728b6dd": {
    "source": "Not offered on its website<g1><g2>3</g2></g1>",
@@ -19324,7 +19324,7 @@
   },
   "f964b982777b32fc": {
    "source": "<g1>50 items a folder.</g1> Drive's page lists a folder's first 50 items, so a folder (or a subfolder) with more shows only 50 of them. The Source line says so when a folder shows 50; Drive's own <g2>Download</g2> on the folder gets all of it, as a zip, which the browser add-on hands to MDM.",
-   "text": "<g1>50 itens por pasta.</g1> A página do Drive lista os primeiros 50 itens de uma pasta, por isso, uma pasta (ou uma subpasta) com mais mostra apenas 50 deles. A linha Origem indica-o quando uma pasta mostra 50; a opção <g2>Transferir</g2> do próprio Drive na pasta obtém tudo, como um zip, que o suplemento do navegador entrega ao MDM."
+   "text": "<g1>50 itens por pasta.</g1> A página do Drive lista os primeiros 50 itens de uma pasta, por isso uma pasta (ou uma subpasta) com mais mostra apenas 50 deles. A linha Origem indica-o quando uma pasta mostra 50; a própria opção <g2>Transferir</g2> do Drive na pasta obtém tudo, como um zip, que o suplemento do navegador entrega ao MDM."
   },
   "f968baf33894961a": {
    "source": "Models, datasets and releases",
@@ -19472,7 +19472,7 @@
   },
   "faae1866a4e797cf": {
    "source": "<g1>Also from the local network (Remote's Listen on)</g1> — off: only programs on this computer can call it (<x2/>). On: also the devices on your local network, on the addresses chosen in <g3>Options → Remote → Listen on</g3> (every private local network address, unless you chose one). Never on an address the internet reaches by itself.",
-   "text": "<g1>Também da rede local (Ouvir em do Controlo Remoto)</g1> — desativado: apenas os programas neste computador podem chamá-lo (<x2/>). Ativado: também os dispositivos na sua rede local, nos endereços escolhidos em <g3>Opções → Remoto → Ouvir em</g3> (todos os endereços de rede local privada, a menos que tenha escolhido um). Nunca num endereço que a internet alcance por si só."
+   "text": "<g1>Também da rede local (Ouvir em Remoto)</g1> — desativado: apenas os programas neste computador podem fazer chamadas (<x2/>). Ativado: também os dispositivos na sua rede local, nos endereços escolhidos em <g3>Opções → Remoto → Ouvir em</g3> (todos os endereços de rede local privada, a menos que tenha escolhido um). Nunca num endereço que a internet alcance por si só."
   },
   "fac6b9216d050977": {
    "source": "Grabbing the videos its browser extension finds on a page",
@@ -19504,7 +19504,7 @@
   },
   "fb0ef0c9f7ac6c6a": {
    "source": "MDM can also hand a download to another MDM on the same network, a phone's or another computer's, so it downloads there instead of here: right-click a download → <g1>Send to ▸</g1> and the device's name. <g2>Download File Info</g2> and <g3>Download video</g3> have a <g4>Send to</g4> button too.",
-   "text": "O MDM também pode entregar uma transferência a outro MDM na mesma rede, seja de um telemóvel ou de outro computador, para que seja transferida para lá em vez de para aqui: clique com o botão direito do rato numa transferência → <g1>Enviar para ▸</g1> e o nome do dispositivo. As janelas <g2>Informações do Ficheiro de Transferência</g2> e <g3>Transferir vídeo</g3> também têm um botão <g4>Enviar para</g4>."
+   "text": "O MDM também pode entregar uma transferência a outro MDM na mesma rede, seja de um telemóvel ou de outro computador, para que a transferência ocorra lá em vez de aqui: clique com o botão direito do rato numa transferência → <g1>Enviar para ▸</g1> e o nome do dispositivo. As janelas <g2>Informações do Ficheiro de Transferência</g2> e <g3>Transferir vídeo</g3> também têm um botão <g4>Enviar para</g4>."
   },
   "fb1900915c99672a": {
    "source": "After a cut connection",
@@ -19592,7 +19592,7 @@
   },
   "fbbb9efba80ee4ad": {
    "source": "Takes a download off MDM's list, its file kept (a running one is stopped first). Its result stays, <x1/>, until cleared.",
-   "text": "Remove uma transferência da lista do MDM, mantendo o ficheiro (uma em curso é primeiro interrompida). O resultado permanece, <x1/>, até ser limpo."
+   "text": "Remove uma transferência da lista do MDM, mantendo o ficheiro (uma transferência em curso é primeiro interrompida). O seu resultado permanece, <x1/>, até ser limpo."
   },
   "fbc5c79e5fad811f": {
    "source": "<g1>VS Code</g1>: in <x2/>, or <g3>MCP: Add Server</g3> in the command palette:",
@@ -19772,7 +19772,7 @@
   },
   "fdb829271131d3dc": {
    "source": "A download's first request (<x1/>) follows redirects and the pages that lead on to a file by themselves (a waiting page's refresh). Sites whose links aren't the file's address have a module in <x2/> (Google Drive: <x3/>, its shared folders' pages read there and listed by <x4/>; MediaFire: <x5/>; Rapidgator: <x6/>; LuluStream: <x7/>): it turns the link into the file's address, reads the site's own pages (a confirmation form, a download button, an error page), names its refusals (<x8/>) and, where the file's addresses expire, the page that gives a fresh one (<x9/>, asked again when a connection meets an expired address, at most once per expiry and never again at once for an address it then refused; Rapidgator's page is the browser's tab the download came from, <x10/>), with pure functions tested without a network. A page whose file comes only once its form is sent back (LuluStream's quality page) says so with <x11/>: <x12/> posts that form's fields (<x13/>) with its next request only and reads the answer as a page; a site that answers with its form again is posted again after a short, growing pause (<x14/>), up to <x15/>, and then refuses in the site's name (<x16/>). The lab server plays such a site on its real host names for the end-to-end tests (<x17/>, <x18/>, <x19/>, <x20/>).",
-   "text": "O primeiro pedido de uma transferência (<x1/>) segue os redirecionamentos e as páginas que levam a um ficheiro por si mesmas (atualização de uma página de espera). Os sites cujas ligações não são o endereço do ficheiro têm um módulo em <x2/> (Google Drive: <x3/>, as páginas das suas pastas partilhadas lidas lá e listadas por <x4/>; MediaFire: <x5/>; Rapidgator: <x6/>; LuluStream: <x7/>): transforma a ligação no endereço do ficheiro, lê as próprias páginas do site (um formulário de confirmação, um botão de transferência, uma página de erro), nomeia as suas recusas (<x8/>) e, onde os endereços do ficheiro expiram, a página que dá um novo (<x9/>, solicitada novamente quando uma ligação encontra um endereço expirado, no máximo uma vez por expiração e nunca mais de uma vez para um endereço que depois recusou; a página do Rapidgator é o separador do navegador de onde a transferência veio, <x10/>), com funções puras testadas sem rede. Uma página cujo ficheiro só aparece depois de o seu formulário ser enviado de volta (a página de qualidade do LuluStream) indica-o com <x11/>: <x12/> envia os campos desse formulário (<x13/>) apenas com o seu próximo pedido e lê a resposta como uma página; um site que responde novamente com o seu formulário é enviado novamente após uma pequena e crescente pausa (<x14/>), até <x15/>, e depois recusa em nome do site (<x16/>). O servidor de laboratório simula tal site nos seus nomes de anfitrião reais para os testes de ponta a ponta (<x17/>, <x18/>, <x19/>, <x20/>)."
+   "text": "O primeiro pedido de uma transferência (<x1/>) segue os redirecionamentos e as páginas que levam a um ficheiro (a atualização de uma página de espera). Os sites cujas ligações não são o endereço do ficheiro têm um módulo em <x2/> (Google Drive: <x3/>, as páginas das suas pastas partilhadas lidas aí e listadas por <x4/>; MediaFire: <x5/>; Rapidgator: <x6/>; LuluStream: <x7/>): este transforma a ligação no endereço do ficheiro, lê as páginas do próprio site (um formulário de confirmação, um botão de transferência, uma página de erro), nomeia as suas recusas (<x8/>) e, onde os endereços do ficheiro expiram, a página que dá um novo (<x9/>, pedida novamente quando uma ligação encontra um endereço expirado, no máximo uma vez por expiração e nunca mais de uma vez para um endereço que depois recusou; a página do Rapidgator é o separador do navegador de onde veio a transferência, <x10/>), com funções puras testadas sem rede. Uma página cujo ficheiro só chega depois de o seu formulário ser enviado (a página de qualidade do LuluStream) indica-o com <x11/>: <x12/> envia os campos desse formulário (<x13/>) apenas com o seu próximo pedido e lê a resposta como uma página; um site que responde novamente com o seu formulário é enviado novamente após uma pequena e crescente pausa (<x14/>), até <x15/>, e depois recusa em nome do site (<x16/>). O servidor de laboratório simula tal site nos seus nomes de anfitrião reais para os testes de ponta a ponta (<x17/>, <x18/>, <x19/>, <x20/>)."
   },
   "fdc70071f8979731": {
    "source": "Warnings",

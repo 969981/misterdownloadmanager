@@ -44,7 +44,7 @@
   },
   "008a1228b5d2abb6": {
    "source": "MDM remembers the columns, their widths and the sort order. A list from an earlier version gets <g1>Save To</g1> at its end (shown) and <g2>Download duration</g2> after <g3>Time left</g3> (hidden by default); right-click any column title or open <g4>Columns...</g4> to show or hide them.",
-   "text": "يتذكر MDM الأعمدة وعروضها وترتيب الفرز. تحصل القائمة من إصدار سابق على <g1>حفظ في</g1> في نهايتها (معروضة) و<g2>مدة التنزيل</g2> بعد <g3>الوقت المتبقي</g3> (مخفية افتراضيا)؛ انقر بزر الماوس الأيمن على أي عنوان عمود أو افتح <g4>الأعمدة...</g4> لإظهارها أو إخفائها."
+   "text": "يتذكر MDM الأعمدة وعروضها وترتيب الفرز. تظهر قائمة من إصدار سابق مع <g1>حفظ في</g1> في نهايتها (معروضة) و<g2>مدة التنزيل</g2> بعد <g3>الوقت المتبقي</g3> (مخفية افتراضيا)؛ انقر بزر الفأرة الأيمن على أي عنوان عمود أو افتح <g4>الأعمدة...</g4> لإظهارها أو إخفائها."
   },
   "00a7253abb008136": {
    "source": "Report a problem with a translation →",
@@ -264,7 +264,7 @@
   },
   "03567bd0e0a2c229": {
    "source": "<g1>Downloads from a private window</g1> aren't shown to aria2's programs.",
-   "text": "لا تظهر <g1>التنزيلات من نافذة خاصة</g1> لبرامج aria2."
+   "text": "<g1>تنزيلات النافذة الخاصة</g1> لا تظهر لبرامج aria2."
   },
   "03615f08519b4f49": {
    "source": "<g1>Tasks → Link grabber...</g1> opens the same window empty: paste text with links in it (<g2>Ctrl+V</g2>). See <g3>Link grabber and archives</g3> for the packages, the archive password and extracting archives when they are downloaded.",
@@ -304,7 +304,7 @@
   },
   "03f69ec578a8eefc": {
    "source": "<g1>AriaNg</g1>, the web page many people use to control aria2, shows MDM's downloads and adds to them: point its RPC settings at MDM and tick <g2>Let web pages use it</g2>. Browser add-ons that send their downloads to aria2 send them to MDM the same way, and a script needs a few lines of JSON. NAS users set it with <x3/> on <g4>a server without a window</g4>.",
-   "text": "<g1>AriaNg</g1>، صفحة الويب التي يستخدمها الكثيرون للتحكم في aria2، تعرض تنزيلات MDM وتضيف إليها: وجه إعدادات RPC الخاصة بها إلى MDM وحدد <g2>السماح لصفحات الويب باستخدامه</g2>. ترسل إضافات المستعرض التي ترسل تنزيلاتها إلى aria2 إلى MDM بنفس الطريقة، ويحتاج البرنامج النصي إلى بضعة أسطر من JSON. يقوم مستخدمو NAS بإعداده باستخدام <x3/> على <g4>خادم بدون نافذة</g4>."
+   "text": "تعرض <g1>AriaNg</g1>، وهي صفحة الويب التي يستخدمها العديد من الأشخاص للتحكم في aria2، تنزيلات MDM وتضيف إليها: وجه إعدادات RPC الخاصة بها إلى MDM وحدد <g2>السماح لصفحات الويب باستخدامه</g2>. ترسل إضافات المستعرض التي ترسل تنزيلاتها إلى aria2 إلى MDM بنفس الطريقة، ويحتاج البرنامج النصي إلى بضعة أسطر من JSON. يقوم مستخدمو NAS بإعداده باستخدام <x3/> على <g4>خادم بدون نافذة</g4>."
   },
   "03f8c46be74abce4": {
    "source": "<g1>Where a download's server is</g1> (<g2>#140</g2>): <g3>Download File Info</g3>, the progress window and <g4>Properties</g4> show the server's country, with its flag, and its round trip, such as <g5>about 24 ms (near)</g5>, in green, amber or red. The country comes from a table that ships with MDM (<g6>IP to Country Lite by DB-IP</g6>, CC BY 4.0, refreshed with each release), looked up on the computer: no address is sent anywhere. The time is measured from the download's own connections, with nothing extra sent. Through a proxy MDM says so instead of guessing, and a CDN's server (Cloudflare, CloudFront, Fastly, Akamai and others) is said to be the CDN's, not the site owner's. Properties keeps what the last run saw. MDM is about 770 KB larger (the table 674 KB, the flags 95 KB).",
@@ -900,7 +900,7 @@
   },
   "0af827a95b219569": {
    "source": "Reload the page. AriaNg shows MDM's downloads, and its <g1>New</g1> adds to MDM.",
-   "text": "أعد تحميل الصفحة. يعرض AriaNg تنزيلات MDM، وتضيف <g1>جديد</g1> الخاصة به إلى MDM."
+   "text": "أعد تحميل الصفحة. يعرض AriaNg تنزيلات MDM، ويضيف <g1>جديد</g1> الخاص به إلى MDM."
   },
   "0afe7d2cb5cea1a9": {
    "source": "Portable mode — Mister Download Manager help",
@@ -992,7 +992,7 @@
   },
   "0bc792cb600aca13": {
    "source": "The options an add takes, as aria2 writes them:",
-   "text": "الخيارات التي يأخذها الإضافة، كما يكتبها aria2:"
+   "text": "الخيارات التي يأخذها الإضافة، كما تكتبها aria2:"
   },
   "0bf05d42ffbd0dfa": {
    "source": "<g1>The DNS you choose.</g1> With a DNS other than the system's in <g2>Options → Connection → DNS</g2> (Cloudflare, Google, Quad9, AdGuard, NextDNS or your own), MDM asks it, over HTTPS, TLS or TCP, for the addresses of the servers it downloads from. That service sees those names and your IP address, under its own privacy terms.",
@@ -1080,7 +1080,7 @@
   },
   "0ced7f462d56f19b": {
    "source": "Many programs hand downloads to aria2 over its JSON-RPC. MDM answers the same calls, so AriaNg, the add-ons and userscripts made for aria2, NAS dashboards and your scripts send their downloads to MDM instead, with nothing to change on their side but the address and the secret.",
-   "text": "تسلم العديد من البرامج التنزيلات إلى aria2 عبر JSON-RPC الخاص به. يستجيب MDM لنفس الاستدعاءات، لذا ترسل AriaNg والإضافات والبرامج النصية للمستخدمين المصممة لـ aria2 ولوحات تحكم NAS والبرامج النصية الخاصة بك تنزيلاتها إلى MDM بدلا من ذلك، دون الحاجة إلى تغيير أي شيء من جانبها سوى العنوان والسر."
+   "text": "تسلم العديد من البرامج التنزيلات إلى aria2 عبر JSON-RPC الخاص به. يجيب MDM على نفس الاستدعاءات، لذا ترسل AriaNg والإضافات والبرامج النصية للمستخدمين المصممة لـ aria2 ولوحات تحكم NAS وبرامجك النصية تنزيلاتها إلى MDM بدلا من ذلك، دون تغيير أي شيء من جانبها سوى العنوان والسر."
   },
   "0d03d14add627780": {
    "source": "That is already your rating. Pick another number of stars to change it.",
@@ -1272,7 +1272,7 @@
   },
   "0fe74c223a5346ef": {
    "source": "aria2's JSON-RPC (#2171): <x1/> over HTTP and WebSocket on 127.0.0.1 (and, when allowed, the remote control's local network addresses); each call checked (<x2/> secret, <x3/>, <x4/>) and asked of the app as an <x5/>; the notifications from what changed in the list",
-   "text": "JSON-RPC الخاص بـ aria2 (#2171): <x1/> عبر HTTP وWebSocket على 127.0.0.1 (وعند السماح، عناوين الشبكة المحلية للتحكم عن بعد)؛ يتم فحص كل استدعاء (<x2/> سر، <x3/>، <x4/>) ويطلب من التطبيق كـ <x5/>؛ الإشعارات من التغييرات في القائمة"
+   "text": "JSON-RPC الخاص بـ aria2 (#2171): <x1/> عبر HTTP و WebSocket على 127.0.0.1 (وعند السماح، عناوين الشبكة المحلية للتحكم عن بعد)؛ يتم فحص كل استدعاء (<x2/> سري، <x3/>، <x4/>) ويطلب من التطبيق كـ <x5/>؛ الإشعارات من التغييرات في القائمة"
   },
   "10068bf8d08f9e51": {
    "source": "A download's progress window can go there as well, with its Minimize or with its <g1>Hide to the notification area</g1> button: a short dash with an arrow down to the corner.",
@@ -1996,7 +1996,7 @@
   },
   "1943ab260b03b984": {
    "source": "A download takes your cookies with it, as the browser sends them: those of the link's site, and of every site the link sent the browser on to (a sign-in step, a file host's download server), the one the download ended at included, with the page's partitioned cookies. Cookies a site sets along the way are kept for the next step, as a browser keeps them. Each site only ever gets its own cookies, and none go from a secure (https) address down to a plain http one.",
-   "text": "يأخذ التنزيل ملفات تعريف الارتباط الخاصة بك معه، كما يرسلها المستعرض: تلك الخاصة بموقع الرابط، وكل موقع أرسل الرابط المستعرض إليه (خطوة تسجيل الدخول، خادم تنزيل موقع الاستضافة)، بما في ذلك الموقع الذي انتهى فيه التنزيل، مع ملفات تعريف الارتباط المقسمة للصفحة. يتم الاحتفاظ بملفات تعريف الارتباط التي يحددها الموقع على طول الطريق للخطوة التالية، كما يحتفظ بها المستعرض. يحصل كل موقع على ملفات تعريف الارتباط الخاصة به فقط، ولا تنتقل أي منها من عنوان آمن (https) إلى عنوان http عادي."
+   "text": "يأخذ التنزيل ملفات تعريف الارتباط الخاصة بك معه، كما يرسلها المستعرض: تلك الخاصة بموقع الرابط، وكل موقع أرسل الرابط المستعرض إليه (خطوة تسجيل الدخول، خادم تنزيل موقع الاستضافة)، بما في ذلك الموقع الذي انتهى فيه التنزيل، مع ملفات تعريف الارتباط المقسمة للصفحة. يتم الاحتفاظ بملفات تعريف الارتباط التي يحددها الموقع على طول الطريق للخطوة التالية، كما يحتفظ بها المستعرض. يحصل كل موقع على ملفات تعريف الارتباط الخاصة به فقط، ولا تنتقل أي منها من عنوان آمن (HTTPS) إلى عنوان HTTP عادي."
   },
   "1958a01b370ca326": {
    "source": "It is most likely a false alarm. Some antivirus programs judge a program they don't know by an educated guess, not by a known virus: detection names such as <x1/>, <x2/>, <x3/> or <x4/> mean such a guess. What they flag most is a new download few people have run yet, from a small project, without a publisher's signature; MDM's installer isn't code-signed yet. On VirusTotal, a handful of engines flagging a new setup while most stay clean is the usual sign of a false positive.",
@@ -2312,7 +2312,7 @@
   },
   "1d0ee9eee63e6f99": {
    "source": "<g1>Web pages kept out.</g1> A request must be sent to one of this computer's names or addresses, so a web page that points its own name at your computer (DNS rebinding) is refused. A web page of another site can't call it, nor read its answers, unless you tick <g2>Let web pages use it</g2>; even then, only with the secret. JSONP isn't answered. A WebSocket must send a call with the secret within 10 seconds or it is closed, and it is told of downloads only after it has.",
-   "text": "<g1>استبعاد صفحات الويب.</g1> يجب إرسال الطلب إلى أحد أسماء أو عناوين هذا الكمبيوتر، لذا ترفض صفحة الويب التي توجه اسمها الخاص إلى جهاز الكمبيوتر الخاص بك (إعادة ربط DNS). لا يمكن لصفحة ويب من موقع آخر الاتصال به، ولا قراءة ردوده، إلا إذا قمت بتحديد <g2>السماح لصفحات الويب باستخدامه</g2>؛ وحتى في هذه الحالة، فقط بالمفتاح السري. لا يتم الرد على JSONP. يجب أن يرسل WebSocket مكالمة بالمفتاح السري في غضون 10 ثوان وإلا فسيتم إغلاقه، ولا يتم إخباره بالتنزيلات إلا بعد ذلك."
+   "text": "<g1>صفحات الويب مستبعدة.</g1> يجب إرسال الطلب إلى أحد أسماء أو عناوين هذا الكمبيوتر، لذلك يتم رفض صفحة الويب التي توجه اسمها الخاص إلى جهاز الكمبيوتر الخاص بك (إعادة ربط DNS). لا يمكن لصفحة ويب من موقع آخر استدعاؤها، ولا قراءة إجاباتها، ما لم تحدد <g2>السماح لصفحات الويب باستخدامه</g2>؛ وحتى في هذه الحالة، فقط بالسر. لا يتم الرد على JSONP. يجب أن يرسل WebSocket استدعاء بالسر في غضون 10 ثوان وإلا يتم إغلاقه، ولا يتم إخباره بالتنزيلات إلا بعد ذلك."
   },
   "1d26bf9aebfa246c": {
    "source": "The main window in Arabic, laid out right to left.",
@@ -2514,6 +2514,10 @@
    "source": "Download Mister Download Manager 0.5.2 — free for Windows, macOS and Linux",
    "text": "تنزيل Mister Download Manager 0.5.2 — مجاني لـ Windows وmacOS وLinux"
   },
+  "200ca60723e2fbc1": {
+   "source": "<g1>Move it</g1>: drag it by its dots to any spot over the video, to a corner or edge, or elsewhere outside the player, above, under or beside it (for a site that covers its player or draws its own controls where the button would be); near an edge or outside, the edge and the spots it snaps to (the corners and the middle) show. Outside the player it stays inside on that edge when the window has no room there (a player at the top of the window, full screen). It stays where you put it on that site; the menu's <g2>Put the button back in its corner</g2> brings it back to its own place outside the player, and the add-on's popup has <g3>Settings → Download button over videos → Reset</g3> for every site (its filters too).",
+   "text": "<g1>نقله</g1>: اسحبه من نقاطه إلى أي مكان فوق الفيديو، إلى زاوية أو حافة، أو في أي مكان آخر خارج المشغل، فوقه أو تحته أو بجانبه (لموقع يغطي مشغله أو يرسم عناصر تحكمه الخاصة حيث سيكون الزر)؛ بالقرب من حافة أو خارجها، تظهر الحافة والنقاط التي يلتصق بها (الزوايا والمنتصف). خارج المشغل يبقى في الداخل على تلك الحافة عندما لا توجد مساحة في النافذة هناك (مشغل في أعلى النافذة، شاشة كاملة). يبقى حيث وضعته على ذلك الموقع؛ تعيده قائمة <g2>أعد الزر إلى مكانه</g2> إلى مكانه الخاص خارج المشغل، وتحتوي نافذة الإضافة المنبثقة على <g3>الإعدادات ← زر التنزيل فوق مقاطع الفيديو ← إعادة تعيين</g3> لكل موقع (مرشحاته أيضا)."
+  },
   "205082935db97950": {
    "source": "It works with assistants that support MCP, the Model Context Protocol: Claude Desktop, Claude Code, Cursor, VS Code and others.",
    "text": "يعمل مع المساعدين الذين يدعمون MCP، بروتوكول سياق النموذج: Claude Desktop، Claude Code، Cursor، VS Code وغيرها."
@@ -2524,7 +2528,7 @@
   },
   "2059c6bd482215a1": {
    "source": "<g1>aria2 RPC...</g1> — programs made for aria2 (AriaNg, browser add-ons, scripts) send their downloads to MDM: on or off (off by default), its port (6800), whether the local network and web pages may call it, and its secret. Beside the button, what it does now. See <g2>Use MDM as an aria2 RPC server</g2>.",
-   "text": "<g1>aria2 RPC...</g1> — ترسل البرامج المصممة لـ aria2 (AriaNg، إضافات المستعرض، السكربتات) تنزيلاتها إلى MDM: تشغيل أو إيقاف (إيقاف افتراضيا)، المنفذ الخاص به (6800)، ما إذا كانت الشبكة المحلية وصفحات الويب يمكنها استدعاؤه، وسره. بجانب الزر، ما يفعله الآن. انظر <g2>استخدام MDM كخادم aria2 RPC</g2>."
+   "text": "<g1>aria2 RPC...</g1> — ترسل البرامج المصممة لـ aria2 (مثل AriaNg، وإضافات المستعرض، والسكربتات) تنزيلاتها إلى MDM: تشغيل أو إيقاف (إيقاف افتراضيا)، ومنفذها (6800)، وما إذا كان يمكن للشبكة المحلية وصفحات الويب استدعاؤها، وسرها. بجانب الزر، يظهر ما يفعله الآن. انظر <g2>استخدام MDM كخادم aria2 RPC</g2>."
   },
   "20614bb35ecf2799": {
    "source": "It notes where page loads' redirects started and ended (in memory, for two minutes), so MDM gets the address you clicked, not only where it led.",
@@ -2564,7 +2568,7 @@
   },
   "20b8ddc4a8565539": {
    "source": "<g1>Let web pages use it (AriaNg in a browser tab)</g1> — off: programs, scripts and browser add-ons can call MDM, but a web page of another site can't (as aria2 without its <x2/>). Tick it to use AriaNg in a browser tab.",
-   "text": "<g1>السماح لصفحات الويب باستخدامه (AriaNg في علامة تبويب المستعرض)</g1> — متوقف: يمكن للبرامج والبرامج النصية وإضافات المستعرض الاتصال بـ MDM، ولكن صفحة ويب من موقع آخر لا يمكنها ذلك (مثل aria2 بدون <x2/>). ضع علامة لتشغيله لاستخدام AriaNg في علامة تبويب المستعرض."
+   "text": "<g1>السماح لصفحات الويب باستخدامه (AriaNg في علامة تبويب المستعرض)</g1> — متوقف: يمكن للبرامج والبرامج النصية وإضافات المستعرض استدعاء MDM، ولكن لا يمكن لصفحة ويب من موقع آخر (مثل aria2 بدون <x2/>). ضع علامة لتشغيل AriaNg في علامة تبويب المستعرض."
   },
   "20bfe390ea3f70e6": {
    "source": "Can I use it without installing it?",
@@ -2580,7 +2584,7 @@
   },
   "20e88b64287fefa7": {
    "source": "<g1>Secret</g1> — what every call carries, aria2's \"RPC secret token\". MDM makes a long random one the first time; <g2>Copy secret</g2> copies it, <g3>New secret</g3> makes another (programs then need the new one), and you can type your own (at least 16 characters, no spaces).",
-   "text": "<g1>المفتاح السري</g1> — ما تحمله كل مكالمة، وهو «رمز RPC السري» الخاص بـ aria2. ينشئ MDM مفتاحا عشوائيا طويلا في المرة الأولى؛ <g2>نسخ المفتاح السري</g2> ينسخه، و<g3>مفتاح سري جديد</g3> ينشئ آخر (تحتاج البرامج حينئذ إلى المفتاح الجديد)، ويمكنك كتابة مفتاحك الخاص (16 حرفا على الأقل، بدون مسافات)."
+   "text": "<g1>الرمز السري</g1> — ما يحمله كل استدعاء، وهو «رمز RPC السري» الخاص بـ aria2. ينشئ MDM رمزا عشوائيا طويلا في المرة الأولى؛ <g2>نسخ الرمز السري</g2> ينسخه، <g3>رمز سري جديد</g3> ينشئ آخر (تحتاج البرامج حينها إلى الرمز الجديد)، ويمكنك كتابة رمزك الخاص (16 حرفا على الأقل، بدون مسافات)."
   },
   "20f267a167115451": {
    "source": "<g1>Direct3D 12, Vulkan and Metal support:</g1> MDM draws with Direct3D 12 on Windows; Vulkan on Linux and Metal on macOS are options.",
@@ -2636,7 +2640,7 @@
   },
   "216eae12c95fa610": {
    "source": "Everyone who sent a pull request, opened an issue or commented on GitHub since version <x1/>.",
-   "text": "كل من أرسل طلب سحب، أو فتح مشكلة، أو علق على GitHub منذ الإصدار <x1/>."
+   "text": "لكل من أرسل طلب سحب، أو فتح مشكلة، أو علق على GitHub منذ الإصدار <x1/>."
   },
   "2171be975f40efe2": {
    "source": "<g1>Moving from IDM</g1><g2>Your IDM list comes over in one file, each download with its address, referrer and cookies.</g2>",
@@ -2772,7 +2776,7 @@
   },
   "23166e908cba2fd2": {
    "source": "<g1>Folders.</g1> A program on this computer may choose any folder, as MDM's command line can, but a network share (<x2/>) only when it is one of MDM's download folders. Everyone else (a web page, a browser add-on, a device on the local network) may only choose one of MDM's download folders or a folder inside one, never a network share or a <x3/> path. A file's name is always a plain name.",
-   "text": "<g1>المجلدات.</g1> يمكن لبرنامج على هذا الكمبيوتر اختيار أي مجلد، كما يمكن لسطر أوامر MDM، ولكن مشاركة الشبكة (<x2/>) فقط عندما تكون أحد مجلدات تنزيل MDM. يمكن لأي شخص آخر (صفحة ويب، إضافة مستعرض، جهاز على الشبكة المحلية) اختيار أحد مجلدات تنزيل MDM فقط أو مجلد داخل أحدها، وليس مشاركة شبكة أو مسار <x3/> أبدا. اسم الملف هو دائما اسم عادي."
+   "text": "<g1>المجلدات.</g1> يمكن لبرنامج على هذا الكمبيوتر اختيار أي مجلد، كما يمكن لسطر أوامر MDM، ولكن مشاركة الشبكة (<x2/>) فقط عندما تكون أحد مجلدات تنزيل MDM. يمكن لأي شخص آخر (صفحة ويب، إضافة مستعرض، جهاز على الشبكة المحلية) اختيار أحد مجلدات تنزيل MDM أو مجلد داخل أحدها فقط، وليس مشاركة شبكة أو مسار <x3/>. اسم الملف هو دائما اسم عادي."
   },
   "231728c894d7a9d9": {
    "source": "Changing it later",
@@ -2804,7 +2808,7 @@
   },
   "235e6316fb65eedd": {
    "source": "CI runs a desktop MDM on the runner and the app in an emulator, which reaches it at <x1/>.",
-   "text": "يشغل CI برنامج MDM لسطح المكتب على المشغل والتطبيق في محاكي، والذي يصل إليه على <x1/>."
+   "text": "يشغل CI برنامج MDM لسطح المكتب على المشغل والتطبيق في محاكي، والذي يصل إليه في <x1/>."
   },
   "2365e47d5b9e0466": {
    "source": "Accounts: your debrid accounts.",
@@ -2828,7 +2832,7 @@
   },
   "23a0195755db8cf1": {
    "source": "MDM's own browser add-on does more for MDM than these can: it hands over the cookies and page a download needs, the browser's own download once MDM has it, and videos and link lists. See <g1>Browser integration</g1>.",
-   "text": "إضافة المستعرض الخاصة بـ MDM تفعل المزيد لـ MDM أكثر مما يمكن لهذه الإضافات فعله: فهي تسلم ملفات تعريف الارتباط والصفحة التي يحتاجها التنزيل، وتنزيل المستعرض الخاص بمجرد حصول MDM عليه، ومقاطع الفيديو وقوائم الروابط. انظر <g1>الربط بالمستعرض</g1>."
+   "text": "إضافة المستعرض الخاصة بـ MDM تفعل المزيد لـ MDM مما يمكن لهذه الإضافات فعله: فهي تسلم ملفات تعريف الارتباط والصفحة التي يحتاجها التنزيل، وتنزيل المستعرض الخاص بمجرد حصول MDM عليه، ومقاطع الفيديو وقوائم الروابط. انظر <g1>الربط بالمستعرض</g1>."
   },
   "23a248be6a89bd47": {
    "source": "<g1>All questions</g1><g2>Troubleshooting</g2><g3>Report an issue</g3>",
@@ -2900,7 +2904,7 @@
   },
   "2467f9b3a3d789dc": {
    "source": "Right-click a download, choose <g1>Send to</g1>, and pick a paired phone or computer: it downloads there instead. Pair once in <g2>Options → Remote → Send to devices...</g2>: the MDMs on your network are listed, no address to type, and you enter the code the other one shows. A download that isn't finished goes as its address, with its cookies and file name; a finished one goes as its file, checked at the end, and goes on where it stopped if the Wi-Fi drops. Finding a device only lists it: sending always needs the pairing.",
-   "text": "انقر بزر الفأرة الأيمن على تنزيل، واختر <g1>إرسال إلى</g1>، ثم اختر هاتفا أو جهاز كمبيوتر مقترنا: سيتم تنزيله هناك بدلا من هنا. قم بالإقران مرة واحدة في <g2>الخيارات ← التحكم عن بعد ← الإرسال إلى الأجهزة...</g2>: ستظهر برامج MDM على شبكتك، ولا حاجة لكتابة أي عنوان، وستدخل الرمز الذي يظهره الجهاز الآخر. التنزيل غير المكتمل يرسل كعنوانه، مع ملفات تعريف الارتباط واسم الملف؛ أما التنزيل المكتمل فيرسل كملفه، ويتم التحقق منه في النهاية، ويستأنف من حيث توقف إذا انقطع اتصال Wi-Fi. العثور على جهاز يدرجه فقط: الإرسال يتطلب دائما الإقران."
+   "text": "انقر بزر الفأرة الأيمن على تنزيل، واختر <g1>إرسال إلى</g1>، ثم اختر هاتفا أو حاسوبا مقترنا: سينزل هناك بدلا من هنا. قم بالإقران مرة واحدة في <g2>الخيارات ← التحكم عن بعد ← الإرسال إلى الأجهزة...</g2>: ستظهر برامج MDM على شبكتك، لا حاجة لكتابة عنوان، وتدخل الرمز الذي يظهره الجهاز الآخر. التنزيل غير المكتمل يذهب كعنوانه، مع ملفات تعريف الارتباط واسم الملف؛ أما المكتمل فيذهب كملفه، ويتم التحقق منه في النهاية، ويستأنف من حيث توقف إذا انقطع اتصال Wi-Fi. العثور على جهاز يدرجه فقط: الإرسال يتطلب دائما الإقران."
   },
   "246896eedd2eb25a": {
    "source": "<g1>Mister Download Manager</g1> appears. Make sure it is turned on.",
@@ -3152,7 +3156,7 @@
   },
   "27569ab930f2a776": {
    "source": "<g1>Not answered:</g1> <x2/>, <x3/>, <x4/>, <x5/> and <x6/> (MDM isn't shut down over RPC). Programs that call them get aria2's \"method not found\".",
-   "text": "<g1>غير مجاب عنها:</g1> <x2/>، <x3/>، <x4/>، <x5/> و<x6/> (لا يغلق MDM عبر RPC). البرامج التي تستدعيها تحصل على رسالة aria2 \"method not found\"."
+   "text": "<g1>لم يتم الرد عليها:</g1> <x2/>، <x3/>، <x4/>، <x5/> و<x6/> (لا يتم إغلاق MDM عبر RPC). تحصل البرامج التي تستدعيها على رسالة \"method not found\" من aria2."
   },
   "27697049fdab5d97": {
    "source": "What a report contains",
@@ -3292,7 +3296,7 @@
   },
   "28f5e2c314ef25d5": {
    "source": ": <x1/> is <x2/> or <x3/> (an unknown one is taken as the strictest), <x4/> the install's id (said to paired MDMs only)",
-   "text": ": <x1/> هو <x2/> أو <x3/> (يتم اعتبار غير المعروف على أنه الأكثر صرامة)، <x4/> هو معرف التثبيت (يتم إخباره لأجهزة MDM المقترنة فقط)"
+   "text": ": <x1/> هو <x2/> أو <x3/> (يعتبر غير المعروف هو الأكثر صرامة)، <x4/> هو معرف التثبيت (يقال لبرامج MDM المقترنة فقط)"
   },
   "291af5108373e0c4": {
    "source": "MDM downloads yt-dlp, ffmpeg and gallery-dl from their official releases on GitHub. Where GitHub can't be reached or is very slow, as often in mainland…",
@@ -3324,7 +3328,7 @@
   },
   "29c0b6d1e224fa3a": {
    "source": "Send to device (automation API): the MDMs the running app sends to and those found on the network; pair with another MDM's remote control with the code it shows; send it downloads of the list (a finished one as its file) or an address; unpair, on both sides. See <g1>Send downloads to a phone or another computer</g1>.",
-   "text": "إرسال إلى جهاز (واجهة برمجة تطبيقات الأتمتة): برامج MDM التي يرسل إليها التطبيق قيد التشغيل وتلك الموجودة على الشبكة؛ الاقتران بجهاز تحكم عن بعد آخر لـ MDM باستخدام الرمز الذي يظهره؛ إرسال تنزيلات القائمة (تنزيل مكتمل كملف) أو عنوان؛ إلغاء الاقتران، على كلا الجانبين. انظر <g1>إرسال التنزيلات إلى هاتف أو كمبيوتر آخر</g1>."
+   "text": "إرسال إلى جهاز (واجهة برمجة تطبيقات الأتمتة): برامج MDM التي يرسل إليها التطبيق قيد التشغيل وتلك الموجودة على الشبكة؛ قم بالإقران بجهاز تحكم عن بعد آخر لـ MDM باستخدام الرمز الذي يظهره؛ أرسل إليه تنزيلات القائمة (تنزيل مكتمل كملف) أو عنوان؛ قم بإلغاء الإقران، من كلا الجانبين. راجع <g1>إرسال التنزيلات إلى هاتف أو كمبيوتر آخر</g1>."
   },
   "29c62272ce90056c": {
    "source": "Archive extraction (#37): zip, tar, gz and xz in process; 7z and RAR through an installed 7-Zip, run as its own program; in place through HatchZip when asked. Archive tests (<x1/>, #1661): <x2/>, a ZIP in process without it, and a ZIP's damaged entries placed in the file",
@@ -3608,7 +3612,7 @@
   },
   "2d4ad5a90e57aed8": {
    "source": "<g1>Which files</g1>: an M4A as the site has it (<g2>Audio only, original M4A</g2>), and an MP3, Opus or FLAC. A WebM (<g3>Audio only, original WEBM</g3>, YouTube's Opus as it comes) can't hold a cover: choose M4A or Opus instead. Videos are saved as they are.",
-   "text": "<g1>الملفات التي ينطبق عليها</g1>: M4A كما هو في الموقع (<g2>صوت فقط، M4A أصلي</g2>)، وMP3، وOpus أو FLAC. لا يمكن لـ WebM (<g3>صوت فقط، WEBM أصلي</g3>، Opus الخاص بـ YouTube كما يأتي) أن يحمل غلافا: اختر M4A أو Opus بدلا من ذلك. يتم حفظ مقاطع الفيديو كما هي."
+   "text": "<g1>الملفات</g1>: M4A كما هو في الموقع (<g2>صوت فقط، M4A أصلي</g2>)، وMP3، وOpus، أو FLAC. لا يمكن لـ WebM (<g3>صوت فقط، WEBM أصلي</g3>، Opus من YouTube كما يأتي) أن يحمل غلافا: اختر M4A أو Opus بدلا من ذلك. يتم حفظ مقاطع الفيديو كما هي."
   },
   "2d50da445abfcf69": {
    "source": "Is it a copy or a crack of Internet Download Manager?",
@@ -3812,7 +3816,7 @@
   },
   "2f7d3d8f6f279b45": {
    "source": "<g1>Names.</g1> Drive lets a name hold characters a disk doesn't take (<x2/>, <x3/>) or be a Windows device's name (<x4/>); MDM makes them plain names (<x5/>, <x6/>, <x7/>), as for any download. A name that is only dots (<x8/>) is left out, and the Source line counts it. A file's address is made from its Drive ID, never taken from the page.",
-   "text": "<g1>الأسماء.</g1> يسمح القرص للاسم باحتواء أحرف لا يقبلها القرص (<x2/>، <x3/>) أو أن يكون اسم جهاز Windows (<x4/>)؛ يجعلها MDM أسماء عادية (<x5/>، <x6/>، <x7/>)، كما هو الحال لأي تنزيل. يتم استبعاد الاسم الذي يتكون من نقاط فقط (<x8/>)، ويعده سطر المصدر. يتم إنشاء عنوان الملف من معرف القرص الخاص به، ولا يؤخذ أبدا من الصفحة."
+   "text": "<g1>الأسماء.</g1> يسمح القرص للاسم بالاحتفاظ بأحرف لا يقبلها القرص (<x2/>، <x3/>) أو أن يكون اسم جهاز Windows (<x4/>)؛ يجعلها MDM أسماء عادية (<x5/>، <x6/>، <x7/>)، كما هو الحال لأي تنزيل. يتم استبعاد الاسم الذي يتكون من نقاط فقط (<x8/>)، ويعده سطر المصدر. يتم إنشاء عنوان الملف من معرف القرص الخاص به، ولا يؤخذ أبدا من الصفحة."
   },
   "2f8778f636a6a38d": {
    "source": "Connections and speed →",
@@ -3908,7 +3912,7 @@
   },
   "3118b89d42f99e88": {
    "source": "Programs made for aria2 (#2171) call <x1/> as they call aria2 (its manual's RPC interface, not its code). <x2/> reads a request or a batch, checks the secret on every call (each one in <x3/> too), reads each method's parameters and aria2's options (<x4/>), and asks the app through the command channel: <x5/> (every download as aria2 sees it, a <x6/>), <x7/>, <x8/> and <x9/> by GID. The app answers from its own list (<x10/>, a child module of <x11/>): an add goes through <x12/> and <x13/> as the remote control's does, with the request's own settings in <x14/>; a torrent through the same look-up as a paired device's. A download's GID is saved with it (<x15/>), or made from its id. The removed downloads' results and the torrents being looked up are kept in memory, as aria2 keeps its results.",
-   "text": "تستدعي البرامج المصممة لـ aria2 (#2171) <x1/> كما تستدعي aria2 (واجهة RPC الخاصة بدليلها، وليس كودها). <x2/> يقرأ طلبا أو دفعة، ويتحقق من السر في كل استدعاء (كل واحد في <x3/> أيضا)، ويقرأ معلمات كل طريقة وخيارات aria2 (<x4/>)، ويطلب من التطبيق عبر قناة الأوامر: <x5/> (كل تنزيل كما يراه aria2، <x6/>)، <x7/>، <x8/> و <x9/> بواسطة GID. يجيب التطبيق من قائمته الخاصة (<x10/>، وحدة فرعية من <x11/>): تتم الإضافة عبر <x12/> و <x13/> كما يفعل التحكم عن بعد، مع إعدادات الطلب الخاصة في <x14/>؛ التورنت عبر نفس البحث مثل جهاز مقترن. يتم حفظ GID التنزيل معه (<x15/>)، أو يتم إنشاؤه من معرفه. يتم الاحتفاظ بنتائج التنزيلات التي تمت إزالتها والتورنتات التي يتم البحث عنها في الذاكرة، كما يحتفظ aria2 بنتائجه."
+   "text": "تستدعي البرامج المصممة لـ aria2 (#2171) <x1/> كما تستدعي aria2 (واجهة RPC الخاصة بدليلها، وليس شيفرتها). يقرأ <x2/> طلبا أو دفعة، ويفحص السر في كل استدعاء (كل واحد في <x3/> أيضا)، ويقرأ معلمات كل طريقة وخيارات aria2 (<x4/>)، ويطلب من التطبيق عبر قناة الأوامر: <x5/> (كل تنزيل كما يراه aria2، وهو <x6/>)، <x7/>، <x8/> و<x9/> بواسطة GID. يجيب التطبيق من قائمته الخاصة (<x10/>، وهي وحدة فرعية من <x11/>): تتم الإضافة عبر <x12/> و<x13/> كما يفعل التحكم عن بعد، مع إعدادات الطلب الخاصة في <x14/>؛ يتم التورنت عبر نفس البحث مثل جهاز مقترن. يتم حفظ GID التنزيل معه (<x15/>)، أو يتم إنشاؤه من معرفه. تبقى نتائج التنزيلات المحذوفة والتورنتات التي يتم البحث عنها في الذاكرة، كما يحتفظ aria2 بنتائجه."
   },
   "3119a32ef52a6c93": {
    "source": "A window's headline (Tahoma Bold): the browser extension's, the helpers'",
@@ -4032,7 +4036,7 @@
   },
   "32ebfe08c9b71383": {
    "source": "checks each request before reading it: the generation (a restart, a new secret, closes what was open), <x1/> (the remote control's <x2/>, against DNS rebinding), who sends it (no <x3/>, an extension's or the server's own; another site's page only when the user lets pages in, and then with CORS for it), and a caller's pace after a wrong secret. The WebSocket answers calls the same way and carries the notifications: while one is open, the server asks for the list every second (at once after a change) and <x4/> says what moved. It is held to 127.0.0.1 in tests and test copies, as the remote control is (<x5/>).",
-   "text": "يتحقق من كل طلب قبل قراءته: الجيل (إعادة تشغيل، سر جديد، يغلق ما كان مفتوحا)، <x1/> (التحكم عن بعد <x2/>، ضد إعادة ربط DNS)، من يرسله (لا <x3/>، امتداد أو خادم خاص؛ صفحة موقع آخر فقط عندما يسمح المستخدم بالصفحات، ثم مع CORS لها)، وسرعة المتصل بعد سر خاطئ. يجيب WebSocket على المكالمات بنفس الطريقة ويحمل الإشعارات: بينما يكون واحد مفتوحا، يطلب الخادم القائمة كل ثانية (فورا بعد التغيير) و <x4/> يقول ما تحرك. يتم الاحتفاظ به عند 127.0.0.1 في الاختبارات ونسخ الاختبار، كما هو الحال مع التحكم عن بعد (<x5/>)."
+   "text": "يفحص كل طلب قبل قراءته: الجيل (إعادة تشغيل، سر جديد، يغلق ما كان مفتوحا)، <x1/> (الـ <x2/> الخاص بالتحكم عن بعد، ضد إعادة ربط DNS)، من يرسله (لا <x3/>، امتداد أو خاص بالخادم؛ صفحة موقع آخر فقط عندما يسمح المستخدم بالصفحات، ثم مع CORS لها)، وسرعة المتصل بعد سر خاطئ. يجيب WebSocket على المكالمات بنفس الطريقة ويحمل الإشعارات: بينما يكون أحدها مفتوحا، يطلب الخادم القائمة كل ثانية (فورا بعد التغيير) ويقول <x4/> ما الذي تحرك. يتم الاحتفاظ به على 127.0.0.1 في الاختبارات ونسخ الاختبار، كما هو الحال مع التحكم عن بعد (<x5/>)."
   },
   "32fb24f8fa4bd39c": {
    "source": "<g1>Type</g1>: what the proxy speaks. <g2>HTTP</g2> (the usual web proxy), <g3>HTTPS</g3> (a web proxy reached over an encrypted connection), <g4>SOCKS5</g4> or <g5>SOCKS4</g5>.",
@@ -4300,7 +4304,7 @@
   },
   "374a0bc07e8df70a": {
    "source": "Use MDM as an aria2 RPC server — Mister Download Manager help",
-   "text": "استخدام MDM كخادم aria2 RPC — تعليمات Mister Download Manager"
+   "text": "استخدام MDM كخادم RPC لـ aria2 — تعليمات Mister Download Manager"
   },
   "374c7ca1306e3af5": {
    "source": "Numbers your language's way, and buttons that fit",
@@ -4340,7 +4344,7 @@
   },
   "37e02ae15fc68495": {
    "source": "Its downloads leave the way the app's do: through <g1>Options → Proxy / Socks</g1> (no proxy, <g2>Use system settings</g2> with its <x3/> / <x4/> / <x5/> variables and the system's automatic configuration script, an automatic configuration script, fetched before the command starts, or a manual proxy with its login) and its <g6>Network adapter</g6>, with the DNS of <g7>Options → Connection</g7>. That covers <x8/>, <x9/>, the video, playlist and gallery commands (yt-dlp and gallery-dl too), the <x10/> commands, and torrents when Torrent settings' <g11>Use the proxy</g11> is on. For one run, <x12/> takes the place of Options' proxy: <x13/> (direct, yt-dlp and gallery-dl too, whatever the system's proxy), <x14/>, or a proxy's address, <x15/>, <x16/>, <x17/>, <x18/> (the proxy looks the sites' names up), <x19/>, <x20/>. A password is never taken on the command line, where other programs can read it: write the user name in the address (<x21/>) and put the password in the <x22/> environment variable. <x23/> and <x24/> also have <x25/> and <x26/>, and <x27/> and <x28/> <x29/> (<x30/> for none), for the same.",
-   "text": "تغادر تنزيلاته بالطريقة التي تغادر بها تنزيلات التطبيق: عبر <g1>الخيارات ← الوكيل / SOCKS</g1> (لا يوجد وكيل، <g2>استخدام إعدادات النظام</g2> مع متغيراته <x3/> / <x4/> / <x5/> وسكربت الضبط التلقائي للنظام، أو سكربت ضبط تلقائي يتم جلبه قبل بدء الأمر، أو وكيل يدوي مع تسجيل الدخول الخاص به) ومحول <g6>الشبكة</g6> الخاص به، مع DNS من <g7>الخيارات ← الاتصال</g7>. يغطي ذلك أوامر <x8/>، <x9/>، أوامر الفيديو وقوائم التشغيل والمعرض (yt-dlp وgallery-dl أيضا)، أوامر <x10/>، والتورنت عندما يكون خيار <g11>استخدام الوكيل</g11> في إعدادات التورنت قيد التشغيل. لتشغيل واحد، يحل <x12/> محل وكيل الخيارات: <x13/> (مباشر، yt-dlp وgallery-dl أيضا، بغض النظر عن وكيل النظام)، <x14/>، أو عنوان وكيل، <x15/>، <x16/>، <x17/>، <x18/> (يبحث الوكيل عن أسماء المواقع)، <x19/>، <x20/>. لا يتم أبدا أخذ كلمة مرور في سطر الأوامر، حيث يمكن للبرامج الأخرى قراءتها: اكتب اسم المستخدم في العنوان (<x21/>) وضع كلمة المرور في متغير البيئة <x22/>. يحتوي <x23/> و<x24/> أيضا على <x25/> و<x26/>، و<x27/> و<x28/> <x29/> (<x30/> لـ لا شيء)، لنفس الغرض."
+   "text": "تتم تنزيلاته بالطريقة التي تعمل بها تنزيلات التطبيق: عبر <g1>الخيارات ← الوكيل / SOCKS</g1> (لا يوجد وكيل، <g2>استخدام إعدادات النظام</g2> مع متغيراته <x3/> / <x4/> / <x5/> وسكربت الضبط التلقائي للنظام، أو سكربت ضبط تلقائي يتم جلبه قبل بدء الأمر، أو وكيل يدوي مع تسجيل الدخول الخاص به) ومحول <g6>الشبكة</g6> الخاص به، مع DNS من <g7>الخيارات ← الاتصال</g7>. يغطي ذلك <x8/>، <x9/>، أوامر الفيديو وقوائم التشغيل والمعرض (yt-dlp وgallery-dl أيضا)، أوامر <x10/>، والتورنت عندما يكون خيار <g11>استخدام الوكيل</g11> في إعدادات التورنت قيد التشغيل. لتشغيل واحد، يحل <x12/> محل وكيل الخيارات: <x13/> (مباشر، yt-dlp وgallery-dl أيضا، بغض النظر عن وكيل النظام)، <x14/>، أو عنوان وكيل، <x15/>، <x16/>، <x17/>، <x18/> (يبحث الوكيل عن أسماء المواقع)، <x19/>، <x20/>. لا يتم أبدا أخذ كلمة مرور في سطر الأوامر، حيث يمكن للبرامج الأخرى قراءتها: اكتب اسم المستخدم في العنوان (<x21/>) وضع كلمة المرور في متغير البيئة <x22/>. يحتوي <x23/> و<x24/> أيضا على <x25/> و<x26/>، و<x27/> و<x28/> <x29/> (<x30/> لـ لا شيء)، لنفس الغرض."
   },
   "37e5b61875886da6": {
    "source": "<g1>Network adapter</g1><g2>Every connection MDM opens goes out through the adapter you pick, and stops when it disconnects.</g2>",
@@ -4504,7 +4508,7 @@
   },
   "397af4b043876ded": {
    "source": "Paste a shared folder's link, the one Drive's <g1>Share → Copy link</g1> gives (<x2/>), in <g3>Add URL</g3> (<g4>Ctrl+N</g4>) or in Link grabber with <g5>Ctrl+V</g5>. MDM reads the folder's page, the one your browser opens, and its subfolders' pages, one after the other, and opens Link grabber with all their files in one package, <g6>ticked</g6>, each with its name and size and the subfolder it is in. Its <g7>Save to</g7> is a folder of the Drive folder's name under your download folder (<g8>Options → Save to</g8>), and each file keeps its subfolders inside it: <x9/> of a folder named <x10/> goes to <x11/>. <g12>Start</g12> or <g13>Add to queue</g13> adds them as one group, with one summary when the last is done.",
-   "text": "الصق رابط مجلد مشترك، الذي يوفره <g1>مشاركة ← نسخ الرابط</g1> في القرص (<x2/>)، في <g3>إضافة URL</g3> (<g4>Ctrl+N</g4>) أو في ملتقط الروابط باستخدام <g5>Ctrl+V</g5>. يقرأ MDM صفحة المجلد، التي يفتحها مستعرضك، وصفحات مجلداته الفرعية، الواحدة تلو الأخرى، ويفتح ملتقط الروابط مع جميع ملفاتها في حزمة واحدة، <g6>محددة</g6>، كل منها باسمه وحجمه والمجلد الفرعي الذي يوجد فيه. يكون <g7>حفظ في</g7> الخاص به مجلدا باسم مجلد القرص تحت مجلد التنزيل الخاص بك (<g8>الخيارات ← حفظ في</g8>)، ويحتفظ كل ملف بمجلداته الفرعية بداخله: <x9/> من مجلد باسم <x10/> يذهب إلى <x11/>. <g12>بدء</g12> أو <g13>إضافة إلى قائمة الانتظار</g13> يضيفها كمجموعة واحدة، مع ملخص واحد عند الانتهاء من الأخير."
+   "text": "الصق رابط مجلد مشترك، الذي يوفره <g1>مشاركة → نسخ الرابط</g1> في القرص (<x2/>)، في <g3>إضافة URL</g3> (<g4>Ctrl+N</g4>) أو في ملتقط الروابط باستخدام <g5>Ctrl+V</g5>. يقرأ MDM صفحة المجلد، التي يفتحها مستعرضك، وصفحات مجلداته الفرعية، الواحدة تلو الأخرى، ويفتح ملتقط الروابط بكل ملفاتها في حزمة واحدة، <g6>محددة</g6>، كل منها باسمه وحجمه والمجلد الفرعي الذي يوجد فيه. يكون <g7>حفظ في</g7> الخاص به مجلدا باسم مجلد القرص تحت مجلد التنزيل الخاص بك (<g8>الخيارات → حفظ في</g8>)، ويحتفظ كل ملف بمجلداته الفرعية بداخله: <x9/> من مجلد باسم <x10/> يذهب إلى <x11/>. <g12>بدء</g12> أو <g13>إضافة إلى قائمة الانتظار</g13> يضيفها كمجموعة واحدة، مع ملخص واحد عند الانتهاء من الأخير."
   },
   "3985471191b1778f": {
    "source": "<g1>macOS Apple Silicon</g1><g2>.dmg · M1 and later · experimental</g2>",
@@ -4544,7 +4548,7 @@
   },
   "39f69afa6e85f9d1": {
    "source": "<g1>Issues</g1><g2><x3/> people</g2>",
-   "text": "<g1>المشاكل</g1><g2><x3/> أشخاص</g2>"
+   "text": "<g1>المشكلات</g1><g2><x3/> أشخاص</g2>"
   },
   "3a14e0e8b14737d7": {
    "source": "Choose <g1>Downloads → Speed Limiter → Turn on</g1>.",
@@ -4624,7 +4628,7 @@
   },
   "3b362aba00db7b15": {
    "source": "Starts a paused download again.",
-   "text": "يبدأ تنزيلا متوقفا مؤقتا مرة أخرى."
+   "text": "يعيد تشغيل تنزيل متوقف مؤقتا."
   },
   "3b3917328052514f": {
    "source": "Browsers no longer download <x1/> links themselves. Right-click one and choose <g2>Download with Mister Download Manager</g2>, or copy it and use <g3>Add URL</g3>.",
@@ -4676,7 +4680,7 @@
   },
   "3ba8c2bc0a728158": {
    "source": "<g1>Port</g1> — 6800 by default, aria2's own, the one its programs try first. If aria2 itself runs on this computer, choose another port (or stop aria2): the window says when the port is taken.",
-   "text": "<g1>المنفذ</g1> — 6800 افتراضيا، وهو منفذ aria2 الخاص، الذي تحاول برامجه استخدامه أولا. إذا كان aria2 نفسه يعمل على هذا الكمبيوتر، فاختر منفذا آخر (أو أوقف aria2): تخبرك النافذة عندما يكون المنفذ مشغولا."
+   "text": "<g1>المنفذ</g1> — 6800 افتراضيا، وهو منفذ aria2 الخاص، والذي تحاول برامجه استخدامه أولا. إذا كان aria2 نفسه يعمل على هذا الكمبيوتر، فاختر منفذا آخر (أو أوقف aria2): تخبرك النافذة عندما يكون المنفذ مشغولا."
   },
   "3babdeb29911f643": {
    "source": "Its download links lead to GitHub Releases",
@@ -4693,10 +4697,6 @@
   "3bc526b424f56195": {
    "source": "The main window in the Aero theme",
    "text": "النافذة الرئيسية في مظهر Aero"
-  },
-  "3bca89c3d77cea30": {
-   "source": "The button over a video. Drag it along the edge; it stays where you put it.",
-   "text": "الزر فوق الفيديو. اسحبه على طول الحافة؛ يبقى حيث وضعته."
   },
   "3be7c9bf17b63dcf": {
    "source": "A public tracker list",
@@ -4740,7 +4740,7 @@
   },
   "3c88139e800446b4": {
    "source": "<g1>Limits.</g1> A request is at most 16 MB from this computer and 4 MB from the local network, refused by its length before it is read; a few are read at once, each within 30 seconds; a request holding too many JSON values (or a batch of more than 256 calls) is refused before it is parsed; a WebSocket message is at most 2 MB (a larger <x2/> file goes over HTTP), and at most 16 WebSockets are open at once; a connection idle for 30 seconds is closed. Anything that isn't proper JSON-RPC is answered with an error, never taken.",
-   "text": "<g1>الحدود.</g1> يبلغ حجم الطلب 16 ميغابايت كحد أقصى من هذا الكمبيوتر و4 ميغابايت من الشبكة المحلية، ويرفض بطوله قبل قراءته؛ تقرأ بضعة طلبات في وقت واحد، كل منها في غضون 30 ثانية؛ يرفض الطلب الذي يحتوي على عدد كبير جدا من قيم JSON (أو دفعة تتجاوز 256 مكالمة) قبل تحليله؛ تبلغ رسالة WebSocket 2 ميغابايت كحد أقصى (ملف <x2/> أكبر يمر عبر HTTP)، ويفتح 16 WebSocket كحد أقصى في وقت واحد؛ يغلق الاتصال الخامل لمدة 30 ثانية. يتم الرد على أي شيء ليس JSON-RPC صحيحا بخطأ، ولا يقبل أبدا."
+   "text": "<g1>الحدود.</g1> يبلغ حجم الطلب 16 ميغابايت كحد أقصى من هذا الكمبيوتر و4 ميغابايت من الشبكة المحلية، ويرفض بسبب طوله قبل قراءته؛ يتم قراءة عدد قليل في وقت واحد، كل منها في غضون 30 ثانية؛ يرفض الطلب الذي يحتوي على عدد كبير جدا من قيم JSON (أو دفعة من أكثر من 256 استدعاء) قبل تحليله؛ تبلغ رسالة WebSocket 2 ميغابايت كحد أقصى (ملف <x2/> أكبر يذهب عبر HTTP)، ويتم فتح 16 WebSocket كحد أقصى في وقت واحد؛ يتم إغلاق الاتصال الخامل لمدة 30 ثانية. يتم الرد على أي شيء ليس JSON-RPC صحيحا بخطأ، ولا يتم قبوله أبدا."
   },
   "3c89d1c70832ff5f": {
    "source": "MDM checks a secure server's certificate the way your browser does: with your system's trusted certificates (Windows', macOS's, or the Linux CA bundle), and with Mozilla's, the ones Firefox carries. On Windows, Mozilla's are used only when Windows' own don't complete the chain; on macOS and Linux they are added to the system's. A Windows 10 or 11 that hasn't been updated for a while fetches the roots it trusts from Windows Update only when a site first needs one, and behind a proxy that can fail: MDM then goes by Firefox's list, so such a site still downloads. One consequence: a root you removed from the system's store, or marked as not trusted, is still trusted by MDM when Mozilla's list has it, as Firefox trusts it.",
@@ -4860,7 +4860,7 @@
   },
   "3dbbe757b693d99d": {
    "source": "Text on the accent (a chosen chip)",
-   "text": "النص على التمييز (شريحة مختارة)"
+   "text": "نص على التمييز (شريحة مختارة)"
   },
   "3dd2bc7374698e2b": {
    "source": "The checked accent pressed",
@@ -4948,7 +4948,7 @@
   },
   "3f02a6a8bbcc5128": {
    "source": "Here: <g1>Options → Remote → Send to devices...</g1> (or right-click a download → <g2>Send to ▸ Pair a device...</g2>). The MDMs on this network are listed under <g3>Found on this network</g3>: click one, or type its address. Type the code it shows and click <g4>Pair</g4>.",
-   "text": "هنا: <g1>الخيارات ← التحكم عن بعد ← الإرسال إلى الأجهزة...</g1> (أو انقر بزر الماوس الأيمن على تنزيل ← <g2>إرسال إلى ▸ إقران جهاز...</g2>). يتم سرد أجهزة MDM على هذه الشبكة ضمن <g3>الموجودة على هذه الشبكة</g3>: انقر فوق أحدها، أو اكتب عنوانه. اكتب الرمز الذي يظهره وانقر فوق <g4>إقران</g4>."
+   "text": "هنا: <g1>الخيارات → التحكم عن بعد → الإرسال إلى الأجهزة...</g1> (أو انقر بزر الماوس الأيمن على تنزيل ← <g2>إرسال إلى ▸ إقران جهاز...</g2>). يتم سرد برامج MDM على هذه الشبكة ضمن <g3>تم العثور عليه على هذه الشبكة</g3>: انقر فوق أحدها، أو اكتب عنوانه. اكتب الرمز الذي يظهره وانقر فوق <g4>إقران</g4>."
   },
   "3f11ebeb619b7f7f": {
    "source": "ARM64",
@@ -4980,7 +4980,7 @@
   },
   "3f52e45184e3607e": {
    "source": "Headers sent with the download's requests (<x1/> among them); a <x2/> or <x3/> header goes as those.",
-   "text": "الرؤوس المرسلة مع طلبات التنزيل (<x1/> من بينها)؛ رأس <x2/> أو <x3/> يذهب كما هو."
+   "text": "الرؤوس المرسلة مع طلبات التنزيل (<x1/> من بينها)؛ يتم إرسال رأس <x2/> أو <x3/> على هذا النحو."
   },
   "3f535cb4028857c0": {
    "source": "With the MDM extension, clicking a download link in your browser hands the download to MDM. MDM gets the address together with the page it came from (the…",
@@ -5180,7 +5180,7 @@
   },
   "41e271365480c5e4": {
    "source": "Text and glyphs on a go action",
-   "text": "النص والرموز على إجراء البدء"
+   "text": "النص والرموز على إجراء «انتقال»"
   },
   "42096c4007ec5640": {
    "source": "Then choose:",
@@ -5220,7 +5220,7 @@
   },
   "42a83f3a1e50b06c": {
    "source": "<g1>No proxy/socks</g1> — connect directly. This is the default. Chosen here (clicked, or with <g2>Use proxy/socks from a browser's request…</g2> unticked while it's on), video pages and image galleries connect directly too: yt-dlp and gallery-dl are kept off Windows' proxy and the <x3/> / <x4/> / <x5/> variables. Left at the default, they still follow those, as they always did.",
-   "text": "<g1>لا يوجد وكيل/SOCKS</g1> — اتصال مباشر. هذا هو الإعداد الافتراضي. عند اختياره هنا (بالنقر عليه، أو بإلغاء تحديد <g2>استخدام وكيل/SOCKS من طلب المستعرض…</g2> بينما هو قيد التشغيل)، تتصل صفحات الفيديو ومعارض الصور مباشرة أيضا: يبقى yt-dlp وgallery-dl خارج وكيل Windows ومتغيرات <x3/> / <x4/> / <x5/>. عند تركه على الإعداد الافتراضي، فإنهما يتبعان تلك المتغيرات، كما كانا يفعلان دائما."
+   "text": "<g1>لا يوجد وكيل/SOCKS</g1> — اتصال مباشر. هذا هو الإعداد الافتراضي. عند اختياره هنا (بالنقر، أو بإلغاء تحديد <g2>استخدام وكيل/SOCKS من طلب المستعرض…</g2> أثناء تشغيله)، تتصل صفحات الفيديو ومعارض الصور مباشرة أيضا: يبقى yt-dlp وgallery-dl خارج وكيل Windows ومتغيرات <x3/> / <x4/> / <x5/>. عند تركه على الإعداد الافتراضي، فإنهما يتبعان هذه المتغيرات، كما كانا يفعلان دائما."
   },
   "42bd9026482d491d": {
    "source": "gallery-dl itself",
@@ -6022,6 +6022,10 @@
    "source": "Many sites hand out links that only work for a while, or only while you are signed in. Resuming then fails, because the old address no longer answers.",
    "text": "توزع العديد من المواقع روابط تعمل لفترة قصيرة فقط، أو فقط أثناء تسجيل دخولك. يفشل الاستئناف حينها، لأن العنوان القديم لم يعد يستجيب."
   },
+  "4db18341411b5fbf": {
+   "source": "The button beside a video. Drag it anywhere along the player; it stays where you put it.",
+   "text": "الزر بجانب الفيديو. اسحبه إلى أي مكان على المشغل؛ سيبقى حيث وضعته."
+  },
   "4db4decb0b5987fc": {
    "source": "Copied several links at once, a list or a whole forum post? Choose <g1>Tasks → Add batch download from clipboard</g1> (<g2>Ctrl+B</g2>, also in the tray icon's menu). MDM reads the clipboard then, and only then, and finds every download link in the text: <x3/>, <x4/>, <x5/> and magnet links, one per line or among other words, in Markdown (<x6/>) or between <x7/> and <x8/>. Each one is listed once in <g9>Link grabber</g9>, ticked and sorted into packages: pick a folder for each package, then <g10>Start</g10> or <g11>Add to queue</g11>. Downloads added together end with one <g12>Downloads complete</g12> summary. Magnet links are added as torrents with all their files once their files are known. <x13/>, <x14/> and <x15/> links count as the address wrapped in them, here and for a single copied link. A copied address with a number in its name, such as <x16/>, opens <g17>Batch download</g17> instead (below). If the clipboard holds no text, or no link, MDM says so.",
    "text": "هل نسخت عدة روابط دفعة واحدة، قائمة أو منشور منتدى كامل؟ اختر <g1>المهام ← إضافة تنزيل جماعي من الحافظة</g1> (<g2>Ctrl+B</g2>، موجود أيضا في قائمة أيقونة علبة النظام). يقرأ MDM الحافظة حينها، وفقط حينها، ويجد كل رابط تنزيل في النص: <x3/>، <x4/>، <x5/> وروابط مغناطيسية، واحد لكل سطر أو بين كلمات أخرى، في Markdown (<x6/>) أو بين <x7/> و<x8/>. يتم إدراج كل منها مرة واحدة في <g9>ملتقط الروابط</g9>، ويتم تحديدها وتصنيفها في حزم: اختر مجلدا لكل حزمة، ثم <g10>بدء</g10> أو <g11>إضافة إلى قائمة الانتظار</g11>. تنتهي التنزيلات المضافة معا بملخص واحد <g12>اكتملت التنزيلات</g12>. تضاف الروابط المغناطيسية كتورنتات مع جميع ملفاتها بمجرد معرفة ملفاتها. تعتبر روابط <x13/> و<x14/> و<x15/> العنوان الملفوف بداخلها، هنا ولرابط واحد منسوخ. يفتح العنوان المنسوخ الذي يحتوي على رقم في اسمه، مثل <x16/>، نافذة <g17>تنزيل جماعي</g17> بدلا من ذلك (أدناه). إذا لم تحتوي الحافظة على نص، أو لم تحتوي على رابط، يذكر MDM ذلك."
@@ -6052,7 +6056,7 @@
   },
   "4e247aa006a26a1c": {
    "source": "The checksum the finished file must have (<x1/>, <x2/>, <x3/>, <x4/>).",
-   "text": "بصمة الملف التي يجب أن يكون عليها الملف المكتمل (<x1/>، <x2/>، <x3/>، <x4/>)."
+   "text": "بصمة الملف التي يجب أن تكون للملف المكتمل (<x1/>، <x2/>، <x3/>، <x4/>)."
   },
   "4e2c245c44f6b6ff": {
    "source": "The files go next to the archive, into a folder named after it when it holds several things (or always, or never: you choose in Options). A file that is already there is kept, and the new one is numbered: <x1/>.",
@@ -6170,10 +6174,6 @@
    "source": "<g1>Add to queue</g1> adds the ticked links to the <g2>Main download queue</g2>, as the import always did, and <g3>Start</g3> starts the queue as well. An <x4/> file still brings each download's referrer and cookies. See <g5>Link grabber and archives</g5>.",
    "text": "تضيف <g1>إضافة إلى قائمة الانتظار</g1> الروابط المحددة إلى <g2>قائمة انتظار التنزيل الرئيسية</g2>، كما كان الاستيراد يفعل دائما، وتبدأ <g3>بدء</g3> قائمة الانتظار أيضا. لا يزال ملف <x4/> يجلب مرجع كل تنزيل وملفات تعريف الارتباط الخاصة به. انظر <g5>ملتقط الروابط والأرشيفات</g5>."
   },
-  "503fb2098665fecb": {
-   "source": "Last updated 2026-11-29",
-   "text": "آخر تحديث 2026-11-29"
-  },
   "505a599d74a09b57": {
    "source": "The gallery gets one row in your download list. Its size grows as the pictures arrive, and its log says how many were saved.",
    "text": "يظهر المعرض في صف واحد في قائمة التنزيلات. يزداد حجمه مع وصول الصور، ويسجل سجله عدد الصور التي تم حفظها."
@@ -6272,7 +6272,7 @@
   },
   "514deee64b96fd5b": {
    "source": ", <x1/>, <x2/>, <x3/>, <x4/>, <x5/>, <x6/>, <x7/>,",
-   "text": "<x1/>، <x2/>، <x3/>، <x4/>، <x5/>، <x6/>، <x7/>،"
+   "text": "، <x1/>، <x2/>، <x3/>، <x4/>، <x5/>، <x6/>، <x7/>،"
   },
   "515a83af9303e699": {
    "source": "Everything that would be sent is in the window, under <g1>The report</g1>. You can add a few words under <g2>What were you doing when it happened?</g2>, such as \"I opened Add URL\".",
@@ -6310,13 +6310,17 @@
    "source": "A scroll bar's thumb and arrows",
    "text": "مقبض شريط التمرير وأسهمه"
   },
+  "51d3ab91f98f9960": {
+   "source": "Last updated 2026-11-30",
+   "text": "آخر تحديث 30-11-2026"
+  },
   "51e27b7270cba82d": {
    "source": "What it shows",
    "text": "ما يعرضه"
   },
   "51e700b030bffe93": {
    "source": "On a server without a window (<g1>Run MDM on a server</g1>), the same settings come from the environment: <x2/>, <x3/>, <x4/>, <x5/> and <x6/> (or <x7/>, <x8/>, <x9/>, <x10/>). Without <x11/>, MDM makes a secret (or keeps the one it made before) and writes it to the file <x12/> in its data folder, readable by that user only; at start it says where that file is, never the secret itself (a server's output often ends up in logs other people can read). In Docker, publish the port (<x13/>) and set <x14/>: the container's own address is a local network address.",
-   "text": "على الخادم بدون نافذة (<g1>تشغيل MDM على خادم</g1>)، تأتي نفس الإعدادات من البيئة: <x2/>، <x3/>، <x4/>، <x5/>، و<x6/> (أو <x7/>، <x8/>، <x9/>، <x10/>). بدون <x11/>، ينشئ MDM مفتاحا سريا (أو يحتفظ بالذي أنشأه من قبل) ويكتبه في الملف <x12/> في مجلد بياناته، ولا يقرؤه غير ذلك المستخدم؛ عند البدء يقول أين يوجد ذلك الملف، وليس المفتاح السري نفسه أبدا (غالبا ما ينتهي إخراج الخادم في سجلات يمكن للآخرين قراءتها). في Docker، انشر المنفذ (<x13/>) واضبط <x14/>: عنوان الحاوية الخاص بها هو عنوان شبكة محلية."
+   "text": "على خادم بدون نافذة (<g1>تشغيل MDM على خادم</g1>)، تأتي نفس الإعدادات من البيئة: <x2/>، <x3/>، <x4/>، <x5/> و<x6/> (أو <x7/>، <x8/>، <x9/>، <x10/>). بدون <x11/>، ينشئ MDM رمزا سريا (أو يحتفظ بالرمز الذي أنشأه من قبل) ويكتبه في الملف <x12/> في مجلد بياناته، يمكن للمستخدم وحده قراءته؛ عند البدء يخبرك بمكان هذا الملف، وليس الرمز السري نفسه أبدا (غالبا ما ينتهي إخراج الخادم في سجلات يمكن للآخرين قراءتها). في Docker، انشر المنفذ (<x13/>) واضبط <x14/>: عنوان الحاوية الخاص هو عنوان شبكة محلية."
   },
   "51f9118b92c21123": {
    "source": "Crash reports: a freeze whose window had recovered by the time its dump was taken is reported as a freeze, not as a crash in MDM's own watchdog (<g1>#420</g1>).",
@@ -6400,7 +6404,7 @@
   },
   "5311f827c1bf3948": {
    "source": "<g1>The qualities follow it.</g1> Every line in the list is then in that language: a video line joins its picture with that language's sound and its size is theirs, and <g2>Audio only</g2> (as the site has it), <g3>MP3</g3>, <g4>Opus</g4> and <g5>FLAC</g5> take that language's sound. A video line whose file carries another language's sound (YouTube's 360p in one file) isn't offered for a dubbed language; without ffmpeg, which joins a picture and a sound, only the sound in that language is.",
-   "text": "<g1>تتبعها الجودات.</g1> كل سطر في القائمة يكون بعد ذلك بتلك اللغة: سطر الفيديو يجمع صورته مع صوت تلك اللغة وحجمه هو حجمهما، و<g2>صوت فقط</g2> (كما هو في الموقع)، و<g3>MP3</g3>، و<g4>Opus</g4>، و<g5>FLAC</g5> تأخذ صوت تلك اللغة. سطر الفيديو الذي يحمل ملفه صوت لغة أخرى (YouTube 360p في ملف واحد) لا يعرض للغة مدبلجة؛ بدون ffmpeg، الذي يجمع الصورة والصوت، يكون الصوت بتلك اللغة فقط."
+   "text": "<g1>تتبعها الجودات.</g1> كل سطر في القائمة يكون بعد ذلك بتلك اللغة: سطر الفيديو يربط صورته بصوت تلك اللغة وحجمه هو حجمهما، و<g2>صوت فقط</g2> (كما هو في الموقع)، و<g3>MP3</g3>، و<g4>Opus</g4>، و<g5>FLAC</g5> تأخذ صوت تلك اللغة. سطر الفيديو الذي يحمل ملفه صوت لغة أخرى (YouTube 360p في ملف واحد) لا يعرض للغة مدبلجة؛ بدون ffmpeg، الذي يربط صورة وصوتا، يكون الصوت بتلك اللغة فقط."
   },
   "531dcc0b52cbdb34": {
    "source": "JSON for scripts and programs",
@@ -6608,7 +6612,7 @@
   },
   "55a523d7ca4b905f": {
    "source": "Thanks to",
-   "text": "شكر خاص لـ"
+   "text": "شكر خاص"
   },
   "55ecea9df3d3ed23": {
    "source": "Paste the address of a playlist (<x1/>) or a channel's videos (<x2/>) and click <g3>Look up</g3>. Instead of one video's qualities, the window lists the list's videos, each with its length.",
@@ -6704,7 +6708,7 @@
   },
   "572a4cab2a31e7cd": {
    "source": ": the sender's SPAKE2 message (<x1/>, identities <x2/> / <x3/>), its own certificate's SHA-256 and its name. Paced and counted as a typed code (one try a second, five per address, twenty in all). Answered <x4/>: the receiver's message (<x5/>) and its proof, HMAC-SHA256 under the key of <x6/>, the role, both messages, the receiver's certificate's SHA-256 (as it serves it) and the sender's, each with its length.",
-   "text": ": رسالة SPAKE2 للمرسل (<x1/>، الهويات <x2/> / <x3/>)، SHA-256 لشهادته واسمه. يتم تحديد السرعة والعد كرمز مكتوب (محاولة واحدة في الثانية، خمسة لكل عنوان، عشرون في المجموع). يتم الرد <x4/>: رسالة المستلم (<x5/>) وإثباتها، HMAC-SHA256 تحت مفتاح <x6/>، الدور، كلتا الرسالتين، SHA-256 لشهادة المستلم (كما يقدمها) والمرسل، كل منها بطوله."
+   "text": ": رسالة SPAKE2 للمرسل (<x1/>، الهويات <x2/> / <x3/>)، SHA-256 لشهادته واسمه. يتم تحديد السرعة والعد كرمز مكتوب (محاولة واحدة في الثانية، خمسة لكل عنوان، عشرون في المجموع). يتم الرد <x4/>: رسالة المستلم (<x5/>) وإثباته، HMAC-SHA256 تحت مفتاح <x6/>، الدور، كلتا الرسالتين، SHA-256 لشهادة المستلم (كما يقدمها) وشهادة المرسل، كل منها بطولها."
   },
   "5730437f2b40d7c8": {
    "source": "You can also <g1>open the form yourself</g1>; it asks for the same details.",
@@ -6808,7 +6812,7 @@
   },
   "5887a9bd344b6a9d": {
    "source": "<g1>The sound's language</g1>: every video of the list downloads with <g2>Options → Regional → Videos' sound</g2>'s language when it has it, else its original (<g3>The sound's language</g3>).",
-   "text": "<g1>لغة الصوت</g1>: يتم تنزيل كل فيديو من القائمة بلغة <g2>الخيارات ← إقليمي ← صوت مقاطع الفيديو</g2> عندما يكون متاحا، وإلا فبصوته الأصلي (<g3>لغة الصوت</g3>)."
+   "text": "<g1>لغة الصوت</g1>: يتم تنزيل كل فيديو من القائمة بلغة <g2>الخيارات ← إقليمي ← صوت مقاطع الفيديو</g2> عندما تكون متاحة، وإلا فبلغته الأصلية (<g3>لغة الصوت</g3>)."
   },
   "5887d550311226da": {
    "source": "Open that menu (Windows and Linux)",
@@ -6888,11 +6892,11 @@
   },
   "5978e35ad323bcc0": {
    "source": "It is off until you turn it on. Every call needs the secret, and a program that guesses wrong is slowed down. It answers only this computer unless you allow your local network, and web pages of other sites can't use it unless you say so, and even then only with the secret. Nothing it is sent ever runs a command, and its answers never show a download's cookies or headers.",
-   "text": "يكون متوقفا حتى تشغله. يتطلب كل استدعاء السر، ويتم إبطاء البرنامج الذي يخمن خطأ. يستجيب فقط لهذا الكمبيوتر ما لم تسمح لشبكتك المحلية، ولا يمكن لصفحات الويب من المواقع الأخرى استخدامه ما لم تقل ذلك، وحتى في هذه الحالة فقط بالسر. لا يقوم أي شيء يتم إرساله بتشغيل أمر أبدا، ولا تعرض إجاباته أبدا ملفات تعريف الارتباط أو الرؤوس الخاصة بالتنزيل."
+   "text": "يكون في وضع إيقاف حتى تشغله. يتطلب كل استدعاء السر، ويتم إبطاء البرنامج الذي يخمن خطأ. يجيب على هذا الكمبيوتر فقط ما لم تسمح لشبكتك المحلية، ولا يمكن لصفحات الويب من المواقع الأخرى استخدامه ما لم تقل ذلك، وحتى في هذه الحالة فقط بالسر. لا يتم تشغيل أي شيء يتم إرساله إليه أبدا، ولا تعرض إجاباته أبدا ملفات تعريف الارتباط أو الرؤوس الخاصة بالتنزيل."
   },
   "597958441decae54": {
    "source": "The windows are drawn with OpenGL (eframe's glow) or with the system's own graphics API through eframe's wgpu, with that one backend only: Direct3D 12 on Windows (the default there), Vulkan on Linux, Metal on macOS (choices there; OpenGL stays their default until real graphics cards have tried them, #206). View → Draw with picks one, from the next start. One code path does it on every system (<x1/>): when the chosen one can't start, the other one is tried, so the windows always open. A watched start with the system's API leaves a marker until its first frame is drawn: a start that ends before it (a crash inside the driver), one whose first frame doesn't come within 10 seconds (MDM then starts again with OpenGL), or a graphics card lost twice in 10 minutes is remembered with its reason, which the menu shows. A way that can't start within 10 minutes of a lost card isn't remembered: its driver may still be resetting (#1974: Direct3D 12 then finds only WARP), so the next start tries it again. With OpenGL, a window eframe can't paint (its context can't be made current on it, its frame can't be shown) is skipped and painted again 100 ms later; one whose paints keep failing for seconds is a lost device too (MDM starts again; twice in 10 minutes, OpenGL is remembered as failing on Windows). wgpu-core unwraps some of the driver's results instead of calling the device-lost callback (#2128: <x2/> on Direct3D 12's DXGI_ERROR_DEVICE_REMOVED): the panic hook (<x3/>) hands such a panic, from wgpu's own code, to the same loss handling (<x4/>), so it starts MDM again rather than end it with a report. On Windows, a freeze or a crash whose report shows the window's or the crashed thread inside OpenGL's driver is remembered too, by the crash report's window (<x5/>), from the stack's modules (#847, #1659). The fork's eframe tells MDM through its viewport hooks (<x6/>, #1448).",
-   "text": "ترسم النوافذ باستخدام OpenGL (توهج eframe) أو باستخدام واجهة برمجة تطبيقات الرسوميات الخاصة بالنظام عبر wgpu الخاص بـ eframe، مع هذا الخلفية الواحدة فقط: Direct3D 12 على Windows (الافتراضي هناك)، Vulkan على Linux، Metal على macOS (خيارات هناك؛ يبقى OpenGL هو الافتراضي حتى تجربها بطاقات الرسوميات الحقيقية، #206). يختار &عرض → &الرسم باستخدام واحدا، بدءا من التشغيل التالي. مسار كود واحد يقوم بذلك على كل نظام (<x1/>): عندما لا يمكن بدء التشغيل المختار، يتم تجربة الآخر، لذلك تفتح النوافذ دائما. يترك بدء التشغيل المراقب باستخدام واجهة برمجة تطبيقات النظام علامة حتى يتم رسم إطاره الأول: بدء تشغيل ينتهي قبله (تعطل داخل برنامج التشغيل)، أو بدء تشغيل لا يأتي إطاره الأول في غضون 10 ثوان (ثم يبدأ MDM مرة أخرى باستخدام OpenGL)، أو بطاقة رسوميات فقدت مرتين في 10 دقائق يتم تذكرها مع سببها، والذي تعرضه القائمة. لا يتم تذكر طريقة لا يمكن بدء تشغيلها في غضون 10 دقائق من فقدان البطاقة: قد يكون برنامج التشغيل لا يزال قيد إعادة الضبط (#1974: ثم يجد Direct3D 12 WARP فقط)، لذلك يحاول التشغيل التالي مرة أخرى. مع OpenGL، يتم تخطي نافذة لا يمكن لـ eframe رسمها (لا يمكن جعل سياقها الحالي عليها، لا يمكن عرض إطارها) ويتم رسمها مرة أخرى بعد 100 مللي ثانية؛ النافذة التي تستمر رسوماتها في الفشل لثوان هي جهاز مفقود أيضا (يبدأ MDM مرة أخرى؛ مرتين في 10 دقائق، يتم تذكر OpenGL على أنه يفشل على Windows). يقوم wgpu-core بفك بعض نتائج برنامج التشغيل بدلا من استدعاء رد اتصال فقدان الجهاز (#2128: <x2/> على DXGI_ERROR_DEVICE_REMOVED الخاص بـ Direct3D 12): يعالج خطاف الذعر (<x3/>) مثل هذا الذعر، من كود wgpu الخاص، إلى نفس معالجة الفقدان (<x4/>)، لذلك يبدأ MDM مرة أخرى بدلا من إنهائه بتقرير. على Windows، يتم تذكر التجميد أو التعطل الذي يظهر تقريره نافذة أو الخيط المعطل داخل برنامج تشغيل OpenGL أيضا، بواسطة نافذة تقرير التعطل (<x5/>)، من وحدات المكدس (#847، #1659). يخبر eframe الخاص بالفرع MDM عبر خطافات منفذ العرض الخاصة به (<x6/>، #1448)."
+   "text": "ترسم النوافذ باستخدام OpenGL (توهج eframe) أو باستخدام واجهة برمجة تطبيقات الرسوميات الخاصة بالنظام عبر wgpu الخاص بـ eframe، مع هذا الواجهة الخلفية فقط: Direct3D 12 على Windows (الافتراضي هناك)، Vulkan على Linux، Metal على macOS (خيارات هناك؛ يبقى OpenGL هو الافتراضي حتى تجرب بطاقات الرسوميات الحقيقية هذه، #206). عرض ← &الرسم باستخدام يختار واحدا، بدءا من التشغيل التالي. مسار كود واحد يفعل ذلك على كل نظام (<x1/>): عندما لا يمكن بدء التشغيل المختار، يجرب الآخر، لذلك تفتح النوافذ دائما. يترك التشغيل المراقب باستخدام واجهة برمجة تطبيقات النظام علامة حتى يتم رسم إطاره الأول: التشغيل الذي ينتهي قبله (تعطل داخل برنامج التشغيل)، أو الذي لا يأتي إطاره الأول في غضون 10 ثوان (يبدأ MDM بعد ذلك مرة أخرى باستخدام OpenGL)، أو بطاقة رسوميات فقدت مرتين في 10 دقائق تحفظ مع سببها، والذي تعرضه القائمة. الطريقة التي لا يمكن أن تبدأ في غضون 10 دقائق من فقدان البطاقة لا تحفظ: قد يكون برنامج التشغيل لا يزال قيد إعادة الضبط (#1974: Direct3D 12 يجد حينئذ WARP فقط)، لذلك يحاول التشغيل التالي مرة أخرى. مع OpenGL، النافذة التي لا يستطيع eframe رسمها (لا يمكن جعل سياقها الحالي عليها، لا يمكن عرض إطارها) يتم تخطيها ورسمها مرة أخرى بعد 100 مللي ثانية؛ النافذة التي تستمر رسوماتها في الفشل لثوان هي جهاز مفقود أيضا (يبدأ MDM مرة أخرى؛ مرتين في 10 دقائق، يحفظ OpenGL على أنه فاشل على Windows). يقوم wgpu-core بفك بعض نتائج برنامج التشغيل بدلا من استدعاء رد اتصال فقدان الجهاز (#2128: <x2/> على DXGI_ERROR_DEVICE_REMOVED الخاص بـ Direct3D 12): يعالج خطاف الذعر (<x3/>) هذا الذعر، من كود wgpu الخاص، إلى نفس معالجة الفقدان (<x4/>)، لذلك يبدأ MDM مرة أخرى بدلا من إنهائه بتقرير. على Windows، يتم حفظ التجميد أو التعطل الذي يظهر تقريره نافذة أو الخيط المتعطل داخل برنامج تشغيل OpenGL أيضا، بواسطة نافذة تقرير التعطل (<x5/>)، من وحدات المكدس (#847، #1659). يخبر eframe الخاص بالفرع MDM عبر خطافات منفذ العرض الخاصة به (<x6/>، #1448)."
   },
   "598886119cab837f": {
    "source": "<g1>A web page's address.</g1> Paste or copy the address of a page (<x2/>) and MDM reads the page and lists the links on it, as the browser's <g3>Download all links</g3> does, in a package named after the page. The page itself is left unticked. This works for addresses that came on their own (pasted, copied, typed, in a list), not for the links found on a page, so MDM never wanders off through a site. MDM reads only what the page itself holds: links a page's scripts add after it loads come only through the browser.",
@@ -7268,7 +7272,7 @@
   },
   "5e22e93501e285bc": {
    "source": "<x1/> on a download, or on a link shared to MDM, sends the address with its cookies, Referer and name through <x2/>.",
-   "text": "<x1/> على تنزيل، أو على رابط تمت مشاركته مع MDM، يرسل العنوان مع ملفات تعريف الارتباط وReferer والاسم عبر <x2/>."
+   "text": "<x1/> على تنزيل، أو على رابط تمت مشاركته مع MDM، يرسل العنوان مع ملفات تعريف الارتباط الخاصة به، والمرجع والاسم عبر <x2/>."
   },
   "5e2b599e5502fd7a": {
    "source": "Release page and files on GitHub",
@@ -7332,7 +7336,7 @@
   },
   "5f333c4eb29d0711": {
    "source": "AriaNg shows MDM's list: what is downloading, waiting and paused, and what finished, failed or was removed. Pause, resume and remove work on MDM's downloads, and MDM's speed limit for all downloads and its main queue's downloads at once are AriaNg's <g1>Global Download Speed Limit</g1> and <g2>Max Concurrent Downloads</g2>. Its <g3>Aria2 Status</g3> page says the version is 1.37.0, and among the features, <g4>Mister Download Manager</g4> and its version.",
-   "text": "يعرض AriaNg قائمة MDM: ما يتم تنزيله، وما هو في الانتظار والمتوقف مؤقتا، وما انتهى أو فشل أو تم إزالته. تعمل الإيقاف المؤقت والمتابعة والإزالة على تنزيلات MDM، وحد سرعة MDM لجميع التنزيلات وتنزيلات قائمة الانتظار الرئيسية في وقت واحد هي <g1>الحد الأقصى لسرعة التنزيل العالمية</g1> و<g2>الحد الأقصى للتنزيلات المتزامنة</g2> في AriaNg. تقول صفحة <g3>حالة Aria2</g3> أن الإصدار هو 1.37.0، ومن بين الميزات، <g4>Mister Download Manager</g4> وإصداره."
+   "text": "يعرض AriaNg قائمة MDM: ما يتم تنزيله، وما ينتظر، وما هو متوقف مؤقتا، وما انتهى، وما فشل، أو ما تم إزالته. تعمل الإيقاف المؤقت والمتابعة والإزالة على تنزيلات MDM، وحد السرعة لجميع التنزيلات وقوائم الانتظار الرئيسية في MDM هي <g1>حد سرعة التنزيل العالمي</g1> و<g2>الحد الأقصى للتنزيلات المتزامنة</g2> في AriaNg. تقول صفحة <g3>حالة Aria2</g3> إن الإصدار هو 1.37.0، ومن بين الميزات، <g4>Mister Download Manager</g4> وإصداره."
   },
   "5f3bc376c2f41291": {
    "source": "Tests and benchmarks",
@@ -7348,7 +7352,7 @@
   },
   "5f5b524c4b8007ec": {
    "source": "A go action's bottom edge",
-   "text": "الحافة السفلية لإجراء البدء"
+   "text": "الحافة السفلية لإجراء «انتقال»"
   },
   "5f724f5f6e6beb8e": {
    "source": "<g1>The main window</g1> you know: categories, the download list, the progress window with every connection's share, queues and the <g2>Scheduler</g2>, the speed limiter, Sites Logins, and <g3>Options</g3> where you expect them, every control working. Day and dark mode.",
@@ -7724,7 +7728,7 @@
   },
   "63ed24da69680832": {
    "source": "Sent with its requests (<x1/> <x2/>: the address itself).",
-   "text": "يرسل مع طلباته (<x1/> <x2/>: العنوان نفسه)."
+   "text": "يتم إرسالها مع طلباته (<x1/> <x2/>: العنوان نفسه)."
   },
   "63f14dc462397998": {
    "source": "Get MDM <g1>only from this site or the project's GitHub releases</g1>. Copies elsewhere may be altered.",
@@ -7790,10 +7794,6 @@
    "source": "the programs: <x1/>, <x2/> (the browser helper), <x3/> and <x4/>;",
    "text": "البرامج: <x1/>، <x2/> (البرنامج المساعد للمستعرض)، <x3/> و<x4/>؛"
   },
-  "64cc24a1446a1da1": {
-   "source": "Point at a video and a small <g1>Download video</g1> button appears at its edge. It opens MDM's <g2>Download video from a page</g2> window with the qualities on offer (see <g3>video downloads</g3>). On many pages it finds the video before it plays, from the stream address the page wrote for its player. You can hide it on one video or one site, or turn it off in <g4>Options</g4>.",
-   "text": "عند الإشارة إلى مقطع فيديو، يظهر زر صغير <g1>تنزيل الفيديو</g1> على حافته. يفتح هذا الزر نافذة <g2>تنزيل الفيديو من صفحة</g2> الخاصة بـ MDM مع خيارات الجودة المتاحة (انظر <g3>تنزيلات الفيديو</g3>). في العديد من الصفحات، يعثر على الفيديو قبل تشغيله، من عنوان البث الذي كتبته الصفحة لمشغلها. يمكنك إخفاؤه على فيديو واحد أو موقع واحد، أو إيقاف تشغيله في <g4>الخيارات</g4>."
-  },
   "64e4c03c8252a3bc": {
    "source": "<g1>Test archives when their download completes, up to 4 GB</g1> (on by default) — a ZIP, 7z or RAR archive (a split one once its last volume is in) is read back and every file in it checked before its download counts as done, with the 7-Zip named below (a ZIP without 7-Zip by MDM itself). A larger one isn't tested by itself, as a test reads the whole file: right-click → <g2>Test archive</g2> tests it. A damaged ZIP's damaged files are downloaded again; any other damaged archive is offered for <g3>Redownload</g3>. See <g4>Testing archives</g4>.",
    "text": "<g1>اختبار الأرشيفات عند اكتمال تنزيلها، حتى 4 جيجابايت</g1> (مفعل افتراضيا) — تتم إعادة قراءة أرشيف ZIP أو 7z أو RAR (أرشيف مقسم بعد اكتمال المجلد الأخير منه) ويتم التحقق من كل ملف فيه قبل اعتبار تنزيله منتهيا، وذلك باستخدام 7-Zip المذكور أدناه (أرشيف ZIP بدون 7-Zip يتم اختباره بواسطة MDM نفسه). لا يتم اختبار الأرشيفات الأكبر حجما تلقائيا، حيث أن الاختبار يقرأ الملف بأكمله: انقر بزر الفأرة الأيمن → <g2>اختبار الأرشيف</g2> لاختباره. يتم تنزيل الملفات التالفة في أرشيف ZIP التالف مرة أخرى؛ ويتم عرض أي أرشيف تالف آخر لـ<g3>إعادة التنزيل</g3>. انظر <g4>اختبار الأرشيفات</g4>."
@@ -7856,7 +7856,7 @@
   },
   "65d77274f66bcf3a": {
    "source": "A torrent stopped by one of these says so in its event log, and isn't shared again when MDM starts. Raise or turn off the limit to share it again. - <g1>Limit uploading for all torrents to</g1> — off by default. Caps what all your torrents together send to other peers, while they download and while they share. A torrent's own upload limit, in its progress window, applies on top of it. - <g2>Open magnet links and .torrent files with Mister Download Manager</g2> — Windows then opens magnet links in your browser and <x3/> files in Explorer with MDM. This is for your Windows account only. It also lists MDM in Windows' <g4>Settings → Apps → Default apps</g4> for <x5/> and <x6/>. A program already chosen there (or in <g7>Open with</g7>) stays first, because Windows lets only you change that choice: when you turn the setting on and Windows still opens them with another program, MDM says which and opens its own <g8>Default apps</g8> page, where you set <g9>MAGNET</g9> and <g10>.torrent</g10> to Mister Download Manager. Firefox can keep a choice of its own for magnet links: when <g11>magnet</g11> is listed in its <g12>Settings → General → Applications</g12>, set its action to Mister Download Manager (shown as the default once Windows has it) or to <g13>Always ask</g13>. The setup can turn it on for you. It also decides whether the browser add-on hands <x14/> downloads and plain clicks on <x15/> links to MDM: off, they stay with the browser for your own torrent program, even with <x16/> in <g17>Options → File types</g17> (right-click → <g18>Download with Mister Download Manager</g18> still sends them). It starts as you chose in the setup; a portable copy, or an MDM updated from an earlier version, starts with it on when your system already opens <x19/> files with this MDM (or you had ticked it), off otherwise. From then on it stays as you leave it. On Linux it makes MDM your desktop's default app for them; on macOS, their default app (Finder offers MDM in <g20>Open With</g20> for <x21/> files either way, and a double-click opens them in MDM when no other app is their default).",
-   "text": "يظهر التورنت الذي أوقفه أحد هذه الإعدادات ذلك في سجل الأحداث الخاص به، ولا تتم مشاركته مرة أخرى عند بدء تشغيل MDM. ارفع الحد أو أوقفه لمشاركته مرة أخرى. - <g1>تحديد الرفع لجميع التورنتات إلى</g1> — إيقاف افتراضيا. يحدد ما ترسله جميع التورنتات الخاصة بك معا إلى القرناء الآخرين، أثناء تنزيلها ومشاركتها. ينطبق حد الرفع الخاص بالتورنت، في نافذة التقدم الخاصة به، بالإضافة إلى هذا الحد. - <g2>فتح الروابط المغناطيسية وملفات .torrent باستخدام Mister Download Manager</g2> — يفتح Windows بعد ذلك الروابط المغناطيسية في مستعرضك وملفات <x3/> في المستكشف باستخدام MDM. هذا لحساب Windows الخاص بك فقط. كما يدرج MDM في <g4>الإعدادات → التطبيقات → التطبيقات الافتراضية</g4> في Windows لـ <x5/> و <x6/>. يبقى البرنامج الذي تم اختياره بالفعل هناك (أو في <g7>فتح باستخدام</g7>) أولا، لأن Windows يسمح لك فقط بتغيير هذا الاختيار: عندما تقوم بتشغيل الإعداد ولا يزال Windows يفتحها ببرنامج آخر، يخبر MDM أي برنامج ويفتح صفحة <g8>التطبيقات الافتراضية</g8> الخاصة به، حيث تقوم بتعيين <g9>MAGNET</g9> و <g10>.torrent</g10> إلى Mister Download Manager. يمكن لـ Firefox الاحتفاظ باختيار خاص به للروابط المغناطيسية: عندما يتم إدراج <g11>magnet</g11> في <g12>الإعدادات → عام → التطبيقات</g12>، قم بتعيين الإجراء الخاص به إلى Mister Download Manager (يظهر كافتراضي بمجرد أن يكون لدى Windows ذلك) أو إلى <g13>اسأل دائما</g13>. يمكن أن يقوم الإعداد بتشغيله لك. كما يقرر ما إذا كانت الإضافة الخاصة بالمستعرض تسلم تنزيلات <x14/> والنقرات العادية على روابط <x15/> إلى MDM: إذا كانت متوقفة، فإنها تبقى مع المستعرض لبرنامج التورنت الخاص بك، حتى مع <x16/> في <g17>الخيارات → أنواع الملفات</g17> (لا يزال النقر بزر الماوس الأيمن → <g18>تنزيل باستخدام Mister Download Manager</g18> يرسلها). يبدأ كما اخترت في الإعداد؛ تبدأ نسخة محمولة، أو MDM تم تحديثه من إصدار سابق، بتشغيله عندما يفتح نظامك بالفعل ملفات <x19/> باستخدام MDM هذا (أو كنت قد حددته)، وإلا فإنه يكون متوقفا. من ثم يبقى كما تتركه. على Linux، يجعل MDM التطبيق الافتراضي لسطح المكتب الخاص بك لها؛ على macOS، التطبيق الافتراضي لها (يقدم Finder MDM في <g20>فتح باستخدام</g20> لملفات <x21/> في كلتا الحالتين، ويفتحها النقر المزدوج في MDM عندما لا يكون أي تطبيق آخر هو الافتراضي لها)."
+   "text": "يظهر التورنت الذي أوقفه أحد هذه الإعدادات ذلك في سجل الأحداث الخاص به، ولا تتم مشاركته مرة أخرى عند بدء تشغيل MDM. ارفع الحد أو أوقفه لمشاركته مرة أخرى. - <g1>تحديد الرفع لجميع التورنتات إلى</g1> — متوقف افتراضيا. يحدد ما ترسله جميع التورنتات الخاصة بك مجتمعة إلى القرناء الآخرين، أثناء تنزيلها ومشاركتها. ينطبق حد الرفع الخاص بالتورنت، في نافذة التقدم الخاصة به، بالإضافة إلى هذا الحد. - <g2>فتح روابط المغناطيس وملفات .torrent باستخدام Mister Download Manager</g2> — يفتح Windows بعد ذلك روابط المغناطيس في مستعرضك وملفات <x3/> في Explorer باستخدام MDM. هذا لحساب Windows الخاص بك فقط. كما يدرج MDM في <g4>الإعدادات → التطبيقات → التطبيقات الافتراضية</g4> في Windows لـ <x5/> و<x6/>. يبقى البرنامج المختار بالفعل هناك (أو في <g7>فتح باستخدام</g7>) أولا، لأن Windows يسمح لك فقط بتغيير هذا الاختيار: عندما تقوم بتشغيل الإعداد ولا يزال Windows يفتحها ببرنامج آخر، يخبرك MDM بالبرنامج ويفتح صفحة <g8>التطبيقات الافتراضية</g8> الخاصة به، حيث تقوم بتعيين <g9>MAGNET</g9> و<g10>.torrent</g10> إلى Mister Download Manager. يمكن لـ Firefox الاحتفاظ باختيار خاص به لروابط المغناطيس: عندما يتم إدراج <g11>magnet</g11> في <g12>الإعدادات → عام → التطبيقات</g12>، قم بتعيين الإجراء الخاص به إلى Mister Download Manager (يظهر كافتراضي بمجرد أن يكون لدى Windows ذلك) أو إلى <g13>اسأل دائما</g13>. يمكن للإعداد تشغيله لك. كما يقرر ما إذا كانت إضافة المستعرض تسلم تنزيلات <x14/> والنقرات العادية على روابط <x15/> إلى MDM: إذا كانت متوقفة، فإنها تبقى مع المستعرض لبرنامج التورنت الخاص بك، حتى مع <x16/> في <g17>الخيارات → أنواع الملفات</g17> (لا يزال النقر بزر الماوس الأيمن → <g18>تنزيل باستخدام Mister Download Manager</g18> يرسلها). يبدأ كما اخترت في الإعداد؛ تبدأ نسخة محمولة، أو MDM محدث من إصدار سابق، بتشغيله عندما يفتح نظامك بالفعل ملفات <x19/> باستخدام MDM هذا (أو كنت قد حددته)، وإلا فإنه متوقف. من ثم يبقى كما تتركه. على Linux، يجعل MDM التطبيق الافتراضي لسطح المكتب الخاص بك لها؛ على macOS، تطبيقها الافتراضي (يقدم Finder MDM في <g20>فتح باستخدام</g20> لملفات <x21/> في كلتا الحالتين، ويفتحها نقرة مزدوجة في MDM عندما لا يكون هناك تطبيق آخر هو الافتراضي لها)."
   },
   "662e8cdda4078826": {
    "source": "32 MiB, one connection in three crawls at 128 KB/s",
@@ -8004,7 +8004,7 @@
   },
   "6825836dc67dd8b5": {
    "source": "Add-ons that send the browser's downloads to aria2 (such as Aria2 Explorer for Chrome and Edge) send them to MDM the same way: in the add-on's settings, set the RPC address to <x1/> and its secret to MDM's. An add-on calls from its own extension origin, so <g2>Let web pages use it</g2> isn't needed.",
-   "text": "الإضافات التي ترسل تنزيلات المستعرض إلى aria2 (مثل Aria2 Explorer لـ Chrome و Edge) ترسلها إلى MDM بنفس الطريقة: في إعدادات الإضافة، اضبط عنوان RPC على <x1/> ومفتاحه السري على مفتاح MDM. تتصل الإضافة من مصدر امتدادها الخاص، لذا لا يلزم <g2>السماح لصفحات الويب باستخدامه</g2>."
+   "text": "الإضافات التي ترسل تنزيلات المستعرض إلى aria2 (مثل Aria2 Explorer لـ Chrome وEdge) ترسلها إلى MDM بنفس الطريقة: في إعدادات الإضافة، اضبط عنوان RPC على <x1/> ورمزه السري على رمز MDM. تستدعي الإضافة من مصدر امتدادها الخاص، لذا لا يلزم <g2>السماح لصفحات الويب باستخدامه</g2>."
   },
   "6827e4a6218bda8d": {
    "source": "7z and RAR archives keep their files in blocks whose place in the file 7-Zip's test doesn't give, and a split archive's volumes are separate downloads: those are tested, and offered for <g1>Redownload</g1> when damaged, never repaired in part.",
@@ -8012,7 +8012,7 @@
   },
   "682b40df2ac84974": {
    "source": "<g1>What a pairing allows:</g1> another MDM paired this way may say what it is, add a download (with what its request needs) and hand over files, nothing else: it can't list, pause or remove your downloads. A phone's browser or the browser add-on keeps what it always had (list, add an address, pause, start, remove, queues) and can't hand over files.",
-   "text": "ما يسمح به <g1>الإقران:</g1> قد يخبر MDM آخر مقترن بهذه الطريقة بما هو عليه، ويضيف تنزيلا (مع ما يحتاجه طلبه) ويسلم الملفات، لا شيء آخر: لا يمكنه سرد تنزيلاتك أو إيقافها مؤقتا أو إزالتها. يحتفظ مستعرض الهاتف أو الوظيفة الإضافية للمستعرض بما كان لديه دائما (قائمة، إضافة عنوان، إيقاف مؤقت، بدء، إزالة، قوائم انتظار) ولا يمكنه تسليم الملفات."
+   "text": "<g1>ما يسمح به الإقران:</g1> قد يخبر MDM آخر مقترن بهذه الطريقة بما هو عليه، ويضيف تنزيلا (مع ما يحتاجه طلبه) ويسلم الملفات، لا شيء آخر: لا يمكنه سرد تنزيلاتك أو إيقافها مؤقتا أو إزالتها. يحتفظ مستعرض الهاتف أو الوظيفة الإضافية للمستعرض بما كان لديه دائما (قائمة، إضافة عنوان، إيقاف مؤقت، بدء، إزالة، قوائم انتظار) ولا يمكنه تسليم الملفات."
   },
   "684645667b5fa81d": {
    "source": "2. Save downloads to the stick",
@@ -8296,7 +8296,7 @@
   },
   "6c1c0e309b290a29": {
    "source": "<g1>The secret on disk</g1> is kept in the system's keychain (Windows Credential Manager, the Secret Service, the macOS keychain), as MDM's other passwords. A server without a window that made its own keeps it in <x2/> in its data folder, readable by its user only.",
-   "text": "<g1>يتم الاحتفاظ بالمفتاح السري على القرص</g1> في سلسلة مفاتيح النظام (Windows Credential Manager، Secret Service، سلسلة مفاتيح macOS)، مثل كلمات مرور MDM الأخرى. يحتفظ الخادم بدون نافذة الذي أنشأ مفتاحه الخاص به في <x2/> في مجلد بياناته، ولا يقرؤه غير مستخدمه."
+   "text": "<g1>السر على القرص</g1> يتم الاحتفاظ به في سلسلة مفاتيح النظام (Windows Credential Manager، وSecret Service، وسلسلة مفاتيح macOS)، مثل كلمات مرور MDM الأخرى. يحتفظ الخادم الذي لا يحتوي على نافذة والذي أنشأه بنفسه به في <x2/> في مجلد بياناته، ولا يمكن قراءته إلا من قبل مستخدمه."
   },
   "6c26b27e293ab3fe": {
    "source": "The extension now reaches MDM from Ubuntu's Snap Firefox and from Brave Origin.",
@@ -8352,7 +8352,7 @@
   },
   "6caf92bc9bb6ec79": {
    "source": "The sender checks that proof with the certificate it saw on this connection: a wrong code or another certificate (a relay's) fails here, and it stops. Then <x1/> <x2/> with its own proof (role <x3/>); the receiver checks it the same way and answers <x4/>. The sender pins the certificate.",
-   "text": "يتحقق المرسل من هذا الإثبات باستخدام الشهادة التي رآها في هذا الاتصال: يفشل الرمز الخاطئ أو شهادة أخرى (خاصة بترحيل) هنا، ويتوقف. ثم <x1/> <x2/> بإثباته الخاص (الدور <x3/>)؛ يتحقق المستلم منه بنفس الطريقة ويرد <x4/>. يثبت المرسل الشهادة."
+   "text": "يتحقق المرسل من هذا الإثبات باستخدام الشهادة التي رآها في هذا الاتصال: يفشل الرمز الخاطئ أو شهادة أخرى (خاصة بترحيل) هنا، ويتوقف. ثم <x1/> <x2/> بإثباته الخاص (الدور <x3/>)؛ يتحقق المستلم منه بنفس الطريقة ويرد <x4/>. يقوم المرسل بتثبيت الشهادة."
   },
   "6ce3230b372c3ecd": {
    "source": "If you'd rather install one yourself, any of them works; then look the video up again. If MDM still says so, the new program's folder isn't on the <x1/> MDM started with (Windows' installers add it for programs started after them): quit MDM (<g2>Tasks → Exit</g2>) and start it again.",
@@ -8572,7 +8572,7 @@
   },
   "6f325761c441f186": {
    "source": ", <x1/>, <x2/>, <x3/>,",
-   "text": "<x1/>، <x2/>، <x3/>،"
+   "text": "، <x1/>، <x2/>، <x3/>،"
   },
   "6f4442a3a172826f": {
    "source": "<g1>Drop-down lists for screen readers</g1>: a screen reader or UI Automation can now set a drop-down list's choice by its text, and open or close the list.",
@@ -8720,7 +8720,7 @@
   },
   "7100bc127f86e04a": {
    "source": "its secret (at least 16 characters); without it, MDM makes one and keeps it in <x1/> in the data folder, readable by that user only (never printed)",
-   "text": "سرها (16 حرفا على الأقل)؛ وبدونه، ينشئ MDM واحدا ويحفظه في <x1/> في مجلد البيانات، ولا يقرؤه غير ذلك المستخدم (لا يطبع أبدا)"
+   "text": "كلمة المرور السرية (16 حرفا على الأقل)؛ بدونها، ينشئ MDM واحدة ويحفظها في <x1/> في مجلد البيانات، ولا يقرؤها غير هذا المستخدم (لا تطبع أبدا)"
   },
   "710eaa2a188af9f5": {
    "source": "Trackers, the DHT and other peers tell MDM where a torrent's peers are. MDM follows the same rule for them as for trackers: it only connects to a peer on the internet. An address on your own computer or your local network is left alone, whoever names it, so a list of peers can't point MDM at your router or another device at home.",
@@ -9108,7 +9108,7 @@
   },
   "7649e7e5c8296753": {
    "source": "The phone's progress bars' fill",
-   "text": "ملء أشرطة تقدم الهاتف"
+   "text": "تعبئة أشرطة تقدم الهاتف"
   },
   "7656183623a80fa6": {
    "source": "The main window in the Aqua theme",
@@ -9125,10 +9125,6 @@
   "7681f512a3afac99": {
    "source": "Download acceleration and crash-safe resume — Mister Download Manager",
    "text": "تسريع التنزيل ومتابعة آمنة من الأعطال — Mister Download Manager"
-  },
-  "7691b6b987bd0ca0": {
-   "source": "It stays out of the way: it shows only while you move the pointer over a video (or the player has the keyboard's focus; <g1>Tab</g1> then moves to the button), turns faint 1.5 seconds after the pointer stops, or a moment after it leaves the video, and goes 3 seconds later; faint, it is still there to find, and pointing at it brings it back whole. It never fades while its menu is open, and with the system's reduced motion it changes without the fade. It leaves out small videos and short muted loops (animated pictures, backgrounds). It doesn't cover the page's own buttons: when one lies under any part of its corner (a player's feedback or settings button, a thumbnail's watch-later button), it takes the next free corner and keeps it while the player shows and hides its buttons, so it stays put as you reach for it. Over a preview that plays while the pointer is on a thumbnail (YouTube's home page, a search, a channel), the page stops the preview as the pointer reaches the button; the button stays where it was while the pointer is on it, and a click downloads that preview's video. Playing or pausing the video doesn't bring it back. As installed (<g2>Button size: Automatic</g2> in Options, below), it is only its logo, its arrow and <g3>✕</g3> over a video in a feed (Facebook, X, LinkedIn, Instagram, Reddit, YouTube's home and the like) and over a small player, and the whole button, with its words, over a big player such as a watch page's; on a video under 360 pixels wide, or where its words wouldn't fit, it is always that round button. <g4>Full</g4> keeps its words wherever they fit; <g5>Compact</g5> makes it the round button on every video. In fullscreen it follows the video when the player allows it, and entering full screen leaves it out of the way until you move the pointer again.",
-   "text": "يبقى بعيدا عن الطريق: يظهر فقط عندما تحرك المؤشر فوق مقطع فيديو (أو عندما يكون مشغل الفيديو في بؤرة تركيز لوحة المفاتيح؛ ثم تنتقل <g1>Tab</g1> إلى الزر)، ويصبح باهتا بعد 1.5 ثانية من توقف المؤشر، أو بعد لحظة من مغادرته للفيديو، ويختفي بعد 3 ثوان؛ عندما يكون باهتا، يظل موجودا للعثور عليه، وتوجيه المؤشر إليه يعيده بالكامل. لا يتلاشى أبدا أثناء فتح قائمته، ومع تقليل الحركة في النظام، يتغير دون التلاشي. يستبعد مقاطع الفيديو الصغيرة والحلقات القصيرة الصامتة (الصور المتحركة، الخلفيات). لا يغطي أزرار الصفحة الخاصة: عندما يقع أحدها تحت أي جزء من زاويته (زر ملاحظات المشغل أو إعداداته، زر المشاهدة لاحقا على صورة مصغرة)، فإنه يأخذ الزاوية الحرة التالية ويحتفظ بها بينما يظهر المشغل ويخفي أزراره، لذلك يبقى في مكانه عندما تصل إليه. فوق معاينة يتم تشغيلها بينما يكون المؤشر على صورة مصغرة (الصفحة الرئيسية لـ YouTube، بحث، قناة)، توقف الصفحة المعاينة عندما يصل المؤشر إلى الزر؛ يبقى الزر في مكانه بينما يكون المؤشر عليه، والنقر عليه ينزل فيديو تلك المعاينة. تشغيل الفيديو أو إيقافه مؤقتا لا يعيده. كما هو مثبت (<g2>حجم الزر: تلقائي</g2> في الخيارات، أدناه)، فإنه يكون فقط شعاره وسهمه و<g3>✕</g3> فوق مقطع فيديو في موجز (Facebook، X، LinkedIn، Instagram، Reddit، الصفحة الرئيسية لـ YouTube وما شابه) وفوق مشغل صغير، والزر بأكمله، بكلماته، فوق مشغل كبير مثل صفحة المشاهدة؛ على مقطع فيديو أقل من 360 بكسل عرضا، أو حيث لا تتناسب كلماته، فإنه دائما ما يكون هذا الزر الدائري. <g4>كامل</g4> يبقي كلماته حيثما تتناسب؛ <g5>مدمج</g5> يجعله الزر الدائري على كل مقطع فيديو. في وضع ملء الشاشة، يتبع الفيديو عندما يسمح المشغل بذلك، ودخول وضع ملء الشاشة يتركه بعيدا عن الطريق حتى تحرك المؤشر مرة أخرى."
   },
   "76996fdfd38c41df": {
    "source": "<g1>The browser.</g1> Right-click a page for <g2>Download all links with Mister Download Manager</g2>, or select part of it for <g3>Download selected links with Mister Download Manager</g3>. The page's referrer and cookies go with each link. Both also send the pictures located on the page (or in the selection), hidden at first (see <g4>Hide images located on this web page</g4> below).",
@@ -9232,7 +9228,7 @@
   },
   "7808c5fac823345b": {
    "source": "A handover's id is the same for the same file from the same device, so one cut off goes on after a restart of either side; one left a week is removed with its part file.",
-   "text": "يبقى معرف التسليم كما هو للملف نفسه من الجهاز نفسه، لذا يستمر المقطوع بعد إعادة تشغيل أي من الطرفين؛ أما الذي بقي لأسبوع فيزال مع ملفه الجزئي."
+   "text": "معرف التسليم هو نفسه للملف نفسه من الجهاز نفسه، لذا فإن التسليم المقطوع يستمر بعد إعادة تشغيل أي من الطرفين؛ التسليم الذي ترك لمدة أسبوع يتم إزالته مع ملفه الجزئي."
   },
   "7814441e459d9368": {
    "source": "Answer",
@@ -9304,7 +9300,7 @@
   },
   "7931468b8d7d517a": {
    "source": "<x1/> <g2>Everyone who helped</g2>",
-   "text": "<x1/> <g2>كل من ساعد</g2>"
+   "text": "<x1/> <g2>كل من ساهم</g2>"
   },
   "7957b18548166390": {
    "source": "Questions and answers — Mister Download Manager",
@@ -9344,7 +9340,7 @@
   },
   "79cfd89e18540e74": {
    "source": "<g1>For every video and playlist</g1>: <g2>Options → Regional → Videos' sound</g2> chooses one language, which every video looked up starts on when it has it (in <g3>Download video</g3>, where you can still choose another, and in the button over a video) and which every video of a playlist downloads with. A video without that language comes with its original sound. <g4>Each video's original</g4>, the default, keeps every video in the language it was made in.",
-   "text": "<g1>لكل فيديو وقائمة تشغيل</g1>: تختار <g2>الخيارات ← إقليمي ← صوت مقاطع الفيديو</g2> لغة واحدة، والتي يبدأ بها كل فيديو يتم البحث عنه عندما يكون متاحا (في <g3>تنزيل الفيديو</g3>، حيث لا يزال بإمكانك اختيار لغة أخرى، وفي الزر الموجود فوق الفيديو) والتي يتم تنزيل كل فيديو من قائمة التشغيل بها. الفيديو الذي لا يحتوي على تلك اللغة يأتي بصوته الأصلي. <g4>مقطع الفيديو الأصلي</g4>، وهو الافتراضي، يحافظ على كل فيديو باللغة التي صنع بها."
+   "text": "<g1>لكل فيديو وقائمة تشغيل</g1>: تختار <g2>الخيارات ← إقليمي ← صوت مقاطع الفيديو</g2> لغة واحدة، يبدأ بها كل فيديو يتم البحث عنه عندما يكون متاحا (في <g3>تنزيل الفيديو</g3>، حيث لا يزال بإمكانك اختيار لغة أخرى، وفي الزر الموجود فوق الفيديو) ويتم تنزيل كل فيديو من قائمة تشغيل بها. يأتي الفيديو الذي لا يحتوي على تلك اللغة بصوته الأصلي. <g4>مقطع الفيديو الأصلي</g4>، وهو الافتراضي، يحافظ على كل فيديو باللغة التي صنع بها."
   },
   "79d1afa0e65a1570": {
    "source": "<g1>Video helpers</g1> (below).",
@@ -9484,7 +9480,7 @@
   },
   "7bbf03f5b17c81f6": {
    "source": "A <x1/> file or a plain click on a <x2/> link goes to MDM only while <g3>Tasks → Torrent settings → Open magnet links and .torrent files with Mister Download Manager</g3> is on. Off, the browser keeps it and opens it in your own torrent program; right-click → <g4>Download with Mister Download Manager</g4> sends it either way. See <g5>Torrents</g5>.",
-   "text": "يذهب ملف <x1/> أو نقرة عادية على <x2/> إلى MDM فقط عندما يكون خيار <g3>المهام ← إعدادات التورنت ← فتح الروابط المغناطيسية وملفات .torrent باستخدام Mister Download Manager</g3> قيد التشغيل. إذا كان الخيار «إيقاف»، يحتفظ المستعرض بالملف ويفتحه في برنامج التورنت الخاص بك؛ أما النقر بزر الفأرة الأيمن ← <g4>تنزيل باستخدام Mister Download Manager</g4> فيرسله في كلتا الحالتين. انظر <g5>التورنت</g5>."
+   "text": "يذهب ملف <x1/> أو نقرة عادية على رابط <x2/> إلى MDM فقط عندما يكون خيار <g3>المهام → إعدادات التورنت → فتح الروابط المغناطيسية وملفات التورنت باستخدام Mister Download Manager</g3> قيد التشغيل. إذا كان الخيار «إيقاف»، يحتفظ المستعرض بالملف ويفتحه في برنامج التورنت الخاص بك؛ أما النقر بزر الفأرة الأيمن ← <g4>تنزيل باستخدام Mister Download Manager</g4> فيرسله في كلتا الحالتين. انظر <g5>التورنت</g5>."
   },
   "7bbfd6a588b5c2c4": {
    "source": "Where a tooltip's text wraps",
@@ -9516,7 +9512,7 @@
   },
   "7c066710376cf26f": {
    "source": "<g1>A finished download</g1> goes as its file: handed over in pieces, so a connection that drops goes on where it stopped when you send it again, and checked at the end against its SHA-256. It lands in the category's folder there, under a name of its own (never over another file), and joins its list as finished, <g2>Received from</g2> this computer. It is marked as coming from the internet, naming the address it was downloaded from, as every download is (<g3>Options → Save to</g3>'s \"Mark downloaded files as coming from the internet\").",
-   "text": "يتم إرسال <g1>التنزيل المكتمل</g1> كملفه: يتم تسليمه على شكل قطع، بحيث يستمر الاتصال الذي ينقطع من حيث توقف عند إرساله مرة أخرى، ويتم التحقق منه في النهاية مقابل SHA-256 الخاص به. يهبط في مجلد الفئة هناك، تحت اسم خاص به (لا يحل أبدا محل ملف آخر)، وينضم إلى قائمته كمكتمل، <g2>تم الاستلام من</g2> هذا الكمبيوتر. يتم وضع علامة عليه على أنه قادم من الإنترنت، مع تسمية العنوان الذي تم تنزيله منه، كما هو الحال مع كل تنزيل (<g3>الخيارات ← حفظ في</g3> \"وضع علامة على الملفات التي تم تنزيلها على أنها قادمة من الإنترنت\")."
+   "text": "يذهب <g1>التنزيل المكتمل</g1> كملفه: يتم تسليمه على شكل قطع، بحيث يستمر الاتصال الذي ينقطع من حيث توقف عند إرساله مرة أخرى، ويتم التحقق منه في النهاية مقابل SHA-256 الخاص به. يهبط في مجلد الفئة هناك، تحت اسم خاص به (لا يحل أبدا محل ملف آخر)، وينضم إلى قائمته كمكتمل، <g2>تم الاستلام من</g2> هذا الكمبيوتر. يتم وضع علامة عليه على أنه قادم من الإنترنت، مع تسمية العنوان الذي تم تنزيله منه، كما هو الحال مع كل تنزيل (<g3>الخيارات → حفظ في</g3> \"وضع علامة على الملفات التي تم تنزيلها على أنها قادمة من الإنترنت\")."
   },
   "7c13b99aeb6bd7c5": {
    "source": "A playlist is listed whole, as its videos come in: the line above the list says how far it is (\"Listing the videos: 1,200 of 6,000\"). <g1>Stop listing</g1> keeps the ones listed so far, and <g2>List the rest</g2> carries on from there. If the site stops answering part-way (YouTube may, when it's asked too often), the window says after how many videos and why, and <g3>List the rest</g3> tries again from there.",
@@ -9529,10 +9525,6 @@
   "7c20476510c27bb9": {
    "source": "<g1></g1>Open (GPL-3.0)",
    "text": "<g1></g1>مفتوح المصدر (GPL-3.0)"
-  },
-  "7c262f198bfdda86": {
-   "source": "Point at a video on a web page and a small tab appears at its top corner: MDM's logo and a green <g1>Download video</g1> part, an arrow for its list and <g2>✕</g2> to hide it on this video. It follows Windows' light or dark mode. As it appears, MDM looks the video up (when MDM is running), and the button then names the best quality it found (<g3>1080p</g3>, <g4>4K</g4>). Click it and that quality downloads at once, with only its progress window; MDM's main window stays where it is (with <g5>Do not start downloading, only add files to the queue</g5> on in Options, it goes in the queue instead). Clicking while MDM is still looking works too: it takes the best quality as soon as it is known. A video that plays a plain file (not a stream) needs no look-up: the button shows its picture size and downloads the file itself. When nothing could be looked up (MDM wasn't running, yt-dlp isn't installed, the page is a playlist, or you send downloads to another MDM), a click opens the <g6>Download video from a page</g6> window, which says why and offers what to do.",
-   "text": "عند الإشارة إلى فيديو في صفحة ويب، تظهر علامة تبويب صغيرة في زاويته العلوية: شعار MDM وجزء أخضر <g1>تنزيل الفيديو</g1>، وسهم لقائمته، و<g2>✕</g2> لإخفائه على هذا الفيديو. يتبع وضع Windows الفاتح أو الداكن. عند ظهوره، يبحث MDM عن الفيديو (عند تشغيل MDM)، ثم يسمي الزر أفضل جودة وجدها (<g3>1080p</g3>، <g4>4K</g4>). انقر عليه ليتم تنزيل هذه الجودة على الفور، مع نافذة التقدم فقط؛ تبقى نافذة MDM الرئيسية في مكانها (مع تشغيل <g5>إضافة الملفات إلى قائمة الانتظار دون بدء التنزيل</g5> في الخيارات، يذهب إلى قائمة الانتظار بدلا من ذلك). النقر أثناء بحث MDM يعمل أيضا: يأخذ أفضل جودة بمجرد معرفتها. الفيديو الذي يشغل ملفا عاديا (وليس بثا) لا يحتاج إلى بحث: يعرض الزر حجم صورته ويقوم بتنزيل الملف نفسه. عندما لا يمكن البحث عن شيء (لم يكن MDM قيد التشغيل، لم يتم تثبيت yt-dlp، الصفحة عبارة عن قائمة تشغيل، أو ترسل التنزيلات إلى MDM آخر)، يفتح النقر نافذة <g6>تنزيل الفيديو من صفحة</g6>، والتي توضح السبب وتقدم ما يجب فعله."
   },
   "7c4ecfb6f966c30e": {
    "source": "Emerald",
@@ -10150,6 +10142,10 @@
    "source": "In <g1>Downloads → Speed Limiter → Settings...</g1>, tick <g2>Limit all downloads together to</g2> and type a speed in KBytes/sec. However many files are downloading, together they stay under it. It works on its own: there is nothing else to turn on. About two thirds of your connection's speed is a good start.",
    "text": "في <g1>التنزيلات ← محدد السرعة ← الإعدادات...</g1>، حدد <g2>تحديد جميع التنزيلات معا إلى</g2> واكتب سرعة بالكيلوبايت/ثانية. مهما كان عدد الملفات التي يتم تنزيلها، فإنها تبقى مجتمعة تحت هذا الحد. يعمل هذا تلقائيا: لا يوجد شيء آخر لتشغيله. حوالي ثلثي سرعة اتصالك هي بداية جيدة."
   },
+  "830dbbb5f1e71ae2": {
+   "source": "Last updated 2026-11-30 · applies to the app, the browser extension and misterdownloadmanager.com",
+   "text": "آخر تحديث 30-11-2026 · ينطبق على التطبيق وإضافة المستعرض وmisterdownloadmanager.com"
+  },
   "830e6b2a6c422a1e": {
    "source": "The Download panels settings: the button on or off, its size, and the sites it never shows on",
    "text": "إعدادات لوحات التنزيل: زر التشغيل أو الإيقاف، وحجمه، والمواقع التي لا يظهر فيها أبدا"
@@ -10478,6 +10474,10 @@
    "source": "<g1><x2/><x3/></g1><g4>3 stars:</g4><g5><g6></g6></g5><g7><x8/></g7><g9>Yours</g9>",
    "text": "<g1><x2/><x3/></g1><g4>3 نجوم:</g4><g5><g6></g6></g5><g7><x8/></g7><g9>تقييمك</g9>"
   },
+  "8737712c8c6ef5c4": {
+   "source": "Point at a video and a small <g1>Download video</g1> button appears just above it (or under it, when the page has no room above), so it never covers the picture. It opens MDM's <g2>Download video from a page</g2> window with the qualities on offer (see <g3>video downloads</g3>). On many pages it finds the video before it plays, from the stream address the page wrote for its player. It wears the page's own look, dark on a dark site and light on a light one, and switches when the site does. You can hide it on one video or one site, or turn it off in <g4>Options</g4>.",
+   "text": "عند الإشارة إلى فيديو، يظهر زر صغير <g1>تنزيل الفيديو</g1> فوقه مباشرة (أو تحته، عندما لا توجد مساحة في الصفحة)، بحيث لا يغطي الصورة أبدا. يفتح نافذة <g2>تنزيل الفيديو من صفحة</g2> في MDM مع الجودات المتاحة (انظر <g3>تنزيلات الفيديو</g3>). في العديد من الصفحات، يعثر على الفيديو قبل تشغيله، من عنوان البث الذي كتبته الصفحة لمشغلها. يأخذ مظهر الصفحة نفسها، داكنا على موقع داكن وفاتحا على موقع فاتح، ويتحول عندما يتغير الموقع. يمكنك إخفاؤه على فيديو واحد أو موقع واحد، أو إيقاف تشغيله في <g4>الخيارات</g4>."
+  },
   "874b7331989b01ca": {
    "source": "Can I bring my download list over from IDM? — Mister Download Manager",
    "text": "هل يمكنني نقل قائمة التنزيلات الخاصة بي من IDM؟ — Mister Download Manager"
@@ -10556,7 +10556,7 @@
   },
   "886265d0b60e8070": {
    "source": "<g1>How pairing proves who's who.</g1> The code is never sent over the network. Both MDMs run SPAKE2, a password-authenticated key exchange, over it: each side gets the same key only if it used the same code, and each proves it holds that key with a check over the whole exchange, which names the certificate the receiving MDM serves and the one the sending MDM saw. So someone else on the network who doesn't know the code gets one guess per try (and the tries are limited as for a typed code), and someone relaying between the two, with a certificate of its own, is found out: the check names the wrong certificate, and nothing is paired. Once paired, the sending MDM keeps the other's certificate and checks it on every connection: if it ever changes, nothing is sent and MDM says so; pair again only if you trust it. A device that moved to another address (a new DHCP lease) is found again on the network by itself, recognised by that certificate.",
-   "text": "كيف يثبت <g1>الإقران هوية كل طرف.</g1> لا يتم إرسال الرمز عبر الشبكة أبدا. يقوم كلا جهازي MDM بتشغيل SPAKE2، وهو تبادل مفاتيح مصادق عليه بكلمة مرور، عبره: يحصل كل طرف على نفس المفتاح فقط إذا استخدم نفس الرمز، ويثبت كل طرف أنه يحتفظ بهذا المفتاح من خلال فحص التبادل بأكمله، والذي يسمي الشهادة التي يقدمها MDM المستلم والشهادة التي رآها MDM المرسل. لذلك، يحصل شخص آخر على الشبكة لا يعرف الرمز على تخمين واحد لكل محاولة (والمحاولات محدودة كما هو الحال بالنسبة للرمز المكتوب)، ويتم اكتشاف شخص يقوم بالترحيل بين الجهازين، بشهادة خاصة به: يذكر الفحص الشهادة الخاطئة، ولا يتم إقران أي شيء. بمجرد الإقران، يحتفظ MDM المرسل بشهادة الآخر ويتحقق منها في كل اتصال: إذا تغيرت في أي وقت، لا يتم إرسال أي شيء ويخبر MDM بذلك؛ أعد الإقران فقط إذا كنت تثق به. يتم العثور على جهاز انتقل إلى عنوان آخر (تأجير DHCP جديد) مرة أخرى على الشبكة بنفسه، ويتم التعرف عليه من خلال تلك الشهادة."
+   "text": "<g1>كيف يثبت الاقتران هوية كل طرف.</g1> لا يرسل الرمز عبر الشبكة أبدا. يشغل كلا برنامجي MDM بروتوكول SPAKE2، وهو تبادل مفاتيح مصادق عليه بكلمة مرور، عبر الشبكة: يحصل كل طرف على نفس المفتاح فقط إذا استخدم نفس الرمز، ويثبت كل طرف أنه يمتلك هذا المفتاح بفحص شامل للتبادل بأكمله، والذي يسمي الشهادة التي يقدمها MDM المستقبل وتلك التي رآها MDM المرسل. لذلك، يحصل شخص آخر على الشبكة لا يعرف الرمز على تخمين واحد لكل محاولة (والمحاولات محدودة كما هو الحال بالنسبة للرمز المكتوب)، ويتم اكتشاف من يقوم بالترحيل بين الاثنين، بشهادة خاصة به: يذكر الفحص الشهادة الخاطئة، ولا يتم الاقتران. بمجرد الاقتران، يحتفظ MDM المرسل بشهادة الطرف الآخر ويتحقق منها في كل اتصال: إذا تغيرت في أي وقت، فلن يتم إرسال أي شيء ويخبر MDM بذلك؛ قم بالاقتران مرة أخرى فقط إذا كنت تثق به. يتم العثور على جهاز انتقل إلى عنوان آخر (عقد إيجار DHCP جديد) على الشبكة تلقائيا، ويتم التعرف عليه بتلك الشهادة."
   },
   "887417a3d46d42f9": {
    "source": "The same list is in MDM under <g1>Help → Keyboard shortcuts</g1>, and the menus show each command's keys beside it. On a Mac, <g2>⌘</g2> (Command) takes the place of <g3>Ctrl</g3>: <g4>⌘N</g4> adds a download.",
@@ -10632,7 +10632,7 @@
   },
   "8920490294bbbe4c": {
    "source": "A download's folder, name, connections and speed limit; changing its connections takes effect at its next start, its speed limit at once.",
-   "text": "مجلد التنزيل، اسمه، اتصالاته، وحد سرعة التنزيل؛ تغيير اتصالاته يسري عند بدء تشغيله التالي، وحد سرعته يسري فورا."
+   "text": "مجلد التنزيل واسمه وعدد الاتصالات وحد سرعة التنزيل؛ يؤثر تغيير عدد الاتصالات عند بدء التشغيل التالي، وحد السرعة فورا."
   },
   "894d2bebd4ddcc38": {
    "source": "Or tick <g1>Exit Mister Download Manager when done</g1>.",
@@ -10932,7 +10932,7 @@
   },
   "8d4354d7a51dde60": {
    "source": "The phone's secondary text: sizes, times, labels",
-   "text": "النص الثانوي للهاتف: الأحجام، الأوقات، التسميات"
+   "text": "نص الهاتف الثانوي: الأحجام، الأوقات، التسميات"
   },
   "8d4869bfb019fbaa": {
    "source": "87 languages",
@@ -11132,7 +11132,7 @@
   },
   "8fde967b5a46f048": {
    "source": "A go action's face (Start download, Add link): MDM's green",
-   "text": "واجهة إجراء البدء (بدء التنزيل، إضافة رابط): أخضر MDM"
+   "text": "واجهة إجراء «انتقال» (بدء التنزيل، إضافة رابط): أخضر MDM"
   },
   "8fe7cc9878663c27": {
    "source": "To watch a video while it downloads, tick <g1>Download in order</g1> (see <g2>Download in order</g2>).",
@@ -11152,7 +11152,7 @@
   },
   "90428b566bb68fff": {
    "source": "A pairing link's <x1/> (the QR code) gives the pin before the first connection. A token from this pairing is another MDM's: <x2/>, <x3/>, <x4/> and <x5/> only (<x6/> elsewhere); a browser's token (<x7/>) keeps the page's routes and adds an address alone.",
-   "text": "يعطي <x1/> (رمز QR) لرابط الإقران الرقم السري قبل الاتصال الأول. الرمز المميز من هذا الإقران هو رمز MDM آخر: <x2/>، <x3/>، <x4/> و<x5/> فقط (<x6/> في مكان آخر)؛ يحتفظ الرمز المميز للمستعرض (<x7/>) بمسارات الصفحة ويضيف عنوانا بمفرده."
+   "text": "يعطي <x1/> (رمز QR) لرابط الإقران الرقم السري قبل الاتصال الأول. الرمز المميز من هذا الإقران هو رمز MDM آخر: <x2/>، <x3/>، <x4/> و <x5/> فقط (<x6/> في مكان آخر)؛ يحتفظ الرمز المميز للمستعرض (<x7/>) بمسارات الصفحة ويضيف عنوانا بمفرده."
   },
   "9043acfd376ea96d": {
    "source": "Corner radius of egui's own widgets",
@@ -11160,7 +11160,7 @@
   },
   "904debe3867eee16": {
    "source": "When the video's sound comes in several languages, choose one in <g1>Sound</g1> (see <g2>The sound's language</g2>). Choose <g3>Subtitles</g3> if you want them (see below). <g4>Embed chapters</g4> is ticked: see <g5>Chapters</g5>. To keep only a stretch of it, tick <g6>Only a part</g6>: see <g7>Download only a part</g7>. For a sound alone, <g8>Put the video's thumbnail in the audio file as its cover</g8> is ticked: see <g9>A cover for the sound</g9>.",
-   "text": "عندما يأتي صوت الفيديو بعدة لغات، اختر واحدة في <g1>الصوت</g1> (انظر <g2>لغة الصوت</g2>). اختر <g3>الترجمات</g3> إذا أردتها (انظر أدناه). <g4>تضمين الفصول</g4> محدد: انظر <g5>الفصول</g5>. للاحتفاظ بجزء فقط منه، حدد <g6>جزء فقط</g6>: انظر <g7>تنزيل جزء فقط</g7>. للصوت وحده، <g8>وضع الصورة المصغرة للفيديو في ملف الصوت كغلاف له</g8> محدد: انظر <g9>غلاف للصوت</g9>."
+   "text": "عندما يأتي صوت الفيديو بعدة لغات، اختر واحدة في <g1>الصوت</g1> (انظر <g2>لغة الصوت</g2>). اختر <g3>الترجمات</g3> إذا أردتها (انظر أدناه). <g4>تضمين الفصول</g4> محدد: انظر <g5>الفصول</g5>. للاحتفاظ بجزء منه فقط، حدد <g6>جزء فقط</g6>: انظر <g7>تنزيل جزء فقط</g7>. للصوت وحده، <g8>وضع الصورة المصغرة للفيديو في ملف الصوت كغلاف له</g8> محدد: انظر <g9>غلاف للصوت</g9>."
   },
   "906a0cbc955706d5": {
    "source": "Not yet",
@@ -11288,7 +11288,7 @@
   },
   "92055d4da1d101c5": {
    "source": "<x1/> people who sent a pull request, reported a problem or joined a conversation on GitHub. <g2>Meet them all</g2>",
-   "text": "<x1/> الأشخاص الذين أرسلوا طلب سحب، أو أبلغوا عن مشكلة، أو انضموا إلى محادثة على GitHub. <g2>قابلهم جميعا</g2>"
+   "text": "<x1/> الأشخاص الذين أرسلوا طلب سحب، أو أبلغوا عن مشكلة، أو شاركوا في محادثة على GitHub. <g2>تعرف عليهم جميعا</g2>"
   },
   "92078a4a178bf949": {
    "source": "A title bar MDM draws, while its window isn't the active one (transparent: as when active)",
@@ -11356,7 +11356,7 @@
   },
   "92e7e76684e53831": {
    "source": "A sound saved alone has no picture, so music players show an empty square. With <g1>Put the video's thumbnail in the audio file as its cover</g1> ticked in <g2>Download video</g2> (under <g3>Embed chapters</g3>), the picture the site shows for that video becomes the file's cover once it is saved.",
-   "text": "الصوت المحفوظ وحده لا يحتوي على صورة، لذا تعرض مشغلات الموسيقى مربعا فارغا. مع تحديد <g1>وضع الصورة المصغرة للفيديو في ملف الصوت كغلاف له</g1> في <g2>تنزيل الفيديو</g2> (تحت <g3>تضمين الفصول</g3>)، تصبح الصورة التي يعرضها الموقع لذلك الفيديو غلاف الملف بمجرد حفظه."
+   "text": "الصوت المحفوظ وحده لا يحتوي على صورة، لذا تعرض مشغلات الموسيقى مربعا فارغا. مع تحديد <g1>وضع الصورة المصغرة للفيديو في ملف الصوت كغلاف له</g1> في <g2>تنزيل الفيديو</g2> (تحت <g3>تضمين الفصول</g3>)، تصبح الصورة التي يعرضها الموقع لهذا الفيديو غلاف الملف بمجرد حفظه."
   },
   "92f5cb69284697ba": {
    "source": "The new address has to point at the same file. If it doesn't, MDM stops with <g1>the file changed on the server</g1>.",
@@ -11602,6 +11602,10 @@
    "source": "The proxy's password moves to the system's keychain: Windows Credential Manager, the keyring on Linux, the macOS keychain.",
    "text": "تنتقل كلمة مرور الوكيل إلى سلسلة مفاتيح النظام: مدير بيانات اعتماد Windows، أو سلسلة المفاتيح في Linux، أو سلسلة مفاتيح macOS."
   },
+  "95c236e7f6a2de15": {
+   "source": "Point at a video on a web page and a small tab appears just outside it, above its top right corner (top left in a right-to-left language), so it never covers the picture: MDM's logo and a green <g1>Download video</g1> part, an arrow for its list and <g2>✕</g2> to hide it on this video. It wears the page's own look: dark on a dark site and light on a light one, whatever the system's setting (from what the page declares, else the colour behind the video; the system's light or dark mode only when the page says nothing), and it switches with the site's own theme switch. Its menu follows it. As it appears, MDM looks the video up (when MDM is running), and the button then names the best quality it found (<g3>1080p</g3>, <g4>4K</g4>). Click it and that quality downloads at once, with only its progress window; MDM's main window stays where it is (with <g5>Do not start downloading, only add files to the queue</g5> on in Options, it goes in the queue instead). Clicking while MDM is still looking works too: it takes the best quality as soon as it is known. A video that plays a plain file (not a stream) needs no look-up: the button shows its picture size and downloads the file itself. When nothing could be looked up (MDM wasn't running, yt-dlp isn't installed, the page is a playlist, or you send downloads to another MDM), a click opens the <g6>Download video from a page</g6> window, which says why and offers what to do.",
+   "text": "عندما تشير إلى مقطع فيديو على صفحة ويب، تظهر علامة تبويب صغيرة خارجه مباشرة، فوق زاويته اليمنى العليا (أو اليسرى العليا في اللغات التي تقرأ من اليمين إلى اليسار)، بحيث لا تغطي الصورة أبدا: شعار MDM وجزء <g1>تنزيل الفيديو</g1> الأخضر، وسهم لقائمته، و<g2>✕</g2> لإخفائه على هذا الفيديو. يأخذ مظهر الصفحة نفسها: داكن على موقع داكن وفاتح على موقع فاتح، بغض النظر عن إعدادات النظام (من ما تعلنه الصفحة، وإلا لون الخلفية خلف الفيديو؛ وضع الإضاءة أو الظلام في النظام فقط عندما لا تقول الصفحة شيئا)، ويتحول مع تبديل سمة الموقع نفسه. تتبعه قائمته. عند ظهوره، يبحث MDM عن الفيديو (عندما يكون MDM قيد التشغيل)، ثم يسمي الزر أفضل جودة وجدها (<g3>1080p</g3>، <g4>4K</g4>). انقر عليه ليتم تنزيل تلك الجودة على الفور، مع نافذة التقدم فقط؛ تبقى نافذة MDM الرئيسية في مكانها (مع تشغيل <g5>إضافة الملفات إلى قائمة الانتظار دون بدء التنزيل</g5> في «الخيارات»، يذهب إلى قائمة الانتظار بدلا من ذلك). النقر أثناء بحث MDM لا يزال يعمل أيضا: يأخذ أفضل جودة بمجرد معرفتها. الفيديو الذي يشغل ملفا عاديا (وليس بثا) لا يحتاج إلى بحث: يعرض الزر حجم صورته وينزل الملف نفسه. عندما لا يمكن البحث عن شيء (لم يكن MDM قيد التشغيل، أو لم يتم تثبيت yt-dlp، أو الصفحة عبارة عن قائمة تشغيل، أو ترسل التنزيلات إلى MDM آخر)، يفتح النقر نافذة <g6>تنزيل الفيديو من صفحة</g6>، والتي توضح السبب وتقدم ما يجب فعله."
+  },
   "95cd68fe730a5e09": {
    "source": "And on the other desktops it was checked on:",
    "text": "وعلى أسطح المكتب الأخرى التي تم التحقق منها:"
@@ -11716,7 +11720,7 @@
   },
   "96bd80fde39b1ea5": {
    "source": "<g1>The Play edition</g1> answers <x2/> and refuses YouTube's addresses at <x3/>, as the app's own gate does for addresses typed or shared on the phone; files handed over are what it receives instead.",
-   "text": "<g1>إصدار Play</g1> يستجيب لـ <x2/> ويرفض عناوين YouTube على <x3/>، كما يفعل مدخل التطبيق الخاص بالعناوين المكتوبة أو المشتركة على الهاتف؛ الملفات المسلمة هي ما يستقبله بدلا من ذلك."
+   "text": "<g1>إصدار Play</g1> يستجيب لـ <x2/> ويرفض عناوين YouTube في <x3/>، كما يفعل بوابة التطبيق الخاصة بالعناوين المكتوبة أو المشتركة على الهاتف؛ الملفات المسلمة هي ما يتلقاها بدلا من ذلك."
   },
   "96ceaf273cda2fb2": {
    "source": "The official places to get it:",
@@ -11772,7 +11776,7 @@
   },
   "9766982f0f7b3fc8": {
    "source": "<g1>GIDs.</g1> A download added this way keeps the GID it was given (MDM saves it with the list, so it is the same after a restart). MDM's other downloads have GIDs too, made from their place in the list (<x2/>). A GID's first digits are enough when only one download starts with them.",
-   "text": "<g1>معرفات GID.</g1> التنزيل المضاف بهذه الطريقة يحتفظ بمعرف GID الذي أعطي له (يحفظه MDM مع القائمة، لذا يبقى نفسه بعد إعادة التشغيل). تنزيلات MDM الأخرى لها معرفات GID أيضا، مصنوعة من مكانها في القائمة (<x2/>). تكفي الأرقام الأولى من معرف GID عندما يبدأ تنزيل واحد فقط بها."
+   "text": "<g1>معرفات GID.</g1> يحتفظ التنزيل المضاف بهذه الطريقة بمعرف GID الذي أعطي له (يحفظه MDM مع القائمة، لذا فهو نفسه بعد إعادة التشغيل). تنزيلات MDM الأخرى لها معرفات GID أيضا، يتم إنشاؤها من مكانها في القائمة (<x2/>). تكفي الأرقام الأولى من معرف GID عندما يبدأ تنزيل واحد فقط بها."
   },
   "976d574e1b7c1095": {
    "source": "A text box's inside on the phone",
@@ -12172,7 +12176,7 @@
   },
   "9c3e0236fc4eb7ef": {
    "source": "If the graphics card is reset while MDM runs (a driver update, or a driver that resets by itself, as some older Radeon cards' do with Direct3D 12), MDM starts again by itself. Lost twice in 10 minutes, it goes back to OpenGL, and <g1>View → Draw with</g1> says why. If the card isn't back yet when MDM starts again, that start draws another way (OpenGL, or WARP), and the next start tries the card again.",
-   "text": "إذا أعيد ضبط بطاقة الرسوميات أثناء تشغيل MDM (تحديث برنامج تشغيل، أو برنامج تشغيل يعيد ضبط نفسه، كما تفعل بعض بطاقات Radeon القديمة مع Direct3D 12)، يبدأ MDM من جديد تلقائيا. إذا حدث ذلك مرتين في 10 دقائق، فإنه يعود إلى OpenGL، ويشير <g1>عرض ← الرسم باستخدام</g1> إلى السبب. إذا لم تعد البطاقة جاهزة عند بدء MDM مرة أخرى، فإن هذا البدء يرسم بطريقة أخرى (OpenGL، أو WARP)، ويحاول البدء التالي استخدام البطاقة مرة أخرى."
+   "text": "إذا أعيد ضبط بطاقة الرسوميات أثناء تشغيل MDM (تحديث برنامج التشغيل، أو برنامج تشغيل يعيد ضبط نفسه، كما تفعل بعض بطاقات Radeon القديمة مع Direct3D 12)، يبدأ MDM من جديد تلقائيا. إذا حدث ذلك مرتين في 10 دقائق، فإنه يعود إلى OpenGL، ويذكر <g1>عرض ← الرسم باستخدام</g1> السبب. إذا لم تعد البطاقة جاهزة عند بدء MDM مرة أخرى، فإن هذا البدء يرسم بطريقة أخرى (OpenGL، أو WARP)، ويحاول البدء التالي استخدام البطاقة مرة أخرى."
   },
   "9c4861e08c9b1cf2": {
    "source": "Download manager command line and automation API",
@@ -12254,10 +12258,6 @@
    "source": "Latest",
    "text": "الأحدث"
   },
-  "9d68b46f0b3fadeb": {
-   "source": "<g1>Move it</g1>: drag it by its dots to any spot over the video, to another corner or edge, or outside the player, above, under or beside it (for a site that covers its player or draws its own controls where the button would be); near an edge or outside, the edge and the spots it snaps to (the corners and the middle) show. Outside the player it stays inside on that edge when the window has no room there (a player at the top of the window, full screen). It stays where you put it on that site; the menu's <g2>Put the button back in its corner</g2> brings it back, and the add-on's popup has <g3>Settings → Download button over videos → Reset</g3> for every site (its filters too).",
-   "text": "<g1>نقله</g1>: اسحبه من نقاطه إلى أي مكان فوق الفيديو، إلى زاوية أو حافة أخرى، أو خارج المشغل، فوقه أو تحته أو بجانبه (لموقع يغطي مشغله أو يرسم عناصر تحكمه الخاصة حيث سيكون الزر)؛ بالقرب من حافة أو خارجها، تظهر الحافة والنقاط التي يلتصق بها (الزوايا والمنتصف). خارج المشغل يبقى بالداخل على تلك الحافة عندما لا توجد مساحة في النافذة (مشغل في أعلى النافذة، ملء الشاشة). يبقى حيث وضعته على ذلك الموقع؛ تعيده <g2>أعد الزر إلى مكانه</g2> في القائمة، وتحتوي نافذة الملحق المنبثقة على <g3>الإعدادات ← زر التنزيل فوق مقاطع الفيديو ← إعادة تعيين</g3> لكل موقع (وفلاتره أيضا)."
-  },
   "9d98aff073986aca": {
    "source": "Options → Archives",
    "text": "الخيارات ← الأرشيفات"
@@ -12280,7 +12280,7 @@
   },
   "9dc2267dbe05fb45": {
    "source": "<g1>The Google Play edition</g1> of the Android app doesn't download from YouTube, whoever sends the address: such an add is refused.",
-   "text": "لا ينزل <g1>إصدار Google Play</g1> من تطبيق Android من YouTube، بغض النظر عمن يرسل العنوان: يتم رفض هذه الإضافة."
+   "text": "<g1>إصدار Google Play</g1> من تطبيق Android لا ينزل من YouTube، ويرفض أي إضافة من هذا القبيل، بغض النظر عن المرسل."
   },
   "9dd2cffc726c6f48": {
    "source": "Headless downloads with progress (<x1/>, <x2/>), videos, torrents and the automation API's commands: a library the app's program runs (<x3/>), and <x4/>, a small launcher that starts it with the same arguments, terminal and exit code",
@@ -12700,7 +12700,7 @@
   },
   "a2b068e202a6701d": {
    "source": "<g1>Only downloads</g1>: a paired device lists, adds, pauses, starts and removes downloads, hands over finished files (into the category's folder, under a name of their own, never over another file), and starts and stops queues. It can't change settings, open windows on the computer, or see folders (the list it gets has no paths).",
-   "text": "<g1>التنزيلات فقط</g1>: يسرد الجهاز المقترن التنزيلات ويضيفها ويوقفها مؤقتا ويبدأها ويزيلها، ويسلم الملفات المكتملة (إلى مجلد الفئة، تحت اسم خاص بها، لا يحل أبدا محل ملف آخر)، ويبدأ قوائم الانتظار ويوقفها. لا يمكنه تغيير الإعدادات، أو فتح النوافذ على الكمبيوتر، أو رؤية المجلدات (القائمة التي يحصل عليها لا تحتوي على مسارات)."
+   "text": "<g1>تنزيلات فقط</g1>: يقوم الجهاز المقترن بسرد التنزيلات وإضافتها وإيقافها مؤقتا وبدئها وإزالتها، ويسلم الملفات المكتملة (إلى مجلد الفئة، تحت اسم خاص بها، لا يحل أبدا محل ملف آخر)، ويبدأ قوائم الانتظار ويوقفها. لا يمكنه تغيير الإعدادات، أو فتح النوافذ على الكمبيوتر، أو رؤية المجلدات (القائمة التي يحصل عليها لا تحتوي على مسارات)."
   },
   "a2bc0741291e5a76": {
    "source": "A freeze report will say whether MDM's window ran all along (a loop), waited (on a lock, the disk or the network), or hardly ran at all. That last kind usually means a computer too busy to run MDM, most likely not a bug in MDM, and those reports share one signature so they find one issue instead of many. macOS doesn't measure this yet. The window's title will be in MDM's language too, and the report will keep its own lines in every language, left to right in Arabic and Persian.",
@@ -12796,7 +12796,7 @@
   },
   "a406494affc5416c": {
    "source": "<g1>Computer → phone:</g1> the phone's remote control listens while the app's download service runs; its <g2>Pair a device...</g2> shows the code, typed on the computer. Android may stop a background app's network: the computer then says the device doesn't answer.",
-   "text": "<g1>الكمبيوتر ← الهاتف:</g1> يستمع جهاز التحكم عن بعد الخاص بالهاتف أثناء تشغيل خدمة التنزيل الخاصة بالتطبيق؛ تعرض <g2>إقران جهاز...</g2> الخاص به الرمز، الذي يكتب على الكمبيوتر. قد يوقف Android شبكة تطبيق يعمل في الخلفية: عندها يقول الكمبيوتر إن الجهاز لا يستجيب."
+   "text": "<g1>الكمبيوتر ← الهاتف:</g1> يستمع جهاز التحكم عن بعد الخاص بالهاتف أثناء تشغيل خدمة التنزيل الخاصة بالتطبيق؛ تعرض <g2>إقران جهاز...</g2> الخاص به الرمز، الذي يتم كتابته على الكمبيوتر. قد يوقف Android شبكة تطبيق يعمل في الخلفية: عندها يقول الكمبيوتر إن الجهاز لا يستجيب."
   },
   "a40812e719ece398": {
    "source": "Your rating",
@@ -12928,7 +12928,7 @@
   },
   "a55b106a39cbd484": {
    "source": "<g1>Send to device</g1>: discovery only lists devices, sending needs a pairing, the paired device's certificate is pinned when paired, and only local network addresses (and this computer's) are paired with or sent to, never through a proxy.",
-   "text": "<g1>الإرسال إلى جهاز</g1>: يكتشف الأجهزة فقط، ويتطلب الإرسال إقرانا، ويتم تثبيت شهادة الجهاز المقترن عند الإقران، ويتم الإقران أو الإرسال إلى عناوين الشبكة المحلية فقط (وعناوين هذا الكمبيوتر)، وليس أبدا عبر وكيل."
+   "text": "<g1>إرسال إلى جهاز</g1>: يكتشف الأجهزة فقط، ويتطلب الإرسال إقرانا، ويتم تثبيت شهادة الجهاز المقترن عند الإقران، ويتم الإقران أو الإرسال فقط إلى عناوين الشبكة المحلية (وعناوين هذا الكمبيوتر)، وليس أبدا عبر وكيل."
   },
   "a55c59b0ebf8abf9": {
    "source": "<g1>Set file creation date as provided by the server</g1> — give finished files the date the server reports, not the date you downloaded them.",
@@ -13248,7 +13248,7 @@
   },
   "a9b057138b319d38": {
    "source": "While its remote control listens on a local network address, MDM announces itself there with DNS-SD (multicast DNS, the service <x1/>), with its name and an id that changes each time MDM starts, so the others can list it without anyone typing an address and nobody can follow it from one day to the next. Looking for devices goes on while <g2>Send to devices...</g2> is open, and stops a minute after; nothing about discovery listens on the network otherwise. <g3>Found on this network</g3> only lists: pairing still needs the code the device shows, and an announcement is never trusted for anything else. Some networks (guest Wi-Fi, some office networks) block multicast: type the address there (<g4>Options → Remote</g4> on the other device shows it).",
-   "text": "بينما يستمع التحكم عن بعد الخاص به على عنوان شبكة محلية، يعلن MDM عن نفسه هناك باستخدام DNS-SD (multicast DNS، خدمة <x1/>)، باسمه ومعرف يتغير في كل مرة يبدأ فيها MDM، بحيث يمكن للآخرين سرده دون أن يكتب أي شخص عنوانا ولا يمكن لأحد تتبعه من يوم لآخر. يستمر البحث عن الأجهزة بينما تكون <g2>الإرسال إلى الأجهزة...</g2> مفتوحة، ويتوقف بعد دقيقة؛ لا يستمع أي شيء يتعلق بالاكتشاف على الشبكة بخلاف ذلك. <g3>الموجودة على هذه الشبكة</g3> تسرد فقط: لا يزال الإقران يتطلب الرمز الذي يظهره الجهاز، ولا يتم الوثوق بالإعلان لأي شيء آخر. بعض الشبكات (شبكة Wi-Fi للضيوف، بعض شبكات المكاتب) تحظر البث المتعدد: اكتب العنوان هناك (<g4>الخيارات ← التحكم عن بعد</g4> على الجهاز الآخر يظهره)."
+   "text": "بينما يستمع التحكم عن بعد الخاص به على عنوان شبكة محلية، يعلن MDM عن نفسه هناك باستخدام DNS-SD (multicast DNS، خدمة <x1/>)، باسمه ومعرف يتغير في كل مرة يبدأ فيها MDM، بحيث يمكن للآخرين سرده دون أن يكتب أي شخص عنوانا ولا يمكن لأحد تتبعه من يوم لآخر. يستمر البحث عن الأجهزة بينما تكون <g2>الإرسال إلى الأجهزة...</g2> مفتوحة، ويتوقف بعد دقيقة؛ لا يستمع أي شيء يتعلق بالاستكشاف على الشبكة بخلاف ذلك. <g3>تم العثور عليه على هذه الشبكة</g3> يسرد فقط: لا يزال الإقران يتطلب الرمز الذي يظهره الجهاز، ولا يتم الوثوق بالإعلان لأي شيء آخر. بعض الشبكات (شبكة Wi-Fi للضيوف، بعض شبكات المكاتب) تحظر البث المتعدد: اكتب العنوان هناك (<g4>الخيارات → التحكم عن بعد</g4> على الجهاز الآخر يظهره)."
   },
   "a9b764a74de896a3": {
    "source": "Finding devices on the network",
@@ -13616,7 +13616,7 @@
   },
   "ae40cabff424dbc3": {
    "source": "<g1>Unpairing:</g1> select the device in <g2>Send to devices...</g2> and click <g3>Remove</g3>: it is unpaired on both sides (on the other one as soon as it answers). On the other device, removing this computer from its <g4>Paired devices</g4> does the same: the next send says it was unpaired, and it leaves the list.",
-   "text": "<g1>إلغاء الإقران:</g1> حدد الجهاز في <g2>الإرسال إلى الأجهزة...</g2> وانقر فوق <g3>إزالة</g3>: يتم إلغاء إقرانه على كلا الجانبين (على الجانب الآخر بمجرد أن يجيب). على الجهاز الآخر، تؤدي إزالة هذا الكمبيوتر من <g4>الأجهزة المقترنة</g4> الخاصة به إلى نفس النتيجة: يقول الإرسال التالي أنه تم إلغاء إقرانه، ويغادر القائمة."
+   "text": "<g1>إلغاء الإقران:</g1> حدد الجهاز في <g2>الإرسال إلى الأجهزة...</g2> وانقر فوق <g3>إزالة</g3>: يتم إلغاء إقرانه على كلا الجانبين (على الجانب الآخر بمجرد أن يجيب). على الجهاز الآخر، تؤدي إزالة هذا الكمبيوتر من <g4>الأجهزة المقترنة</g4> الخاصة به إلى نفس الشيء: يقول الإرسال التالي أنه تم إلغاء إقرانه، ويغادر القائمة."
   },
   "ae55fbed6cc1702a": {
    "source": "<g1>docker/compose.yml</g1> does the same with Docker Compose.",
@@ -13832,7 +13832,7 @@
   },
   "b0e2b5364539b188": {
    "source": "<g1>Each file as a single Drive file.</g1> Every file downloads the way a Drive file's own link does (<g2>Google Drive links</g2>): from Google's own servers, through MDM's connections, speed limits and proxy, past the <g3>can't scan this file for viruses</g3> page as <g4>Download anyway</g4> does. When Drive refuses one (too many downloads lately, a sign-in needed, no access), that file says so in its row, and the others go on.",
-   "text": "<g1>كل ملف كملف قرص واحد.</g1> يتم تنزيل كل ملف بالطريقة التي يعمل بها رابط ملف القرص الخاص به (<g2>روابط Google Drive</g2>): من خوادم Google الخاصة، عبر اتصالات MDM، وحدود السرعة والوكيل، متجاوزا صفحة <g3>لا يمكن فحص هذا الملف بحثا عن الفيروسات</g3> كما يفعل <g4>تنزيل على أي حال</g4>. عندما يرفض القرص ملفا واحدا (الكثير من التنزيلات مؤخرا، يلزم تسجيل الدخول، لا يوجد وصول)، يذكر هذا الملف ذلك في صفه، وتستمر الملفات الأخرى."
+   "text": "<g1>كل ملف كملف قرص واحد.</g1> يتم تنزيل كل ملف بالطريقة التي يعمل بها رابط ملف القرص الخاص به (<g2>روابط Google Drive</g2>): من خوادم Google نفسها، عبر اتصالات MDM، وحدود السرعة والوكيل، متجاوزا صفحة <g3>لا يمكن فحص هذا الملف بحثا عن الفيروسات</g3> كما يفعل <g4>تنزيل على أي حال</g4>. عندما يرفض القرص ملفا واحدا (تنزيلات كثيرة جدا مؤخرا، يلزم تسجيل الدخول، لا يوجد وصول)، يذكر هذا الملف ذلك في صفه، وتستمر الملفات الأخرى."
   },
   "b0e63b6f1d0bd265": {
    "source": "Adds a <x1/> file (Base64), up to 10 MB.",
@@ -13840,7 +13840,7 @@
   },
   "b0e8647c1a1e033d": {
    "source": "Mister Download Manager answers aria2's JSON-RPC over HTTP and WebSocket, so AriaNg, aria2 browser add-ons, NAS tools and scripts can add, pause and remove its downloads. Off by default, with a secret.",
-   "text": "يستجيب Mister Download Manager لـ JSON-RPC الخاص بـ aria2 عبر HTTP وWebSocket، لذا يمكن لـ AriaNg وإضافات مستعرض aria2 وأدوات NAS والبرامج النصية إضافة تنزيلاته وإيقافها مؤقتا وإزالتها. متوقف افتراضيا، مع سر."
+   "text": "يجيب Mister Download Manager على JSON-RPC الخاص بـ aria2 عبر HTTP وWebSocket، لذا يمكن لـ AriaNg وإضافات مستعرض aria2 وأدوات NAS والبرامج النصية إضافة تنزيلاته وإيقافها مؤقتا وإزالتها. يكون في وضع إيقاف افتراضيا، مع سر."
   },
   "b0ee9b152e4c0ce7": {
    "source": "marks the keyboard letter of a menu item or button. Keep one <x1/> before a letter of your translation.",
@@ -14388,7 +14388,7 @@
   },
   "b764b9ffc7008f2e": {
    "source": "The list's <g1>Save To</g1> column shows the folder each download is saved in, so a file you sent somewhere else is easy to spot. Click its title, or choose <g2>View → Arrange files → By Save Path</g2>, to sort the list by folder. An optional <g3>Download duration</g3> column (hidden by default) shows how long each download was actively running (<x4/> or <x5/>, excluding pauses and torrent seeding) and sorts by clicking its title. Like every column, right-click any column title to show or hide it, and drag it where you want it. <g6>Columns...</g6> in that menu (or <g7>View → Customize URL List...</g7>) opens a window to choose them all and their order at once, from the keyboard too.",
-   "text": "يعرض عمود <g1>حفظ في</g1> في القائمة المجلد الذي يتم حفظ كل تنزيل فيه، لذا يسهل تحديد الملف الذي أرسلته إلى مكان آخر. انقر على عنوانه، أو اختر <g2>عرض ← ترتيب الملفات ← حسب مسار الحفظ</g2>، لفرز القائمة حسب المجلد. يعرض عمود <g3>مدة التنزيل</g3> الاختياري (المخفي افتراضيا) المدة التي استغرقها كل تنزيل فعليا (<x4/> أو <x5/>، باستثناء التوقف المؤقت وبذر التورنت) ويتم الفرز بالنقر على عنوانه. مثل أي عمود، انقر بزر الماوس الأيمن على أي عنوان عمود لإظهاره أو إخفائه، واسحبه إلى المكان الذي تريده. تفتح <g6>الأعمدة...</g6> في تلك القائمة (أو <g7>عرض ← تخصيص قائمة URL...</g7>) نافذة لاختيارها كلها وترتيبها دفعة واحدة، ومن لوحة المفاتيح أيضا."
+   "text": "يعرض عمود <g1>حفظ في</g1> في القائمة المجلد الذي تم حفظ كل تنزيل فيه، لذا يسهل تحديد موقع الملف الذي أرسلته إلى مكان آخر. انقر على عنوانه، أو اختر <g2>عرض ← ترتيب الملفات ← حسب مسار الحفظ</g2>، لفرز القائمة حسب المجلد. يعرض عمود <g3>مدة التنزيل</g3> الاختياري (المخفي افتراضيا) المدة التي استغرقها كل تنزيل في العمل بنشاط (<x4/> أو <x5/>، باستثناء الإيقاف المؤقت وبذر التورنت) ويتم الفرز بالنقر على عنوانه. مثل أي عمود، انقر بزر الماوس الأيمن على أي عنوان عمود لإظهاره أو إخفائه، واسحبه إلى حيث تريده. تفتح <g6>الأعمدة...</g6> في تلك القائمة (أو <g7>عرض ← تخصيص قائمة URL...</g7>) نافذة لاختيارها كلها وترتيبها دفعة واحدة، ومن لوحة المفاتيح أيضا."
   },
   "b774439cca0b2a3c": {
    "source": "Bullets, ticks and submenu arrows",
@@ -14508,7 +14508,7 @@
   },
   "b8eeaf0bdd2d28e3": {
    "source": "From then on, <g1>Send to ▸</g1> lists it.",
-   "text": "منذ ذلك الحين، تدرجه <g1>إرسال إلى ▸</g1>."
+   "text": "منذ ذلك الحين، تسرد <g1>إرسال إلى ▸</g1> هذا الجهاز."
   },
   "b8f02e407877374a": {
    "source": "The Android app's side comes next, on the same code: the phone runs this same remote control.",
@@ -14588,11 +14588,11 @@
   },
   "b9ee3daef729bd1e": {
    "source": "one piece (at most 4 MB) at length <x1/>: <x2/>; <x3/> <x4/> with its own",
-   "text": "قطعة واحدة (4 ميغابايت كحد أقصى) بطول <x1/>: <x2/>؛ <x3/> <x4/> بقطعتها الخاصة"
+   "text": "قطعة واحدة (4 ميغابايت كحد أقصى) بطول <x1/>: <x2/>؛ <x3/> <x4/> مع خاصته"
   },
   "b9f84de12d133e4d": {
    "source": "<g1>Statuses.</g1> Downloading (and a torrent sharing) is <x2/>; waiting in a queue or added for later is <x3/>; stopped is <x4/>; then <x5/>, <x6/>, and <x7/>.",
-   "text": "<g1>الحالات.</g1> قيد التنزيل (والتورنت قيد البذر) هو <x2/>؛ الانتظار في قائمة أو المضاف لوقت لاحق هو <x3/>؛ المتوقف هو <x4/>؛ ثم <x5/>، <x6/>، و<x7/>."
+   "text": "<g1>الحالات.</g1> التنزيل (والتورنت الذي يبذر) هو <x2/>؛ الانتظار في قائمة الانتظار أو الإضافة لوقت لاحق هو <x3/>؛ المتوقف هو <x4/>؛ ثم <x5/>، <x6/>، و<x7/>."
   },
   "ba0da96d77379606": {
    "source": "All the ways to add a download →",
@@ -14600,7 +14600,7 @@
   },
   "ba3676819274a544": {
    "source": "Pauses a running download; a waiting one leaves its queue until it is resumed.",
-   "text": "يوقف تنزيلا قيد التشغيل؛ أما الذي ينتظر فيغادر قائمة الانتظار حتى يستأنف."
+   "text": "يوقف تنزيلا قيد التشغيل مؤقتا؛ يغادر التنزيل المنتظر قائمته حتى تتم متابعته."
   },
   "ba396576420ac8b0": {
    "source": "<g1>A Hugging Face model or dataset</g1>: <x2/> or <x3/>, the whole repository.",
@@ -14632,7 +14632,7 @@
   },
   "ba81b4e202405d61": {
    "source": "<g1>This computer only, unless you allow the network.</g1> It listens on <x2/>; with the local network allowed, on the remote control's local network addresses too, never on every address at once, so an adapter the internet reaches is never opened by surprise. Don't forward its port on your router: use a VPN to reach it from outside.",
-   "text": "<g1>هذا الكمبيوتر فقط، ما لم تسمح بالشبكة.</g1> يستمع على <x2/>؛ ومع السماح بالشبكة المحلية، على عناوين الشبكة المحلية للتحكم عن بعد أيضا، وليس على كل عنوان في وقت واحد أبدا، لذلك لا يتم فتح محول يصل إليه الإنترنت عن طريق الخطأ. لا تعيد توجيه منفذه على جهاز التوجيه الخاص بك: استخدم VPN للوصول إليه من الخارج."
+   "text": "<g1>هذا الكمبيوتر فقط، ما لم تسمح للشبكة.</g1> يستمع على <x2/>؛ ومع السماح للشبكة المحلية، على عناوين الشبكة المحلية للتحكم عن بعد أيضا، وليس على كل عنوان في وقت واحد أبدا، لذلك لا يتم فتح محول يصل إليه الإنترنت عن طريق المفاجأة أبدا. لا تعيد توجيه منفذه على جهاز التوجيه الخاص بك: استخدم VPN للوصول إليه من الخارج."
   },
   "ba81ef3a5c14665b": {
    "source": "<g1>Browser extension</g1>: each browser MDM found, with <g2>Add the extension</g2> for it, as in <g3>Browser integration</g3>. Left out when a browser's extension already reached MDM, or in a portable copy.",
@@ -15216,7 +15216,7 @@
   },
   "c2d3e34629589317": {
    "source": "<g1><g2>Use MDM as an aria2 RPC server</g2></g1> — AriaNg, browser add-ons made for aria2, NAS tools and scripts send their downloads to MDM over aria2's JSON-RPC.",
-   "text": "<g1><g2>استخدم MDM كخادم aria2 RPC</g2></g1> — يرسل AriaNg، والإضافات المصممة لـ aria2، وأدوات NAS والبرامج النصية تنزيلاتها إلى MDM عبر JSON-RPC الخاص بـ aria2."
+   "text": "<g1><g2>استخدم MDM كخادم aria2 RPC</g2></g1> — ترسل AriaNg، والإضافات المصممة لـ aria2، وأدوات NAS والبرامج النصية تنزيلاتها إلى MDM عبر JSON-RPC الخاص بـ aria2."
   },
   "c2de271b4bf47c85": {
    "source": "Open a drop-down list",
@@ -15324,7 +15324,7 @@
   },
   "c47e6653b3ca5f4b": {
    "source": "MDM's downloads and numbers, in aria2's shapes (<x1/> and the pages of <x2/> / <x3/> as aria2 takes them). <x4/> answers an empty list.",
-   "text": "تنزيلات MDM وأرقامها، بأشكال aria2 (<x1/> وصفحات <x2/> / <x3/> كما يأخذها aria2). <x4/> يجيب بقائمة فارغة."
+   "text": "تنزيلات MDM وأرقامها، بأشكال aria2 (<x1/> وصفحات <x2/> / <x3/> كما تأخذها aria2). <x4/> يجيب بقائمة فارغة."
   },
   "c48962c07ea187bc": {
    "source": "The video helpers window: yt-dlp and ffmpeg, each with its version and Use another program...",
@@ -15524,7 +15524,7 @@
   },
   "c6f69c7ae8a4c1bc": {
    "source": "More and more videos come with their sound in several languages: the one they were made in, the original, and others dubbed (YouTube's dubbed and automatically dubbed tracks, for one). When the site names each track's language, <g1>Download video</g1> has a <g2>Sound</g2> list under <g3>File name</g3>, the original first and marked: <x4/>, then <x5/>, <x6/>... (each language in its own words, and in English when that differs). A video in one language has no such list and looks as before.",
-   "text": "تأتي المزيد والمزيد من مقاطع الفيديو بصوتها بعدة لغات: اللغة التي صنعت بها، الأصلية، وغيرها المدبلجة (مسارات YouTube المدبلجة والمدبلجة تلقائيا، على سبيل المثال). عندما يسمي الموقع لغة كل مسار، يحتوي <g1>تنزيل الفيديو</g1> على قائمة <g2>الصوت</g2> تحت <g3>اسم الملف</g3>، الأصلية أولا ومميزة: <x4/>، ثم <x5/>، <x6/>... (كل لغة بكلماتها الخاصة، وبالإنجليزية عندما يختلف ذلك). الفيديو بلغة واحدة لا يحتوي على قائمة كهذه ويبدو كما كان من قبل."
+   "text": "تأتي المزيد والمزيد من مقاطع الفيديو بصوتها بعدة لغات: اللغة التي صنعت بها، الأصلية، وغيرها المدبلجة (مسارات YouTube المدبلجة والمدبلجة تلقائيا، على سبيل المثال). عندما يحدد الموقع لغة كل مسار، يحتوي <g1>تنزيل الفيديو</g1> على قائمة <g2>الصوت</g2> تحت <g3>اسم الملف</g3>، الأصلية أولا ومميزة: <x4/>، ثم <x5/>، <x6/>... (كل لغة بكلماتها الخاصة، وبالإنجليزية عندما تختلف). الفيديو بلغة واحدة لا يحتوي على قائمة كهذه ويبدو كما كان من قبل."
   },
   "c6fd6136f623cd9a": {
    "source": "Yes, from web players<g1><g2>3</g2></g1>",
@@ -15662,6 +15662,10 @@
    "source": "The macOS builds are fresh and still experimental: we haven't tried them on a Mac ourselves yet, so you'd be among the first. Please <g1>tell us how it went</g1>, good or bad.",
    "text": "إصدارات macOS جديدة ولا تزال تجريبية: لم نجربها على Mac بأنفسنا بعد، لذا ستكون من بين الأوائل. يرجى <g1>إخبارنا كيف سارت الأمور</g1>، سواء كانت جيدة أو سيئة."
   },
+  "c8d0975c4268fa20": {
+   "source": "It stays out of the way: it shows only while you move the pointer over a video (or the player has the keyboard's focus; <g1>Tab</g1> then moves to the button), turns faint 1.5 seconds after the pointer stops, or a moment after it leaves the video, and goes 3 seconds later; faint, it is still there to find, and pointing at it brings it back whole. It never fades while its menu is open, and with the system's reduced motion it changes without the fade. It leaves out small videos and short muted loops (animated pictures, backgrounds). Where there's no room above the player (a player at the top of the window) or the page has its own buttons or its header bar there, it goes just under the player's bottom corner instead; only where neither fits (full screen, a player filling the window) or both would cover the page's buttons (a thumbnail between rows of links) does it sit over the video, in its top corner. There it doesn't cover the page's own buttons either: when one lies under any part of that corner (a player's feedback or settings button, a thumbnail's watch-later button), it takes the next free corner and keeps it while the player shows and hides its buttons, so it stays put as you reach for it. Over a preview that plays while the pointer is on a thumbnail (YouTube's home page, a search, a channel), the page stops the preview as the pointer reaches the button; the button stays where it was while the pointer is on it, and a click downloads that preview's video. Playing or pausing the video doesn't bring it back. As installed (<g2>Button size: Automatic</g2> in Options, below), it is only its logo, its arrow and <g3>✕</g3> over a video in a feed (Facebook, X, LinkedIn, Instagram, Reddit, YouTube's home and the like) and over a small player, and the whole button, with its words, over a big player such as a watch page's; on a video under 360 pixels wide, or where its words wouldn't fit, it is always that round button. <g4>Full</g4> keeps its words wherever they fit; <g5>Compact</g5> makes it the round button on every video. In fullscreen it follows the video when the player allows it, and entering full screen leaves it out of the way until you move the pointer again.",
+   "text": "يبقى بعيدا عن الطريق: يظهر فقط أثناء تحريك المؤشر فوق مقطع فيديو (أو عندما يكون للمشغل تركيز لوحة المفاتيح؛ ثم تنتقل <g1>Tab</g1> إلى الزر)، ويصبح باهتا بعد 1.5 ثانية من توقف المؤشر، أو لحظة بعد مغادرته للفيديو، ويختفي بعد 3 ثوان؛ عندما يكون باهتا، لا يزال موجودا للعثور عليه، ويؤدي الإشارة إليه إلى إعادته بالكامل. لا يتلاشى أبدا أثناء فتح قائمته، ومع تقليل الحركة في النظام يتغير دون التلاشي. يستبعد مقاطع الفيديو الصغيرة والحلقات القصيرة الصامتة (الصور المتحركة، الخلفيات). حيث لا توجد مساحة فوق المشغل (مشغل في أعلى النافذة) أو تحتوي الصفحة على أزرارها الخاصة أو شريط رأسها هناك، فإنه يذهب أسفل الزاوية السفلية للمشغل بدلا من ذلك؛ فقط حيث لا يتناسب أي منهما (شاشة كاملة، مشغل يملأ النافذة) أو يغطي كلاهما أزرار الصفحة (صورة مصغرة بين صفوف الروابط) يجلس فوق الفيديو، في زاويته العلوية. هناك لا يغطي أزرار الصفحة الخاصة أيضا: عندما يقع أحدها تحت أي جزء من تلك الزاوية (زر ملاحظات أو إعدادات المشغل، زر المشاهدة لاحقا للصورة المصغرة)، فإنه يأخذ الزاوية الحرة التالية ويحتفظ بها بينما يعرض المشغل أزراره ويخفيها، بحيث يبقى في مكانه عندما تصل إليه. فوق معاينة تعمل بينما المؤشر على صورة مصغرة (الصفحة الرئيسية لـ YouTube، بحث، قناة)، توقف الصفحة المعاينة عندما يصل المؤشر إلى الزر؛ يبقى الزر في مكانه بينما المؤشر عليه، ويؤدي النقر إلى تنزيل فيديو تلك المعاينة. تشغيل الفيديو أو إيقافه مؤقتا لا يعيده. كما هو مثبت (<g2>حجم الزر: تلقائي</g2> في «الخيارات»، أدناه)، فإنه يكون فقط شعاره وسهمه و<g3>✕</g3> فوق مقطع فيديو في موجز (Facebook، X، LinkedIn، Instagram، Reddit، الصفحة الرئيسية لـ YouTube وما شابه) وفوق مشغل صغير، والزر بأكمله، مع كلماته، فوق مشغل كبير مثل صفحة المشاهدة؛ على فيديو أقل من 360 بكسل عرضا، أو حيث لا تتناسب كلماته، فإنه دائما ما يكون ذلك الزر الدائري. تحافظ <g4>كامل</g4> على كلماته حيثما تتناسب؛ تجعله <g5>مدمج</g5> الزر الدائري على كل فيديو. في وضع ملء الشاشة يتبع الفيديو عندما يسمح المشغل بذلك، ويؤدي الدخول إلى وضع ملء الشاشة إلى إبقائه بعيدا عن الطريق حتى تحرك المؤشر مرة أخرى."
+  },
   "c8dea75326c8ffe6": {
    "source": "Report a problem",
    "text": "الإبلاغ عن مشكلة"
@@ -15776,7 +15780,7 @@
   },
   "ca4b5095db4eca89": {
    "source": "The folder (a whole path) and the file's name (a plain name: a folder in it is left out).",
-   "text": "المجلد (مسار كامل) واسم الملف (اسم عادي: يترك المجلد فيه)."
+   "text": "المجلد (مسار كامل) واسم الملف (اسم عادي: يتم حذف المجلد الفرعي)."
   },
   "ca51b88f9b7e7ec0": {
    "source": "Every menu shows each command's keys beside it, and <g1>Help → Keyboard shortcuts</g1> lists them all. The <g2>keyboard shortcuts</g2> page has the same list, window by window. Focus rings appear when you use the keyboard, and the focus moves on, or comes back, when a button greys itself or Escape closes a drop-down, so <g3>Tab</g3> never starts over at the top.",
@@ -16172,7 +16176,7 @@
   },
   "cf7fbca474eba4f6": {
    "source": "MDM's folder for new downloads, connections, speed limit for all downloads, and the main queue's downloads at once (the last two can be changed).",
-   "text": "مجلد MDM للتنزيلات الجديدة، الاتصالات، حد السرعة لجميع التنزيلات، وتنزيلات قائمة الانتظار الرئيسية في آن واحد (يمكن تغيير الأخيرين)."
+   "text": "مجلد MDM للتنزيلات الجديدة، وعدد الاتصالات، وحد السرعة لجميع التنزيلات، وتنزيلات قائمة الانتظار الرئيسية دفعة واحدة (يمكن تغيير الاثنين الأخيرين)."
   },
   "cf98a5beeacc1f82": {
    "source": "Report what's broken, ask for what's missing, fix a translation or send a pull request. The maintainer reads every issue.",
@@ -16193,10 +16197,6 @@
   "cfadb8fa8b105d9f": {
    "source": "A greyed toolbar label",
    "text": "تسمية شريط أدوات باهتة"
-  },
-  "cfcdcc878c97ef73": {
-   "source": "Last updated 2026-11-29 · applies to the app, the browser extension and misterdownloadmanager.com",
-   "text": "آخر تحديث 2026-11-29 · ينطبق على التطبيق وإضافة المستعرض وموقع misterdownloadmanager.com"
   },
   "cfddefff24fc39b6": {
    "source": "Your debrid service accounts (Real-Debrid, AllDebrid, Premiumize, TorBox, Mega-Debrid; experimental): <g1>Add...</g1> signs in by code in the browser, with your user name and password, or with your API token or key; a link from a host the service supports is then downloaded through it. The list's order is the order accounts are asked. See <g2>Debrid service accounts</g2>.",
@@ -16252,7 +16252,7 @@
   },
   "d0542a2ec6990953": {
    "source": "Turn it on in <g1>Options → Remote → aria2 RPC...</g1>, then give a program the address (<x2/>, aria2's own port) and the secret MDM made. It adds downloads, magnet links and <x3/> files, sees the list, pauses, resumes and removes, as it would with aria2. Over a WebSocket, MDM tells it when a download starts, pauses, finishes or fails.",
-   "text": "شغله في <g1>الخيارات → التحكم عن بعد → aria2 RPC...</g1>، ثم أعط البرنامج العنوان (<x2/>، منفذ aria2 الخاص) والسر الذي أنشأه MDM. يضيف تنزيلات وروابط مغناطيسية وملفات <x3/>، ويرى القائمة، ويوقف مؤقتا، ويستأنف، ويزيل، كما يفعل مع aria2. عبر WebSocket، يخبره MDM متى يبدأ التنزيل أو يتوقف مؤقتا أو ينتهي أو يفشل."
+   "text": "شغله في <g1>الخيارات → التحكم عن بعد → aria2 RPC...</g1>، ثم أعط البرنامج العنوان (<x2/>، منفذ aria2 الخاص) والسر الذي أنشأه MDM. يضيف تنزيلات وروابط مغناطيسية وملفات <x3/>، ويرى القائمة، ويوقف مؤقتا، ويتابع، ويزيل، كما يفعل مع aria2. عبر WebSocket، يخبره MDM متى يبدأ التنزيل أو يتوقف مؤقتا أو ينتهي أو يفشل."
   },
   "d05c0cdc3c0e40ce": {
    "source": "A category chip that isn't chosen",
@@ -16284,7 +16284,7 @@
   },
   "d0d70a28ea377e42": {
    "source": "Its own speed limit.",
-   "text": "حد سرعته الخاص."
+   "text": "حد السرعة الخاص به."
   },
   "d100800d4f0e156a": {
    "source": "MDM downloads BitTorrent files from magnet links and .torrent files. Torrents appear in the same list as other downloads, marked Torrent in the Source…",
@@ -16384,7 +16384,7 @@
   },
   "d24bab9a841d229e": {
    "source": "<g1>The secret is full control of your downloads.</g1> Whoever has it can add downloads (to MDM's folders, or, for a program on this computer, any folder), pause and remove them, change the speed limit and how many run at once, and see every download in the list, with its address whole: a signed link's query (its token, its signature) included. Only downloads from a private window are never shown. Give it only to programs you trust, as you would a password, and make a new one (<g2>New secret</g2>) if one may have leaked.",
-   "text": "<g1>المفتاح السري هو تحكم كامل في تنزيلاتك.</g1> من يملكه يمكنه إضافة تنزيلات (إلى مجلدات MDM، أو، لبرنامج على هذا الكمبيوتر، أي مجلد)، وإيقافها مؤقتا وإزالتها، وتغيير حد السرعة وعدد التنزيلات التي تعمل في وقت واحد، ورؤية كل تنزيل في القائمة، مع عنوانه كاملا: بما في ذلك استعلام الرابط الموقع (رمزه، توقيعه). لا تعرض أبدا إلا التنزيلات من نافذة خاصة. لا تعطه إلا للبرامج التي تثق بها، كما تفعل مع كلمة المرور، وأنشئ مفتاحا جديدا (<g2>مفتاح سري جديد</g2>) إذا كان قد تسرب."
+   "text": "<g1>السر هو التحكم الكامل في تنزيلاتك.</g1> فمن يملكه يمكنه إضافة تنزيلات (إلى مجلدات MDM، أو لأي مجلد لبرنامج على هذا الكمبيوتر)، وإيقافها مؤقتا وإزالتها، وتغيير حد السرعة وعدد التنزيلات المتزامنة، ورؤية كل تنزيل في القائمة، مع عنوانه كاملا: بما في ذلك استعلام الرابط الموقع (رمزه، توقيعه). لا تظهر أبدا إلا تنزيلات النافذة الخاصة. امنحه فقط للبرامج التي تثق بها، كما تفعل مع كلمة المرور، وأنشئ واحدا جديدا (<g2>سر جديد</g2>) إذا كان هناك احتمال لتسربه."
   },
   "d250be66b21be102": {
    "source": "The Chromium (MV3) and Firefox extension",
@@ -16580,7 +16580,7 @@
   },
   "d4a7ef052eaba8e6": {
    "source": "<g1>Answer aria2 RPC calls</g1> (off by default).",
-   "text": "<g1>الرد على مكالمات aria2 RPC</g1> (متوقف افتراضيا)."
+   "text": "<g1>الاستجابة لاستدعاءات aria2 RPC</g1> (متوقف افتراضيا)."
   },
   "d4ad3bf9b2a8e7ad": {
    "source": "Search engines may index it, AI tools may use it to answer questions, and it may be used to train AI models. Mister Download Manager is free, open-source software (GPL-3.0); its site is here to be found and understood.",
@@ -16608,7 +16608,7 @@
   },
   "d4d75f5e1f4e133d": {
    "source": "<g1>A secret on every call.</g1> Each call must carry the secret (<x2/>), each one inside <x3/> too; only <x4/> and <x5/>, which say nothing about you, don't need it. A wrong or missing secret is answered <x6/>, and no other secret in the same request is read (a batch or a multicall tries one secret, not hundreds). After a wrong one, nothing from that address is read for a second; a web page on this computer is counted apart, so a page that guesses slows only itself. All callers together get ten wrong secrets a second at most. A secret you type needs at least 16 characters.",
-   "text": "<g1>مفتاح سري في كل مكالمة.</g1> يجب أن تحمل كل مكالمة المفتاح السري (<x2/>)، وكل واحدة داخل <x3/> أيضا؛ فقط <x4/> و<x5/>، اللتان لا تقولان شيئا عنك، لا تحتاجان إليه. يتم الرد على مفتاح سري خاطئ أو مفقود بـ <x6/>، ولا يقرأ أي مفتاح سري آخر في نفس الطلب (تحاول دفعة أو مكالمة متعددة مفتاحا سريا واحدا، وليس المئات). بعد مفتاح خاطئ، لا يقرأ أي شيء من ذلك العنوان لمدة ثانية؛ تحسب صفحة الويب على هذا الكمبيوتر بشكل منفصل، لذا فإن الصفحة التي تخمن تبطئ نفسها فقط. يحصل جميع المتصلين معا على عشرة مفاتيح سرية خاطئة في الثانية على الأكثر. يحتاج المفتاح السري الذي تكتبه إلى 16 حرفا على الأقل."
+   "text": "<g1>سر في كل استدعاء.</g1> يجب أن يحمل كل استدعاء السر (<x2/>)، وكل واحد داخل <x3/> أيضا؛ فقط <x4/> و<x5/>، اللذان لا يخبران شيئا عنك، لا يحتاجان إليه. يتم الرد على السر الخاطئ أو المفقود بـ <x6/>، ولا يتم قراءة أي سر آخر في نفس الطلب (تحاول دفعة أو استدعاء متعدد سرا واحدا، وليس المئات). بعد سر خاطئ، لا يتم قراءة أي شيء من هذا العنوان لمدة ثانية؛ يتم حساب صفحة ويب على هذا الكمبيوتر بشكل منفصل، لذا فإن الصفحة التي تخمن تبطئ نفسها فقط. يحصل جميع المتصلين معا على عشرة أسرار خاطئة في الثانية كحد أقصى. يحتاج السر الذي تكتبه إلى 16 حرفا على الأقل."
   },
   "d4d9745a5bb19a52": {
    "source": "Link grabber and archive extraction",
@@ -16832,7 +16832,7 @@
   },
   "d7858a5af05c76c4": {
    "source": "<g1>Off by default.</g1> Nothing listens until you tick <g2>Answer aria2 RPC calls</g2>.",
-   "text": "<g1>إيقاف التشغيل افتراضيا.</g1> لا يستمع أي شيء حتى تحدد <g2>الرد على مكالمات aria2 RPC</g2>."
+   "text": "<g1>معطل افتراضيا.</g1> لا يستمع أي شيء حتى تحدد <g2>الرد على استدعاءات aria2 RPC</g2>."
   },
   "d793ec1c1910f792": {
    "source": "2.2.1<g1>3 Nov 2026</g1>",
@@ -16964,7 +16964,7 @@
   },
   "d9da677103b0adea": {
    "source": "Many programs know how to hand a download to <g1>aria2</g1> over its JSON-RPC interface: AriaNg and other web front-ends, browser add-ons made to send downloads to aria2, NAS dashboards, scripts and userscripts. MDM answers the same calls, so all of them can send their downloads to MDM with no change on their side: give them MDM's address and secret instead of aria2's.",
-   "text": "تعرف العديد من البرامج كيفية تسليم التنزيلات إلى <g1>aria2</g1> عبر واجهة JSON-RPC الخاصة بها: AriaNg وواجهات الويب الأخرى، وإضافات المستعرض المصممة لإرسال التنزيلات إلى aria2، ولوحات تحكم NAS، والبرامج النصية، والبرامج النصية للمستخدمين. يستجيب MDM لنفس المكالمات، لذا يمكن لجميع هذه البرامج إرسال تنزيلاتها إلى MDM دون أي تغيير من جانبها: ما عليك سوى تزويدها بعنوان MDM ومفتاحه السري بدلا من عنوان aria2 ومفتاحه."
+   "text": "تعرف العديد من البرامج كيفية تسليم التنزيلات إلى <g1>aria2</g1> عبر واجهة JSON-RPC الخاصة به: AriaNg وواجهات الويب الأخرى، وإضافات المستعرض المصممة لإرسال التنزيلات إلى aria2، ولوحات تحكم NAS، والبرامج النصية، والبرامج النصية للمستخدمين. يستجيب MDM لنفس الاستدعاءات، لذا يمكن لجميع هذه البرامج إرسال تنزيلاتها إلى MDM دون أي تغيير من جانبها: ما عليك سوى تزويدها بعنوان MDM ورمزه السري بدلا من عنوان aria2."
   },
   "d9dcf7778d51f367": {
    "source": "<g1>Through a proxy</g1>, MDM only sees the proxy, so it says <g2>through a proxy</g2> (with the proxy's country when it knows it) instead of guessing the server's. A VPN that works at the system level can't be seen: the country is then the server's, but the time includes the VPN's detour.",
@@ -17400,11 +17400,11 @@
   },
   "e0dda6bdd58ed4da": {
    "source": "comma-separated custom categories (<x1/>, <x2/>, or <x3/>)",
-   "text": "فئات مخصصة مفصولة بفاصلات (<x1/>، <x2/>، أو <x3/>)"
+   "text": "فئات مخصصة مفصولة بفاصلة (<x1/>، <x2/>، أو <x3/>)"
   },
   "e0e96e96baa31e6a": {
    "source": "Clears finished, failed and removed downloads from aria2's view; MDM's list keeps the finished and failed ones.",
-   "text": "يمسح التنزيلات المكتملة والفاشلة والمزالة من عرض aria2؛ قائمة MDM تحتفظ بالمكتملة والفاشلة."
+   "text": "يمسح التنزيلات المكتملة والفاشلة والمزالة من عرض aria2؛ تحتفظ قائمة MDM بالتنزيلات المكتملة والفاشلة."
   },
   "e0f4ab5df9c8188d": {
    "source": "A running queue starts its downloads in list order, a few at a time (four by default). When one fails, it moves to the end of the queue and is tried again 30 seconds later. The queue stops when nothing is left to download.",
@@ -17564,7 +17564,7 @@
   },
   "e2dc3bacc74bfac1": {
    "source": "<g1>Global options</g1> MDM has no use for (aria2's log, its session file, a new folder for every download) are accepted and ignored.",
-   "text": "تقبل <g1>الخيارات العامة</g1> التي لا يستخدمها MDM (سجل aria2، ملف جلسته، مجلد جديد لكل تنزيل) ويتم تجاهلها."
+   "text": "<g1>الخيارات العامة</g1> التي لا يحتاجها MDM (سجل aria2، ملف جلستها، مجلد جديد لكل تنزيل) يتم قبولها وتجاهلها."
   },
   "e2e30d683ce66b3d": {
    "source": "<g1>Zen on Windows:</g1> Zen 1.21.15b and later have a bug of their own that keeps add-ons from reaching their helper program (<g2>zen-browser/desktop#15432</g2>), with any add-on that uses one. Until Zen fixes it, Zen 1.21.14b works.",
@@ -17608,7 +17608,7 @@
   },
   "e36a7cf3aaf29b86": {
    "source": "<g1>A torrent</g1> goes as its magnet link.",
-   "text": "يتم إرسال <g1>التورنت</g1> كرابطه المغناطيسي."
+   "text": "يذهب <g1>التورنت</g1> كرابطه المغناطيسي."
   },
   "e3742770bc9a9733": {
    "source": "Press and mentions — Mister Download Manager",
@@ -17652,7 +17652,7 @@
   },
   "e3e98d38d45f2e9e": {
    "source": "Every other option of aria2's own is accepted and left to MDM's settings; a name aria2 doesn't know is refused, as aria2 refuses it.",
-   "text": "كل خيار آخر خاص بـ aria2 مقبول ويترك لإعدادات MDM؛ الاسم الذي لا يعرفه aria2 يرفض، كما يرفضه aria2."
+   "text": "يتم قبول كل خيار آخر خاص بـ aria2 ويترك لإعدادات MDM؛ يتم رفض الاسم الذي لا تعرفه aria2، كما ترفضه aria2."
   },
   "e3eba271b7c54f2e": {
    "source": "Options → Accounts",
@@ -17764,7 +17764,7 @@
   },
   "e54802a7c836aa84": {
    "source": "A download added this way is like any other in MDM: its category and folder, its place in the list, the speed limits and queues, the notice when it's done. The options programs send come along: the folder and file name, the headers and cookies, the Referer and User-Agent, the number of connections, a proxy, a speed limit, a torrent's files, a checksum to check.",
-   "text": "التنزيل المضاف بهذه الطريقة هو مثل أي تنزيل آخر في MDM: فئته ومجلده، ومكانه في القائمة، وحدود السرعة وقوائم الانتظار، والإشعار عند الانتهاء. تأتي خيارات البرامج المرسلة معه: المجلد واسم الملف، والرؤوس وملفات تعريف الارتباط، وReferer وUser-Agent، وعدد الاتصالات، والوكيل، وحد السرعة، وملفات التورنت، وبصمة الملف للتحقق."
+   "text": "التنزيل المضاف بهذه الطريقة هو مثل أي تنزيل آخر في MDM: فئته ومجلده، مكانه في القائمة، حدود السرعة وقوائم الانتظار، الإشعار عند الانتهاء. تأتي خيارات البرامج المرسلة معه: المجلد واسم الملف، الرؤوس وملفات تعريف الارتباط، Referer ووكيل المستخدم، عدد الاتصالات، وكيل، حد السرعة، ملفات التورنت، بصمة الملف للتحقق."
   },
   "e54db90504acbb23": {
    "source": "It comes <g1>without any warranty</g1>: use it at your own risk.",
@@ -17864,7 +17864,7 @@
   },
   "e64a2b825759640a": {
    "source": "gives a folder with no file types. A category taken out of the list stays, because it is saved with the settings.",
-   "text": "يعطي مجلدا بدون أنواع ملفات. تبقى الفئة التي أزيلت من القائمة، لأنها محفوظة مع الإعدادات."
+   "text": "ينشئ مجلدا بدون أنواع ملفات. تبقى الفئة التي أزيلت من القائمة، لأنها محفوظة مع الإعدادات."
   },
   "e655ba486d16b2e5": {
    "source": "When the browser can't hand a download to MDM, it keeps the download itself, so nothing is lost. The extension's toolbar button then shows a red <g1>!</g1>. Click it to see what's wrong, then <g2>How to fix it</g2> brings you to the matching section below.",
@@ -17940,7 +17940,7 @@
   },
   "e73e854d90c484cc": {
    "source": "In AriaNg, open <g1>AriaNg Settings</g1>, then the <g2>RPC</g2> tab (<x3/> at the top), and set: - <g4>Aria2 RPC Address</g4>: <x5/>, port <x6/> (MDM's), path <x7/> - <g8>Aria2 RPC Protocol</g8>: <x9/> (or <x10/>) - <g11>Aria2 RPC Secret Token</g11>: MDM's secret (<g12>Copy secret</g12>)",
-   "text": "في AriaNg، افتح <g1>إعدادات AriaNg</g1>، ثم علامة التبويب <g2>RPC</g2> (<x3/> في الأعلى)، واضبط: - <g4>عنوان Aria2 RPC</g4>: <x5/>، المنفذ <x6/> (خاص بـ MDM)، المسار <x7/> - <g8>بروتوكول Aria2 RPC</g8>: <x9/> (أو <x10/>) - <g11>رمز Aria2 RPC السري</g11>: المفتاح السري لـ MDM (<g12>نسخ المفتاح السري</g12>)"
+   "text": "في AriaNg، افتح <g1>إعدادات AriaNg</g1>، ثم علامة التبويب <g2>RPC</g2> (<x3/> في الأعلى)، واضبط: - <g4>عنوان Aria2 RPC</g4>: <x5/>، المنفذ <x6/> (MDM)، المسار <x7/> - <g8>بروتوكول Aria2 RPC</g8>: <x9/> (أو <x10/>) - <g11>رمز Aria2 RPC السري</g11>: الرمز السري لـ MDM (<g12>نسخ الرمز السري</g12>)"
   },
   "e74158e5348133d6": {
    "source": "<g1>Your own yt-dlp and ffmpeg</g1> (<g2>#51</g2>): <g3>Download video from a page → Helpers...</g3> shows where each comes from, and <g4>Use another program...</g4> takes a copy you already have instead of MDM's own (checked once, then used by the window and the command line alike; MDM leaves its updates to you). <g5>Use MDM's own copy</g5> goes back.",
@@ -17984,7 +17984,7 @@
   },
   "e79f6d1b41354346": {
    "source": "starts a file handover, or goes on with one: <x1/>, <x2/> the bytes it holds; <x3/> the address it came from, for its mark; <x4/> <x5/>, <x6/> <x7/> (eight at once per device)",
-   "text": "يبدأ تسليم ملف، أو يستمر في تسليم ملف: <x1/>، <x2/> البايتات التي يحتفظ بها؛ <x3/> العنوان الذي جاء منه، لعلامته؛ <x4/> <x5/>، <x6/> <x7/> (ثمانية في وقت واحد لكل جهاز)"
+   "text": "يبدأ تسليم ملف، أو يستمر في تسليم ملف: <x1/>، <x2/> البايتات التي يحملها؛ <x3/> العنوان الذي جاء منه، لعلامته؛ <x4/> <x5/>، <x6/> <x7/> (ثمانية في وقت واحد لكل جهاز)"
   },
   "e7a7f415761a49e1": {
    "source": "IDM's layout, your IDM list imported, free and open source. Compared with nine other free download managers.",
@@ -18068,7 +18068,7 @@
   },
   "e885f46a9f484872": {
    "source": "<g1>Nothing private in the answers.</g1> Answers never include a download's headers or cookies, and an address's password is left out (its query isn't: see above).",
-   "text": "<g1>لا شيء خاص في الردود.</g1> لا تتضمن الردود أبدا رؤوس أو ملفات تعريف الارتباط الخاصة بالتنزيل، ويتم حذف كلمة مرور العنوان (لا يتم حذف استعلامه: انظر أعلاه)."
+   "text": "<g1>لا شيء خاص في الإجابات.</g1> لا تتضمن الإجابات أبدا رؤوس التنزيل أو ملفات تعريف الارتباط، ويتم حذف كلمة مرور العنوان (لا يتم حذف استعلامه: انظر أعلاه)."
   },
   "e88a839b4e8d456b": {
    "source": "<g1>Command line</g1><g2>IDM's command-line switches, a terminal downloader with JSON output, and a local API for other programs.</g2>",
@@ -18104,7 +18104,7 @@
   },
   "e8e61534fd538b56": {
    "source": "Every colour role (201)",
-   "text": "كل دور لون (201)"
+   "text": "كل دور لوني (201)"
   },
   "e8e7f7d2a428ada0": {
    "source": "(From the AppImage: <x1/>.) Already uninstalled? This removes the same files:",
@@ -18120,7 +18120,7 @@
   },
   "e90d69b94b1df2ce": {
    "source": "<g1>How</g1>: MDM brings the picture in with its own connections (your proxy and network adapter, as every download), from where the site says that video's picture is, nothing from anywhere else. ffmpeg puts it into the file as its cover (Opus files as the picture comment music players read in them), copying the sound as it is: nothing is encoded again. A WebP picture is made a JPEG first.",
-   "text": "<g1>كيفية العمل</g1>: يجلب MDM الصورة عبر اتصالاته الخاصة (الوكيل ومحول الشبكة الخاص بك، مثل كل تنزيل)، من حيث يقول الموقع أن صورة الفيديو موجودة، لا شيء من أي مكان آخر. يضع ffmpeg الصورة في الملف كغلاف له (ملفات Opus كتعليق الصورة الذي تقرأه مشغلات الموسيقى فيها)، وينسخ الصوت كما هو: لا يتم ترميز أي شيء مرة أخرى. يتم تحويل صورة WebP إلى JPEG أولا."
+   "text": "<g1>كيف</g1>: يجلب MDM الصورة عبر اتصالاته الخاصة (الوكيل ومحول الشبكة، مثل كل تنزيل)، من حيث يذكر الموقع وجود صورة الفيديو، لا شيء من أي مكان آخر. يضع ffmpeg الصورة في الملف كغلاف له (ملفات Opus كتعليق الصورة الذي تقرأه مشغلات الموسيقى فيها)، مع نسخ الصوت كما هو: لا يتم ترميز أي شيء مرة أخرى. يتم تحويل صورة WebP إلى JPEG أولا."
   },
   "e90f73157a673f0e": {
    "source": "Right-click a download → Verify checksum...",
@@ -18148,7 +18148,7 @@
   },
   "e992759b8a09f5eb": {
    "source": "Text in the accent: the chosen tab, a row's Pause and Resume",
-   "text": "النص في التمييز: علامة التبويب المختارة، إيقاف مؤقت ومتابعة في صف"
+   "text": "نص في التمييز: علامة التبويب المختارة، إيقاف مؤقت و متابعة لصف"
   },
   "e9a1262d1fa986ca": {
    "source": "<g1>Declaration of contents</g1><g2>As each one lists it · checked November 2026 · sources below</g2>",
@@ -18556,7 +18556,7 @@
   },
   "ee95d3ce3a334418": {
    "source": "Every call is a JSON-RPC 2.0 request posted to the address, its secret first, as <x1/>:",
-   "text": "كل مكالمة هي طلب JSON-RPC 2.0 يتم نشره على العنوان، ومفتاحه السري أولا، كـ <x1/>:"
+   "text": "كل استدعاء هو طلب JSON-RPC 2.0 يتم نشره على العنوان، ورمزه السري أولا، كـ <x1/>:"
   },
   "eea0683af36fb9e8": {
    "source": "Something not working? We'd like to know.",
@@ -18888,7 +18888,7 @@
   },
   "f288e7aea60f58f8": {
    "source": "<g1>A download that isn't finished</g1> goes as its address, with what its request needs: the page it came from, the browser's cookies for it, its User-Agent and its file name. It starts there at once, in the category its type gives. The cookies go only to the paired device, inside the encrypted connection, and are never written to a log.",
-   "text": "يتم إرسال <g1>التنزيل غير المكتمل</g1> كعنوانه، مع ما يحتاجه طلبه: الصفحة التي جاء منها، ملفات تعريف الارتباط للمستعرض الخاص به، وكيل المستخدم الخاص به واسم ملفه. يبدأ هناك على الفور، في الفئة التي يحددها نوعه. تنتقل ملفات تعريف الارتباط فقط إلى الجهاز المقترن، داخل الاتصال المشفر، ولا يتم كتابتها أبدا في سجل."
+   "text": "يذهب <g1>التنزيل غير المكتمل</g1> كعنوانه، مع ما يحتاجه طلبه: الصفحة التي جاء منها، ملفات تعريف الارتباط الخاصة بالمستعرض له، وكيل المستخدم الخاص به واسم ملفه. يبدأ هناك على الفور، في الفئة التي يحددها نوعه. تذهب ملفات تعريف الارتباط فقط إلى الجهاز المقترن، داخل الاتصال المشفر، ولا يتم كتابتها أبدا في سجل."
   },
   "f29ec92eef928d56": {
    "source": "Community packages",
@@ -19172,7 +19172,7 @@
   },
   "f6b7864ba24c1964": {
    "source": "In MDM, tick <g1>Answer aria2 RPC calls</g1> and <g2>Let web pages use it</g2>, and click <g3>OK</g3>.",
-   "text": "في MDM، ضع علامة على <g1>الرد على مكالمات aria2 RPC</g1> و<g2>السماح لصفحات الويب باستخدامه</g2>، ثم انقر على <g3>موافق</g3>."
+   "text": "في MDM، ضع علامة على <g1>الاستجابة لاستدعاءات aria2 RPC</g1> و<g2>السماح لصفحات الويب باستخدامه</g2>، ثم انقر على <g3>موافق</g3>."
   },
   "f6e7d3e76b5dcc8e": {
    "source": "What is sent:",
@@ -19328,7 +19328,7 @@
   },
   "f964b982777b32fc": {
    "source": "<g1>50 items a folder.</g1> Drive's page lists a folder's first 50 items, so a folder (or a subfolder) with more shows only 50 of them. The Source line says so when a folder shows 50; Drive's own <g2>Download</g2> on the folder gets all of it, as a zip, which the browser add-on hands to MDM.",
-   "text": "<g1>50 عنصرا في المجلد.</g1> تسرد صفحة القرص أول 50 عنصرا في المجلد، لذا فإن المجلد (أو المجلد الفرعي) الذي يحتوي على أكثر من ذلك يظهر 50 منها فقط. يذكر سطر المصدر ذلك عندما يظهر مجلد 50؛ يحصل <g2>تنزيل</g2> الخاص بالقرص على المجلد على كل شيء، كملف مضغوط، والذي يسلمه الملحق الخاص بالمستعرض إلى MDM."
+   "text": "<g1>50 عنصرا في المجلد.</g1> تسرد صفحة القرص أول 50 عنصرا في المجلد، لذا فإن المجلد (أو المجلد الفرعي) الذي يحتوي على أكثر من ذلك يعرض 50 منها فقط. يذكر سطر المصدر ذلك عندما يعرض المجلد 50؛ يحصل <g2>تنزيل</g2> الخاص بالقرص على المجلد بأكمله، كملف مضغوط، والذي يسلمه الملحق الخاص بالمستعرض إلى MDM."
   },
   "f968baf33894961a": {
    "source": "Models, datasets and releases",
@@ -19360,7 +19360,7 @@
   },
   "f9a8db1326e07676": {
    "source": "<x1/> issues",
-   "text": "<x1/> مشاكل"
+   "text": "<x1/> مشكلات"
   },
   "f9b1393934105e30": {
    "source": "Yes. The portable download is a zip: unzip it anywhere, a USB stick included, and run it. Your downloads list and settings stay in its own <x1/> folder, so nothing is written to the computer. See <g2>Portable mode</g2>.",
@@ -19476,7 +19476,7 @@
   },
   "faae1866a4e797cf": {
    "source": "<g1>Also from the local network (Remote's Listen on)</g1> — off: only programs on this computer can call it (<x2/>). On: also the devices on your local network, on the addresses chosen in <g3>Options → Remote → Listen on</g3> (every private local network address, unless you chose one). Never on an address the internet reaches by itself.",
-   "text": "<g1>أيضا من الشبكة المحلية (استماع عن بعد على)</g1> — متوقف: يمكن للبرامج الموجودة على هذا الكمبيوتر فقط الاتصال به (<x2/>). تشغيل: يمكن أيضا للأجهزة الموجودة على شبكتك المحلية، على العناوين المختارة في <g3>الخيارات ← التحكم عن بعد ← استماع على</g3> (كل عنوان شبكة محلية خاصة، ما لم تختر واحدا). لا يعمل أبدا على عنوان يصل إليه الإنترنت بنفسه."
+   "text": "<g1>أيضا من الشبكة المحلية (الاستماع على في التحكم عن بعد)</g1> — متوقف: يمكن للبرامج الموجودة على هذا الكمبيوتر فقط استدعاؤه (<x2/>). تشغيل: أيضا الأجهزة الموجودة على شبكتك المحلية، على العناوين المختارة في <g3>الخيارات ← التحكم عن بعد ← الاستماع على</g3> (كل عنوان شبكة محلية خاص، ما لم تختر واحدا). لا يتم تشغيله أبدا على عنوان يصل إليه الإنترنت بنفسه."
   },
   "fac6b9216d050977": {
    "source": "Grabbing the videos its browser extension finds on a page",
@@ -19508,7 +19508,7 @@
   },
   "fb0ef0c9f7ac6c6a": {
    "source": "MDM can also hand a download to another MDM on the same network, a phone's or another computer's, so it downloads there instead of here: right-click a download → <g1>Send to ▸</g1> and the device's name. <g2>Download File Info</g2> and <g3>Download video</g3> have a <g4>Send to</g4> button too.",
-   "text": "يمكن لـ MDM أيضا تسليم تنزيل إلى MDM آخر على نفس الشبكة، سواء كان هاتفا أو كمبيوترا آخر، بحيث يتم تنزيله هناك بدلا من هنا: انقر بزر الماوس الأيمن على التنزيل ← <g1>إرسال إلى ▸</g1> واسم الجهاز. تحتوي <g2>معلومات ملف التنزيل</g2> و<g3>تنزيل الفيديو</g3> أيضا على زر <g4>إرسال إلى</g4>."
+   "text": "يمكن لـ MDM أيضا تسليم تنزيل إلى MDM آخر على نفس الشبكة، سواء كان هاتفا أو كمبيوترا آخر، بحيث يتم التنزيل هناك بدلا من هنا: انقر بزر الماوس الأيمن على تنزيل ← <g1>إرسال إلى ▸</g1> واسم الجهاز. تحتوي <g2>معلومات ملف التنزيل</g2> و<g3>تنزيل الفيديو</g3> على زر <g4>إرسال إلى</g4> أيضا."
   },
   "fb1900915c99672a": {
    "source": "After a cut connection",
@@ -19596,7 +19596,7 @@
   },
   "fbbb9efba80ee4ad": {
    "source": "Takes a download off MDM's list, its file kept (a running one is stopped first). Its result stays, <x1/>, until cleared.",
-   "text": "يزيل تنزيلا من قائمة MDM، مع الاحتفاظ بملفه (يوقف الذي يعمل أولا). تبقى نتيجته <x1/> حتى تمسح."
+   "text": "يزيل تنزيلا من قائمة MDM، مع الاحتفاظ بملفه (يتم إيقاف التنزيل الجاري أولا). تبقى نتيجته، <x1/>، حتى يتم مسحها."
   },
   "fbc5c79e5fad811f": {
    "source": "<g1>VS Code</g1>: in <x2/>, or <g3>MCP: Add Server</g3> in the command palette:",
@@ -19660,7 +19660,7 @@
   },
   "fc9890b959e20442": {
    "source": "<g1>Nothing runs.</g1> aria2's options that run a command when a download starts or ends (<x2/> and the others) are accepted and never run; its options that write files (<x3/>, <x4/>) are ignored.",
-   "text": "<g1>لا شيء يعمل.</g1> خيارات aria2 التي تشغل أمرا عند بدء أو انتهاء التنزيل (<x2/> والخيارات الأخرى) مقبولة ولا تعمل أبدا؛ خياراتها التي تكتب ملفات (<x3/>، <x4/>) يتم تجاهلها."
+   "text": "<g1>لا شيء يعمل.</g1> خيارات aria2 التي تشغل أمرا عند بدء أو انتهاء التنزيل (<x2/> وغيرها) مقبولة ولا تعمل أبدا؛ خياراتها التي تكتب الملفات (<x3/>، <x4/>) يتم تجاهلها."
   },
   "fc9bd77e8e929f1c": {
    "source": "Check <g1>Save to</g1> (the Video category's folder by default) and <g2>File name</g2>, which comes from the video's title. A long title is shortened, at the end of a word, so that the files saved beside the video while it downloads fit the system's limit on a path's length; a name you type is kept as you typed it.",
@@ -19776,7 +19776,7 @@
   },
   "fdb829271131d3dc": {
    "source": "A download's first request (<x1/>) follows redirects and the pages that lead on to a file by themselves (a waiting page's refresh). Sites whose links aren't the file's address have a module in <x2/> (Google Drive: <x3/>, its shared folders' pages read there and listed by <x4/>; MediaFire: <x5/>; Rapidgator: <x6/>; LuluStream: <x7/>): it turns the link into the file's address, reads the site's own pages (a confirmation form, a download button, an error page), names its refusals (<x8/>) and, where the file's addresses expire, the page that gives a fresh one (<x9/>, asked again when a connection meets an expired address, at most once per expiry and never again at once for an address it then refused; Rapidgator's page is the browser's tab the download came from, <x10/>), with pure functions tested without a network. A page whose file comes only once its form is sent back (LuluStream's quality page) says so with <x11/>: <x12/> posts that form's fields (<x13/>) with its next request only and reads the answer as a page; a site that answers with its form again is posted again after a short, growing pause (<x14/>), up to <x15/>, and then refuses in the site's name (<x16/>). The lab server plays such a site on its real host names for the end-to-end tests (<x17/>, <x18/>, <x19/>, <x20/>).",
-   "text": "يتبع الطلب الأول للتنزيل (<x1/>) عمليات إعادة التوجيه والصفحات التي تؤدي إلى ملف بنفسها (تحديث صفحة انتظار). المواقع التي لا تكون روابطها هي عنوان الملف لديها وحدة في <x2/> (Google Drive: <x3/>، صفحات مجلداتها المشتركة تقرأ هناك وتدرج بواسطة <x4/>؛ MediaFire: <x5/>؛ Rapidgator: <x6/>؛ LuluStream: <x7/>): تحول الرابط إلى عنوان الملف، وتقرأ صفحات الموقع الخاصة (نموذج تأكيد، زر تنزيل، صفحة خطأ)، وتسمي رفضها (<x8/>)، وحيث تنتهي صلاحية عناوين الملفات، الصفحة التي تعطي عنوانا جديدا (<x9/>، تطلب مرة أخرى عندما يواجه الاتصال عنوانا منتهي الصلاحية، مرة واحدة كحد أقصى لكل انتهاء صلاحية ولا مرة أخرى في نفس الوقت لعنوان رفضه بعد ذلك؛ صفحة Rapidgator هي علامة تبويب المستعرض التي جاء منها التنزيل، <x10/>)، مع وظائف نقية تم اختبارها بدون شبكة. الصفحة التي يأتي ملفها فقط بعد إرسال نموذجها مرة أخرى (صفحة جودة LuluStream) تقول ذلك بـ <x11/>: <x12/> ينشر حقول هذا النموذج (<x13/>) مع طلبه التالي فقط ويقرأ الإجابة كصفحة؛ الموقع الذي يجيب بنموذجه مرة أخرى يتم نشره مرة أخرى بعد توقف قصير ومتزايد (<x14/>)، حتى <x15/>، ثم يرفض باسم الموقع (<x16/>). يقوم خادم المختبر بتشغيل مثل هذا الموقع على أسماء مضيفيه الحقيقية لاختبارات شاملة (<x17/>، <x18/>، <x19/>، <x20/>)."
+   "text": "يتبع الطلب الأول للتنزيل (<x1/>) عمليات إعادة التوجيه والصفحات التي تؤدي إلى ملف بنفسها (تحديث صفحة انتظار). المواقع التي لا تكون روابطها هي عنوان الملف لديها وحدة في <x2/> (Google Drive: <x3/>، صفحات مجلداتها المشتركة تقرأ هناك وتدرج بواسطة <x4/>؛ MediaFire: <x5/>؛ Rapidgator: <x6/>؛ LuluStream: <x7/>): تحول الرابط إلى عنوان الملف، وتقرأ صفحات الموقع الخاصة (نموذج تأكيد، زر تنزيل، صفحة خطأ)، وتسمي رفضها (<x8/>)، وحيث تنتهي صلاحية عناوين الملفات، الصفحة التي تعطي عنوانا جديدا (<x9/>، يطلب مرة أخرى عندما يواجه الاتصال عنوانا منتهي الصلاحية، مرة واحدة كحد أقصى لكل انتهاء صلاحية ولا يطلب مرة أخرى على الفور لعنوان رفضه بعد ذلك؛ صفحة Rapidgator هي علامة تبويب المستعرض التي جاء منها التنزيل، <x10/>)، مع وظائف خالصة تم اختبارها بدون شبكة. الصفحة التي يأتي ملفها مرة واحدة فقط بعد إرسال نموذجها (صفحة جودة LuluStream) تقول ذلك بـ <x11/>: <x12/> تنشر حقول هذا النموذج (<x13/>) مع طلبها التالي فقط وتقرأ الإجابة كصفحة؛ الموقع الذي يجيب بنموذجه مرة أخرى ينشر مرة أخرى بعد توقف قصير ومتزايد (<x14/>)، حتى <x15/>، ثم يرفض باسم الموقع (<x16/>). يلعب خادم المختبر دور هذا الموقع على أسماء مضيفيه الحقيقية لاختبارات شاملة (<x17/>، <x18/>، <x19/>، <x20/>)."
   },
   "fdc70071f8979731": {
    "source": "Warnings",

@@ -92,7 +92,12 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 @plural	{n} byte|{n} bytes	{n} బైట్|{n} బైట్‌లు
-#. count in the main window
+#. count in the Download video window
+#. the phone's Download video page: how many qualities and sounds the video offers
+#. {n} = a number (keep the braces as they are)
+#, machine
+@plural	{n} choice|{n} choices	{n} ఎంపిక|{n} ఎంపికలు
+#. count in the main window; count in phone.rs
 #. {n} = a number (keep the braces as they are)
 #, machine
 @plural	{n} download|{n} downloads	{n} డౌన్‌లోడ్|{n} డౌన్‌లోడ్‌లు
@@ -105,7 +110,7 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 @plural	{n} download selected|{n} downloads selected	{n} డౌన్‌లోడ్ ఎంపికైంది|{n} డౌన్‌లోడ్‌లు ఎంపికయ్యాయి
-#. count in the main window
+#. count in the main window; count in phone.rs
 #. {n} = a number (keep the braces as they are)
 #, machine
 @plural	{n} downloading|{n} downloading	{n} డౌన్‌లోడ్ అవుతోంది|{n} డౌన్‌లోడ్ అవుతున్నాయి
@@ -144,6 +149,11 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 @plural	{n} more file could not be deleted either.|{n} more files could not be deleted either.	మరో {n} ఫైల్‌ను కూడా తొలగించలేకపోయాము.|మరో {n} ఫైల్‌లను కూడా తొలగించలేకపోయాము.
+#. count in phone.rs
+#. the phone's summary card: how many unfinished downloads aren't running
+#. {n} = a number (keep the braces as they are)
+#, machine
+@plural	{n} paused|{n} paused	{n} పాజ్‌లో ఉంది|{n} పాజ్‌లో ఉన్నాయి
 #. count in the Add torrent window
 #. a number of peers (computers sharing a torrent), after where they came from
 #. {n} = a number (keep the braces as they are)
@@ -154,7 +164,7 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 @plural	{n} saved|{n} saved	{n} సేవ్ చేయబడ్డాయి|{n} సేవ్ చేయబడ్డాయి
-#. count in the main window
+#. count in the main window; count in phone.rs
 #. {n} = a number (keep the braces as they are)
 #, machine
 @plural	{n} selected|{n} selected	{n} ఎంపిక చేయబడింది|{n} ఎంపిక చేయబడ్డాయి
@@ -256,6 +266,11 @@
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 	&Start now	&ఇప్పుడే ప్రారంభించు
+#. text in a dialog box
+#. Certificate warning: appended to truncated SAN list; {n} = remaining names count
+#. {n} = a number (keep the braces as they are)
+#, machine
+	(+{n} more)	(+{n} మరిన్ని)
 #. text in the Options window
 #. under Download panels site exclusions list
 #, machine
@@ -377,7 +392,7 @@
 #. Options → Remote → aria2 RPC: the secret typed is too short or has spaces; {n} = the least number of characters
 #. {n} = a number (keep the braces as they are)
 #, machine
-	A secret needs at least {n} characters and no spaces: the one before stays.	రహస్యానికి కనీసం {n} అక్షరాలు ఉండాలి, ఖాళీలు ఉండకూడదు: మునుపటిది అలాగే ఉంటుంది.
+	A secret needs at least {n} characters and no spaces: the one before stays.	{n} అక్షరాల కంటే తక్కువ మరియు ఖాళీలు లేకుండా ఒక రహస్యం అవసరం: మునుపటిది అలాగే ఉంటుంది.
 #. text in errors.rs
 #. an error: a server on this computer redirected the download to the internet, which would not go through the chosen network adapter; {adapter} its name
 #, machine
@@ -414,7 +429,7 @@
 #. why the thumbnail-as-cover checkbox is greyed in Download video: the choice is the site's sound in a WebM file, which can't hold a picture
 #, machine
 	A WebM file can't hold a cover: choose M4A, MP3, Opus or FLAC	WebM ఫైల్‌లో కవర్‌ను ఉంచలేరు: M4A, MP3, Opus లేదా FLAC ఎంచుకోండి
-#. window title in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. window title in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phone.rs
 #, machine
 	About Mister Download Manager	Mister Download Manager గురించి
 #. text in whereis.rs
@@ -427,6 +442,11 @@
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
 #, machine
 	about {size}	సుమారు {size}
+#. text in phone.rs
+#. the phone's summary card: the time the running downloads still need, "about 24 min left"
+#. {time} = a time of day (keep the braces as they are)
+#, machine
+	about {time} left	సుమారు {time} మిగిలి ఉంది
 #. text in the Options window
 #. Options → Archives → Link grabber check box: Click'n'Load, a link site's button that sends its links to a program on this computer (port 9666, as JDownloader)
 #, machine
@@ -450,6 +470,9 @@
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Add a download (Add URL)	డౌన్‌లోడ్‌ను జోడించు (URLని జోడించు)
+#. window title in a dialog box
+#, machine
+	Add a link	లింక్‌ను జోడించండి
 #. message or event log entry in the main window
 #. title of the file dialog of View → Theme → Add a theme file
 #. title of the message when View → Theme → Add a theme file fails
@@ -477,6 +500,10 @@
 #. RSS feeds window: button that subscribes to the feed whose address is typed
 #, machine
 	Add feed	ఫీడ్‌ను జోడించు
+#. text in phone.rs
+#. the phone's main button: add a download by its address (opens Add a link)
+#, machine
+	Add link	లింక్‌ను జోడించండి
 #. text in playlistdlg.rs
 #. title of the question asked before a playlist adds many downloads
 #, machine
@@ -508,6 +535,11 @@
 #, machine
 	Add the extension to Safari	Safariకు ఎక్స్‌టెన్షన్‌ను జోడించండి
 #. text in extension.rs
+#. the "Add the extension" button's name for a screen reader; {name} = the browser
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	Add the extension to {name}	{name}కి పొడిగింపును జోడించండి
+#. text in extension.rs
 #, machine
 	Add the free extension: files you download in your browser come here, and videos get a Download button.	ఉచిత ఎక్స్‌టెన్షన్‌ను జోడించండి: మీ బ్రౌజర్‌లో మీరు డౌన్‌లోడ్ చేసే ఫైల్‌లు ఇక్కడికి వస్తాయి, మరియు వీడియోలకు డౌన్‌లోడ్ బటన్ వస్తుంది.
 #. text in the Add torrent window
@@ -528,7 +560,8 @@
 #. message or event log entry in the main window; window title in the Add torrent window
 #, machine
 	Add torrent	టొరెంట్‌ను జోడించు
-#. window title in the Add torrent window
+#. text in the Add torrent window
+#. Add trackers window title
 #, machine
 	Add trackers	ట్రాకర్‌లను జోడించండి
 #. text in playlistdlg.rs
@@ -561,8 +594,9 @@
 #. label in the preview pane: when the download was added to the list
 #, machine
 	Added:	జోడించబడింది:
-#. text in the Batch download window; text in a dialog box; label in the Options window; text in a download's progress window
+#. text in the Batch download window; text in a dialog box; label in the Options window; text in the Options window; text in a download's progress window
 #. noun: the web address (URL)
+#. column title: a paired device's network address
 #. column title: the web address (URL)
 #, machine
 	Address	చిరునామా
@@ -579,6 +613,7 @@
 #, machine
 	Address typed	చిరునామా టైప్ చేయబడింది
 #. text in the Options window; text in preview.rs; text in a download's Properties window
+#. Options → Remote → aria2 RPC: label before the address programs are given
 #. Options → DNS over HTTPS: label before the server's https:// address
 #, machine
 	Address:	చిరునామా:
@@ -614,7 +649,7 @@
 #. a country's name (where a download's server is)
 #, machine
 	Algeria	అల్జీరియా
-#. text in remote.rs
+#. text in phone.rs; text in remote.rs
 #. remote control page (on a phone): tab: every download
 #, machine
 	All	అన్నీ
@@ -624,6 +659,10 @@
 #. message or event log entry in the main window; text in standard windows
 #, machine
 	All files	అన్ని ఫైల్‌లు
+#. text in phone.rs
+#. the phone's Settings page: opens the whole Options window
+#, machine
+	All options	అన్ని ఎంపికలు
 #. text in helpers.rs
 #, machine
 	All set: on a page with a video, use Tasks → Download video from a page.	అన్నీ సిద్ధంగా ఉన్నాయి: వీడియో ఉన్న పేజీలో, టాస్క్‌లు → పేజీ నుండి వీడియోను డౌన్‌లోడ్ చేయిని ఉపయోగించండి.
@@ -672,7 +711,7 @@
 #. text in the Options window
 #. Options → Remote → aria2 RPC check box: also take calls from other devices, on the addresses chosen in Remote's "Listen on"
 #, machine
-	Also from the local network (Remote's Listen on)	స్థానిక నెట్‌వర్క్ నుండి కూడా (రిమోట్ యొక్క వినండి)
+	Also from the local network (Remote's Listen on)	స్థానిక నెట్‌వర్క్ నుంచీ కూడా (రిమోట్‌లోని వినే చిరునామాలు)
 #. checkbox in the Options window
 #, machine
 	Also take files the browser would open (PDF, music, video)	బ్రౌజర్ తెరిచే ఫైల్‌లను కూడా డౌన్‌లోడ్ చేయండి (PDF, సంగీతం, వీడియో)
@@ -850,6 +889,10 @@
 #, machine
 	Asking...	అడుగుతోంది...
 #. text in the Download video window
+#. the phone's Download video page: the tab of the choices that are the sound alone
+#, machine
+	Audio only	ఆడియో మాత్రమే
+#. text in the Download video window
 #. a choice in the Download video window: only the sound; {type} is MP3, M4A…
 #, machine
 	Audio only {type}	ఆడియో మాత్రమే {type}
@@ -892,7 +935,7 @@
 #. a country's name (where a download's server is)
 #, machine
 	Azerbaijan	అజర్‌బైజాన్
-#. button in setup.rs
+#. text in phone.rs; button in setup.rs
 #. button of the first start's setup window: the step before
 #, machine
 	Back	వెనుకకు
@@ -993,8 +1036,9 @@
 #. the trailing ... means it opens a window: keep it
 #, machine
 	Browse...	బ్రౌజ్ చేయండి...
-#. text in the Options window
+#. text in the Options window; text in phone.rs
 #. Site rules: column title: "Yes" when the rule asks the way a browser connects from the first request
+#. the phone's bottom bar: the page of the app's own web browser
 #, machine
 	Browser	బ్రౌజర్
 #. text in setup.rs
@@ -1057,7 +1101,7 @@
 #. a country's name (where a download's server is)
 #, machine
 	Canada	కెనడా
-#. button in the Batch download window; button in categories.rs; text in the Checksum window; button in a dialog box; button in extracting archives (a download's log, the Archive password window); button in the Find window; button in gallerydlg.rs; text in the Link grabber window; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in langpick.rs; button in the Options window; button in a download's progress window; text in remote.rs; button in the Scheduler window; button in the Add torrent window; button in traypanel.rs; button in the Download video window; text in zippreview.rs
+#. button in the Batch download window; button in categories.rs; text in the Checksum window; button in a dialog box; text in a dialog box; button in extracting archives (a download's log, the Archive password window); button in the Find window; button in gallerydlg.rs; text in the Link grabber window; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in langpick.rs; button in the Options window; button in a download's progress window; text in a download's progress window; text in remote.rs; button in the Scheduler window; button in softgl.rs; button in the Add torrent window; button in traypanel.rs; text in the Download video window; text in zippreview.rs
 #. button: stop downloading the update
 #, machine
 	Cancel	రద్దు చేయి
@@ -1093,6 +1137,7 @@
 #, machine
 	Categories, file types, folders	వర్గాలు, ఫైల్ రకాలు, ఫోల్డర్‌లు
 #. text in a dialog box; text in the Options window; text in remote.rs
+#. noun: label before the list of categories
 #. remote control page (on a phone): label of the category choice for a new download
 #, machine
 	Category	వర్గం
@@ -1302,7 +1347,7 @@
 #. text in the Options window
 #, machine
 	Clock:	గడియారం:
-#. text in archtest.rs; text in the Checksum window; text in the main window (menus, toolbar, Categories pane); button in crashui.rs; button in a dialog box; button in extension.rs; button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in helpers.rs; button in the download list; button in the Options window; button in rssdlg.rs; button in setup.rs; button in torrentfiles.rs; text in traypanel.rs; text in standard windows
+#. text in archtest.rs; text in the Checksum window; text in the main window (menus, toolbar, Categories pane); button in crashui.rs; button in a dialog box; button in extension.rs; button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in helpers.rs; button in the download list; button in the Options window; text in phone.rs; button in rssdlg.rs; button in setup.rs; button in torrentfiles.rs; text in traypanel.rs; text in standard windows
 #. both verbs: Verify = check the file now; Close = close the window
 #. tooltip of the × that closes the Categories pane
 #. verb: closes this window
@@ -1314,6 +1359,10 @@
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Close a menu or dialog	మెనూ లేదా డైలాగ్‌ను మూసివేయండి
+#. text in a dialog box
+#. Certificate warning: the certificate's subject Common Name (CN)
+#, machine
+	CN: {cn}	CN: {cn}
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1405,13 +1454,17 @@
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Connection...	కనెక్షన్ సెట్టింగ్‌లు...
-#. text in the Options window
+#. text in the Options window; text in a download's progress window
 #. Site rules: column title: the number of connections (empty: the default)
 #, machine
 	Connections	కనెక్షన్‌లు
 #. page title in the Options window
 #, machine
 	Connections and Limits	కనెక్షన్‌లు మరియు పరిమితులు
+#. text in phone.rs
+#. the phone's Settings page: how many connections a download opens
+#, machine
+	Connections per download	డౌన్‌లోడ్‌కు కనెక్షన్‌లు
 #. text in the Options window
 #, machine
 	Connections:	కనెక్షన్‌లు:
@@ -1451,6 +1504,9 @@
 #. Options → Remote → aria2 RPC button: copy the secret
 #, machine
 	Copy secret	రహస్యాన్ని కాపీ చేయండి
+#. text in a download's progress window
+#, machine
+	Copy the address	చిరునామాను కాపీ చేయండి
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -1637,6 +1693,10 @@
 #. column title: a paired phone's or computer's name
 #, machine
 	Device	పరికరము
+#. text in the Options window
+#. Options → Remote → Send to devices: label above the list of devices this MDM sends to
+#, machine
+	Devices this MDM sends to:	ఈ MDM పంపే పరికరాలు:
 #. text in the Add torrent window
 #. the DHT (finding peers without trackers) is turned off in Torrent settings
 #, machine
@@ -1716,7 +1776,7 @@
 #. button (short): move the account down the list
 #, machine
 	Down	కిందకు
-#. button in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in softgl.rs
 #, machine
 	Download	డౌన్‌లోడ్
 #. message or event log entry in the main window
@@ -1756,7 +1816,8 @@
 #. button in a dialog box
 #, machine
 	Download Later	తర్వాత డౌన్‌లోడ్ చేయండి
-#. window title in a dialog box
+#. text in a dialog box; window title in a dialog box
+#. the phone's Add a link sheet: adds the download to the main queue without starting it
 #, machine
 	Download later	తర్వాత డౌన్‌లోడ్ చేయండి
 #. window title in a dialog box; text in the Options window; checkbox in the Options window; text in the Scheduler window
@@ -1768,7 +1829,7 @@
 #. {mb} = a number of megabytes; {hours} = a number of hours (keep the braces as they are)
 #, machine
 	Download no more than {mb} MBytes\nevery {hours} hours	{mb} MB కంటే ఎక్కువ డౌన్‌లోడ్ చేయవద్దు\nప్రతి {hours} గంటలకు
-#. button in gallerydlg.rs; button in the Add torrent window; button in the Download video window
+#. button in gallerydlg.rs; button in the Add torrent window; text in the Download video window
 #, machine
 	Download Now	ఇప్పుడే డౌన్‌లోడ్ చేయండి
 #. window title in the Options window
@@ -1805,6 +1866,11 @@
 #. the headline of the first start's helpers window
 #, machine
 	Download videos from YouTube and 1,000+ sites	YouTube మరియు 1,000+ సైట్‌ల నుండి వీడియోలను డౌన్‌లోడ్ చేయండి
+#. text in the Download video window
+#. the phone's Download video page: its go button; {choice} the quality ("1080p") or the sound's kind, {size} its size
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#, machine
+	Download {choice} · {size}	{choice} · {size} డౌన్‌లోడ్ చేయండి
 #. text in the Scheduler window
 #. {files} is a number box (with up/down arrows), drawn where it stands in the translation
 #, machine
@@ -1881,7 +1947,7 @@
 #. Helpers: a newer version of a helper is being downloaded; {percent} = how far, a number
 #, machine
 	Downloading the update... {percent}%	నవీకరణను డౌన్‌లోడ్ చేస్తోంది... {percent}%
-#. text in the download list; text in the Options window
+#. text in the download list; text in the Options window; text in phone.rs
 #. tab title: download settings
 #, machine
 	Downloads	డౌన్‌లోడ్‌లు
@@ -2050,6 +2116,7 @@
 #, machine
 	Eritrea	ఎరిట్రియా
 #. text in a dialog box; item in the Categories tree in the download list; value in a column's filter list in the download list; text in the download list (sizes, speeds, status); text in a download's progress window; text in remote.rs
+#. in Download File Info, where the size goes: the address didn't answer
 #. a download's status (state it is in, not a command)
 #. a download's status (state it is in, not a command): it failed
 #, machine
@@ -2077,7 +2144,7 @@
 #. text in the Options window
 #. Options → Remote → aria2 RPC, at the bottom: what programs can and can't do
 #, machine
-	Every call needs the secret. Programs can add, pause and remove downloads and see the list; they never run anything on this computer.	ప్రతి కాల్‌కూ రహస్యం అవసరం. ప్రోగ్రామ్‌లు డౌన్‌లోడ్‌లను జోడించవచ్చు, పాజ్ చేయవచ్చు, తీసివేయవచ్చు, జాబితాను చూడవచ్చు; ఈ కంప్యూటర్‌లో మాత్రం ఏదీ అమలు చేయలేవు.
+	Every call needs the secret. Programs can add, pause and remove downloads and see the list; they never run anything on this computer.	ప్రతి కాల్‌కు రహస్యం అవసరం. ప్రోగ్రామ్‌లు డౌన్‌లోడ్‌లను జోడించవచ్చు, పాజ్ చేయవచ్చు మరియు తీసివేయవచ్చు మరియు జాబితాను చూడవచ్చు; అవి ఈ కంప్యూటర్‌లో ఎప్పటికీ ఏమీ అమలు చేయవు.
 #. text in the Options window
 #. Options → Network adapter: every connection goes out through the chosen adapter, from this address (none goes another way); {ip} its address
 #, machine
@@ -2286,7 +2353,7 @@
 #. the trailing ... means it opens a window: keep it
 #, machine
 	Files...	ఫైల్‌లు...
-#. button in the Find window
+#. button in the Find window; text in phone.rs
 #. verb: button that starts the search
 #, machine
 	Find	కనుగొను
@@ -2399,6 +2466,10 @@
 #. remote control page (on a phone): question before unpairing this phone
 #, machine
 	Forget this device? It needs a new code to connect again.	ఈ పరికరాన్ని మర్చిపోవాలా? మళ్లీ కనెక్ట్ చేయడానికి దీనికి కొత్త కోడ్ అవసరం.
+#. text in the Options window
+#. Options → Remote → Send to devices: label above the list of MDMs found on the local network (not paired yet)
+#, machine
+	Found on this network:	ఈ నెట్‌వర్క్‌లో కనుగొనబడినవి:
 #. text in the Scheduler window
 #. Friday, as short as a calendar's column head (two letters in English)
 #, machine
@@ -2442,6 +2513,7 @@
 	from a page (yt-dlp)	పేజీ నుండి (yt-dlp)
 #. message or event log entry in the main window
 #. where a download came from (its Properties): a phone or computer paired in Options → Remote
+#. where a download came from (its Properties): a file a paired phone or computer handed over
 #, machine
 	from a paired device	జత చేసిన పరికరం నుండి
 #. message or event log entry in the main window
@@ -2462,7 +2534,7 @@
 #. text in aria2.rs
 #. where a download came from (its Properties): a program that speaks aria2's RPC (AriaNg, a browser add-on, a script)
 #, machine
-	from an aria2 program	aria2 ప్రోగ్రామ్ నుండి
+	from an aria2 program	ఒక aria2 ప్రోగ్రామ్ నుండి
 #. option (radio button) in the Options window
 #. Options → Sites Logins → Cookies for video sites: read the cookies of the browser chosen in the list after it
 #, machine
@@ -2636,7 +2708,7 @@
 #. a country's name (where a download's server is)
 #, machine
 	Heard Island and McDonald Islands	హెర్డ్ ఐలాండ్ మరియు మెక్‌డొనాల్డ్ ఐలాండ్స్
-#. button in the Options window
+#. button in the Options window; text in phone.rs
 #. noun: button that opens the help
 #, machine
 	Help	సహాయం
@@ -2644,7 +2716,7 @@
 #. window title: where MDM takes its helper programs (yt-dlp, ffmpeg, gallery-dl) from
 #, machine
 	Helpers	సహాయకులు
-#. text in errors.rs; button in gallerydlg.rs; button in the Download video window
+#. text in errors.rs; button in gallerydlg.rs; text in the Download video window
 #. button in Download video: where MDM takes yt-dlp and ffmpeg from
 #. the trailing ... means it opens a window: keep it
 #, machine
@@ -2695,6 +2767,11 @@
 #. button in the browser extension's window, on Safari's row: open the steps that turn the extension on
 #, machine
 	How to Add	ఎలా జోడించాలి
+#. text in extension.rs
+#. the "How to Add" button's name for a screen reader; {name} = the browser (Apple Safari)
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	How to Add the extension to {name}	{name}కి పొడిగింపును ఎలా జోడించాలి
 #. text in the Scheduler window
 #. link after why the computer can't be woken (Linux, macOS): opens the guide's page that shows how an administrator can allow it
 #, machine
@@ -2735,6 +2812,10 @@
 #. Options → DNS settings: checkbox: when the chosen DNS can't be reached, use the system's instead
 #, machine
 	If it can't be reached, use the system's DNS	దాన్ని చేరుకోలేకపోతే, సిస్టమ్ DNSని ఉపయోగించండి
+#. text in extension.rs
+#. under "macOS keeps Mister Download Manager out of …'s folder" (Test browser integration, the browser extension's window): how to allow it. The quoted words and System Settings → Privacy & Security → Full Disk Access are macOS's own: use Apple's words in this language, or keep the English ones when unsure
+#, machine
+	If macOS asks whether it may access data from other apps, allow it. Or turn on Mister Download Manager in System Settings → Privacy & Security → Full Disk Access. Then press Set it up.	ఇతర యాప్‌ల నుండి డేటాను యాక్సెస్ చేయడానికి macOS అడిగితే, అనుమతించండి. లేదా సిస్టమ్ సెట్టింగ్‌లు → గోప్యత & భద్రత → పూర్తి డిస్క్ యాక్సెస్ లో Mister Download Managerని ఆన్ చేయండి. ఆపై సెటప్ చేయండి నొక్కండి.
 #. text in errors.rs
 #. what to do when a helper's server couldn't be reached; {proxy} = the Options tab Proxy / Socks; {name} = yt-dlp, ffmpeg or gallery-dl; {helpers} and {other} = the buttons Helpers and Use another program
 #. {name} = a file name (keep the braces as they are)
@@ -2861,11 +2942,21 @@
 #. a country's name (where a download's server is)
 #, machine
 	Israel	ఇజ్రాయెల్
+#. text in a dialog box
+#. Certificate warning: the certificate's issuer (CA or signer)
+#, machine
+	Issuer: {issuer}	జారీచేసేవారు: {issuer}
+#. text in the Options window
+#, machine
+	It could not be paired.	దీనిని జత చేయలేకపోయింది.
 #. text in the Options window
 #. Options → Remote → Status: it could not start; {error} = the system's reason
 #. {error} = an error message (keep the braces as they are)
 #, machine
 	It could not start: {error}	ఇది ప్రారంభం కాలేదు: {error}
+#. message or event log entry in the main window
+#, machine
+	it does not answer. Check that MDM runs there, on the same network.	అది సమాధానం ఇవ్వడం లేదు. MDM అదే నెట్‌వర్క్‌లో నడుస్తుందో లేదో తనిఖీ చేయండి.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
@@ -2878,6 +2969,10 @@
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
 	it is not an archive MDM extracts	అది MDM సంగ్రహించే ఆర్కైవ్ రకం కాదు
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: the address isn't on the local network
+#, machine
+	it is not on the local network.	అది స్థానిక నెట్‌వర్క్‌లో లేదు.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
@@ -2885,7 +2980,10 @@
 #. text in the Options window
 #. Options → Remote → aria2 RPC: on, but it has no secret yet
 #, machine
-	It needs a secret first.	దీనికి ముందుగా ఒక రహస్యం అవసరం.
+	It needs a secret first.	దీనికి ముందు ఒక రహస్యం అవసరం.
+#. text in the Options window
+#, machine
+	It shows no code now. Click Pair a device there first.	ఇప్పుడు అది కోడ్‌ను చూపడం లేదు. ముందుగా అక్కడ పరికరాన్ని జత చేయండి క్లిక్ చేయండి.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted in place (after "Couldn't extract {name}: "); {folder} holds the files extracted so far
 #, machine
@@ -2894,6 +2992,10 @@
 #. Torrent settings, under "Find peers on the local network"
 #, machine
 	It tells the computers on your network which torrents you have.	మీ నెట్‌వర్క్‌లోని కంప్యూటర్‌లకు మీరు ఏ టొరెంట్‌లను కలిగి ఉన్నారో ఇది తెలియజేస్తుంది.
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: the device unpaired this computer
+#, machine
+	it unpaired this computer. Pair it again to send to it.	అది ఈ కంప్యూటర్‌తో జతను రద్దు చేసింది. దానికి పంపడానికి మళ్లీ జత చేయండి.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: ")
 #, machine
@@ -2915,6 +3017,13 @@
 #. RSS feeds window: in the empty list of articles of a feed not read yet
 #, machine
 	Its articles show here once the feed is read.	ఫీడ్ చదివిన తర్వాత దాని కథనాలు ఇక్కడ కనిపిస్తాయి.
+#. message or event log entry in the main window
+#, machine
+	its certificate changed since it was paired. Pair it again if you trust it.	అది జత చేయబడినప్పటి నుండి దాని సర్టిఫికేట్ మారింది. మీరు దానిని విశ్వసిస్తే మళ్లీ జత చేయండి.
+#. text in the Options window
+#. Options → Remote → Send to devices: the device's certificate is not the one expected
+#, machine
+	Its certificate is not the one expected. Pair it again from its own code.	దాని సర్టిఫికేట్ ఆశించిన సర్టిఫికేట్ కాదు. దాని స్వంత కోడ్‌ను ఉపయోగించి మళ్లీ జత చేయండి.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted in place (after "Couldn't extract {name}: "); HatchZip took its files out (the archive is gone), but moving them stopped: {to} holds those moved, {left} the others, {error} the system's reason
 #. {error} = an error message (keep the braces as they are)
@@ -3038,7 +3147,7 @@
 #. a country's name (where a download's server is)
 #, machine
 	Kyrgyzstan	కిర్గిజిస్తాన్
-#. text in langpick.rs; text in setup.rs
+#. text in langpick.rs; text in phone.rs; text in setup.rs
 #. window title (the interface language)
 #, machine
 	Language	భాష
@@ -3088,7 +3197,7 @@
 #. checkbox in the Options window
 #. Options → Remote → aria2 RPC check box: web pages of other sites may call it (AriaNg opened in a browser tab); they still need the secret
 #, machine
-	Let web pages use it (AriaNg in a browser tab)	వెబ్ పేజీలు దీనిని ఉపయోగించడానికి అనుమతించండి (బ్రౌజర్ ట్యాబ్‌లో AriaNg)
+	Let web pages use it (AriaNg in a browser tab)	వెబ్ పేజీలు దీన్ని ఉపయోగించడానికి అనుమతించండి (బ్రౌజర్ ట్యాబ్‌లో AriaNg)
 #. text in helpers.rs
 #. Video helpers: what the JavaScript runtime is for, after its name (yt-dlp is a program's name)
 #, machine
@@ -3201,11 +3310,15 @@
 #. noun: the user name and password section
 #, machine
 	Login	లాగిన్
+#. text in phone.rs
+#. the phone's Settings page: the theme
+#, machine
+	Look	రూపం
 #. checkbox in the Options window
 #. Options → Archives → Link grabber check box (IDM's Download all links looks every link up)
 #, machine
 	Look links up when they arrive (name, size, online)	లింక్‌లు వచ్చినప్పుడు వాటిని చూడండి (పేరు, పరిమాణం, ఆన్‌లైన్)
-#. text in the Add torrent window; button in the Download video window
+#. text in the Add torrent window; text in the Download video window
 #, machine
 	Look up	వెతకండి
 #. text in the Options window
@@ -3529,7 +3642,8 @@
 #. crash report window heading: MDM crashed and is gone
 #, machine
 	Mister Download Manager closed unexpectedly	Mister Download Manager అనుకోకుండా మూసివేయబడింది
-#. window title in the Options window
+#. text in the Options window
+#. window title: the Options window
 #, machine
 	Mister Download Manager Configuration	Mister Download Manager కాన్ఫిగరేషన్
 #. text in crashui.rs
@@ -3615,6 +3729,9 @@
 #. remote control page (on a phone): its menu's button
 #, machine
 	More	మరిన్ని
+#. text in phone.rs
+#, machine
+	More options	మరిన్ని ఎంపికలు
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -3838,7 +3955,7 @@
 #. a country's name (where a download's server is)
 #, machine
 	Niue	నియూ
-#. button in a dialog box; text in a download's progress window
+#. button in a dialog box; text in a dialog box; text in a download's progress window
 #, machine
 	No	లేదు
 #. text in the Options window
@@ -4073,7 +4190,7 @@
 #. Link grabber, a link's status: a web page sent it (Click'n'Load), so it isn't looked up (name, size, online) before it is added
 #, machine
 	Not looked up	చూడబడలేదు
-#. text in cnl.rs
+#. text in cnl.rs; button in softgl.rs
 #. button in the Click'n'Load window: refuse these links, ask again next time
 #, machine
 	Not now	ఇప్పుడొద్దు
@@ -4114,6 +4231,10 @@
 #. text in the Options window
 #, machine
 	Note: These settings don't relate to queue processing	గమనిక: ఈ సెట్టింగ్‌లు క్యూ ప్రాసెసింగ్‌కు సంబంధించినవి కావు
+#. text in the Options window
+#. Options → Remote → Send to devices: nothing answered at the address
+#, machine
+	Nothing answers there. Check that its remote control is on, on the same network.	అక్కడ ఏదీ సమాధానం ఇవ్వడం లేదు. దాని రిమోట్ కంట్రోల్ ఆన్‌లో ఉందో లేదో, అది అదే నెట్‌వర్క్‌లో ఉందో లేదో తనిఖీ చేయండి.
 #. message or event log entry in the main window
 #, machine
 	Nothing to download in {item}: drop links, a .torrent file, or a list of addresses (.txt, .ef2).	{item}లో డౌన్‌లోడ్ చేయడానికి ఏమీ లేదు: లింక్‌లు, .torrent ఫైల్ లేదా చిరునామాల జాబితాను (.txt, .ef2) ఇక్కడ వదలండి.
@@ -4150,7 +4271,7 @@
 #. text in the Options window
 #. Options → Remote → aria2 RPC: it is off (the default)
 #, machine
-	Off: no program can send downloads this way.	ఆఫ్: ఈ విధంగా ఏ ప్రోగ్రామ్ డౌన్‌లోడ్‌లను పంపదు.
+	Off: no program can send downloads this way.	ఆఫ్: ఏ ప్రోగ్రామ్ కూడా ఈ విధంగా డౌన్‌లోడ్‌లను పంపలేదు.
 #. text in the Options window
 #. Options → Remote → Status: the remote control is off
 #, machine
@@ -4166,7 +4287,7 @@
 #. Link grabber, a link's status: the server hasn't the file; {status} is the HTTP code (404)
 #, machine
 	Offline ({status})	ఆఫ్‌లైన్ ({status})
-#. button in the Batch download window; button in categories.rs; text in the Checksum window; button in a dialog box; text in extracting archives (a download's log, the Archive password window); text in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in langpick.rs; button in the Options window; button in a download's Properties window; button in the Scheduler window; button in the Add torrent window; text in zippreview.rs
+#. button in the Batch download window; button in categories.rs; text in the Checksum window; button in a dialog box; text in a dialog box; text in extracting archives (a download's log, the Archive password window); text in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in langpick.rs; button in the Options window; button in a download's Properties window; button in the Scheduler window; button in softgl.rs; button in the Add torrent window; text in zippreview.rs
 #, machine
 	OK	సరే
 #. text in countries.rs
@@ -4176,7 +4297,7 @@
 #. text in the Options window
 #. Options → Remote → aria2 RPC: on; {address} = the address programs are given (http://127.0.0.1:6800/jsonrpc)
 #, machine
-	On at {address}	{address} వద్ద ఆన్‌లో ఉంది
+	On at {address}	{address} వద్ద ఆన్ చేయండి
 #. text in the Scheduler window
 #. the Scheduler, under "Wake the computer to run this queue" (Windows): its power option "Allow wake timers" is off, on battery
 #, machine
@@ -4270,9 +4391,10 @@
 #. verb: opens the file
 #, machine
 	Open	తెరువు
-#. button in crashui.rs; button in a dialog box; text in a dialog box; button in torrentfiles.rs
+#. button in crashui.rs; button in a dialog box; text in a dialog box; text in a download's progress window; button in torrentfiles.rs
 #. crash report window button: show the report's file in its folder
 #. title of the message when the folder of a downloaded file can't be shown
+#. button that opens the folder the download is saved in
 #. button that opens the torrent's containing folder in the file manager
 #, machine
 	Open folder	ఫోల్డర్‌ను తెరవండి
@@ -4297,6 +4419,11 @@
 #. step 1 of turning on the Safari extension
 #, machine
 	Open Safari.	Safariను తెరవండి.
+#. text in phone.rs
+#. a finished download's own button in the phone's list; {name} its file's name
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	Open the folder of {name}	{name} ఫోల్డర్‌ను తెరవండి
 #. text in the Scheduler window
 #, machine
 	Open the following file when done	పూర్తయిన తర్వాత కింది ఫైల్‌ను తెరవండి
@@ -4324,7 +4451,7 @@
 #. the trailing ... means it opens a window: keep it
 #, machine
 	Open with...	దీనితో తెరువు...
-#. message or event log entry in the main window; text in the tray icon's menu
+#. message or event log entry in the main window; text in phone.rs; text in the tray icon's menu
 #. plural noun: opens the Options window (settings)
 #, machine
 	Options	ఎంపికలు
@@ -4363,7 +4490,8 @@
 #. text in gallerydlg.rs; text in the Download video window
 #, machine
 	Page address	పేజీ చిరునామా
-#. text in remote.rs
+#. button in the Options window; text in remote.rs
+#. button: pair with the device whose address and code are typed
 #. remote control page (on a phone): button: pair this phone with MDM
 #, machine
 	Pair	జత చేయి
@@ -4388,6 +4516,11 @@
 #. Options → Remote: label above the list of paired phones and computers
 #, machine
 	Paired devices:	జత చేసిన పరికరాలు:
+#. text in the Options window
+#. Options → Remote → Send to devices: pairing is going on
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Pairing...	జత చేస్తోంది...
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -4425,6 +4558,10 @@
 #. Site rule: label before the proxy's password, beside its user name
 #, machine
 	Password:	పాస్‌వర్డ్:
+#. text in a dialog box
+#. verb: a button that puts the clipboard's text in the box beside it
+#, machine
+	Paste	పేస్ట్ చేయండి
 #. text in the Add torrent window
 #. "Look up" is the button that reads the torrent: use its translation
 #, machine
@@ -4450,6 +4587,10 @@
 #. remote control page (on a phone): button: pause a download
 #, machine
 	Pause	పాజ్ చేయండి
+#. text in phone.rs
+#. the phone's summary card: a button that pauses every running download
+#, machine
+	Pause all	అన్నింటినీ పాజ్ చేయండి
 #. text in the download list (sizes, speeds, status)
 #. tooltip of the greyed Move button in File Properties
 #, machine
@@ -4458,6 +4599,11 @@
 #. tooltip of File Properties' greyed Connection... button while the download runs
 #, machine
 	Pause the download to change how it connects	కనెక్ట్ అయ్యే విధానాన్ని మార్చడానికి డౌన్‌లోడ్‌ను పాజ్ చేయండి
+#. text in phone.rs
+#. a download's own button in the phone's list; {name} its file's name
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	Pause {name}	{name}ని పాజ్ చేయండి
 #. text in a download's progress window
 #. a download's status (state it is in, not a command): stopped for now
 #, machine
@@ -4542,6 +4688,10 @@
 #. tooltip of the greyed Preview button in Download File Info
 #, machine
 	Preview isn't available yet	ప్రివ్యూ ఇంకా అందుబాటులో లేదు
+#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phone.rs
+#. About's link: the website's privacy policy (what MDM sends and keeps)
+#, machine
+	Privacy policy	గోప్యతా విధానం
 #. message or event log entry in the main window
 #. title of the notice shown once, the first time a download comes from a browser's private (incognito) window
 #, machine
@@ -4561,7 +4711,7 @@
 #. text in the Options window
 #. Options → Remote → aria2 RPC: what it does; AriaNg and aria2 are programs' names
 #, machine
-	Programs made for aria2 (AriaNg, browser add-ons that send downloads to aria2, scripts) can send their downloads to MDM. Give them the address and the secret below.	aria2 కోసం రూపొందించిన ప్రోగ్రామ్‌లు (AriaNg, డౌన్‌లోడ్‌లను aria2కి పంపే బ్రౌజర్ యాడ్-ఆన్‌లు, స్క్రిప్ట్‌లు) వాటి డౌన్‌లోడ్‌లను MDMకి పంపగలవు. వాటికి దిగువన ఉన్న చిరునామా మరియు రహస్యాన్ని ఇవ్వండి.
+	Programs made for aria2 (AriaNg, browser add-ons that send downloads to aria2, scripts) can send their downloads to MDM. Give them the address and the secret below.	aria2 కోసం తయారు చేయబడిన ప్రోగ్రామ్‌లు (AriaNg, aria2కి డౌన్‌లోడ్‌లను పంపే బ్రౌజర్ యాడ్-ఆన్‌లు, స్క్రిప్ట్‌లు) వాటి డౌన్‌లోడ్‌లను MDMకి పంపగలవు. వాటికి దిగువన ఉన్న చిరునామా మరియు రహస్యాన్ని ఇవ్వండి.
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Properties of the selected download	ఎంచుకున్న డౌన్‌లోడ్ ప్రాపర్టీలు
@@ -4634,7 +4784,7 @@
 #. remote control page (on a phone): a download's state: added, waiting to start
 #, machine
 	Queued	క్యూలో ఉంది
-#. item in the Categories tree in the main window; text in the Scheduler window
+#. item in the Categories tree in the main window; text in phone.rs; text in the Scheduler window
 #. plural noun: the download queues
 #, machine
 	Queues	క్యూలు
@@ -4684,6 +4834,10 @@
 #. column title: how much came from the peer
 #, machine
 	Received	స్వీకరించబడింది
+#. message or event log entry in the main window
+#. a download's event log: its file was handed over by a paired phone or computer; {device} = its name
+#, machine
+	Received from {device}	{device} నుండి స్వీకరించబడింది
 #. text in a download's progress window
 #. the trailing ... means it is still going on: keep it
 #, machine
@@ -4771,6 +4925,9 @@
 #. noun: label before the new file or folder name in Add torrent
 #, machine
 	Rename	పేరు మార్చు
+#. text in a dialog box
+#, machine
+	Rename the file	ఫైల్‌ను పేరు మార్చండి
 #. text in the Batch download window
 #. group box title: what the * in the address is replaced with (numbers or letters)
 #, machine
@@ -4806,6 +4963,11 @@
 #. link after "Download complete is snoozed until 14:30": ends the snooze now
 #, machine
 	Resume now	ఇప్పుడే పునఃప్రారంభించండి
+#. text in phone.rs
+#. a download's own button in the phone's list; {name} its file's name
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	Resume {name}	{name}ని పునఃప్రారంభించండి
 #. message or event log entry in the main window
 #. event log entry, past tense: the download resumed (just now)
 #, machine
@@ -4900,13 +5062,19 @@
 #. text in a dialog box
 #, machine
 	Save As	ఇలా సేవ్ చేయండి
+#. text in a download's progress window
+#. label on the phone's download page: where the file is saved
+#, machine
+	Save as	ఇలా సేవ్ చేయండి
 #. text in the Options window
 #. Options → Save to, a check box: new downloads of every category go to General's folder; {category} is General's name
 #. {category} = a category name such as "Music" (keep the braces as they are)
 #, machine
 	Save every download in "{category}" category's folder	ప్రతి డౌన్‌లోడ్‌ను "{category}" వర్గం యొక్క ఫోల్డర్‌లో సేవ్ చేయండి
-#. text in gallerydlg.rs; text in the Options window; text in the Add torrent window; text in the Download video window
+#. text in a dialog box; text in gallerydlg.rs; text in the Options window; text in phone.rs; text in the Add torrent window; text in the Download video window
+#. the phone's Add a link sheet: where the file is saved
 #. tab title: where downloads are saved
+#. the phone's Settings page: the folder downloads are saved to
 #, machine
 	Save to	సేవ్ చేసే స్థలం
 #. group box title in the Options window
@@ -4945,6 +5113,9 @@
 #. noun: opens the Scheduler (the tool that starts queues on time)
 #, machine
 	Scheduler	షెడ్యూలర్
+#. text in phone.rs
+#, machine
+	Search downloads	డౌన్‌లోడ్‌లను శోధించండి
 #. text in langpick.rs
 #, machine
 	Search:	శోధన:
@@ -4963,7 +5134,7 @@
 #. the preview pane when no download is selected, under its title
 #, machine
 	Select a download to see its picture and details here.	దాని చిత్రం మరియు వివరాలను ఇక్కడ చూడటానికి డౌన్‌లోడ్‌ను ఎంచుకోండి.
-#. button in playlistdlg.rs; button in the Add torrent window; text in torrentfiles.rs; text in zippreview.rs
+#. text in phone.rs; button in playlistdlg.rs; button in the Add torrent window; text in torrentfiles.rs; text in zippreview.rs
 #. button in Download video for a playlist: tick every video
 #, machine
 	Select all	అన్నింటినీ ఎంచుకోండి
@@ -5000,6 +5171,10 @@
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
 #, machine
 	Selected: {files}, {size}	ఎంచుకున్నవి: {files}, {size}
+#. text in the Options window
+#. Options → Remote → Send to devices: what the window does; "Remote" and "Pair a device" are MDM's page and button on the other device
+#, machine
+	Send downloads to a phone or another computer with MDM on this network. On it, turn on Remote and click Pair a device, then type its code here.	ఈ నెట్‌వర్క్‌లో MDM ఉన్న ఫోన్ లేదా మరొక కంప్యూటర్‌కు డౌన్‌లోడ్‌లను పంపండి. ఆ పరికరంలో రిమోట్‌ను ఆన్ చేసి, పరికరాన్ని జత చేయండి క్లిక్ చేసి, ఆపై దాని కోడ్‌ను ఇక్కడ టైప్ చేయండి.
 #. text in crashui.rs
 #. crash report window button: open GitHub's crash report form filled in
 #, machine
@@ -5007,6 +5182,24 @@
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Send this to a friend:	దీన్ని స్నేహితుడికి పంపండి:
+#. text in a dialog box; text in the Download video window
+#. Download File Info's button: a menu of the paired phones and computers to send this download to
+#. Download video's button: a menu of the paired phones and computers to send the video to (it is downloaded here first, then its file is sent)
+#, machine
+	Send to	దీనికి పంపండి
+#. message or event log entry in the main window
+#. title of the message saying what Send to device did
+#, machine
+	Send to device	పరికరాన్ని పంపండి
+#. window title in the Options window
+#. window title: Options → Remote → Send to devices...
+#, machine
+	Send to devices	పరికరాన్ని పంపండి
+#. button in the Options window
+#. Options → Remote button: opens the window that pairs MDM with a phone or another computer it sends downloads to
+#. the trailing ... means it opens a window: keep it
+#, machine
+	Send to devices...	పరికరాన్ని పంపండి...
 #. text in the Options window
 #. Options → Accounts: checkbox: magnet links and .torrent files go to the first account's service, which downloads them; MDM then downloads the files from it (no connections to peers)
 #, machine
@@ -5070,6 +5263,10 @@
 #. {error} = an error message (keep the braces as they are)
 #, machine
 	Setting it up failed: {error}	దీన్ని సెటప్ చేయడం విఫలమైంది: {error}
+#. text in phone.rs
+#. the phone's bottom bar: the page of the app's settings
+#, machine
+	Settings	సెట్టింగ్‌లు
 #. button in the Options window
 #. button: opens the DNS's details (how it's asked, its servers, a test)
 #. the trailing ... means it opens a window: keep it
@@ -5155,6 +5352,11 @@
 #. button in the browser extension's window: open the tutorial that adds the extension
 #, machine
 	Show me how	నాకు ఎలా చేయాలో చూపించండి
+#. text in extension.rs
+#. the "Show me how" button's name for a screen reader; {name} = the browser
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	Show me how to add the extension to {name}	{name}కి పొడిగింపును ఎలా జోడించాలో నాకు చూపండి
 #. option (radio button) in the Options window
 #, machine
 	Show minimized	చిన్నదిగా చేసి చూపించు
@@ -5410,6 +5612,10 @@
 #. tab title: the tool that limits the download speed
 #, machine
 	Speed Limiter	స్పీడ్ లిమిటర్
+#. text in phone.rs
+#. the phone's Settings page: the speed limiter's settings
+#, machine
+	Speed limiter	వేగ పరిమితి
 #. window title in a dialog box
 #, machine
 	Speed Limiter settings	స్పీడ్ లిమిటర్ సెట్టింగ్‌లు
@@ -5453,6 +5659,10 @@
 #. button in a dialog box
 #, machine
 	Start Download	డౌన్‌లోడ్ ప్రారంభించు
+#. text in a dialog box
+#. the phone's Add a link sheet: its go button
+#, machine
+	Start download	డౌన్‌లోడ్‌ను ప్రారంభించండి
 #. text in the Scheduler window; checkbox in the Scheduler window
 #, machine
 	Start download at	డౌన్‌లోడ్‌ను ప్రారంభించే సమయం
@@ -5741,6 +5951,10 @@
 #. text in a download's Properties window
 #, machine
 	The address must be an http(s) or ftp(s) address	చిరునామా http(s) లేదా ftp(s) చిరునామా అయి ఉండాలి
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. {author}: the name of the person who made the Android app (shown as a link)
+#, machine
+	The Android app: {author}	Android యాప్: {author}
 #. text in extracting archives (a download's log, the Archive password window)
 #, machine
 	The archive could not be moved to the Recycle Bin: it was kept	ఆర్కైవ్‌ను రీసైకిల్ బిన్‌కు తరలించడం సాధ్యం కాలేదు: అది అలాగే ఉంచబడింది
@@ -5775,6 +5989,10 @@
 #. in Download video, on macOS and Linux (no button: the system installs it)
 #, machine
 	The best qualities, MP3, Opus and FLAC need ffmpeg: install it with your system's package manager (or Homebrew).	ఉత్తమ నాణ్యతలు, MP3, Opus మరియు FLAC కోసం ffmpeg అవసరం: మీ సిస్టమ్ ప్యాకేజీ మేనేజర్‌తో (లేదా Homebrewతో) దీన్ని ఇన్‌స్టాల్ చేయండి.
+#. text in phone.rs
+#. the phone's Browser page, until the app's own browser comes
+#, machine
+	The browser is coming soon	బ్రౌజర్ త్వరలో వస్తుంది
 #. text in the settings
 #. an error: the browser's VPN or proxy extension logs in to its proxy itself, and MDM can't; Options → Proxy / Socks → Network adapter is where an adapter can be chosen
 #, machine
@@ -5806,6 +6024,10 @@
 #. Options → Accounts: the sign-in code ran out before it was used
 #, machine
 	the code expired: sign in again	కోడ్ గడువు ముగిసింది: మళ్లీ సైన్ ఇన్ చేయండి
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: the pairing code was refused
+#, machine
+	the code was refused.	కోడ్ నిరాకరించబడింది.
 #. message or event log entry in the main window
 #. in the empty download list, under its title
 #, machine
@@ -5917,6 +6139,10 @@
 #. text in extension.rs
 #, machine
 	The extension is already in this app. Apple hasn't notarized this build, so Safari needs these steps to allow it.	ఎక్స్‌టెన్షన్ ఇప్పటికే ఈ యాప్‌లో ఉంది. ఈ బిల్డ్‌ను Apple నోటరైజ్ చేయలేదు, కాబట్టి దీన్ని అనుమతించడానికి Safariకు ఈ దశలు అవసరం.
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: the file arrived damaged (its checksum differs)
+#, machine
+	the file arrived damaged. Send it again.	ఫైల్ పాడైంది. దాన్ని మళ్లీ పంపండి.
 #. text in errors.rs
 #, machine
 	the file changed on the server	సర్వర్‌లో ఫైల్ మారింది
@@ -6254,6 +6480,10 @@
 #. why OK is greyed when naming a new queue
 #, machine
 	There is already a queue with this name	ఈ పేరుతో ఇప్పటికే ఒక క్యూ ఉంది
+#. message or event log entry in the main window
+#. Send to device: why it was not sent: not enough free space on the device
+#, machine
+	there is not enough free space on it.	దానిపై తగినంత ఖాళీ స్థలం లేదు.
 #. text in extracting archives (a download's log, the Archive password window)
 #. why an archive wasn't extracted (after "Couldn't extract {name}: "); HatchZip is a program's name
 #, machine
@@ -6400,6 +6630,7 @@
 #. why "Embed chapters" is greyed: ffmpeg (a helper program) is not installed
 #. why "Split into chapters" is greyed: ffmpeg (a helper program) is not installed
 #. why Part is greyed in Download video: ffmpeg (a helper program) is not installed
+#. why the thumbnail-as-cover checkbox is greyed: ffmpeg (a helper program) is not installed
 #. why "Put them into the video" is greyed: ffmpeg (a helper program) is not installed
 #, machine
 	This needs ffmpeg	దీనికి ffmpeg అవసరం
@@ -6457,6 +6688,14 @@
 #. shown when Move or Rename is refused: a torrent saved straight in Save to shares that folder with other files
 #, machine
 	This torrent shares its destination folder	ఈ టొరెంట్ గమ్యస్థాన ఫోల్డర్‌ను ఇతర ఫైల్‌లతో పంచుకుంటోంది
+#. text in edition.rs
+#. why the Google Play version of MDM doesn't download an address; {site} = the site ("youtube.com")
+#. {site} = a web site's name such as "example.com" (keep the braces as they are)
+#, machine
+	This version of Mister Download Manager, from Google Play, doesn't download from {site}.	Google Play నుండి Mister Download Manager యొక్క ఈ వెర్షన్ {site} నుండి డౌన్‌లోడ్ చేయదు.
+#. text in errors.rs
+#, machine
+	this version's helpers come with the app and are updated with it	ఈ వెర్షన్ సహాయకులు యాప్‌తో వస్తారు మరియు దానితో అప్‌డేట్ చేయబడతారు
 #. text in the Download video window
 #. the Download video window: the page's video is copy-protected
 #, machine
@@ -6567,15 +6806,17 @@
 #. title of the separate window listing a torrent's files
 #, machine
 	Torrent files	టోరెంట్ ఫైల్‌లు
-#. message or event log entry in the main window; window title in the Add torrent window
+#. message or event log entry in the main window; text in phone.rs; window title in the Add torrent window
+#. the phone's Settings page: opens the torrents' settings
 #, machine
 	Torrent settings	టోరెంట్ సెట్టింగ్‌లు
 #. text in torrent downloads
 #. an error: Torrent settings ask for the proxy, and Options → Proxy / Socks has no SOCKS5 one
 #, machine
 	Torrent settings say to use the proxy, but Proxy / Socks has no SOCKS5 proxy	టొరెంట్ సెట్టింగ్‌లు ప్రాక్సీని ఉపయోగించమని చెబుతున్నాయి, కానీ ప్రాక్సీ / సాక్స్‌లో SOCKS5 ప్రాక్సీ లేదు
-#. text in the download list (sizes, speeds, status)
+#. text in the download list (sizes, speeds, status); text in phone.rs
 #. category name: torrent downloads (BitTorrent)
+#. the phone's Settings page: the group of the torrents' settings
 #, machine
 	Torrents	టోరెంట్‌లు
 #. text in torrent downloads
@@ -6600,7 +6841,8 @@
 #. {name} = a file name (keep the braces as they are)
 #, machine
 	Trackers to add to {name}, one address a line:	{name}కు ట్రాకర్‌లను జోడించడానికి, ఒక లైన్‌కు ఒక చిరునామా:
-#. text in a download's progress window
+#. text in phone.rs; text in a download's progress window
+#. the phone's summary card: over the speed of every running download together
 #, machine
 	Transfer rate	బదిలీ రేటు
 #. text in countries.rs
@@ -6712,6 +6954,9 @@
 #. Site rule: OK with no site, or one with a space in it
 #, machine
 	Type a site, such as example.com or *.example.com	example.com లేదా *.example.com వంటి సైట్‌ను నమోదు చేయండి
+#. text in the Options window
+#, machine
+	Type an address of the local network, such as 192.168.1.20.	స్థానిక నెట్‌వర్క్ చిరునామాను టైప్ చేయండి, ఉదాహరణకు 192.168.1.20.
 #. text in the settings
 #. Options → DNS: no server address was typed
 #, machine
@@ -6807,6 +7052,10 @@
 #. Snooze menu of the Download complete window: show no Download complete window until MDM is started again
 #, machine
 	Until MDM restarts	MDM పునఃప్రారంభమయ్యే వరకు
+#. text in phone.rs
+#. the phone's Browser page, under "The browser is coming soon"
+#, machine
+	Until then, share a link from any browser to Mister Download Manager, or copy it and tap Add link.	అప్పటి వరకు, ఏదైనా బ్రౌజర్ నుండి Mister Download Managerకి లింక్‌ను షేర్ చేయండి లేదా దానిని కాపీ చేసి లింక్‌ను జోడించు నొక్కండి.
 #. button in the Options window
 #. button (short): move the account up the list (accounts are asked in the list's order)
 #, machine
@@ -6966,6 +7215,18 @@
 #. a country's name (where a download's server is)
 #, machine
 	Uzbekistan	ఉజ్బెకిస్తాన్
+#. text in a dialog box
+#. Certificate warning: certificate start date when end date is unavailable; {from} is YYYY-MM-DD
+#, machine
+	Validity: from {from}	చెల్లుబాటు: {from} నుండి
+#. text in a dialog box
+#. Certificate warning: certificate expiry date when start date is unavailable; {to} is YYYY-MM-DD
+#, machine
+	Validity: until {to}	చెల్లుబాటు: {to} వరకు
+#. text in a dialog box
+#. Certificate warning: certificate validity date range; {from} and {to} are YYYY-MM-DD
+#, machine
+	Validity: {from} – {to}	చెల్లుబాటు: {from} – {to}
 #. text in a download's progress window
 #, machine
 	Value	విలువ
@@ -7001,6 +7262,11 @@
 #. a download's status while the finished file is checked against its checksum; {percent} how much is checked, e.g. "45%"
 #, machine
 	Verifying... ({percent})	ధృవీకరిస్తోంది... ({percent})
+#. text in phone.rs
+#. the phone's Settings page, under About: the app's version, "Version 0.6.0"
+#. {version} = a version number (keep the braces as they are)
+#, machine
+	Version {version}	వెర్షన్ {version}
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. {version} = a version number (keep the braces as they are)
 #, machine
@@ -7015,7 +7281,7 @@
 #. {version} = a version number (keep the braces as they are)
 #, machine
 	Version {version} is ready: used once its downloads end	వెర్షన్ {version} సిద్ధంగా ఉంది: దాని డౌన్‌లోడ్‌లు ముగిసిన తర్వాత ఉపయోగించబడుతుంది
-#. text in the download list (sizes, speeds, status)
+#. text in the download list (sizes, speeds, status); text in the Download video window
 #. category name: video files
 #, machine
 	Video	వీడియో
@@ -7038,6 +7304,10 @@
 #. a country's name (where a download's server is)
 #, machine
 	Vietnam	వియత్నాం
+#. text in phone.rs
+#. the phone's Settings page: the group of how the app looks
+#, machine
+	View	వీక్షణ
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -7059,7 +7329,8 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 	volume {n} of it is missing	దాని వాల్యూమ్ {n} లేదు
-#. text in remote.rs
+#. text in the Options window; text in remote.rs
+#. Options → Remote → Send to devices: codes were tried too fast
 #. remote control page (on a phone): codes were tried too fast
 #, machine
 	Wait a moment, then try again.	ఒక క్షణం వేచి ఉండి, మళ్లీ ప్రయత్నించండి.
@@ -7194,7 +7465,8 @@
 #. remote control page (on a phone): pairing failed and the code is void now
 #, machine
 	Wrong code. Show a new code in MDM and try again.	తప్పు కోడ్. MDMలో కొత్త కోడ్‌ని చూపించి, మళ్లీ ప్రయత్నించండి.
-#. text in remote.rs
+#. text in the Options window; text in remote.rs
+#. Options → Remote → Send to devices: the code typed is wrong; {n} = how many more codes may be tried
 #. remote control page (on a phone): pairing failed; {n} = how many more codes may be tried
 #. {n} = a number (keep the braces as they are)
 #, machine
@@ -7219,7 +7491,7 @@
 #. a country's name (where a download's server is)
 #, machine
 	Yemen	యెమెన్
-#. button in a dialog box; text in the Options window; text in a download's progress window
+#. button in a dialog box; text in a dialog box; text in the Options window; text in a download's progress window
 #, machine
 	Yes	అవును
 #. button in helpers.rs
@@ -7397,7 +7669,12 @@
 #. Options → Remote → Pair a device: done; {device} = the name it was given
 #, machine
 	{device} is paired. It can control MDM now.	{device} జత చేయబడింది. ఇది ఇప్పుడు MDMని నియంత్రించగలదు.
-#. text in remote.rs; text in traypanel.rs
+#. text in the Options window
+#. Options → Remote → Send to devices: paired; {device} = its name
+#, machine
+	{device} is paired. Right-click a download, then Send to.	{device} జత చేయబడింది. డౌన్‌లోడ్‌పై కుడి-క్లిక్ చేసి, ఆపై దీనికి పంపండి.
+#. text in phone.rs; text in remote.rs; text in traypanel.rs
+#. how much of a download (or of several) is in: "5.6 GB of 10.7 GB"
 #. remote control page (on a phone): progress; {done} and {size} are sizes ("1.2 MB of 7.5 MB")
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
 #, machine
@@ -7550,6 +7827,16 @@
 #. {name} = a file name; {error} = an error message (keep the braces as they are)
 #, machine
 	{name} could not be downloaded: {error}	{name}ను డౌన్‌లోడ్ చేయడం సాధ్యం కాలేదు: {error}
+#. message or event log entry in the main window
+#. Send to device: a download could not be sent; {name} = its file name or address, {device} = the paired device's name, {why} = the reason
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	{name} could not be sent to {device}: {why}	{name} ను {device} కు పంపలేకపోయింది: {why}
+#. message or event log entry in the main window
+#. Send to device: the download failed here, so its file can't be sent; {name} = its file name
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	{name} failed here, so it was not sent.	{name} ఇక్కడ విఫలమైంది, కాబట్టి అది పంపబడలేదు.
 #. text in extracting archives (a download's log, the Archive password window)
 #. in the "7-Zip needed" window: {name} is the archive's file name; 7-Zip is a program's name
 #. {name} = a file name (keep the braces as they are)
@@ -7580,6 +7867,11 @@
 #. {name} = a file name (keep the braces as they are)
 #, machine
 	{name} isn't offered as {how}.	{name} {how}గా అందుబాటులో లేదు.
+#. message or event log entry in the main window
+#. Send to device: a download was sent; {name} = its file name or address, {device} = the paired phone's or computer's name
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	{name} was sent to {device}.	{name} {device}కు పంపబడింది.
 #. message or event log entry in the main window
 #. a video's or gallery's log: a newer yt-dlp (or gallery-dl) is in, and the download starts again with it; {name} = yt-dlp or gallery-dl, {version} = the new version
 #. {name} = a file name; {version} = a version number (keep the braces as they are)
@@ -7783,6 +8075,10 @@
 #. {s} = seconds (keep the braces as they are)
 #, machine
 	{s} sec	{s} సెక
+#. text in phone.rs
+#. the phone's Settings page, under Look: the theme's name, then that it is light or dark as the phone is
+#, machine
+	{theme} · follows the phone's light or dark	{theme} · ఫోన్ లైట్ లేదా డార్క్ మోడ్‌ను అనుసరిస్తుంది
 #. text in a dialog box
 #. the title of another window of a kind while the first is open (several Download File Info windows, one per link): {title} the window's own title, {n} its number, "Download File Info (2)"
 #. {n} = a number (keep the braces as they are)
@@ -7822,6 +8118,10 @@ column	Added	జోడించబడింది
 #. noun: the download's description
 #, machine
 column	Description	వివరణ
+#. column title in the download list in the download list
+#. column title: how long the download was active from start to finish
+#, machine
+column	Download duration	డౌన్‌లోడ్ వ్యవధి
 #. column title in the download list in the download list
 #, machine
 column	File Name	ఫైల్ పేరు
@@ -9387,6 +9687,11 @@ menu	OpenGL's first frame didn't show within 10 seconds	OpenGL మొదటి �
 #, machine
 menu	OpenGL's last start ended before its first frame	OpenGL చివరి ప్రారంభం దాని మొదటి ఫ్రేమ్‌కు ముందే ముగిసింది
 #. menu command in the main window
+#. right-click → Send to: opens the window that pairs MDM with a phone or another computer to send downloads to
+#. the trailing ... means it opens a window: keep it
+#, machine
+menu	Pair a device...	పరికరాన్ని జత చేయి...
+#. menu command in the main window; menu command in a download's progress window
 #. what double-clicking a download does — noun: show its properties
 #. noun: opens the download's Properties window
 #. noun: opens the category's properties
@@ -9453,6 +9758,15 @@ menu	Schedule	షెడ్యూల్
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
 menu	Select &all	అన్నింటినీ ఎంచుకో(&a)
+#. menu command in the main window
+#. right-click menu: the submenu of the paired MDMs (a phone, another computer) a download can be sent to
+#, machine
+menu	Send to	దీనికి పంపండి
+#. menu command in the main window
+#. verb: sends the downloaded file to another app (Android's share sheet)
+#. the trailing ... means it opens a window: keep it
+#, machine
+menu	Share...	షేర్ చేయండి...
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
@@ -9592,7 +9906,7 @@ toolbar	Add Torrent	టొరెంట్‌ను జోడించండి
 #. toolbar button in the main window
 #, machine
 toolbar	Add URL	URLను జోడించండి
-#. toolbar button in the main window
+#. toolbar button in the main window; toolbar button in phone.rs
 #. verb: delete the selected downloads
 #, machine
 toolbar	Delete	తొలగించండి
@@ -9607,25 +9921,25 @@ toolbar	Options	ఎంపికలు
 #. toolbar toggle button: shows or hides the preview pane (the selected download's picture and details)
 #, machine
 toolbar	Preview	ప్రివ్యూ
-#. toolbar button in the main window
+#. toolbar button in the main window; toolbar button in phone.rs
 #. verb: continue the selected downloads
 #, machine
 toolbar	Resume	పునఃప్రారంభించు
-#. toolbar button in the main window
+#. toolbar button in the main window; toolbar button in phone.rs
 #. noun: the tool that starts and stops queues on time
 #, machine
 toolbar	Scheduler	షెడ్యూలర్
-#. toolbar button in the main window
+#. toolbar button in the main window; toolbar button in phone.rs
 #, machine
 toolbar	Start Queue	క్యూను ప్రారంభించు
-#. toolbar button in the main window
+#. toolbar button in the main window; toolbar button in phone.rs
 #. verb: stop the selected downloads
 #, machine
 toolbar	Stop	ఆపు
 #. toolbar button in the main window
 #, machine
 toolbar	Stop All	అన్నింటినీ ఆపు
-#. toolbar button in the main window
+#. toolbar button in the main window; toolbar button in phone.rs
 #, machine
 toolbar	Stop Queue	క్యూను ఆపు
 #. unit after a number in the download list (sizes, speeds, status)

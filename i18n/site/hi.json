@@ -44,7 +44,7 @@
   },
   "008a1228b5d2abb6": {
    "source": "MDM remembers the columns, their widths and the sort order. A list from an earlier version gets <g1>Save To</g1> at its end (shown) and <g2>Download duration</g2> after <g3>Time left</g3> (hidden by default); right-click any column title or open <g4>Columns...</g4> to show or hide them.",
-   "text": "MDM कॉलम, उनकी चौड़ाई और सॉर्ट क्रम को याद रखता है। पिछले संस्करण की सूची में उसके अंत में <g1>इसमें सहेजें</g1> (दिखाया गया) और <g2>डाउनलोड की अवधि</g2> <g3>शेष समय</g3> के बाद (डिफ़ॉल्ट रूप से छिपा हुआ) मिलती है; उन्हें दिखाने या छिपाने के लिए किसी भी कॉलम शीर्षक पर राइट-क्लिक करें या <g4>कॉलम...</g4> खोलें।"
+   "text": "MDM कॉलम, उनकी चौड़ाई और सॉर्ट क्रम को याद रखता है। पिछले संस्करण की सूची के अंत में <g1>इसमें सहेजें</g1> (दिखाया गया) और <g2>डाउनलोड अवधि</g2> <g3>शेष समय</g3> के बाद (डिफ़ॉल्ट रूप से छिपा हुआ) मिलती है; उन्हें दिखाने या छिपाने के लिए किसी भी कॉलम शीर्षक पर राइट-क्लिक करें या <g4>कॉलम...</g4> खोलें।"
   },
   "00a7253abb008136": {
    "source": "Report a problem with a translation →",
@@ -140,7 +140,7 @@
   },
   "0245d77c13641db8": {
    "source": "Its own HTTP proxy, instead of Options'.",
-   "text": "विकल्पों के बजाय उसका अपना HTTP प्रॉक्सी।"
+   "text": "विकल्पों के बजाय इसका अपना HTTP प्रॉक्सी।"
   },
   "0255cefc03d71cf4": {
    "source": "<g1><g2>Keep some speed for everything else</g2></g1> — cap MDM so browsing and calls stay smooth.",
@@ -264,7 +264,7 @@
   },
   "03567bd0e0a2c229": {
    "source": "<g1>Downloads from a private window</g1> aren't shown to aria2's programs.",
-   "text": "<g1>निजी विंडो से डाउनलोड</g1> aria2 के प्रोग्रामों को नहीं दिखाए जाते हैं।"
+   "text": "<g1>निजी विंडो से डाउनलोड</g1> aria2 के प्रोग्राम को नहीं दिखाए जाते हैं।"
   },
   "03615f08519b4f49": {
    "source": "<g1>Tasks → Link grabber...</g1> opens the same window empty: paste text with links in it (<g2>Ctrl+V</g2>). See <g3>Link grabber and archives</g3> for the packages, the archive password and extracting archives when they are downloaded.",
@@ -296,7 +296,7 @@
   },
   "03f5e40f80ba93d1": {
    "source": "<g1>AriaNg</g1> is a web page that controls aria2. To point it at MDM:",
-   "text": "<g1>AriaNg</g1> एक वेब पेज है जो aria2 को नियंत्रित करता है। इसे MDM पर इंगित करने के लिए:"
+   "text": "<g1>AriaNg</g1> एक वेब पेज है जो aria2 को नियंत्रित करता है। इसे MDM की ओर इंगित करने के लिए:"
   },
   "03f6065d45b64f00": {
    "source": "Windows: no more crash on a computer where Direct3D can't start, when a window opened during the switch to OpenGL (<g1>#337</g1>).",
@@ -992,7 +992,7 @@
   },
   "0bc792cb600aca13": {
    "source": "The options an add takes, as aria2 writes them:",
-   "text": "एक जोड़ के विकल्प, जैसे aria2 उन्हें लिखता है:"
+   "text": "एक जोड़ द्वारा लिए गए विकल्प, जैसे aria2 उन्हें लिखता है:"
   },
   "0bf05d42ffbd0dfa": {
    "source": "<g1>The DNS you choose.</g1> With a DNS other than the system's in <g2>Options → Connection → DNS</g2> (Cloudflare, Google, Quad9, AdGuard, NextDNS or your own), MDM asks it, over HTTPS, TLS or TCP, for the addresses of the servers it downloads from. That service sees those names and your IP address, under its own privacy terms.",
@@ -1080,7 +1080,7 @@
   },
   "0ced7f462d56f19b": {
    "source": "Many programs hand downloads to aria2 over its JSON-RPC. MDM answers the same calls, so AriaNg, the add-ons and userscripts made for aria2, NAS dashboards and your scripts send their downloads to MDM instead, with nothing to change on their side but the address and the secret.",
-   "text": "कई प्रोग्राम अपने JSON-RPC पर aria2 को डाउनलोड सौंपते हैं। MDM उन्हीं कॉल्स का जवाब देता है, इसलिए AriaNg, aria2 के लिए बने ऐड-ऑन और यूज़रस्क्रिप्ट, NAS डैशबोर्ड और आपके स्क्रिप्ट अपने डाउनलोड MDM को भेजते हैं, उन्हें अपनी तरफ से केवल पता और सीक्रेट बदलना होता है।"
+   "text": "कई प्रोग्राम अपने JSON-RPC पर aria2 को डाउनलोड सौंपते हैं। MDM उन्हीं कॉल्स का जवाब देता है, इसलिए AriaNg, aria2 के लिए बने ऐड-ऑन और यूज़रस्क्रिप्ट, NAS डैशबोर्ड और आपके स्क्रिप्ट अपने डाउनलोड MDM को भेजते हैं, उन्हें अपनी तरफ से पता और सीक्रेट के अलावा कुछ भी बदलने की ज़रूरत नहीं होती।"
   },
   "0d03d14add627780": {
    "source": "That is already your rating. Pick another number of stars to change it.",
@@ -1272,7 +1272,7 @@
   },
   "0fe74c223a5346ef": {
    "source": "aria2's JSON-RPC (#2171): <x1/> over HTTP and WebSocket on 127.0.0.1 (and, when allowed, the remote control's local network addresses); each call checked (<x2/> secret, <x3/>, <x4/>) and asked of the app as an <x5/>; the notifications from what changed in the list",
-   "text": "aria2 का JSON-RPC (#2171): <x1/> HTTP और WebSocket पर 127.0.0.1 पर (और, जब अनुमति हो, तो रिमोट कंट्रोल के स्थानीय नेटवर्क पते); प्रत्येक कॉल की जाँच की जाती है (<x2/> गुप्त, <x3/>, <x4/>) और ऐप से <x5/> के रूप में पूछा जाता है; सूची में जो बदला है उसकी सूचनाएँ।"
+   "text": "aria2 का JSON-RPC (#2171): <x1/> HTTP और WebSocket पर 127.0.0.1 पर (और, जब अनुमति हो, तो रिमोट कंट्रोल के स्थानीय नेटवर्क पते); प्रत्येक कॉल की जाँच की जाती है (<x2/> गुप्त, <x3/>, <x4/>) और ऐप से <x5/> के रूप में पूछा जाता है; सूची में जो बदला है उसकी सूचनाएँ"
   },
   "10068bf8d08f9e51": {
    "source": "A download's progress window can go there as well, with its Minimize or with its <g1>Hide to the notification area</g1> button: a short dash with an arrow down to the corner.",
@@ -1284,7 +1284,7 @@
   },
   "100d4e493d69a8c6": {
    "source": "MDM for Android comes in two editions: the full one (GitHub, F-Droid), which downloads every address as the desktop does, and the Google Play one, which <g1>never downloads from YouTube or its video servers</g1> (<x2/>, <x3/>, <x4/>, <x5/>), whoever sends the address. A computer sending such a download to a Play edition knows it (each MDM says its edition when asked) and downloads it itself, then hands the finished file over: the phone receives a file from your own paired computer and never contacts YouTube. If the address is sent anyway, the phone refuses it.",
-   "text": "Android के लिए MDM दो संस्करणों में आता है: पूर्ण संस्करण (GitHub, F-Droid), जो डेस्कटॉप की तरह हर पते को डाउनलोड करता है, और Google Play संस्करण, जो <g1>कभी भी YouTube या उसके वीडियो सर्वर (<x2/>, <x3/>, <x4/>, <x5/>) से डाउनलोड नहीं करता है</g1>, चाहे कोई भी पता भेजे। ऐसा डाउनलोड Play संस्करण पर भेजने वाला कंप्यूटर इसे जानता है (प्रत्येक MDM पूछे जाने पर अपना संस्करण बताता है) और इसे स्वयं डाउनलोड करता है, फिर पूरी हुई फ़ाइल सौंपता है: फ़ोन आपके अपने युग्मित कंप्यूटर से एक फ़ाइल प्राप्त करता है और कभी भी YouTube से संपर्क नहीं करता है। यदि पता फिर भी भेजा जाता है, तो फ़ोन इसे अस्वीकार कर देता है।"
+   "text": "Android के लिए MDM दो संस्करणों में आता है: पूर्ण संस्करण (GitHub, F-Droid), जो डेस्कटॉप की तरह हर पते को डाउनलोड करता है, और Google Play संस्करण, जो <g1>कभी भी YouTube या उसके वीडियो सर्वर से डाउनलोड नहीं करता है</g1> (<x2/>, <x3/>, <x4/>, <x5/>), चाहे कोई भी पता भेजे। ऐसा डाउनलोड Play संस्करण पर भेजने वाला कंप्यूटर इसे जानता है (प्रत्येक MDM पूछे जाने पर अपना संस्करण बताता है) और इसे स्वयं डाउनलोड करता है, फिर पूरी हुई फ़ाइल सौंपता है: फ़ोन आपके अपने युग्मित कंप्यूटर से एक फ़ाइल प्राप्त करता है और कभी भी YouTube से संपर्क नहीं करता है। यदि पता वैसे भी भेजा जाता है, तो फ़ोन इसे अस्वीकार कर देता है।"
   },
   "101d3ce9bd048a45": {
    "source": "<g1>Check for updates</g1>: the release notes scroll (the wheel, a trackpad, their scroll bar, and the arrow, Page and Home/End keys); their lines no longer break mid-sentence, and links show as their text (issue #5).",
@@ -1432,7 +1432,7 @@
   },
   "121547227d53b1ef": {
    "source": "What MDM answers",
-   "text": "MDM क्या उत्तर देता है"
+   "text": "MDM क्या जवाब देता है"
   },
   "122b4774c8baea8e": {
    "source": "With the MDM extension, clicking a download link in your browser hands the download to MDM. MDM gets the address together with the page it came from (the referrer), your cookies for the site and the browser's User-Agent, so downloads that need you to be signed in still work. It also gets the address the browser's own download had reached: when a site refuses MDM the link itself (a one-time link the browser has already used, or a site that lets only browsers ask for its links), MDM goes on from there once, without your cookies if it is another site. When a site's bot check (Cloudflare's, for one) or its refusal of programs (FileHippo's <g1>412 Precondition Failed</g1>) turns MDM's own connection away, MDM asks once more connecting the way your browser does (the same handshake, settings and order of headers), with your browser's User-Agent and its cookies for that site only, and downloads on it with as many connections as any download, each asking for its part of the file (on one connection when the site refuses parts there); your proxy, network adapter and speed limits apply as usual. The pieces of a video stream (HLS, DASH) go the same way when the site's check refuses them. Some checks (SourceForge's) refuse anything that calls itself a browser without connecting exactly like one, and let a program that says what it is through: when that connection is refused too, MDM asks once more under its own name (<x2/> and its version, or the User-Agent you typed in <g3>Options → Downloads</g3>), with the same cookies and referrer, and remembers the site until MDM closes, so its next downloads, and a paused one when it resumes, go that way at once. It solves no challenge: a site that still wants one answered (some Cloudflare checks ask it of every visitor, for the site's pages too) refuses again, and MDM says <g4>this site lets only browsers through</g4>; Alt+click the link to leave the download to the browser, which opens the link, passes the check and keeps the file.",
@@ -1708,7 +1708,7 @@
   },
   "156effe48a5051f6": {
    "source": "<g1>Videos' sound</g1> — the language a video's sound comes in when the site has it in several (dubbed videos): <g2>Each video's original</g2> (the default), or a language, which every video looked up and every playlist downloads with when it has it. A video without it comes with its original sound, and <g3>Download video</g3> can choose another for one video (<g4>The sound's language</g4>).",
-   "text": "<g1>वीडियो की ध्वनि</g1> — जब साइट पर कई भाषाओं में ध्वनि उपलब्ध हो (डब किए गए वीडियो), तो वीडियो की ध्वनि की भाषा: <g2>प्रत्येक वीडियो का मूल</g2> (डिफ़ॉल्ट), या एक भाषा, जिसे हर वीडियो और हर प्लेलिस्ट डाउनलोड करते समय उपयोग करती है, यदि वह उपलब्ध हो। इसके बिना कोई वीडियो अपनी मूल ध्वनि के साथ आता है, और <g3>वीडियो डाउनलोड करें</g3> एक वीडियो के लिए दूसरी भाषा चुन सकता है (<g4>ध्वनि की भाषा</g4>)।"
+   "text": "<g1>वीडियो की ध्वनि</g1> — वह भाषा जिसमें वीडियो की ध्वनि आती है जब साइट पर यह कई भाषाओं में उपलब्ध हो (डब किए गए वीडियो): <g2>प्रत्येक वीडियो का मूल</g2> (डिफ़ॉल्ट), या एक भाषा, जिसे हर देखा गया वीडियो और हर प्लेलिस्ट डाउनलोड करती है जब यह उपलब्ध हो। इसके बिना कोई वीडियो अपनी मूल ध्वनि के साथ आता है, और <g3>वीडियो डाउनलोड करें</g3> एक वीडियो के लिए दूसरा चुन सकता है (<g4>ध्वनि की भाषा</g4>)।"
   },
   "1570f55bb1a43ac7": {
    "source": "Queue big files during the day and let MDM download them at night, when nobody needs the connection. It can turn the computer off when it is done.",
@@ -1996,7 +1996,7 @@
   },
   "1943ab260b03b984": {
    "source": "A download takes your cookies with it, as the browser sends them: those of the link's site, and of every site the link sent the browser on to (a sign-in step, a file host's download server), the one the download ended at included, with the page's partitioned cookies. Cookies a site sets along the way are kept for the next step, as a browser keeps them. Each site only ever gets its own cookies, and none go from a secure (https) address down to a plain http one.",
-   "text": "एक डाउनलोड आपके कुकीज़ को अपने साथ ले जाता है, जैसे ब्राउज़र उन्हें भेजता है: लिंक की साइट के, और हर उस साइट के जिस पर लिंक ने ब्राउज़र को भेजा था (एक साइन-इन चरण, एक फ़ाइल होस्ट का डाउनलोड सर्वर), जिसमें डाउनलोड समाप्त हुआ था, पेज के पार्टिशन किए गए कुकीज़ के साथ। रास्ते में एक साइट द्वारा सेट किए गए कुकीज़ अगले चरण के लिए रखे जाते हैं, जैसे ब्राउज़र उन्हें रखता है। प्रत्येक साइट को हमेशा अपनी कुकीज़ मिलती हैं, और कोई भी सुरक्षित (https) पते से एक साधारण http पते पर नहीं जाती है।"
+   "text": "एक डाउनलोड आपके कुकीज़ को अपने साथ ले जाता है, जैसे ब्राउज़र उन्हें भेजता है: लिंक की साइट के, और हर उस साइट के जिस पर लिंक ने ब्राउज़र को भेजा था (एक साइन-इन चरण, एक फ़ाइल होस्ट का डाउनलोड सर्वर), वह भी जहाँ डाउनलोड समाप्त हुआ, पेज के पार्टिशन किए गए कुकीज़ के साथ। रास्ते में एक साइट द्वारा सेट किए गए कुकीज़ अगले चरण के लिए रखे जाते हैं, जैसे ब्राउज़र उन्हें रखता है। प्रत्येक साइट को हमेशा अपनी कुकीज़ मिलती हैं, और कोई भी सुरक्षित (https) पते से एक साधारण http पते पर नहीं जाती है।"
   },
   "1958a01b370ca326": {
    "source": "It is most likely a false alarm. Some antivirus programs judge a program they don't know by an educated guess, not by a known virus: detection names such as <x1/>, <x2/>, <x3/> or <x4/> mean such a guess. What they flag most is a new download few people have run yet, from a small project, without a publisher's signature; MDM's installer isn't code-signed yet. On VirusTotal, a handful of engines flagging a new setup while most stay clean is the usual sign of a false positive.",
@@ -2312,7 +2312,7 @@
   },
   "1d0ee9eee63e6f99": {
    "source": "<g1>Web pages kept out.</g1> A request must be sent to one of this computer's names or addresses, so a web page that points its own name at your computer (DNS rebinding) is refused. A web page of another site can't call it, nor read its answers, unless you tick <g2>Let web pages use it</g2>; even then, only with the secret. JSONP isn't answered. A WebSocket must send a call with the secret within 10 seconds or it is closed, and it is told of downloads only after it has.",
-   "text": "<g1>वेब पेज बाहर रखे गए।</g1> एक अनुरोध इस कंप्यूटर के नामों या पतों में से किसी एक पर भेजा जाना चाहिए, इसलिए एक वेब पेज जो अपने नाम को आपके कंप्यूटर पर इंगित करता है (DNS रीबाइंडिंग) अस्वीकार कर दिया जाता है। किसी अन्य साइट का वेब पेज इसे कॉल नहीं कर सकता, न ही इसके जवाब पढ़ सकता है, जब तक आप <g2>वेब पेजों को इसका उपयोग करने दें</g2> पर टिक नहीं करते; तब भी, केवल सीक्रेट के साथ। JSONP का जवाब नहीं दिया जाता है। एक WebSocket को 10 सेकंड के भीतर सीक्रेट के साथ एक कॉल भेजना होगा अन्यथा उसे बंद कर दिया जाता है, और उसे डाउनलोड के बारे में तभी बताया जाता है जब उसने ऐसा किया हो।"
+   "text": "<g1>वेब पेज बाहर रखे गए।</g1> एक अनुरोध इस कंप्यूटर के नामों या पतों में से किसी एक पर भेजा जाना चाहिए, इसलिए एक वेब पेज जो अपने नाम को आपके कंप्यूटर पर इंगित करता है (DNS रीबाइंडिंग) अस्वीकार कर दिया जाता है। किसी अन्य साइट का वेब पेज इसे कॉल नहीं कर सकता, न ही इसके उत्तर पढ़ सकता है, जब तक आप <g2>वेब पेजों को इसका उपयोग करने दें</g2> पर टिक नहीं करते; तब भी, केवल रहस्य के साथ। JSONP का उत्तर नहीं दिया जाता है। एक WebSocket को 10 सेकंड के भीतर रहस्य के साथ एक कॉल भेजना होगा अन्यथा इसे बंद कर दिया जाता है, और इसे डाउनलोड के बारे में तभी बताया जाता है जब उसने ऐसा किया हो।"
   },
   "1d26bf9aebfa246c": {
    "source": "The main window in Arabic, laid out right to left.",
@@ -2460,7 +2460,7 @@
   },
   "1f328badb5e83522": {
    "source": "<g1>The button over a video</g1> says the language of each line's sound in its menu, and its <g2>Audio</g2> tab has each other language's sound as the site has it too.",
-   "text": "<g1>एक वीडियो पर बटन</g1> अपने मेनू में प्रत्येक पंक्ति की ध्वनि की भाषा बताता है, और इसके <g2>ऑडियो</g2> टैब में प्रत्येक अन्य भाषा की ध्वनि भी होती है जैसा कि साइट पर है।"
+   "text": "<g1>एक वीडियो के ऊपर वाला बटन</g1> अपने मेनू में प्रत्येक पंक्ति की ध्वनि की भाषा बताता है, और उसके <g2>ऑडियो</g2> टैब में प्रत्येक अन्य भाषा की ध्वनि भी होती है जैसा कि साइट पर है।"
   },
   "1f65e62d97ecd48e": {
    "source": "Mister Download Manager's main window in day mode: web and torrent downloads in one list, with categories, sizes, progress, speeds and dates.",
@@ -2514,6 +2514,10 @@
    "source": "Download Mister Download Manager 0.5.2 — free for Windows, macOS and Linux",
    "text": "Mister Download Manager 0.5.2 डाउनलोड करें — Windows, macOS और Linux के लिए मुफ़्त"
   },
+  "200ca60723e2fbc1": {
+   "source": "<g1>Move it</g1>: drag it by its dots to any spot over the video, to a corner or edge, or elsewhere outside the player, above, under or beside it (for a site that covers its player or draws its own controls where the button would be); near an edge or outside, the edge and the spots it snaps to (the corners and the middle) show. Outside the player it stays inside on that edge when the window has no room there (a player at the top of the window, full screen). It stays where you put it on that site; the menu's <g2>Put the button back in its corner</g2> brings it back to its own place outside the player, and the add-on's popup has <g3>Settings → Download button over videos → Reset</g3> for every site (its filters too).",
+   "text": "<g1>स्थानांतरित करें</g1>: इसे उसके बिंदुओं से वीडियो पर किसी भी स्थान पर, एक कोने या किनारे पर, या प्लेयर के बाहर कहीं और, उसके ऊपर, नीचे या बगल में खींचें (एक ऐसी साइट के लिए जो अपने प्लेयर को कवर करती है या अपने नियंत्रणों को वहाँ खींचती है जहाँ बटन होगा); एक किनारे के पास या बाहर, किनारा और वे स्थान जहाँ यह चिपकता है (कोने और मध्य) दिखाई देते हैं। प्लेयर के बाहर यह उस किनारे पर अंदर रहता है जब विंडो में वहाँ जगह नहीं होती है (विंडो के शीर्ष पर एक प्लेयर, पूर्ण स्क्रीन)। यह उस साइट पर वहीं रहता है जहाँ आपने इसे रखा था; मेनू का <g2>बटन को वापस उसके कोने में रखें</g2> इसे प्लेयर के बाहर अपनी जगह पर वापस लाता है, और ऐड-ऑन के पॉपअप में हर साइट के लिए <g3>सेटिंग्स → वीडियो पर डाउनलोड बटन → रीसेट करें</g3> होता है (उसके फ़िल्टर भी)।"
+  },
   "205082935db97950": {
    "source": "It works with assistants that support MCP, the Model Context Protocol: Claude Desktop, Claude Code, Cursor, VS Code and others.",
    "text": "यह उन असिस्टेंट के साथ काम करता है जो MCP, मॉडल कॉन्टेक्स्ट प्रोटोकॉल को सपोर्ट करते हैं: Claude Desktop, Claude Code, Cursor, VS Code और अन्य।"
@@ -2524,7 +2528,7 @@
   },
   "2059c6bd482215a1": {
    "source": "<g1>aria2 RPC...</g1> — programs made for aria2 (AriaNg, browser add-ons, scripts) send their downloads to MDM: on or off (off by default), its port (6800), whether the local network and web pages may call it, and its secret. Beside the button, what it does now. See <g2>Use MDM as an aria2 RPC server</g2>.",
-   "text": "<g1>aria2 RPC...</g1> — aria2 के लिए बने प्रोग्राम (AriaNg, ब्राउज़र ऐड-ऑन, स्क्रिप्ट) अपने डाउनलोड MDM को भेजते हैं: चालू या बंद (डिफ़ॉल्ट रूप से बंद), इसका पोर्ट (6800), क्या स्थानीय नेटवर्क और वेब पेज इसे कॉल कर सकते हैं, और इसका रहस्य। बटन के बगल में, यह अब क्या करता है। <g2>MDM को aria2 RPC सर्वर के रूप में उपयोग करें</g2> देखें।"
+   "text": "<g1>aria2 RPC...</g1> — aria2 (AriaNg, ब्राउज़र ऐड-ऑन, स्क्रिप्ट) के लिए बने प्रोग्राम अपने डाउनलोड MDM को भेजते हैं: चालू या बंद (डिफ़ॉल्ट रूप से बंद), इसका पोर्ट (6800), क्या स्थानीय नेटवर्क और वेब पेज इसे कॉल कर सकते हैं, और इसका रहस्य। बटन के बगल में, यह अभी क्या कर रहा है। <g2>MDM को aria2 RPC सर्वर के रूप में उपयोग करें</g2> देखें।"
   },
   "20614bb35ecf2799": {
    "source": "It notes where page loads' redirects started and ended (in memory, for two minutes), so MDM gets the address you clicked, not only where it led.",
@@ -2580,7 +2584,7 @@
   },
   "20e88b64287fefa7": {
    "source": "<g1>Secret</g1> — what every call carries, aria2's \"RPC secret token\". MDM makes a long random one the first time; <g2>Copy secret</g2> copies it, <g3>New secret</g3> makes another (programs then need the new one), and you can type your own (at least 16 characters, no spaces).",
-   "text": "<g1>सीक्रेट</g1> — हर कॉल में क्या होता है, aria2 का \"RPC सीक्रेट टोकन\"। MDM पहली बार में एक लंबा रैंडम सीक्रेट बनाता है; <g2>सीक्रेट कॉपी करें</g2> इसे कॉपी करता है, <g3>नया सीक्रेट</g3> दूसरा बनाता है (फिर प्रोग्राम को नए वाले की ज़रूरत होती है), और आप अपना खुद का टाइप कर सकते हैं (कम से कम 16 अक्षर, कोई स्पेस नहीं)।"
+   "text": "<g1>सीक्रेट</g1> — हर कॉल में क्या होता है, aria2 का “RPC सीक्रेट टोकन”। MDM पहली बार में एक लंबा रैंडम सीक्रेट बनाता है; <g2>सीक्रेट कॉपी करें</g2> इसे कॉपी करता है, <g3>नया सीक्रेट</g3> दूसरा बनाता है (तब प्रोग्राम को नया वाला चाहिए होता है), और आप अपना खुद का टाइप कर सकते हैं (कम से कम 16 अक्षर, कोई स्पेस नहीं)।"
   },
   "20f267a167115451": {
    "source": "<g1>Direct3D 12, Vulkan and Metal support:</g1> MDM draws with Direct3D 12 on Windows; Vulkan on Linux and Metal on macOS are options.",
@@ -2636,7 +2640,7 @@
   },
   "216eae12c95fa610": {
    "source": "Everyone who sent a pull request, opened an issue or commented on GitHub since version <x1/>.",
-   "text": "उन सभी को जिन्होंने संस्करण <x1/> के बाद से GitHub पर पुल रिक्वेस्ट भेजा, कोई समस्या उठाई या टिप्पणी की।"
+   "text": "हर उस व्यक्ति को जिसने संस्करण <x1/> के बाद से GitHub पर पुल रिक्वेस्ट भेजा, कोई समस्या खोली या टिप्पणी की।"
   },
   "2171be975f40efe2": {
    "source": "<g1>Moving from IDM</g1><g2>Your IDM list comes over in one file, each download with its address, referrer and cookies.</g2>",
@@ -2772,7 +2776,7 @@
   },
   "23166e908cba2fd2": {
    "source": "<g1>Folders.</g1> A program on this computer may choose any folder, as MDM's command line can, but a network share (<x2/>) only when it is one of MDM's download folders. Everyone else (a web page, a browser add-on, a device on the local network) may only choose one of MDM's download folders or a folder inside one, never a network share or a <x3/> path. A file's name is always a plain name.",
-   "text": "<g1>फ़ोल्डर।</g1> इस कंप्यूटर पर एक प्रोग्राम कोई भी फ़ोल्डर चुन सकता है, जैसा कि MDM की कमांड लाइन कर सकती है, लेकिन एक नेटवर्क शेयर (<x2/>) केवल तभी जब वह MDM के डाउनलोड फ़ोल्डरों में से एक हो। बाकी सभी (एक वेब पेज, एक ब्राउज़र ऐड-ऑन, स्थानीय नेटवर्क पर एक डिवाइस) केवल MDM के डाउनलोड फ़ोल्डरों में से एक या उसके अंदर एक फ़ोल्डर चुन सकते हैं, कभी भी नेटवर्क शेयर या एक <x3/> पाथ नहीं। एक फ़ाइल का नाम हमेशा एक सादा नाम होता है।"
+   "text": "<g1>फ़ोल्डर।</g1> इस कंप्यूटर पर एक प्रोग्राम कोई भी फ़ोल्डर चुन सकता है, जैसे MDM की कमांड लाइन कर सकती है, लेकिन एक नेटवर्क शेयर (<x2/>) केवल तभी जब वह MDM के डाउनलोड फ़ोल्डरों में से एक हो। बाकी सभी (एक वेब पेज, एक ब्राउज़र ऐड-ऑन, स्थानीय नेटवर्क पर एक डिवाइस) केवल MDM के डाउनलोड फ़ोल्डरों में से एक या उसके अंदर एक फ़ोल्डर चुन सकते हैं, कभी भी नेटवर्क शेयर या <x3/> पाथ नहीं। एक फ़ाइल का नाम हमेशा एक सादा नाम होता है।"
   },
   "231728c894d7a9d9": {
    "source": "Changing it later",
@@ -2804,7 +2808,7 @@
   },
   "235e6316fb65eedd": {
    "source": "CI runs a desktop MDM on the runner and the app in an emulator, which reaches it at <x1/>.",
-   "text": "CI रनर पर एक डेस्कटॉप MDM और एमुलेटर में ऐप चलाता है, जो इसे <x1/> पर पहुँचता है।"
+   "text": "CI रनर पर एक डेस्कटॉप MDM और एमुलेटर में ऐप चलाता है, जो <x1/> पर उस तक पहुँचता है।"
   },
   "2365e47d5b9e0466": {
    "source": "Accounts: your debrid accounts.",
@@ -2828,7 +2832,7 @@
   },
   "23a0195755db8cf1": {
    "source": "MDM's own browser add-on does more for MDM than these can: it hands over the cookies and page a download needs, the browser's own download once MDM has it, and videos and link lists. See <g1>Browser integration</g1>.",
-   "text": "MDM का अपना ब्राउज़र ऐड-ऑन MDM के लिए इन सबसे अधिक करता है: यह कुकीज़ और पेज को सौंपता है जिनकी डाउनलोड को आवश्यकता होती है, ब्राउज़र का अपना डाउनलोड एक बार MDM के पास होने के बाद, और वीडियो और लिंक सूचियाँ। <g1>ब्राउज़र एकीकरण</g1> देखें।"
+   "text": "MDM का अपना ब्राउज़र ऐड-ऑन MDM के लिए इन सबसे अधिक करता है: यह कुकीज़ और पेज को सौंपता है जिनकी डाउनलोड को आवश्यकता होती है, ब्राउज़र का अपना डाउनलोड एक बार जब MDM इसे प्राप्त कर लेता है, और वीडियो और लिंक सूचियाँ। <g1>ब्राउज़र एकीकरण</g1> देखें।"
   },
   "23a248be6a89bd47": {
    "source": "<g1>All questions</g1><g2>Troubleshooting</g2><g3>Report an issue</g3>",
@@ -2900,7 +2904,7 @@
   },
   "2467f9b3a3d789dc": {
    "source": "Right-click a download, choose <g1>Send to</g1>, and pick a paired phone or computer: it downloads there instead. Pair once in <g2>Options → Remote → Send to devices...</g2>: the MDMs on your network are listed, no address to type, and you enter the code the other one shows. A download that isn't finished goes as its address, with its cookies and file name; a finished one goes as its file, checked at the end, and goes on where it stopped if the Wi-Fi drops. Finding a device only lists it: sending always needs the pairing.",
-   "text": "किसी डाउनलोड पर राइट-क्लिक करें, <g1>भेजें</g1> चुनें, और एक युग्मित फ़ोन या कंप्यूटर चुनें: यह इसके बजाय वहाँ डाउनलोड हो जाएगा। <g2>विकल्प → रिमोट → डिवाइस पर भेजें...</g2> में एक बार युग्मित करें: आपके नेटवर्क पर MDM सूचीबद्ध हैं, कोई पता टाइप नहीं करना है, और आप वह कोड दर्ज करते हैं जो दूसरा दिखाता है। एक अधूरा डाउनलोड अपने पते, कुकीज़ और फ़ाइल नाम के साथ जाता है; एक पूरा डाउनलोड अपनी फ़ाइल के रूप में जाता है, अंत में जाँच की जाती है, और यदि Wi-Fi बंद हो जाता है तो वहीं से जारी रहता है जहाँ यह रुका था। किसी डिवाइस को ढूँढना केवल उसे सूचीबद्ध करता है: भेजने के लिए हमेशा युग्मन की आवश्यकता होती है।"
+   "text": "किसी डाउनलोड पर राइट-क्लिक करें, <g1>भेजें</g1> चुनें, और एक युग्मित फ़ोन या कंप्यूटर चुनें: यह इसके बजाय वहाँ डाउनलोड हो जाएगा। <g2>विकल्प → रिमोट → डिवाइस पर भेजें...</g2> में एक बार युग्मित करें: आपके नेटवर्क पर MDM सूचीबद्ध हैं, कोई पता टाइप नहीं करना है, और आप वह कोड दर्ज करते हैं जो दूसरा दिखाता है। एक अधूरा डाउनलोड अपने पते के साथ, अपनी कुकीज़ और फ़ाइल नाम के साथ जाता है; एक पूरा डाउनलोड अपनी फ़ाइल के रूप में जाता है, अंत में जाँच की जाती है, और यदि Wi-Fi बंद हो जाता है तो वहीं से शुरू होता है जहाँ वह रुका था। किसी डिवाइस को ढूँढने से केवल वह सूचीबद्ध होता है: भेजने के लिए हमेशा युग्मन की आवश्यकता होती है।"
   },
   "246896eedd2eb25a": {
    "source": "<g1>Mister Download Manager</g1> appears. Make sure it is turned on.",
@@ -3016,7 +3020,7 @@
   },
   "25c79a5314d21a6d": {
    "source": "Methods",
-   "text": "विधियाँ"
+   "text": "तरीके"
   },
   "25e1ffe092788c2a": {
    "source": "<g1>Download File Info</g1>, the progress window and <g2>Properties</g2> show where a download's server is: its country's flag and name, then the time a round trip to it takes, such as <g3>about 24 ms (near)</g3>.",
@@ -3104,7 +3108,7 @@
   },
   "26ef69e970888a8f": {
    "source": "Send downloads to a phone or another computer",
-   "text": "डाउनलोड को फ़ोन या किसी अन्य कंप्यूटर पर भेजें"
+   "text": "फ़ोन या किसी अन्य कंप्यूटर पर डाउनलोड भेजें"
   },
   "270083ee32a0f734": {
    "source": "Browser add-on users",
@@ -3152,7 +3156,7 @@
   },
   "27569ab930f2a776": {
    "source": "<g1>Not answered:</g1> <x2/>, <x3/>, <x4/>, <x5/> and <x6/> (MDM isn't shut down over RPC). Programs that call them get aria2's \"method not found\".",
-   "text": "<g1>उत्तर नहीं दिया गया:</g1> <x2/>, <x3/>, <x4/>, <x5/> और <x6/> (MDM RPC पर बंद नहीं होता)। जो प्रोग्राम उन्हें कॉल करते हैं उन्हें aria2 का \"method not found\" मिलता है।"
+   "text": "<g1>उत्तर नहीं दिया गया:</g1> <x2/>, <x3/>, <x4/>, <x5/> और <x6/> (MDM RPC पर बंद नहीं होता है)। जो प्रोग्राम उन्हें कॉल करते हैं उन्हें aria2 का \"विधि नहीं मिली\" मिलता है।"
   },
   "27697049fdab5d97": {
    "source": "What a report contains",
@@ -3244,7 +3248,7 @@
   },
   "285f9660234b4a77": {
    "source": "it answers the local network too (in Docker: publish <x1/> and set this)",
-   "text": "यह स्थानीय नेटवर्क को भी जवाब देता है (डॉकर में: <x1/> प्रकाशित करें और इसे सेट करें)"
+   "text": "यह स्थानीय नेटवर्क को भी जवाब देता है (Docker में: <x1/> प्रकाशित करें और इसे सेट करें)"
   },
   "2868ce2360dd7819": {
    "source": "In place, for a nearly full disk",
@@ -3324,7 +3328,7 @@
   },
   "29c0b6d1e224fa3a": {
    "source": "Send to device (automation API): the MDMs the running app sends to and those found on the network; pair with another MDM's remote control with the code it shows; send it downloads of the list (a finished one as its file) or an address; unpair, on both sides. See <g1>Send downloads to a phone or another computer</g1>.",
-   "text": "डिवाइस पर भेजें (ऑटोमेशन API): चल रहे ऐप द्वारा भेजे गए MDM और नेटवर्क पर पाए गए MDM; दूसरे MDM के रिमोट कंट्रोल के साथ उसके द्वारा दिखाए गए कोड के साथ पेयर करें; उसे सूची के डाउनलोड (एक समाप्त फ़ाइल के रूप में) या एक पता भेजें; दोनों तरफ अनपेयर करें। <g1>डाउनलोड को फ़ोन या दूसरे कंप्यूटर पर भेजें</g1> देखें।"
+   "text": "डिवाइस पर भेजें (ऑटोमेशन API): MDM जो चल रहा ऐप भेजता है और जो नेटवर्क पर मिलते हैं; दूसरे MDM के रिमोट कंट्रोल के साथ उसे दिखाए गए कोड से पेयर करें; उसे सूची के डाउनलोड (एक पूरा किया गया डाउनलोड उसकी फ़ाइल के रूप में) या एक पता भेजें; दोनों तरफ़ से अनपेयर करें। <g1>फ़ोन या दूसरे कंप्यूटर पर डाउनलोड भेजें</g1> देखें।"
   },
   "29c62272ce90056c": {
    "source": "Archive extraction (#37): zip, tar, gz and xz in process; 7z and RAR through an installed 7-Zip, run as its own program; in place through HatchZip when asked. Archive tests (<x1/>, #1661): <x2/>, a ZIP in process without it, and a ZIP's damaged entries placed in the file",
@@ -3356,7 +3360,7 @@
   },
   "2a1ab6796e42f2d0": {
    "source": "If the site no longer offers that language when the download starts, the video comes with its original sound.",
-   "text": "यदि डाउनलोड शुरू होने पर साइट अब वह भाषा प्रदान नहीं करती है, तो वीडियो अपनी मूल ध्वनि के साथ आता है।"
+   "text": "यदि डाउनलोड शुरू होने पर साइट अब उस भाषा की पेशकश नहीं करती है, तो वीडियो अपनी मूल ध्वनि के साथ आता है।"
   },
   "2a1c06f26ea84eee": {
    "source": "<g1>pywal itself:</g1> once <x2/> has run, <g3>View → Theme</g3> lists <g4>pywal</g4>, read straight from where pywal writes its colours: <x5/> (on Windows <x6/>, where winwal and pywal write it; <x7/> or <x8/> when you set them). Pick it and MDM follows your wallpaper: each time <x9/> writes new colours, MDM takes them within two seconds. It looks only at the file's date and size, every two seconds, and only while pywal is the theme. A copy added with <g10>Add a theme file…</g10> keeps the colours it had.",
@@ -3812,7 +3816,7 @@
   },
   "2f7d3d8f6f279b45": {
    "source": "<g1>Names.</g1> Drive lets a name hold characters a disk doesn't take (<x2/>, <x3/>) or be a Windows device's name (<x4/>); MDM makes them plain names (<x5/>, <x6/>, <x7/>), as for any download. A name that is only dots (<x8/>) is left out, and the Source line counts it. A file's address is made from its Drive ID, never taken from the page.",
-   "text": "<g1>नाम।</g1> Drive एक नाम को ऐसे वर्ण रखने देता है जो डिस्क नहीं लेती है (<x2/>, <x3/>) या Windows डिवाइस का नाम (<x4/>) होने देता है; MDM उन्हें सादे नाम (<x5/>, <x6/>, <x7/>) बनाता है, जैसे किसी भी डाउनलोड के लिए। केवल डॉट्स (<x8/>) वाला नाम छोड़ दिया जाता है, और स्रोत पंक्ति उसे गिनता है। एक फ़ाइल का पता उसके Drive ID से बनता है, कभी भी पेज से नहीं लिया जाता है।"
+   "text": "<g1>नाम।</g1> Drive एक नाम को ऐसे वर्ण रखने देता है जो डिस्क नहीं लेती है (<x2/>, <x3/>) या Windows डिवाइस का नाम हो (<x4/>); MDM उन्हें सादे नाम बनाता है (<x5/>, <x6/>, <x7/>), जैसे किसी भी डाउनलोड के लिए। केवल डॉट्स (<x8/>) वाला नाम छोड़ दिया जाता है, और स्रोत पंक्ति उसे गिनता है। एक फ़ाइल का पता उसके Drive ID से बनता है, कभी भी पेज से नहीं लिया जाता है।"
   },
   "2f8778f636a6a38d": {
    "source": "Connections and speed →",
@@ -3908,7 +3912,7 @@
   },
   "3118b89d42f99e88": {
    "source": "Programs made for aria2 (#2171) call <x1/> as they call aria2 (its manual's RPC interface, not its code). <x2/> reads a request or a batch, checks the secret on every call (each one in <x3/> too), reads each method's parameters and aria2's options (<x4/>), and asks the app through the command channel: <x5/> (every download as aria2 sees it, a <x6/>), <x7/>, <x8/> and <x9/> by GID. The app answers from its own list (<x10/>, a child module of <x11/>): an add goes through <x12/> and <x13/> as the remote control's does, with the request's own settings in <x14/>; a torrent through the same look-up as a paired device's. A download's GID is saved with it (<x15/>), or made from its id. The removed downloads' results and the torrents being looked up are kept in memory, as aria2 keeps its results.",
-   "text": "aria2 (#2171) के लिए बनाए गए प्रोग्राम <x1/> को वैसे ही कॉल करते हैं जैसे वे aria2 को कॉल करते हैं (उसके मैनुअल का RPC इंटरफ़ेस, उसका कोड नहीं)। <x2/> एक अनुरोध या एक बैच पढ़ता है, हर कॉल पर गुप्त की जाँच करता है (प्रत्येक <x3/> में भी), प्रत्येक विधि के पैरामीटर और aria2 के विकल्प (<x4/>) पढ़ता है, और कमांड चैनल के माध्यम से ऐप से पूछता है: <x5/> (हर डाउनलोड जैसा aria2 इसे देखता है, एक <x6/>), <x7/>, <x8/> और GID द्वारा <x9/>। ऐप अपनी सूची से उत्तर देता है (<x10/>, <x11/> का एक चाइल्ड मॉड्यूल): एक जोड़ <x12/> और <x13/> के माध्यम से जाता है जैसा रिमोट कंट्रोल का करता है, अनुरोध की अपनी सेटिंग्स <x14/> में होती हैं; एक टॉरेंट एक युग्मित डिवाइस के समान लुक-अप के माध्यम से। एक डाउनलोड का GID उसके साथ सहेजा जाता है (<x15/>), या उसकी आईडी से बनाया जाता है। हटाए गए डाउनलोड के परिणाम और देखे जा रहे टॉरेंट मेमोरी में रखे जाते हैं, जैसे aria2 अपने परिणाम रखता है।"
+   "text": "aria2 के लिए बनाए गए प्रोग्राम (#2171) <x1/> को वैसे ही कॉल करते हैं जैसे वे aria2 को कॉल करते हैं (इसके मैनुअल का RPC इंटरफ़ेस, इसका कोड नहीं)। <x2/> एक अनुरोध या एक बैच पढ़ता है, प्रत्येक कॉल पर गुप्त की जाँच करता है (प्रत्येक <x3/> में भी), प्रत्येक विधि के पैरामीटर और aria2 के विकल्प (<x4/>) पढ़ता है, और कमांड चैनल के माध्यम से ऐप से पूछता है: <x5/> (प्रत्येक डाउनलोड जैसा कि aria2 इसे देखता है, एक <x6/>), <x7/>, <x8/> और GID द्वारा <x9/>। ऐप अपनी खुद की सूची से जवाब देता है (<x10/>, <x11/> का एक चाइल्ड मॉड्यूल): एक जोड़ <x12/> और <x13/> के माध्यम से जाता है जैसा कि रिमोट कंट्रोल का करता है, अनुरोध की अपनी सेटिंग्स <x14/> में होती हैं; एक टॉरेंट उसी लुक-अप के माध्यम से जाता है जैसा कि एक युग्मित डिवाइस का। एक डाउनलोड का GID इसके साथ सहेजा जाता है (<x15/>), या इसकी आईडी से बनाया जाता है। हटाए गए डाउनलोड के परिणाम और देखे जा रहे टॉरेंट मेमोरी में रखे जाते हैं, जैसे aria2 अपने परिणाम रखता है।"
   },
   "3119a32ef52a6c93": {
    "source": "A window's headline (Tahoma Bold): the browser extension's, the helpers'",
@@ -4032,7 +4036,7 @@
   },
   "32ebfe08c9b71383": {
    "source": "checks each request before reading it: the generation (a restart, a new secret, closes what was open), <x1/> (the remote control's <x2/>, against DNS rebinding), who sends it (no <x3/>, an extension's or the server's own; another site's page only when the user lets pages in, and then with CORS for it), and a caller's pace after a wrong secret. The WebSocket answers calls the same way and carries the notifications: while one is open, the server asks for the list every second (at once after a change) and <x4/> says what moved. It is held to 127.0.0.1 in tests and test copies, as the remote control is (<x5/>).",
-   "text": "इसे पढ़ने से पहले प्रत्येक अनुरोध की जाँच करता है: जनरेशन (एक पुनरारंभ, एक नया गुप्त, जो खुला था उसे बंद कर देता है), <x1/> (रिमोट कंट्रोल का <x2/>, DNS रीबाइंडिंग के खिलाफ), इसे कौन भेजता है (कोई <x3/> नहीं, एक एक्सटेंशन का या सर्वर का अपना; किसी अन्य साइट का पृष्ठ केवल तभी जब उपयोगकर्ता पृष्ठों को अनुमति देता है, और फिर उसके लिए CORS के साथ), और गलत गुप्त के बाद एक कॉलर की गति। WebSocket कॉल का उसी तरह उत्तर देता है और सूचनाएँ ले जाता है: जब एक खुला होता है, तो सर्वर हर सेकंड सूची के लिए पूछता है (बदलाव के तुरंत बाद) और <x4/> बताता है कि क्या चला गया। इसे परीक्षणों और परीक्षण प्रतियों में 127.0.0.1 पर रखा जाता है, जैसा कि रिमोट कंट्रोल है (<x5/>)।"
+   "text": "प्रत्येक अनुरोध को पढ़ने से पहले उसकी जाँच करता है: जनरेशन (एक पुनरारंभ, एक नया गुप्त, जो खुला था उसे बंद कर देता है), <x1/> (रिमोट कंट्रोल का <x2/>, DNS रीबाइंडिंग के खिलाफ), इसे कौन भेजता है (कोई <x3/> नहीं, एक एक्सटेंशन का या सर्वर का अपना; किसी अन्य साइट का पेज केवल तभी जब उपयोगकर्ता पेजों को अंदर आने देता है, और फिर उसके लिए CORS के साथ), और एक गलत गुप्त के बाद एक कॉलर की गति। WebSocket कॉल का उसी तरह जवाब देता है और सूचनाएँ ले जाता है: जब एक खुला होता है, तो सर्वर हर सेकंड सूची के लिए पूछता है (बदलाव के तुरंत बाद) और <x4/> बताता है कि क्या चला गया। इसे परीक्षणों और परीक्षण प्रतियों में 127.0.0.1 पर रखा जाता है, जैसा कि रिमोट कंट्रोल है (<x5/>)।"
   },
   "32fb24f8fa4bd39c": {
    "source": "<g1>Type</g1>: what the proxy speaks. <g2>HTTP</g2> (the usual web proxy), <g3>HTTPS</g3> (a web proxy reached over an encrypted connection), <g4>SOCKS5</g4> or <g5>SOCKS4</g5>.",
@@ -4340,7 +4344,7 @@
   },
   "37e02ae15fc68495": {
    "source": "Its downloads leave the way the app's do: through <g1>Options → Proxy / Socks</g1> (no proxy, <g2>Use system settings</g2> with its <x3/> / <x4/> / <x5/> variables and the system's automatic configuration script, an automatic configuration script, fetched before the command starts, or a manual proxy with its login) and its <g6>Network adapter</g6>, with the DNS of <g7>Options → Connection</g7>. That covers <x8/>, <x9/>, the video, playlist and gallery commands (yt-dlp and gallery-dl too), the <x10/> commands, and torrents when Torrent settings' <g11>Use the proxy</g11> is on. For one run, <x12/> takes the place of Options' proxy: <x13/> (direct, yt-dlp and gallery-dl too, whatever the system's proxy), <x14/>, or a proxy's address, <x15/>, <x16/>, <x17/>, <x18/> (the proxy looks the sites' names up), <x19/>, <x20/>. A password is never taken on the command line, where other programs can read it: write the user name in the address (<x21/>) and put the password in the <x22/> environment variable. <x23/> and <x24/> also have <x25/> and <x26/>, and <x27/> and <x28/> <x29/> (<x30/> for none), for the same.",
-   "text": "इसके डाउनलोड ऐप के डाउनलोड की तरह ही निकलते हैं: <g1>विकल्प → प्रॉक्सी / SOCKS</g1> के माध्यम से (कोई प्रॉक्सी नहीं, <g2>सिस्टम सेटिंग्स का उपयोग करें</g2> इसके <x3/> / <x4/> / <x5/> वेरिएबल्स और सिस्टम की स्वचालित कॉन्फ़िगरेशन स्क्रिप्ट के साथ, एक स्वचालित कॉन्फ़िगरेशन स्क्रिप्ट, कमांड शुरू होने से पहले प्राप्त की गई, या इसके लॉगिन के साथ एक मैनुअल प्रॉक्सी) और इसके <g6>नेटवर्क एडाप्टर</g6> के माध्यम से, <g7>विकल्प → कनेक्शन</g7> के DNS के साथ। इसमें <x8/>, <x9/>, वीडियो, प्लेलिस्ट और गैलरी कमांड (yt-dlp और gallery-dl भी), <x10/> कमांड, और टॉरेंट शामिल हैं जब टॉरेंट सेटिंग्स का <g11>प्रॉक्सी का उपयोग करें</g11> चालू हो। एक रन के लिए, <x12/> विकल्प के प्रॉक्सी की जगह लेता है: <x13/> (सीधा, yt-dlp और gallery-dl भी, सिस्टम के प्रॉक्सी के बावजूद), <x14/>, या एक प्रॉक्सी का पता, <x15/>, <x16/>, <x17/>, <x18/> (प्रॉक्सी साइटों के नाम देखता है), <x19/>, <x20/>। कमांड लाइन पर पासवर्ड कभी नहीं लिया जाता है, जहां अन्य प्रोग्राम इसे पढ़ सकते हैं: उपयोगकर्ता नाम पते में लिखें (<x21/>) और पासवर्ड <x22/> पर्यावरण वेरिएबल में डालें। <x23/> और <x24/> में <x25/> और <x26/>, और <x27/> और <x28/> <x29/> (कोई नहीं के लिए <x30/>) भी हैं, उसी के लिए।"
+   "text": "इसके डाउनलोड ऐप के डाउनलोड की तरह ही होते हैं: <g1>विकल्प → प्रॉक्सी / SOCKS</g1> (कोई प्रॉक्सी नहीं, <g2>सिस्टम सेटिंग्स का उपयोग करें</g2> इसके <x3/> / <x4/> / <x5/> वैरिएबल और सिस्टम की स्वचालित कॉन्फ़िगरेशन स्क्रिप्ट के साथ, एक स्वचालित कॉन्फ़िगरेशन स्क्रिप्ट, कमांड शुरू होने से पहले प्राप्त की गई, या इसके लॉगिन के साथ एक मैनुअल प्रॉक्सी) और इसके <g6>नेटवर्क एडाप्टर</g6> के माध्यम से, <g7>विकल्प → कनेक्शन</g7> के DNS के साथ। यह <x8/>, <x9/>, वीडियो, प्लेलिस्ट और गैलरी कमांड (yt-dlp और gallery-dl भी), <x10/> कमांड, और टॉरेंट को कवर करता है जब टॉरेंट सेटिंग्स का <g11>प्रॉक्सी का उपयोग करें</g11> चालू होता है। एक रन के लिए, <x12/> विकल्प के प्रॉक्सी की जगह लेता है: <x13/> (सीधा, yt-dlp और gallery-dl भी, सिस्टम का प्रॉक्सी जो भी हो), <x14/>, या एक प्रॉक्सी का पता, <x15/>, <x16/>, <x17/>, <x18/> (प्रॉक्सी साइटों के नाम देखता है), <x19/>, <x20/>। कमांड लाइन पर पासवर्ड कभी नहीं लिया जाता है, जहाँ अन्य प्रोग्राम इसे पढ़ सकते हैं: उपयोगकर्ता नाम पते में लिखें (<x21/>) और पासवर्ड <x22/> पर्यावरण वैरिएबल में डालें। <x23/> और <x24/> में <x25/> और <x26/> भी हैं, और <x27/> और <x28/> <x29/> (कोई नहीं के लिए <x30/>), उसी के लिए।"
   },
   "37e5b61875886da6": {
    "source": "<g1>Network adapter</g1><g2>Every connection MDM opens goes out through the adapter you pick, and stops when it disconnects.</g2>",
@@ -4416,7 +4420,7 @@
   },
   "38591f4314df0fbb": {
    "source": "<g1>aria2 RPC</g1><g2>AriaNg, browser add-ons made for aria2, NAS tools and scripts send their downloads to MDM, unchanged.</g2><g3><x4/>Coming with version 0.6.0</g3>",
-   "text": "<g1>aria2 RPC</g1><g2>AriaNg, aria2 के लिए बने ब्राउज़र ऐड-ऑन, NAS टूल और स्क्रिप्ट अपने डाउनलोड MDM को बिना किसी बदलाव के भेजते हैं।</g2><g3><x4/>संस्करण 0.6.0 के साथ आ रहा है</g3>"
+   "text": "<g1>aria2 RPC</g1><g2>AriaNg, aria2 के लिए बने ब्राउज़र ऐड-ऑन, NAS टूल और स्क्रिप्ट अपने डाउनलोड MDM को भेजते हैं, अपरिवर्तित।</g2><g3><x4/>संस्करण 0.6.0 के साथ आ रहा है</g3>"
   },
   "38984160b93de55e": {
    "source": "<g1>Options → File types → Don't start downloading automatically from the following sites</g1> must not list the site. Names are separated by spaces; a name covers its subdomains (<x2/> covers <x3/>, as <x4/> covers <x5/>; <x6/> matches anything, as in <x7/>), and the files the site's pages link to on another server (a CDN), told by the page the download came from (its referrer). <g8>Edit list ...</g8> below it lists whole addresses to leave alone, one per line (<x9/>).",
@@ -4504,7 +4508,7 @@
   },
   "397af4b043876ded": {
    "source": "Paste a shared folder's link, the one Drive's <g1>Share → Copy link</g1> gives (<x2/>), in <g3>Add URL</g3> (<g4>Ctrl+N</g4>) or in Link grabber with <g5>Ctrl+V</g5>. MDM reads the folder's page, the one your browser opens, and its subfolders' pages, one after the other, and opens Link grabber with all their files in one package, <g6>ticked</g6>, each with its name and size and the subfolder it is in. Its <g7>Save to</g7> is a folder of the Drive folder's name under your download folder (<g8>Options → Save to</g8>), and each file keeps its subfolders inside it: <x9/> of a folder named <x10/> goes to <x11/>. <g12>Start</g12> or <g13>Add to queue</g13> adds them as one group, with one summary when the last is done.",
-   "text": "एक साझा फ़ोल्डर का लिंक, जो Drive का <g1>साझा करें → लिंक कॉपी करें</g1> देता है (<x2/>), <g3>URL जोड़ें</g3> (<g4>Ctrl+N</g4>) में या <g5>Ctrl+V</g5> के साथ लिंक ग्रैबर में पेस्ट करें। MDM फ़ोल्डर के पेज को पढ़ता है, जिसे आपका ब्राउज़र खोलता है, और उसके सबफ़ोल्डरों के पेजों को, एक के बाद एक, और लिंक ग्रैबर को एक पैकेज में उनकी सभी फ़ाइलों के साथ खोलता है, <g6>टिक किया हुआ</g6>, प्रत्येक अपने नाम और आकार और उस सबफ़ोल्डर के साथ जिसमें वह है। इसका <g7>इसमें सहेजें</g7> आपके डाउनलोड फ़ोल्डर (<g8>विकल्प → इसमें सहेजें</g8>) के तहत Drive फ़ोल्डर के नाम का एक फ़ोल्डर है, और प्रत्येक फ़ाइल अपने सबफ़ोल्डरों को उसके अंदर रखती है: <x9/> नाम के एक फ़ोल्डर का <x10/> <x11/> में जाता है। <g12>शुरू करें</g12> या <g13>कतार में जोड़ें</g13> उन्हें एक समूह के रूप में जोड़ता है, जब अंतिम पूरा हो जाता है तो एक सारांश के साथ।"
+   "text": "एक साझा फ़ोल्डर का लिंक, जो Drive का <g1>साझा करें → लिंक कॉपी करें</g1> देता है (<x2/>), उसे <g3>URL जोड़ें</g3> (<g4>Ctrl+N</g4>) में या लिंक ग्रैबर में <g5>Ctrl+V</g5> के साथ पेस्ट करें। MDM फ़ोल्डर के पेज को पढ़ता है, जिसे आपका ब्राउज़र खोलता है, और उसके सबफ़ोल्डरों के पेजों को, एक के बाद एक, और लिंक ग्रैबर को एक पैकेज में उनकी सभी फ़ाइलों के साथ खोलता है, <g6>टिक किया हुआ</g6>, प्रत्येक अपने नाम और आकार और जिस सबफ़ोल्डर में वह है उसके साथ। इसका <g7>इसमें सहेजें</g7> आपके डाउनलोड फ़ोल्डर (<g8>विकल्प → इसमें सहेजें</g8>) के तहत Drive फ़ोल्डर के नाम का एक फ़ोल्डर है, और प्रत्येक फ़ाइल उसके अंदर अपने सबफ़ोल्डर रखती है: <x9/> नाम के एक फ़ोल्डर का <x10/> <x11/> में जाता है। <g12>शुरू करें</g12> या <g13>कतार में जोड़ें</g13> उन्हें एक समूह के रूप में जोड़ता है, जब अंतिम पूरा हो जाता है तो एक सारांश के साथ।"
   },
   "3985471191b1778f": {
    "source": "<g1>macOS Apple Silicon</g1><g2>.dmg · M1 and later · experimental</g2>",
@@ -4676,7 +4680,7 @@
   },
   "3ba8c2bc0a728158": {
    "source": "<g1>Port</g1> — 6800 by default, aria2's own, the one its programs try first. If aria2 itself runs on this computer, choose another port (or stop aria2): the window says when the port is taken.",
-   "text": "<g1>पोर्ट</g1> — डिफ़ॉल्ट रूप से 6800, aria2 का अपना, जिसे उसके प्रोग्राम पहले आज़माते हैं। यदि aria2 स्वयं इस कंप्यूटर पर चल रहा है, तो कोई अन्य पोर्ट चुनें (या aria2 को रोकें): पोर्ट व्यस्त होने पर विंडो बताती है।"
+   "text": "<g1>पोर्ट</g1> — डिफ़ॉल्ट रूप से 6800, aria2 का अपना, जिसे उसके प्रोग्राम पहले आज़माते हैं। यदि aria2 स्वयं इस कंप्यूटर पर चल रहा है, तो कोई और पोर्ट चुनें (या aria2 को रोकें): पोर्ट व्यस्त होने पर विंडो बताती है।"
   },
   "3babdeb29911f643": {
    "source": "Its download links lead to GitHub Releases",
@@ -4693,10 +4697,6 @@
   "3bc526b424f56195": {
    "source": "The main window in the Aero theme",
    "text": "Aero थीम में मुख्य विंडो"
-  },
-  "3bca89c3d77cea30": {
-   "source": "The button over a video. Drag it along the edge; it stays where you put it.",
-   "text": "वीडियो पर बटन। इसे किनारे पर खींचें; यह वहीं रहता है जहाँ आप इसे रखते हैं।"
   },
   "3be7c9bf17b63dcf": {
    "source": "A public tracker list",
@@ -4740,7 +4740,7 @@
   },
   "3c88139e800446b4": {
    "source": "<g1>Limits.</g1> A request is at most 16 MB from this computer and 4 MB from the local network, refused by its length before it is read; a few are read at once, each within 30 seconds; a request holding too many JSON values (or a batch of more than 256 calls) is refused before it is parsed; a WebSocket message is at most 2 MB (a larger <x2/> file goes over HTTP), and at most 16 WebSockets are open at once; a connection idle for 30 seconds is closed. Anything that isn't proper JSON-RPC is answered with an error, never taken.",
-   "text": "<g1>सीमाएँ।</g1> एक अनुरोध इस कंप्यूटर से अधिकतम 16 MB और स्थानीय नेटवर्क से 4 MB का होता है, जिसे पढ़ने से पहले उसकी लंबाई से अस्वीकार कर दिया जाता है; कुछ एक साथ पढ़े जाते हैं, प्रत्येक 30 सेकंड के भीतर; बहुत अधिक JSON मान (या 256 से अधिक कॉल का एक बैच) रखने वाला अनुरोध पार्स करने से पहले अस्वीकार कर दिया जाता है; एक WebSocket संदेश अधिकतम 2 MB का होता है (एक बड़ी <x2/> फ़ाइल HTTP पर जाती है), और एक साथ अधिकतम 16 WebSockets खुले होते हैं; 30 सेकंड के लिए निष्क्रिय कनेक्शन बंद कर दिया जाता है। जो कुछ भी उचित JSON-RPC नहीं है, उसका जवाब त्रुटि के साथ दिया जाता है, कभी स्वीकार नहीं किया जाता।"
+   "text": "<g1>सीमाएँ।</g1> एक अनुरोध इस कंप्यूटर से अधिकतम 16 MB और स्थानीय नेटवर्क से 4 MB का होता है, जिसे पढ़ने से पहले उसकी लंबाई से अस्वीकार कर दिया जाता है; कुछ एक साथ पढ़े जाते हैं, प्रत्येक 30 सेकंड के भीतर; बहुत अधिक JSON मान रखने वाला अनुरोध (या 256 से अधिक कॉल का एक बैच) पार्स होने से पहले अस्वीकार कर दिया जाता है; एक WebSocket संदेश अधिकतम 2 MB का होता है (एक बड़ी <x2/> फ़ाइल HTTP पर जाती है), और एक साथ अधिकतम 16 WebSockets खुले होते हैं; 30 सेकंड के लिए निष्क्रिय कनेक्शन बंद कर दिया जाता है। जो कुछ भी उचित JSON-RPC नहीं है उसका उत्तर त्रुटि के साथ दिया जाता है, कभी स्वीकार नहीं किया जाता।"
   },
   "3c89d1c70832ff5f": {
    "source": "MDM checks a secure server's certificate the way your browser does: with your system's trusted certificates (Windows', macOS's, or the Linux CA bundle), and with Mozilla's, the ones Firefox carries. On Windows, Mozilla's are used only when Windows' own don't complete the chain; on macOS and Linux they are added to the system's. A Windows 10 or 11 that hasn't been updated for a while fetches the roots it trusts from Windows Update only when a site first needs one, and behind a proxy that can fail: MDM then goes by Firefox's list, so such a site still downloads. One consequence: a root you removed from the system's store, or marked as not trusted, is still trusted by MDM when Mozilla's list has it, as Firefox trusts it.",
@@ -4948,7 +4948,7 @@
   },
   "3f02a6a8bbcc5128": {
    "source": "Here: <g1>Options → Remote → Send to devices...</g1> (or right-click a download → <g2>Send to ▸ Pair a device...</g2>). The MDMs on this network are listed under <g3>Found on this network</g3>: click one, or type its address. Type the code it shows and click <g4>Pair</g4>.",
-   "text": "यहाँ: <g1>विकल्प → रिमोट → डिवाइस पर भेजें...</g1> (या किसी डाउनलोड पर राइट-क्लिक करें → <g2>यहां भेजें ▸ डिवाइस युग्मित करें...</g2>)। इस नेटवर्क पर MDM <g3>इस नेटवर्क पर मिला</g3> के तहत सूचीबद्ध हैं: किसी एक पर क्लिक करें, या उसका पता टाइप करें। वह कोड टाइप करें जो वह दिखाता है और <g4>युग्मित करें</g4> पर क्लिक करें।"
+   "text": "यहां: <g1>विकल्प → रिमोट → डिवाइस पर भेजें...</g1> (या किसी डाउनलोड पर राइट-क्लिक करें → <g2>भेजें ▸ डिवाइस युग्मित करें...</g2>)। इस नेटवर्क पर MDM <g3>इस नेटवर्क पर मिला</g3> के तहत सूचीबद्ध हैं: किसी एक पर क्लिक करें, या उसका पता टाइप करें। यह जो कोड दिखाता है उसे टाइप करें और <g4>युग्मित करें</g4> पर क्लिक करें।"
   },
   "3f11ebeb619b7f7f": {
    "source": "ARM64",
@@ -5128,7 +5128,7 @@
   },
   "413b2ec3bae000fb": {
    "source": "The lines between the rows of a card or a list on the phone",
-   "text": "फ़ोन पर कार्ड या सूची की पंक्तियों के बीच की रेखाएँ"
+   "text": "फ़ोन पर एक कार्ड या सूची की पंक्तियों के बीच की रेखाएँ"
   },
   "413ea94686ccd93b": {
    "source": "When an address is already in the list, MDM asks what to do, or follows the answer you chose in <g1>Options → Downloads → If a duplicate download link is added</g1>.",
@@ -5180,7 +5180,7 @@
   },
   "41e271365480c5e4": {
    "source": "Text and glyphs on a go action",
-   "text": "किसी क्रिया पर टेक्स्ट और ग्लिफ़"
+   "text": "एक “आगे बढ़ें” क्रिया पर टेक्स्ट और ग्लिफ़"
   },
   "42096c4007ec5640": {
    "source": "Then choose:",
@@ -5220,7 +5220,7 @@
   },
   "42a83f3a1e50b06c": {
    "source": "<g1>No proxy/socks</g1> — connect directly. This is the default. Chosen here (clicked, or with <g2>Use proxy/socks from a browser's request…</g2> unticked while it's on), video pages and image galleries connect directly too: yt-dlp and gallery-dl are kept off Windows' proxy and the <x3/> / <x4/> / <x5/> variables. Left at the default, they still follow those, as they always did.",
-   "text": "<g1>कोई प्रॉक्सी/SOCKS नहीं</g1> — सीधे कनेक्ट करें। यह डिफ़ॉल्ट है। यहाँ चुना गया (क्लिक किया गया, या जब <g2>ब्राउज़र के अनुरोध से प्रॉक्सी/SOCKS का उपयोग करें…</g2> अनटिक किया गया हो), तो वीडियो पेज और इमेज गैलरी भी सीधे कनेक्ट होते हैं: yt-dlp और gallery-dl को Windows के प्रॉक्सी और <x3/> / <x4/> / <x5/> वैरिएबल से दूर रखा जाता है। डिफ़ॉल्ट पर छोड़ने पर, वे अभी भी उनका पालन करते हैं, जैसा कि वे हमेशा करते थे।"
+   "text": "<g1>कोई प्रॉक्सी/SOCKS नहीं</g1> — सीधे कनेक्ट करें। यह डिफ़ॉल्ट है। यहाँ चुना गया (क्लिक किया गया, या <g2>ब्राउज़र के अनुरोध से प्रॉक्सी/SOCKS का उपयोग करें…</g2> अनटिक किया गया जबकि यह चालू है), वीडियो पेज और इमेज गैलरी भी सीधे कनेक्ट होते हैं: yt-dlp और gallery-dl को Windows के प्रॉक्सी और <x3/> / <x4/> / <x5/> वेरिएबल्स से दूर रखा जाता है। डिफ़ॉल्ट पर छोड़ने पर, वे अभी भी उनका पालन करते हैं, जैसा कि वे हमेशा करते थे।"
   },
   "42bd9026482d491d": {
    "source": "gallery-dl itself",
@@ -5588,7 +5588,7 @@
   },
   "47fbf6e90114ad09": {
    "source": "<g1>aria2's RPC</g1>: programs made for aria2 (AriaNg, browser add-ons, NAS tools, scripts) send their downloads to MDM with aria2's own JSON-RPC calls: see <g2>Use MDM as an aria2 RPC server</g2>.",
-   "text": "<g1>aria2 का RPC</g1>: aria2 के लिए बनाए गए प्रोग्राम (AriaNg, ब्राउज़र ऐड-ऑन, NAS टूल, स्क्रिप्ट) अपने डाउनलोड को MDM पर aria2 के अपने JSON-RPC कॉल के साथ भेजते हैं: <g2>MDM को aria2 RPC सर्वर के रूप में उपयोग करें</g2> देखें।"
+   "text": "<g1>aria2 का RPC</g1>: aria2 के लिए बनाए गए प्रोग्राम (AriaNg, ब्राउज़र ऐड-ऑन, NAS टूल, स्क्रिप्ट) अपने डाउनलोड MDM को aria2 के अपने JSON-RPC कॉल के साथ भेजते हैं: <g2>MDM को aria2 RPC सर्वर के रूप में उपयोग करें</g2> देखें।"
   },
   "4809c370b5c131eb": {
    "source": "its picture: the one your file manager shows (Windows' thumbnail of a photo, a video, a PDF or a document, a program's own icon; on Linux your desktop's thumbnail, or one MDM makes of a photo or a video's frame), else its file type's large icon. Only a finished file has one;",
@@ -6022,6 +6022,10 @@
    "source": "Many sites hand out links that only work for a while, or only while you are signed in. Resuming then fails, because the old address no longer answers.",
    "text": "कई साइटें ऐसे लिंक देती हैं जो केवल कुछ समय के लिए काम करते हैं, या केवल तब तक जब तक आप साइन इन रहते हैं। ऐसे में फिर से शुरू करना विफल हो जाता है, क्योंकि पुराना पता अब जवाब नहीं देता।"
   },
+  "4db18341411b5fbf": {
+   "source": "The button beside a video. Drag it anywhere along the player; it stays where you put it.",
+   "text": "वीडियो के बगल में बटन। इसे प्लेयर पर कहीं भी खींचें; यह वहीं रहता है जहाँ आप इसे रखते हैं।"
+  },
   "4db4decb0b5987fc": {
    "source": "Copied several links at once, a list or a whole forum post? Choose <g1>Tasks → Add batch download from clipboard</g1> (<g2>Ctrl+B</g2>, also in the tray icon's menu). MDM reads the clipboard then, and only then, and finds every download link in the text: <x3/>, <x4/>, <x5/> and magnet links, one per line or among other words, in Markdown (<x6/>) or between <x7/> and <x8/>. Each one is listed once in <g9>Link grabber</g9>, ticked and sorted into packages: pick a folder for each package, then <g10>Start</g10> or <g11>Add to queue</g11>. Downloads added together end with one <g12>Downloads complete</g12> summary. Magnet links are added as torrents with all their files once their files are known. <x13/>, <x14/> and <x15/> links count as the address wrapped in them, here and for a single copied link. A copied address with a number in its name, such as <x16/>, opens <g17>Batch download</g17> instead (below). If the clipboard holds no text, or no link, MDM says so.",
    "text": "एक साथ कई लिंक कॉपी किए, एक सूची या एक पूरा फ़ोरम पोस्ट? <g1>कार्य → क्लिपबोर्ड से बैच डाउनलोड जोड़ें</g1> (<g2>Ctrl+B</g2>, ट्रे आइकन के मेनू में भी) चुनें। MDM तब, और केवल तभी, क्लिपबोर्ड पढ़ता है, और टेक्स्ट में हर डाउनलोड लिंक ढूंढता है: <x3/>, <x4/>, <x5/> और मैग्नेट लिंक, प्रति पंक्ति एक या अन्य शब्दों के बीच, Markdown (<x6/>) में या <x7/> और <x8/> के बीच। प्रत्येक को <g9>लिंक ग्रैबर</g9> में एक बार सूचीबद्ध किया जाता है, टिक किया जाता है और पैकेजों में क्रमबद्ध किया जाता है: प्रत्येक पैकेज के लिए एक फ़ोल्डर चुनें, फिर <g10>शुरू करें</g10> या <g11>कतार में जोड़ें</g11>। एक साथ जोड़े गए डाउनलोड एक <g12>डाउनलोड पूरे हुए</g12> सारांश के साथ समाप्त होते हैं। मैग्नेट लिंक को उनके फ़ाइलें ज्ञात होने के बाद उनकी सभी फ़ाइलों के साथ टॉरेंट के रूप में जोड़ा जाता है। <x13/>, <x14/> और <x15/> लिंक को उनमें लिपटे पते के रूप में गिना जाता है, यहाँ और एक एकल कॉपी किए गए लिंक के लिए। अपने नाम में एक संख्या वाला कॉपी किया गया पता, जैसे <x16/>, इसके बजाय <g17>बैच डाउनलोड</g17> (नीचे) खोलता है। यदि क्लिपबोर्ड में कोई टेक्स्ट या कोई लिंक नहीं है, तो MDM ऐसा बताता है।"
@@ -6052,7 +6056,7 @@
   },
   "4e247aa006a26a1c": {
    "source": "The checksum the finished file must have (<x1/>, <x2/>, <x3/>, <x4/>).",
-   "text": "पूरे हुए फ़ाइल का चेकसम होना चाहिए (<x1/>, <x2/>, <x3/>, <x4/>)।"
+   "text": "पूरा होने वाली फ़ाइल का चेकसम (<x1/>, <x2/>, <x3/>, <x4/>)।"
   },
   "4e2c245c44f6b6ff": {
    "source": "The files go next to the archive, into a folder named after it when it holds several things (or always, or never: you choose in Options). A file that is already there is kept, and the new one is numbered: <x1/>.",
@@ -6169,10 +6173,6 @@
   "50344e9c00abc1e4": {
    "source": "<g1>Add to queue</g1> adds the ticked links to the <g2>Main download queue</g2>, as the import always did, and <g3>Start</g3> starts the queue as well. An <x4/> file still brings each download's referrer and cookies. See <g5>Link grabber and archives</g5>.",
    "text": "<g1>कतार में जोड़ें</g1> टिक किए गए लिंक को <g2>मुख्य डाउनलोड कतार</g2> में जोड़ता है, जैसा कि आयात हमेशा करता था, और <g3>शुरू करें</g3> कतार को भी शुरू करता है। एक <x4/> फ़ाइल अभी भी प्रत्येक डाउनलोड का रेफ़रर और कुकीज़ लाती है। <g5>लिंक ग्रैबर और संग्रह</g5> देखें।"
-  },
-  "503fb2098665fecb": {
-   "source": "Last updated 2026-11-29",
-   "text": "अंतिम अपडेट: 29-11-2026"
   },
   "505a599d74a09b57": {
    "source": "The gallery gets one row in your download list. Its size grows as the pictures arrive, and its log says how many were saved.",
@@ -6310,13 +6310,17 @@
    "source": "A scroll bar's thumb and arrows",
    "text": "एक स्क्रॉल बार का थंब और तीर"
   },
+  "51d3ab91f98f9960": {
+   "source": "Last updated 2026-11-30",
+   "text": "अंतिम अपडेट: 30-11-2026"
+  },
   "51e27b7270cba82d": {
    "source": "What it shows",
    "text": "क्या दिखाता है"
   },
   "51e700b030bffe93": {
    "source": "On a server without a window (<g1>Run MDM on a server</g1>), the same settings come from the environment: <x2/>, <x3/>, <x4/>, <x5/> and <x6/> (or <x7/>, <x8/>, <x9/>, <x10/>). Without <x11/>, MDM makes a secret (or keeps the one it made before) and writes it to the file <x12/> in its data folder, readable by that user only; at start it says where that file is, never the secret itself (a server's output often ends up in logs other people can read). In Docker, publish the port (<x13/>) and set <x14/>: the container's own address is a local network address.",
-   "text": "बिना विंडो वाले सर्वर पर (<g1>MDM को सर्वर पर चलाएँ</g1>), वही सेटिंग्स वातावरण से आती हैं: <x2/>, <x3/>, <x4/>, <x5/> और <x6/> (या <x7/>, <x8/>, <x9/>, <x10/>)। <x11/> के बिना, MDM एक सीक्रेट बनाता है (या जो उसने पहले बनाया था उसे रखता है) और इसे अपने डेटा फ़ोल्डर में <x12/> फ़ाइल में लिखता है, जिसे केवल वही उपयोगकर्ता पढ़ सकता है; शुरू में यह बताता है कि वह फ़ाइल कहाँ है, कभी भी सीक्रेट खुद नहीं (एक सर्वर का आउटपुट अक्सर उन लॉग में समाप्त होता है जिन्हें दूसरे लोग पढ़ सकते हैं)। Docker में, पोर्ट प्रकाशित करें (<x13/>) और <x14/> सेट करें: कंटेनर का अपना पता एक स्थानीय नेटवर्क पता है।"
+   "text": "बिना विंडो वाले सर्वर पर (<g1>MDM को सर्वर पर चलाएँ</g1>), वही सेटिंग्स वातावरण से आती हैं: <x2/>, <x3/>, <x4/>, <x5/> और <x6/> (या <x7/>, <x8/>, <x9/>, <x10/>)। <x11/> के बिना, MDM एक सीक्रेट बनाता है (या जो उसने पहले बनाया था उसे रखता है) और उसे अपने डेटा फ़ोल्डर में <x12/> फ़ाइल में लिखता है, जिसे केवल वही उपयोगकर्ता पढ़ सकता है; शुरू होने पर यह बताता है कि वह फ़ाइल कहाँ है, कभी भी सीक्रेट खुद नहीं (सर्वर का आउटपुट अक्सर उन लॉग्स में समाप्त होता है जिन्हें अन्य लोग पढ़ सकते हैं)। Docker में, पोर्ट प्रकाशित करें (<x13/>) और <x14/> सेट करें: कंटेनर का अपना पता एक स्थानीय नेटवर्क पता है।"
   },
   "51f9118b92c21123": {
    "source": "Crash reports: a freeze whose window had recovered by the time its dump was taken is reported as a freeze, not as a crash in MDM's own watchdog (<g1>#420</g1>).",
@@ -6704,7 +6708,7 @@
   },
   "572a4cab2a31e7cd": {
    "source": ": the sender's SPAKE2 message (<x1/>, identities <x2/> / <x3/>), its own certificate's SHA-256 and its name. Paced and counted as a typed code (one try a second, five per address, twenty in all). Answered <x4/>: the receiver's message (<x5/>) and its proof, HMAC-SHA256 under the key of <x6/>, the role, both messages, the receiver's certificate's SHA-256 (as it serves it) and the sender's, each with its length.",
-   "text": ": प्रेषक का SPAKE2 संदेश (<x1/>, पहचान <x2/> / <x3/>), उसके अपने प्रमाणपत्र का SHA-256 और उसका नाम। टाइप किए गए कोड के रूप में गति और गणना की जाती है (प्रति सेकंड एक प्रयास, प्रति पते पाँच, कुल बीस)। उत्तर दिया गया <x4/>: प्राप्तकर्ता का संदेश (<x5/>) और उसका प्रमाण, <x6/> की कुंजी के तहत HMAC-SHA256, भूमिका, दोनों संदेश, प्राप्तकर्ता के प्रमाणपत्र का SHA-256 (जैसा कि वह इसे प्रदान करता है) और प्रेषक का, प्रत्येक अपनी लंबाई के साथ।"
+   "text": ": भेजने वाले का SPAKE2 संदेश (<x1/>, पहचान <x2/> / <x3/>), उसके अपने प्रमाणपत्र का SHA-256 और उसका नाम। टाइप किए गए कोड के रूप में गति और गणना की जाती है (प्रति सेकंड एक प्रयास, प्रति पते पांच, कुल बीस)। उत्तर दिया गया <x4/>: प्राप्तकर्ता का संदेश (<x5/>) और उसका प्रमाण, <x6/> की कुंजी के तहत HMAC-SHA256, भूमिका, दोनों संदेश, प्राप्तकर्ता के प्रमाणपत्र का SHA-256 (जैसा कि यह सेवा देता है) और भेजने वाले का, प्रत्येक अपनी लंबाई के साथ।"
   },
   "5730437f2b40d7c8": {
    "source": "You can also <g1>open the form yourself</g1>; it asks for the same details.",
@@ -6784,7 +6788,7 @@
   },
   "5845a87a793f1576": {
    "source": "Version 0.6.0 <g1>coming</g1>",
-   "text": "संस्करण 0.6.0 <g1>आ रहा है</g1>"
+   "text": "संस्करण 0.6.0 <g1>जल्द आ रहा है</g1>"
   },
   "584697d876791ed0": {
    "source": "<g1>Download video</g1> finds the video on pages whose player loads a <x2/> or <x3/> address that answers something else first, as SVT Play does (<g4>#377</g4>).",
@@ -6808,7 +6812,7 @@
   },
   "5887a9bd344b6a9d": {
    "source": "<g1>The sound's language</g1>: every video of the list downloads with <g2>Options → Regional → Videos' sound</g2>'s language when it has it, else its original (<g3>The sound's language</g3>).",
-   "text": "<g1>ध्वनि की भाषा</g1>: सूची का प्रत्येक वीडियो <g2>विकल्प → क्षेत्रीय → वीडियो की ध्वनि</g2> की भाषा के साथ डाउनलोड होता है जब उसके पास वह भाषा होती है, अन्यथा उसकी मूल भाषा (<g3>ध्वनि की भाषा</g3>)।"
+   "text": "<g1>ध्वनि की भाषा</g1>: सूची का प्रत्येक वीडियो <g2>विकल्प → क्षेत्रीय → वीडियो की ध्वनि</g2> की भाषा के साथ डाउनलोड होता है जब उसमें वह भाषा होती है, अन्यथा उसकी मूल भाषा (<g3>ध्वनि की भाषा</g3>) के साथ।"
   },
   "5887d550311226da": {
    "source": "Open that menu (Windows and Linux)",
@@ -6888,11 +6892,11 @@
   },
   "5978e35ad323bcc0": {
    "source": "It is off until you turn it on. Every call needs the secret, and a program that guesses wrong is slowed down. It answers only this computer unless you allow your local network, and web pages of other sites can't use it unless you say so, and even then only with the secret. Nothing it is sent ever runs a command, and its answers never show a download's cookies or headers.",
-   "text": "यह तब तक बंद रहता है जब तक आप इसे चालू नहीं करते। हर कॉल को सीक्रेट की आवश्यकता होती है, और गलत अनुमान लगाने वाले प्रोग्राम की गति धीमी हो जाती है। यह केवल इस कंप्यूटर का जवाब देता है जब तक आप अपने स्थानीय नेटवर्क की अनुमति नहीं देते, और अन्य साइटों के वेब पेज इसका उपयोग नहीं कर सकते जब तक आप ऐसा नहीं कहते, और तब भी केवल सीक्रेट के साथ। इसे भेजा गया कुछ भी कभी कोई कमांड नहीं चलाता, और इसके जवाब कभी भी डाउनलोड की कुकीज़ या हेडर नहीं दिखाते।"
+   "text": "यह तब तक बंद रहता है जब तक आप इसे चालू नहीं करते। हर कॉल को सीक्रेट की आवश्यकता होती है, और गलत अनुमान लगाने वाले प्रोग्राम को धीमा कर दिया जाता है। यह केवल इस कंप्यूटर का जवाब देता है जब तक आप अपने स्थानीय नेटवर्क की अनुमति नहीं देते, और अन्य साइटों के वेब पेज इसका उपयोग नहीं कर सकते जब तक आप ऐसा नहीं कहते, और तब भी केवल सीक्रेट के साथ। इसे भेजा गया कुछ भी कभी कोई कमांड नहीं चलाता, और इसके जवाब कभी भी डाउनलोड की कुकीज़ या हेडर नहीं दिखाते।"
   },
   "597958441decae54": {
    "source": "The windows are drawn with OpenGL (eframe's glow) or with the system's own graphics API through eframe's wgpu, with that one backend only: Direct3D 12 on Windows (the default there), Vulkan on Linux, Metal on macOS (choices there; OpenGL stays their default until real graphics cards have tried them, #206). View → Draw with picks one, from the next start. One code path does it on every system (<x1/>): when the chosen one can't start, the other one is tried, so the windows always open. A watched start with the system's API leaves a marker until its first frame is drawn: a start that ends before it (a crash inside the driver), one whose first frame doesn't come within 10 seconds (MDM then starts again with OpenGL), or a graphics card lost twice in 10 minutes is remembered with its reason, which the menu shows. A way that can't start within 10 minutes of a lost card isn't remembered: its driver may still be resetting (#1974: Direct3D 12 then finds only WARP), so the next start tries it again. With OpenGL, a window eframe can't paint (its context can't be made current on it, its frame can't be shown) is skipped and painted again 100 ms later; one whose paints keep failing for seconds is a lost device too (MDM starts again; twice in 10 minutes, OpenGL is remembered as failing on Windows). wgpu-core unwraps some of the driver's results instead of calling the device-lost callback (#2128: <x2/> on Direct3D 12's DXGI_ERROR_DEVICE_REMOVED): the panic hook (<x3/>) hands such a panic, from wgpu's own code, to the same loss handling (<x4/>), so it starts MDM again rather than end it with a report. On Windows, a freeze or a crash whose report shows the window's or the crashed thread inside OpenGL's driver is remembered too, by the crash report's window (<x5/>), from the stack's modules (#847, #1659). The fork's eframe tells MDM through its viewport hooks (<x6/>, #1448).",
-   "text": "विंडोज़ को OpenGL (eframe का ग्लो) या सिस्टम के अपने ग्राफ़िक्स API के साथ eframe के wgpu के माध्यम से, केवल उस एक बैकएंड के साथ ड्रा किया जाता है: Windows पर Direct3D 12 (वहाँ डिफ़ॉल्ट), Linux पर Vulkan, macOS पर Metal (वहाँ विकल्प; OpenGL उनका डिफ़ॉल्ट तब तक रहता है जब तक वास्तविक ग्राफ़िक्स कार्ड ने उन्हें आज़माया नहीं है, #206)। देखें → इसके साथ ड्रा करें अगले प्रारंभ से एक को चुनता है। एक कोड पाथ इसे हर सिस्टम पर करता है (<x1/>): जब चुना गया एक प्रारंभ नहीं हो पाता है, तो दूसरा आज़माया जाता है, ताकि विंडोज़ हमेशा खुलें। सिस्टम के API के साथ एक देखी गई शुरुआत तब तक एक मार्कर छोड़ती है जब तक उसका पहला फ़्रेम ड्रा नहीं हो जाता: एक शुरुआत जो इससे पहले समाप्त होती है (ड्राइवर के अंदर एक क्रैश), एक जिसका पहला फ़्रेम 10 सेकंड के भीतर नहीं आता है (MDM फिर से OpenGL के साथ शुरू होता है), या 10 मिनट में दो बार खोया हुआ ग्राफ़िक्स कार्ड उसके कारण के साथ याद रखा जाता है, जिसे मेनू दिखाता है। एक तरीका जो खोए हुए कार्ड के 10 मिनट के भीतर शुरू नहीं हो पाता है, उसे याद नहीं रखा जाता है: उसका ड्राइवर अभी भी रीसेट हो रहा हो सकता है (#1974: Direct3D 12 तब केवल WARP पाता है), इसलिए अगली शुरुआत इसे फिर से आज़माती है। OpenGL के साथ, एक विंडो जिसे eframe पेंट नहीं कर सकता है (उसका संदर्भ उस पर वर्तमान नहीं बनाया जा सकता है, उसका फ़्रेम नहीं दिखाया जा सकता है) को छोड़ दिया जाता है और 100 ms बाद फिर से पेंट किया जाता है; एक जिसकी पेंटिंग सेकंडों तक विफल होती रहती है, वह भी एक खोया हुआ डिवाइस है (MDM फिर से शुरू होता है; 10 मिनट में दो बार, OpenGL को Windows पर विफल के रूप में याद रखा जाता है)। wgpu-core डिवाइस-लॉस्ट कॉलबैक को कॉल करने के बजाय ड्राइवर के कुछ परिणामों को अनरैप करता है (#2128: Direct3D 12 के DXGI_ERROR_DEVICE_REMOVED पर <x2/>): पैनिक हुक (<x3/>) wgpu के अपने कोड से ऐसे पैनिक को उसी लॉस हैंडलिंग (<x4/>) को सौंपता है, ताकि यह MDM को रिपोर्ट के साथ समाप्त करने के बजाय फिर से शुरू करे। Windows पर, एक फ़्रीज़ या एक क्रैश जिसकी रिपोर्ट OpenGL के ड्राइवर के अंदर विंडो या क्रैश हुए थ्रेड को दिखाती है, उसे भी याद रखा जाता है, क्रैश रिपोर्ट की विंडो (<x5/>) द्वारा, स्टैक के मॉड्यूल से (#847, #1659)। फ़ॉर्क का eframe अपने व्यूपोर्ट हुक (<x6/>, #1448) के माध्यम से MDM को बताता है।"
+   "text": "विंडोज़ को OpenGL (eframe का ग्लो) या सिस्टम के अपने ग्राफ़िक्स API के साथ eframe के wgpu के माध्यम से, केवल एक बैकएंड के साथ ड्रा किया जाता है: Windows पर Direct3D 12 (वहाँ डिफ़ॉल्ट), Linux पर Vulkan, macOS पर Metal (वहाँ विकल्प; OpenGL उनका डिफ़ॉल्ट रहता है जब तक कि वास्तविक ग्राफ़िक्स कार्ड ने उन्हें आज़माया नहीं है, #206)। दृश्य → इसके साथ ड्रा करें अगले प्रारंभ से एक को चुनता है। एक कोड पाथ इसे हर सिस्टम पर करता है (<x1/>): जब चुना गया एक प्रारंभ नहीं हो पाता है, तो दूसरा आज़माया जाता है, ताकि विंडोज़ हमेशा खुलें। सिस्टम के API के साथ एक देखी गई शुरुआत तब तक एक मार्कर छोड़ती है जब तक उसका पहला फ्रेम ड्रा नहीं हो जाता है: एक शुरुआत जो इससे पहले समाप्त हो जाती है (ड्राइवर के अंदर एक क्रैश), एक जिसका पहला फ्रेम 10 सेकंड के भीतर नहीं आता है (MDM फिर OpenGL के साथ फिर से शुरू होता है), या 10 मिनट में दो बार खोया हुआ ग्राफ़िक्स कार्ड उसके कारण के साथ याद रखा जाता है, जिसे मेनू दिखाता है। एक तरीका जो खोए हुए कार्ड के 10 मिनट के भीतर शुरू नहीं हो पाता है, उसे याद नहीं रखा जाता है: उसका ड्राइवर अभी भी रीसेट हो रहा हो सकता है (#1974: Direct3D 12 तब केवल WARP पाता है), इसलिए अगली शुरुआत इसे फिर से आज़माती है। OpenGL के साथ, एक विंडो जिसे eframe पेंट नहीं कर सकता है (उसका संदर्भ उस पर वर्तमान नहीं बनाया जा सकता है, उसका फ्रेम नहीं दिखाया जा सकता है) को छोड़ दिया जाता है और 100 ms बाद फिर से पेंट किया जाता है; एक जिसके पेंट कई सेकंड तक विफल होते रहते हैं, वह भी एक खोया हुआ डिवाइस है (MDM फिर से शुरू होता है; 10 मिनट में दो बार, OpenGL को Windows पर विफल के रूप में याद रखा जाता है)। wgpu-core डिवाइस-लॉस्ट कॉलबैक को कॉल करने के बजाय ड्राइवर के कुछ परिणामों को अनरैप करता है (#2128: Direct3D 12 के DXGI_ERROR_DEVICE_REMOVED पर <x2/>): पैनिक हुक (<x3/>) wgpu के अपने कोड से ऐसे पैनिक को उसी हानि हैंडलिंग (<x4/>) को सौंपता है, ताकि यह MDM को रिपोर्ट के साथ समाप्त करने के बजाय फिर से शुरू करे। Windows पर, एक फ्रीज़ या एक क्रैश जिसकी रिपोर्ट OpenGL के ड्राइवर के अंदर विंडो या क्रैश हुए थ्रेड को दिखाती है, उसे भी क्रैश रिपोर्ट की विंडो (<x5/>) द्वारा, स्टैक के मॉड्यूल से याद रखा जाता है (#847, #1659)। फोर्क का eframe MDM को अपने व्यूपोर्ट हुक (<x6/>, #1448) के माध्यम से बताता है।"
   },
   "598886119cab837f": {
    "source": "<g1>A web page's address.</g1> Paste or copy the address of a page (<x2/>) and MDM reads the page and lists the links on it, as the browser's <g3>Download all links</g3> does, in a package named after the page. The page itself is left unticked. This works for addresses that came on their own (pasted, copied, typed, in a list), not for the links found on a page, so MDM never wanders off through a site. MDM reads only what the page itself holds: links a page's scripts add after it loads come only through the browser.",
@@ -7268,7 +7272,7 @@
   },
   "5e22e93501e285bc": {
    "source": "<x1/> on a download, or on a link shared to MDM, sends the address with its cookies, Referer and name through <x2/>.",
-   "text": "एक डाउनलोड पर <x1/>, या MDM पर साझा किए गए लिंक पर, उसका पता उसके कुकीज़, रेफरर और नाम के साथ <x2/> के माध्यम से भेजता है।"
+   "text": "किसी डाउनलोड पर <x1/>, या MDM पर साझा किए गए लिंक पर, उसका पता उसके कुकीज़, रेफरर और नाम के साथ <x2/> के माध्यम से भेजता है।"
   },
   "5e2b599e5502fd7a": {
    "source": "Release page and files on GitHub",
@@ -7332,7 +7336,7 @@
   },
   "5f333c4eb29d0711": {
    "source": "AriaNg shows MDM's list: what is downloading, waiting and paused, and what finished, failed or was removed. Pause, resume and remove work on MDM's downloads, and MDM's speed limit for all downloads and its main queue's downloads at once are AriaNg's <g1>Global Download Speed Limit</g1> and <g2>Max Concurrent Downloads</g2>. Its <g3>Aria2 Status</g3> page says the version is 1.37.0, and among the features, <g4>Mister Download Manager</g4> and its version.",
-   "text": "AriaNg MDM की सूची दिखाता है: क्या डाउनलोड हो रहा है, प्रतीक्षा कर रहा है और रुका हुआ है, और क्या समाप्त हो गया है, विफल हो गया है या हटा दिया गया है। MDM के डाउनलोड पर रोकें, फिर से शुरू करें और हटाएँ काम करते हैं, और सभी डाउनलोड के लिए MDM की गति सीमा और उसकी मुख्य कतार के डाउनलोड एक साथ AriaNg की <g1>वैश्विक डाउनलोड गति सीमा</g1> और <g2>अधिकतम समवर्ती डाउनलोड</g2> हैं। उसका <g3>Aria2 स्थिति</g3> पेज कहता है कि संस्करण 1.37.0 है, और सुविधाओं में, <g4>Mister Download Manager</g4> और उसका संस्करण।"
+   "text": "AriaNg MDM की सूची दिखाता है: क्या डाउनलोड हो रहा है, प्रतीक्षा कर रहा है और रुका हुआ है, और क्या पूरा हो गया है, विफल हो गया है या हटा दिया गया है। रोकें, फिर से शुरू करें और हटाएँ MDM के डाउनलोड पर काम करते हैं, और सभी डाउनलोड के लिए MDM की गति सीमा और उसकी मुख्य कतार के डाउनलोड एक साथ AriaNg के <g1>ग्लोबल डाउनलोड स्पीड लिमिट</g1> और <g2>अधिकतम समवर्ती डाउनलोड</g2> हैं। उसका <g3>Aria2 स्थिति</g3> पेज कहता है कि संस्करण 1.37.0 है, और सुविधाओं में, <g4>Mister Download Manager</g4> और उसका संस्करण।"
   },
   "5f3bc376c2f41291": {
    "source": "Tests and benchmarks",
@@ -7348,7 +7352,7 @@
   },
   "5f5b524c4b8007ec": {
    "source": "A go action's bottom edge",
-   "text": "किसी क्रिया का निचला किनारा"
+   "text": "एक “आगे बढ़ें” क्रिया का निचला किनारा"
   },
   "5f724f5f6e6beb8e": {
    "source": "<g1>The main window</g1> you know: categories, the download list, the progress window with every connection's share, queues and the <g2>Scheduler</g2>, the speed limiter, Sites Logins, and <g3>Options</g3> where you expect them, every control working. Day and dark mode.",
@@ -7724,7 +7728,7 @@
   },
   "63ed24da69680832": {
    "source": "Sent with its requests (<x1/> <x2/>: the address itself).",
-   "text": "उसके अनुरोधों के साथ भेजा गया (<x1/> <x2/>: पता ही)।"
+   "text": "इसके अनुरोधों के साथ भेजा गया (<x1/> <x2/>: पता ही)।"
   },
   "63f14dc462397998": {
    "source": "Get MDM <g1>only from this site or the project's GitHub releases</g1>. Copies elsewhere may be altered.",
@@ -7790,10 +7794,6 @@
    "source": "the programs: <x1/>, <x2/> (the browser helper), <x3/> and <x4/>;",
    "text": "प्रोग्राम: <x1/>, <x2/> (ब्राउज़र सहायक), <x3/> और <x4/>;"
   },
-  "64cc24a1446a1da1": {
-   "source": "Point at a video and a small <g1>Download video</g1> button appears at its edge. It opens MDM's <g2>Download video from a page</g2> window with the qualities on offer (see <g3>video downloads</g3>). On many pages it finds the video before it plays, from the stream address the page wrote for its player. You can hide it on one video or one site, or turn it off in <g4>Options</g4>.",
-   "text": "किसी वीडियो पर पॉइंट करें और उसके किनारे पर एक छोटा <g1>वीडियो डाउनलोड करें</g1> बटन दिखाई देगा। यह MDM की <g2>एक पृष्ठ से वीडियो डाउनलोड करें</g2> विंडो को उपलब्ध गुणवत्ता विकल्पों के साथ खोलता है (देखें <g3>वीडियो डाउनलोड</g3>)। कई पृष्ठों पर यह वीडियो के चलने से पहले ही उसे ढूंढ लेता है, उस स्ट्रीम पते से जो पृष्ठ ने अपने प्लेयर के लिए लिखा था। आप इसे किसी एक वीडियो या एक साइट पर छिपा सकते हैं, या <g4>विकल्प</g4> में इसे बंद कर सकते हैं।"
-  },
   "64e4c03c8252a3bc": {
    "source": "<g1>Test archives when their download completes, up to 4 GB</g1> (on by default) — a ZIP, 7z or RAR archive (a split one once its last volume is in) is read back and every file in it checked before its download counts as done, with the 7-Zip named below (a ZIP without 7-Zip by MDM itself). A larger one isn't tested by itself, as a test reads the whole file: right-click → <g2>Test archive</g2> tests it. A damaged ZIP's damaged files are downloaded again; any other damaged archive is offered for <g3>Redownload</g3>. See <g4>Testing archives</g4>.",
    "text": "<g1>डाउनलोड पूरा होने पर संग्रह का परीक्षण करें, 4 GB तक</g1> (डिफ़ॉल्ट रूप से चालू) — एक ZIP, 7z या RAR संग्रह (एक विभाजित संग्रह, एक बार जब उसका अंतिम वॉल्यूम आ जाता है) को वापस पढ़ा जाता है और उसमें मौजूद हर फ़ाइल की जाँच की जाती है, इससे पहले कि उसका डाउनलोड पूरा माना जाए, नीचे दिए गए 7-Zip के साथ (MDM द्वारा स्वयं 7-Zip के बिना एक ZIP)। एक बड़ा संग्रह अपने आप परीक्षण नहीं किया जाता है, क्योंकि एक परीक्षण पूरी फ़ाइल को पढ़ता है: राइट-क्लिक करें → <g2>संग्रह का परीक्षण करें</g2> इसका परीक्षण करता है। एक क्षतिग्रस्त ZIP की क्षतिग्रस्त फ़ाइलें फिर से डाउनलोड की जाती हैं; किसी अन्य क्षतिग्रस्त संग्रह को <g3>फिर से डाउनलोड करें</g3> के लिए पेश किया जाता है। <g4>संग्रह का परीक्षण करना</g4> देखें।"
@@ -7856,7 +7856,7 @@
   },
   "65d77274f66bcf3a": {
    "source": "A torrent stopped by one of these says so in its event log, and isn't shared again when MDM starts. Raise or turn off the limit to share it again. - <g1>Limit uploading for all torrents to</g1> — off by default. Caps what all your torrents together send to other peers, while they download and while they share. A torrent's own upload limit, in its progress window, applies on top of it. - <g2>Open magnet links and .torrent files with Mister Download Manager</g2> — Windows then opens magnet links in your browser and <x3/> files in Explorer with MDM. This is for your Windows account only. It also lists MDM in Windows' <g4>Settings → Apps → Default apps</g4> for <x5/> and <x6/>. A program already chosen there (or in <g7>Open with</g7>) stays first, because Windows lets only you change that choice: when you turn the setting on and Windows still opens them with another program, MDM says which and opens its own <g8>Default apps</g8> page, where you set <g9>MAGNET</g9> and <g10>.torrent</g10> to Mister Download Manager. Firefox can keep a choice of its own for magnet links: when <g11>magnet</g11> is listed in its <g12>Settings → General → Applications</g12>, set its action to Mister Download Manager (shown as the default once Windows has it) or to <g13>Always ask</g13>. The setup can turn it on for you. It also decides whether the browser add-on hands <x14/> downloads and plain clicks on <x15/> links to MDM: off, they stay with the browser for your own torrent program, even with <x16/> in <g17>Options → File types</g17> (right-click → <g18>Download with Mister Download Manager</g18> still sends them). It starts as you chose in the setup; a portable copy, or an MDM updated from an earlier version, starts with it on when your system already opens <x19/> files with this MDM (or you had ticked it), off otherwise. From then on it stays as you leave it. On Linux it makes MDM your desktop's default app for them; on macOS, their default app (Finder offers MDM in <g20>Open With</g20> for <x21/> files either way, and a double-click opens them in MDM when no other app is their default).",
-   "text": "इनमें से किसी एक द्वारा रोका गया टोरेंट अपने इवेंट लॉग में ऐसा बताता है, और MDM शुरू होने पर उसे फिर से साझा नहीं किया जाता है। इसे फिर से साझा करने के लिए सीमा बढ़ाएँ या बंद करें। - <g1>सभी टोरेंट के लिए अपलोडिंग को इस पर सीमित करें</g1> — डिफ़ॉल्ट रूप से बंद। यह आपके सभी टोरेंट द्वारा अन्य पीयर को एक साथ भेजे जाने वाले डेटा को सीमित करता है, जब वे डाउनलोड करते हैं और जब वे साझा करते हैं। टोरेंट की अपनी अपलोड सीमा, उसकी प्रगति विंडो में, इसके ऊपर लागू होती है। - <g2>Mister Download Manager से मैग्नेट लिंक और .torrent फ़ाइलें खोलें</g2> — Windows फिर आपके ब्राउज़र में मैग्नेट लिंक और एक्सप्लोरर में <x3/> फ़ाइलों को MDM से खोलता है। यह केवल आपके Windows खाते के लिए है। यह Windows की <g4>सेटिंग्स → ऐप्स → डिफ़ॉल्ट ऐप्स</g4> में <x5/> और <x6/> के लिए MDM को भी सूचीबद्ध करता है। पहले से चुना गया प्रोग्राम (या <g7>इसके साथ खोलें</g7> में) पहले रहता है, क्योंकि Windows आपको ही वह विकल्प बदलने देता है: जब आप सेटिंग चालू करते हैं और Windows उन्हें अभी भी किसी अन्य प्रोग्राम से खोलता है, तो MDM बताता है कि कौन सा और अपना <g8>डिफ़ॉल्ट ऐप्स</g8> पेज खोलता है, जहाँ आप <g9>MAGNET</g9> और <g10>.torrent</g10> को Mister Download Manager पर सेट करते हैं। Firefox मैग्नेट लिंक के लिए अपनी पसंद रख सकता है: जब <g11>magnet</g11> उसकी <g12>सेटिंग्स → सामान्य → एप्लिकेशन</g12> में सूचीबद्ध हो, तो उसकी क्रिया को Mister Download Manager (एक बार Windows में होने पर डिफ़ॉल्ट के रूप में दिखाया गया) या <g13>हमेशा पूछें</g13> पर सेट करें। सेटअप इसे आपके लिए चालू कर सकता है। यह यह भी तय करता है कि ब्राउज़र ऐड-ऑन <x14/> डाउनलोड और <x15/> लिंक पर सादे क्लिक को MDM को सौंपता है या नहीं: बंद होने पर, वे आपके अपने टोरेंट प्रोग्राम के लिए ब्राउज़र के साथ रहते हैं, भले ही <g17>विकल्प → फ़ाइल प्रकार</g17> में <x16/> हो (राइट-क्लिक → <g18>Mister Download Manager से डाउनलोड करें</g18> फिर भी उन्हें भेजता है)। यह वैसे ही शुरू होता है जैसे आपने सेटअप में चुना था; एक पोर्टेबल कॉपी, या एक MDM जो पिछले संस्करण से अपडेट किया गया है, यह चालू होने पर शुरू होता है जब आपका सिस्टम पहले से ही <x19/> फ़ाइलों को इस MDM से खोलता है (या आपने इसे टिक किया था), अन्यथा बंद रहता है। तब से यह वैसे ही रहता है जैसे आप इसे छोड़ते हैं। Linux पर यह MDM को उनके लिए आपके डेस्कटॉप का डिफ़ॉल्ट ऐप बनाता है; macOS पर, उनका डिफ़ॉल्ट ऐप (Finder <x21/> फ़ाइलों के लिए <g20>इसके साथ खोलें</g20> में MDM को किसी भी तरह से प्रदान करता है, और जब कोई अन्य ऐप उनका डिफ़ॉल्ट नहीं होता है तो डबल-क्लिक उन्हें MDM में खोलता है)।"
+   "text": "इनमें से किसी एक द्वारा रोका गया टोरेंट अपने इवेंट लॉग में ऐसा बताता है, और MDM शुरू होने पर उसे फिर से साझा नहीं किया जाता है। इसे फिर से साझा करने के लिए सीमा बढ़ाएँ या बंद कर दें। - <g1>सभी टोरेंट के लिए अपलोडिंग को इस पर सीमित करें</g1> — डिफ़ॉल्ट रूप से बंद। यह आपके सभी टोरेंट द्वारा अन्य पीयर को भेजी जाने वाली कुल मात्रा को सीमित करता है, जब वे डाउनलोड करते हैं और जब वे साझा करते हैं। टोरेंट की अपनी अपलोड सीमा, उसकी प्रगति विंडो में, इसके ऊपर लागू होती है। - <g2>Mister Download Manager से मैग्नेट लिंक और .torrent फ़ाइलें खोलें</g2> — Windows तब आपके ब्राउज़र में मैग्नेट लिंक और एक्सप्लोरर में <x3/> फ़ाइलें MDM के साथ खोलता है। यह केवल आपके Windows खाते के लिए है। यह Windows की <g4>सेटिंग्स → ऐप्स → डिफ़ॉल्ट ऐप्स</g4> में <x5/> और <x6/> के लिए MDM को भी सूचीबद्ध करता है। पहले से चुना गया प्रोग्राम (या <g7>इसके साथ खोलें</g7> में) पहले रहता है, क्योंकि Windows केवल आपको उस विकल्प को बदलने देता है: जब आप सेटिंग चालू करते हैं और Windows उन्हें अभी भी किसी अन्य प्रोग्राम के साथ खोलता है, तो MDM बताता है कि कौन सा और अपना <g8>डिफ़ॉल्ट ऐप्स</g8> पेज खोलता है, जहाँ आप <g9>MAGNET</g9> और <g10>.torrent</g10> को Mister Download Manager पर सेट करते हैं। Firefox मैग्नेट लिंक के लिए अपनी पसंद रख सकता है: जब <g11>magnet</g11> उसकी <g12>सेटिंग्स → सामान्य → एप्लिकेशन</g12> में सूचीबद्ध हो, तो उसकी क्रिया को Mister Download Manager (एक बार Windows के पास होने पर डिफ़ॉल्ट के रूप में दिखाया गया) या <g13>हमेशा पूछें</g13> पर सेट करें। सेटअप इसे आपके लिए चालू कर सकता है। यह यह भी तय करता है कि ब्राउज़र ऐड-ऑन <x14/> डाउनलोड और <x15/> लिंक पर सादे क्लिक को MDM को सौंपता है या नहीं: बंद होने पर, वे आपके अपने टोरेंट प्रोग्राम के लिए ब्राउज़र के साथ रहते हैं, भले ही <g17>विकल्प → फ़ाइल प्रकार</g17> में <x16/> हो (दायाँ-क्लिक → <g18>Mister Download Manager से डाउनलोड करें</g18> फिर भी उन्हें भेजता है)। यह वैसे ही शुरू होता है जैसे आपने सेटअप में चुना था; एक पोर्टेबल कॉपी, या एक MDM जो पिछले संस्करण से अपडेट किया गया है, वह तब चालू होता है जब आपका सिस्टम पहले से ही <x19/> फ़ाइलें इस MDM के साथ खोलता है (या आपने इसे टिक किया था), अन्यथा बंद रहता है। तब से यह वैसे ही रहता है जैसे आप इसे छोड़ते हैं। Linux पर यह MDM को उनके लिए आपके डेस्कटॉप का डिफ़ॉल्ट ऐप बनाता है; macOS पर, उनका डिफ़ॉल्ट ऐप (Finder <x21/> फ़ाइलों के लिए <g20>इसके साथ खोलें</g20> में MDM को वैसे भी प्रदान करता है, और जब कोई अन्य ऐप उनका डिफ़ॉल्ट नहीं होता है तो डबल-क्लिक उन्हें MDM में खोलता है)।"
   },
   "662e8cdda4078826": {
    "source": "32 MiB, one connection in three crawls at 128 KB/s",
@@ -7940,7 +7940,7 @@
   },
   "671ff87e9eb44d0e": {
    "source": "A switch's edge while it is off",
-   "text": "स्विच का किनारा जब वह बंद हो"
+   "text": "एक स्विच का किनारा जब वह बंद हो"
   },
   "672bb40599be27bc": {
    "source": "Choose who looks up names",
@@ -8012,7 +8012,7 @@
   },
   "682b40df2ac84974": {
    "source": "<g1>What a pairing allows:</g1> another MDM paired this way may say what it is, add a download (with what its request needs) and hand over files, nothing else: it can't list, pause or remove your downloads. A phone's browser or the browser add-on keeps what it always had (list, add an address, pause, start, remove, queues) and can't hand over files.",
-   "text": "<g1>एक युग्मन क्या अनुमति देता है:</g1> इस तरह से युग्मित एक अन्य MDM यह बता सकता है कि वह क्या है, एक डाउनलोड जोड़ सकता है (जो उसके अनुरोध के लिए आवश्यक है) और फ़ाइलें सौंप सकता है, और कुछ नहीं: यह आपके डाउनलोड को सूचीबद्ध, रोक या हटा नहीं सकता है। एक फ़ोन का ब्राउज़र या ब्राउज़र ऐड-ऑन वह रखता है जो उसके पास हमेशा था (सूची, एक पता जोड़ें, रोकें, शुरू करें, हटाएँ, कतारें) और फ़ाइलें नहीं सौंप सकता है।"
+   "text": "<g1>एक युग्मन क्या अनुमति देता है:</g1> इस तरह से युग्मित एक अन्य MDM यह बता सकता है कि वह क्या है, एक डाउनलोड जोड़ सकता है (जो उसके अनुरोध की आवश्यकता है) और फ़ाइलें सौंप सकता है, और कुछ नहीं: यह आपके डाउनलोड को सूचीबद्ध, रोक या हटा नहीं सकता है। एक फ़ोन का ब्राउज़र या ब्राउज़र ऐड-ऑन वह रखता है जो उसके पास हमेशा था (सूची, एक पता जोड़ें, रोकें, शुरू करें, हटाएँ, कतारें) और फ़ाइलें सौंप नहीं सकता है।"
   },
   "684645667b5fa81d": {
    "source": "2. Save downloads to the stick",
@@ -8228,7 +8228,7 @@
   },
   "6b5d69e5dec5c740": {
    "source": "The tile a file's type is written on in the phone's list",
-   "text": "फ़ोन की सूची में फ़ाइल का प्रकार जिस टाइल पर लिखा है"
+   "text": "फ़ोन की सूची में फ़ाइल का प्रकार जिस टाइल पर लिखा होता है"
   },
   "6b6efc5ebc7172c7": {
    "source": "Run the highlighted item",
@@ -8296,7 +8296,7 @@
   },
   "6c1c0e309b290a29": {
    "source": "<g1>The secret on disk</g1> is kept in the system's keychain (Windows Credential Manager, the Secret Service, the macOS keychain), as MDM's other passwords. A server without a window that made its own keeps it in <x2/> in its data folder, readable by its user only.",
-   "text": "<g1>डिस्क पर सीक्रेट</g1> सिस्टम की कीचेन (Windows क्रेडेंशियल मैनेजर, सीक्रेट सर्विस, macOS कीचेन) में रखा जाता है, जैसे MDM के अन्य पासवर्ड। बिना विंडो वाला एक सर्वर जिसने अपना खुद का बनाया था, उसे अपने डेटा फ़ोल्डर में <x2/> में रखता है, जिसे केवल उसका उपयोगकर्ता पढ़ सकता है।"
+   "text": "<g1>डिस्क पर रहस्य</g1> सिस्टम की कीचेन (Windows क्रेडेंशियल मैनेजर, सीक्रेट सर्विस, macOS कीचेन) में रखा जाता है, जैसे MDM के अन्य पासवर्ड। एक सर्वर जिसने अपनी विंडो नहीं बनाई है वह इसे अपने डेटा फ़ोल्डर में <x2/> में रखता है, जिसे केवल उसका उपयोगकर्ता पढ़ सकता है।"
   },
   "6c26b27e293ab3fe": {
    "source": "The extension now reaches MDM from Ubuntu's Snap Firefox and from Brave Origin.",
@@ -8352,7 +8352,7 @@
   },
   "6caf92bc9bb6ec79": {
    "source": "The sender checks that proof with the certificate it saw on this connection: a wrong code or another certificate (a relay's) fails here, and it stops. Then <x1/> <x2/> with its own proof (role <x3/>); the receiver checks it the same way and answers <x4/>. The sender pins the certificate.",
-   "text": "प्रेषक इस कनेक्शन पर देखे गए प्रमाणपत्र के साथ उस प्रमाण की जाँच करता है: एक गलत कोड या कोई अन्य प्रमाणपत्र (एक रिले का) यहाँ विफल हो जाता है, और यह रुक जाता है। फिर <x1/> <x2/> अपने स्वयं के प्रमाण (भूमिका <x3/>) के साथ; प्राप्तकर्ता उसी तरह इसकी जाँच करता है और <x4/> का उत्तर देता है। प्रेषक प्रमाणपत्र को पिन करता है।"
+   "text": "भेजने वाला इस कनेक्शन पर देखे गए प्रमाणपत्र के साथ उस प्रमाण की जांच करता है: एक गलत कोड या कोई अन्य प्रमाणपत्र (एक रिले का) यहां विफल हो जाता है, और यह रुक जाता है। फिर <x1/> <x2/> अपने स्वयं के प्रमाण के साथ (भूमिका <x3/>); प्राप्तकर्ता उसी तरह इसकी जांच करता है और <x4/> का उत्तर देता है। भेजने वाला प्रमाणपत्र को पिन करता है।"
   },
   "6ce3230b372c3ecd": {
    "source": "If you'd rather install one yourself, any of them works; then look the video up again. If MDM still says so, the new program's folder isn't on the <x1/> MDM started with (Windows' installers add it for programs started after them): quit MDM (<g2>Tasks → Exit</g2>) and start it again.",
@@ -8720,7 +8720,7 @@
   },
   "7100bc127f86e04a": {
    "source": "its secret (at least 16 characters); without it, MDM makes one and keeps it in <x1/> in the data folder, readable by that user only (never printed)",
-   "text": "इसका रहस्य (कम से कम 16 वर्ण); इसके बिना, MDM एक बनाता है और उसे डेटा फ़ोल्डर में <x1/> में रखता है, जिसे केवल वही उपयोगकर्ता पढ़ सकता है (कभी प्रिंट नहीं होता)"
+   "text": "इसका सीक्रेट (कम से कम 16 वर्ण); इसके बिना, MDM एक बनाता है और इसे डेटा फ़ोल्डर में <x1/> में रखता है, जिसे केवल वही उपयोगकर्ता पढ़ सकता है (कभी प्रिंट नहीं किया जाता)"
   },
   "710eaa2a188af9f5": {
    "source": "Trackers, the DHT and other peers tell MDM where a torrent's peers are. MDM follows the same rule for them as for trackers: it only connects to a peer on the internet. An address on your own computer or your local network is left alone, whoever names it, so a list of peers can't point MDM at your router or another device at home.",
@@ -8872,7 +8872,7 @@
   },
   "73032f718f6d2a91": {
    "source": "A sheet rising from the bottom of the phone's screen (Add a link)",
-   "text": "फ़ोन की स्क्रीन के नीचे से उठने वाली शीट (एक लिंक जोड़ें)"
+   "text": "फ़ोन की स्क्रीन के नीचे से उठने वाली एक शीट (एक लिंक जोड़ें)"
   },
   "730e5c154fbc775c": {
    "source": "Select it and click <g1>Resume</g1>.",
@@ -9126,10 +9126,6 @@
    "source": "Download acceleration and crash-safe resume — Mister Download Manager",
    "text": "डाउनलोड में तेज़ी और क्रैश-सुरक्षित फिर से शुरू करना — Mister Download Manager"
   },
-  "7691b6b987bd0ca0": {
-   "source": "It stays out of the way: it shows only while you move the pointer over a video (or the player has the keyboard's focus; <g1>Tab</g1> then moves to the button), turns faint 1.5 seconds after the pointer stops, or a moment after it leaves the video, and goes 3 seconds later; faint, it is still there to find, and pointing at it brings it back whole. It never fades while its menu is open, and with the system's reduced motion it changes without the fade. It leaves out small videos and short muted loops (animated pictures, backgrounds). It doesn't cover the page's own buttons: when one lies under any part of its corner (a player's feedback or settings button, a thumbnail's watch-later button), it takes the next free corner and keeps it while the player shows and hides its buttons, so it stays put as you reach for it. Over a preview that plays while the pointer is on a thumbnail (YouTube's home page, a search, a channel), the page stops the preview as the pointer reaches the button; the button stays where it was while the pointer is on it, and a click downloads that preview's video. Playing or pausing the video doesn't bring it back. As installed (<g2>Button size: Automatic</g2> in Options, below), it is only its logo, its arrow and <g3>✕</g3> over a video in a feed (Facebook, X, LinkedIn, Instagram, Reddit, YouTube's home and the like) and over a small player, and the whole button, with its words, over a big player such as a watch page's; on a video under 360 pixels wide, or where its words wouldn't fit, it is always that round button. <g4>Full</g4> keeps its words wherever they fit; <g5>Compact</g5> makes it the round button on every video. In fullscreen it follows the video when the player allows it, and entering full screen leaves it out of the way until you move the pointer again.",
-   "text": "यह रास्ते में नहीं आता है: यह केवल तब दिखाई देता है जब आप पॉइंटर को किसी वीडियो पर ले जाते हैं (या प्लेयर पर कीबोर्ड का फ़ोकस होता है; <g1>Tab</g1> फिर बटन पर चला जाता है), पॉइंटर रुकने के 1.5 सेकंड बाद या वीडियो छोड़ने के तुरंत बाद हल्का हो जाता है, और 3 सेकंड बाद गायब हो जाता है; हल्का होने पर भी यह खोजने के लिए वहीं रहता है, और उस पर पॉइंट करने से यह पूरा वापस आ जाता है। जब इसका मेनू खुला होता है तो यह कभी फीका नहीं पड़ता, और सिस्टम की कम गति के साथ यह फीका हुए बिना बदल जाता है। यह छोटे वीडियो और छोटी म्यूट लूप (एनिमेटेड चित्र, पृष्ठभूमि) को छोड़ देता है। यह पृष्ठ के अपने बटनों को नहीं ढकता है: जब कोई इसके कोने के किसी भी हिस्से के नीचे होता है (एक प्लेयर का फ़ीडबैक या सेटिंग्स बटन, एक थंबनेल का बाद में देखें बटन), तो यह अगला खाली कोना लेता है और उसे तब तक रखता है जब तक प्लेयर अपने बटन दिखाता और छिपाता है, ताकि जब आप उस तक पहुँचें तो वह वहीं रहे। एक ऐसे पूर्वावलोकन पर जो थंबनेल पर पॉइंटर होने पर चलता है (YouTube का होम पेज, एक खोज, एक चैनल), पृष्ठ पूर्वावलोकन को रोक देता है जैसे ही पॉइंटर बटन तक पहुँचता है; पॉइंटर उस पर होने पर बटन वहीं रहता है जहाँ वह था, और एक क्लिक उस पूर्वावलोकन के वीडियो को डाउनलोड करता है। वीडियो चलाने या रोकने से यह वापस नहीं आता है। जैसा कि स्थापित है (नीचे विकल्प में <g2>बटन का आकार: स्वचालित</g2>), यह केवल इसका लोगो, इसका तीर और <g3>✕</g3> एक फ़ीड में वीडियो पर (Facebook, X, LinkedIn, Instagram, Reddit, YouTube का होम और इसी तरह) और एक छोटे प्लेयर पर, और पूरा बटन, अपने शब्दों के साथ, एक बड़े प्लेयर पर जैसे कि एक वॉच पेज का; 360 पिक्सेल से कम चौड़े वीडियो पर, या जहाँ इसके शब्द फिट नहीं होते, यह हमेशा वह गोल बटन होता है। <g4>पूर्ण</g4> इसके शब्दों को जहाँ भी वे फिट होते हैं, रखता है; <g5>कॉम्पैक्ट</g5> इसे हर वीडियो पर गोल बटन बनाता है। फ़ुलस्क्रीन में यह वीडियो का अनुसरण करता है जब प्लेयर इसकी अनुमति देता है, और फ़ुल स्क्रीन में प्रवेश करने पर यह तब तक रास्ते में नहीं आता जब तक आप पॉइंटर को फिर से नहीं हिलाते।"
-  },
   "76996fdfd38c41df": {
    "source": "<g1>The browser.</g1> Right-click a page for <g2>Download all links with Mister Download Manager</g2>, or select part of it for <g3>Download selected links with Mister Download Manager</g3>. The page's referrer and cookies go with each link. Both also send the pictures located on the page (or in the selection), hidden at first (see <g4>Hide images located on this web page</g4> below).",
    "text": "<g1>ब्राउज़र।</g1> <g2>Mister Download Manager के साथ सभी लिंक डाउनलोड करें</g2> के लिए किसी पेज पर राइट-क्लिक करें, या <g3>Mister Download Manager के साथ चयनित लिंक डाउनलोड करें</g3> के लिए उसका कुछ हिस्सा चुनें। पेज का रेफ़रर और कुकीज़ हर लिंक के साथ जाते हैं। दोनों पेज (या चयन) पर स्थित चित्रों को भी भेजते हैं, जो पहले छिपे होते हैं (नीचे <g4>इस वेब पेज की छवियाँ छिपाना</g4> देखें)।"
@@ -9232,7 +9228,7 @@
   },
   "7808c5fac823345b": {
    "source": "A handover's id is the same for the same file from the same device, so one cut off goes on after a restart of either side; one left a week is removed with its part file.",
-   "text": "एक हैंडओवर की आईडी एक ही डिवाइस से एक ही फ़ाइल के लिए समान होती है, इसलिए एक रुका हुआ हैंडओवर किसी भी तरफ से पुनरारंभ होने के बाद जारी रहता है; एक सप्ताह के लिए छोड़ा गया हैंडओवर अपनी आंशिक फ़ाइल के साथ हटा दिया जाता है।"
+   "text": "एक हैंडओवर की आईडी एक ही डिवाइस से एक ही फ़ाइल के लिए समान होती है, इसलिए एक बार कटने के बाद किसी भी तरफ़ से फिर से शुरू होने पर वह जारी रहता है; एक सप्ताह के लिए छोड़ी गई फ़ाइल को उसके भाग फ़ाइल के साथ हटा दिया जाता है।"
   },
   "7814441e459d9368": {
    "source": "Answer",
@@ -9344,7 +9340,7 @@
   },
   "79cfd89e18540e74": {
    "source": "<g1>For every video and playlist</g1>: <g2>Options → Regional → Videos' sound</g2> chooses one language, which every video looked up starts on when it has it (in <g3>Download video</g3>, where you can still choose another, and in the button over a video) and which every video of a playlist downloads with. A video without that language comes with its original sound. <g4>Each video's original</g4>, the default, keeps every video in the language it was made in.",
-   "text": "<g1>प्रत्येक वीडियो और प्लेलिस्ट के लिए</g1>: <g2>विकल्प → क्षेत्रीय → वीडियो की ध्वनि</g2> एक भाषा चुनता है, जिस पर प्रत्येक खोजा गया वीडियो तब शुरू होता है जब उसके पास वह भाषा होती है (<g3>वीडियो डाउनलोड करें</g3> में, जहाँ आप अभी भी दूसरी भाषा चुन सकते हैं, और एक वीडियो पर बटन में) और जिसके साथ प्लेलिस्ट का प्रत्येक वीडियो डाउनलोड होता है। उस भाषा के बिना एक वीडियो अपनी मूल ध्वनि के साथ आता है। <g4>प्रत्येक वीडियो का मूल</g4>, डिफ़ॉल्ट, प्रत्येक वीडियो को उस भाषा में रखता है जिसमें वह बनाया गया था।"
+   "text": "<g1>प्रत्येक वीडियो और प्लेलिस्ट के लिए</g1>: <g2>विकल्प → क्षेत्रीय → वीडियो की ध्वनि</g2> एक भाषा चुनता है, जिस पर प्रत्येक देखे गए वीडियो को शुरू किया जाता है जब उसमें वह भाषा होती है (<g3>वीडियो डाउनलोड करें</g3> में, जहाँ आप अभी भी दूसरी भाषा चुन सकते हैं, और एक वीडियो के ऊपर वाले बटन में) और जिसके साथ प्लेलिस्ट का प्रत्येक वीडियो डाउनलोड होता है। उस भाषा के बिना एक वीडियो अपनी मूल ध्वनि के साथ आता है। <g4>प्रत्येक वीडियो का मूल</g4>, डिफ़ॉल्ट, प्रत्येक वीडियो को उस भाषा में रखता है जिसमें वह बनाया गया था।"
   },
   "79d1afa0e65a1570": {
    "source": "<g1>Video helpers</g1> (below).",
@@ -9516,7 +9512,7 @@
   },
   "7c066710376cf26f": {
    "source": "<g1>A finished download</g1> goes as its file: handed over in pieces, so a connection that drops goes on where it stopped when you send it again, and checked at the end against its SHA-256. It lands in the category's folder there, under a name of its own (never over another file), and joins its list as finished, <g2>Received from</g2> this computer. It is marked as coming from the internet, naming the address it was downloaded from, as every download is (<g3>Options → Save to</g3>'s \"Mark downloaded files as coming from the internet\").",
-   "text": "<g1>एक पूरा हुआ डाउनलोड</g1> अपनी फ़ाइल के रूप में जाता है: टुकड़ों में सौंपा जाता है, ताकि एक कनेक्शन जो टूट जाता है, वह वहीं से जारी रहे जहाँ वह रुका था जब आप उसे फिर से भेजते हैं, और अंत में उसके SHA-256 के विरुद्ध जाँच की जाती है। यह वहाँ श्रेणी के फ़ोल्डर में, अपने स्वयं के नाम के तहत (कभी भी किसी अन्य फ़ाइल के ऊपर नहीं), और अपनी सूची में पूरा होने के रूप में जुड़ जाता है, इस कंप्यूटर से <g2>प्राप्त</g2>। इसे इंटरनेट से आया हुआ चिह्नित किया जाता है, उस पते का नाम देते हुए जहाँ से इसे डाउनलोड किया गया था, जैसा कि हर डाउनलोड होता है (<g3>विकल्प → इसमें सहेजें</g3> का \"डाउनलोड की गई फ़ाइलों को इंटरनेट से आया हुआ चिह्नित करें\")।"
+   "text": "<g1>एक पूरा हुआ डाउनलोड</g1> अपनी फ़ाइल के रूप में जाता है: टुकड़ों में सौंपा जाता है, ताकि एक कनेक्शन जो टूट जाता है वह वहीं से जारी रहता है जहां वह रुका था जब आप इसे फिर से भेजते हैं, और अंत में उसके SHA-256 के विरुद्ध जांचा जाता है। यह वहां श्रेणी के फ़ोल्डर में, अपने स्वयं के नाम के तहत (कभी भी किसी अन्य फ़ाइल के ऊपर नहीं), और अपनी सूची में पूरा होने के रूप में जुड़ जाता है, इस कंप्यूटर से <g2>प्राप्त</g2>। इसे इंटरनेट से आया हुआ चिह्नित किया जाता है, उस पते का नाम देते हुए जहां से इसे डाउनलोड किया गया था, जैसा कि हर डाउनलोड होता है (<g3>विकल्प → इसमें सहेजें</g3> का \"डाउनलोड की गई फ़ाइलों को इंटरनेट से आया हुआ चिह्नित करें\")।"
   },
   "7c13b99aeb6bd7c5": {
    "source": "A playlist is listed whole, as its videos come in: the line above the list says how far it is (\"Listing the videos: 1,200 of 6,000\"). <g1>Stop listing</g1> keeps the ones listed so far, and <g2>List the rest</g2> carries on from there. If the site stops answering part-way (YouTube may, when it's asked too often), the window says after how many videos and why, and <g3>List the rest</g3> tries again from there.",
@@ -9529,10 +9525,6 @@
   "7c20476510c27bb9": {
    "source": "<g1></g1>Open (GPL-3.0)",
    "text": "<g1></g1>ओपन-सोर्स (GPL-3.0)"
-  },
-  "7c262f198bfdda86": {
-   "source": "Point at a video on a web page and a small tab appears at its top corner: MDM's logo and a green <g1>Download video</g1> part, an arrow for its list and <g2>✕</g2> to hide it on this video. It follows Windows' light or dark mode. As it appears, MDM looks the video up (when MDM is running), and the button then names the best quality it found (<g3>1080p</g3>, <g4>4K</g4>). Click it and that quality downloads at once, with only its progress window; MDM's main window stays where it is (with <g5>Do not start downloading, only add files to the queue</g5> on in Options, it goes in the queue instead). Clicking while MDM is still looking works too: it takes the best quality as soon as it is known. A video that plays a plain file (not a stream) needs no look-up: the button shows its picture size and downloads the file itself. When nothing could be looked up (MDM wasn't running, yt-dlp isn't installed, the page is a playlist, or you send downloads to another MDM), a click opens the <g6>Download video from a page</g6> window, which says why and offers what to do.",
-   "text": "वेब पेज पर किसी वीडियो पर पॉइंट करें और उसके ऊपरी कोने में एक छोटा टैब दिखाई देता है: MDM का लोगो और एक हरा <g1>वीडियो डाउनलोड करें</g1> भाग, उसकी सूची के लिए एक तीर और इस वीडियो पर इसे छिपाने के लिए <g2>✕</g2>। यह Windows के लाइट या डार्क मोड का अनुसरण करता है। जैसे ही यह दिखाई देता है, MDM वीडियो को देखता है (जब MDM चल रहा होता है), और बटन फिर उसे मिली सर्वोत्तम गुणवत्ता का नाम बताता है (<g3>1080p</g3>, <g4>4K</g4>)। इस पर क्लिक करें और वह गुणवत्ता तुरंत डाउनलोड हो जाती है, केवल उसकी प्रगति विंडो के साथ; MDM की मुख्य विंडो वहीं रहती है (विकल्पों में <g5>स्वचालित रूप से डाउनलोड करना प्रारंभ न करें, केवल फ़ाइलें कतार में जोड़ें</g5> चालू होने पर, यह इसके बजाय कतार में चला जाता है)। जब MDM अभी भी देख रहा हो तब क्लिक करना भी काम करता है: यह सर्वोत्तम गुणवत्ता को जैसे ही ज्ञात होता है, ले लेता है। एक वीडियो जो एक सादी फ़ाइल (स्ट्रीम नहीं) चलाता है उसे देखने की आवश्यकता नहीं होती है: बटन उसकी तस्वीर का आकार दिखाता है और फ़ाइल को ही डाउनलोड करता है। जब कुछ भी नहीं देखा जा सका (MDM नहीं चल रहा था, yt-dlp स्थापित नहीं है, पृष्ठ एक प्लेलिस्ट है, या आप डाउनलोड किसी अन्य MDM को भेजते हैं), तो एक क्लिक <g6>एक पृष्ठ से वीडियो डाउनलोड करें</g6> विंडो खोलता है, जो बताता है कि क्यों और क्या करना है।"
   },
   "7c4ecfb6f966c30e": {
    "source": "Emerald",
@@ -9916,7 +9908,7 @@
   },
   "801d199d4b8fb9d1": {
    "source": "<g1>Google Docs, Sheets and Slides</g1> come as Word (<x2/>), Excel (<x3/>) and PowerPoint (<x4/>) files, Drawings as <x5/>; their size shows once they are looked up. <g6>Forms, shortcuts and Sites</g6> aren't files: they are left out, and the Source line says how many.",
-   "text": "<g1>Google Docs, Sheets और Slides</g1> Word (<x2/>), Excel (<x3/>) और PowerPoint (<x4/>) फ़ाइलों के रूप में आते हैं, Drawings <x5/> के रूप में; उनका आकार एक बार देखे जाने के बाद दिखाई देता है। <g6>Forms, shortcuts और Sites</g6> फ़ाइलें नहीं हैं: उन्हें छोड़ दिया जाता है, और स्रोत पंक्ति बताती है कि कितने हैं।"
+   "text": "<g1>Google Docs, Sheets और Slides</g1> Word (<x2/>), Excel (<x3/>) और PowerPoint (<x4/>) फ़ाइलों के रूप में आते हैं, Drawings <x5/> के रूप में; उनका आकार एक बार देखने के बाद दिखाई देता है। <g6>Forms, shortcuts और Sites</g6> फ़ाइलें नहीं हैं: उन्हें छोड़ दिया जाता है, और स्रोत पंक्ति बताती है कि कितने।"
   },
   "802bfd4bcc1b177c": {
    "source": "<g1>Your proxy</g1>, if you set one in <g2>Options → Proxy / Socks</g2>, and your network's proxy auto-config script, if you point MDM at one.",
@@ -9948,7 +9940,7 @@
   },
   "8089f42b5052e5f8": {
    "source": "A button's face on the phone",
-   "text": "फ़ोन पर बटन का मुख"
+   "text": "फ़ोन पर एक बटन का मुख"
   },
   "808ac1f47da4b1bc": {
    "source": "A download's progress.",
@@ -10149,6 +10141,10 @@
   "82d6ded95ec8b5ce": {
    "source": "In <g1>Downloads → Speed Limiter → Settings...</g1>, tick <g2>Limit all downloads together to</g2> and type a speed in KBytes/sec. However many files are downloading, together they stay under it. It works on its own: there is nothing else to turn on. About two thirds of your connection's speed is a good start.",
    "text": "<g1>डाउनलोड → गति सीमित करने वाला → सेटिंग्स...</g1> में, <g2>सभी डाउनलोड को एक साथ सीमित करें</g2> पर टिक करें और KB/सेकंड में गति टाइप करें। चाहे कितनी भी फ़ाइलें डाउनलोड हो रही हों, वे एक साथ इसके नीचे रहेंगी। यह अपने आप काम करता है: चालू करने के लिए और कुछ नहीं है। आपके कनेक्शन की गति का लगभग दो-तिहाई एक अच्छी शुरुआत है।"
+  },
+  "830dbbb5f1e71ae2": {
+   "source": "Last updated 2026-11-30 · applies to the app, the browser extension and misterdownloadmanager.com",
+   "text": "अंतिम अपडेट: 30-11-2026 · ऐप, ब्राउज़र एक्सटेंशन और misterdownloadmanager.com पर लागू होता है"
   },
   "830e6b2a6c422a1e": {
    "source": "The Download panels settings: the button on or off, its size, and the sites it never shows on",
@@ -10478,6 +10474,10 @@
    "source": "<g1><x2/><x3/></g1><g4>3 stars:</g4><g5><g6></g6></g5><g7><x8/></g7><g9>Yours</g9>",
    "text": "<g1><x2/><x3/></g1><g4>3 स्टार:</g4><g5><g6></g6></g5><g7><x8/></g7><g9>आपकी</g9>"
   },
+  "8737712c8c6ef5c4": {
+   "source": "Point at a video and a small <g1>Download video</g1> button appears just above it (or under it, when the page has no room above), so it never covers the picture. It opens MDM's <g2>Download video from a page</g2> window with the qualities on offer (see <g3>video downloads</g3>). On many pages it finds the video before it plays, from the stream address the page wrote for its player. It wears the page's own look, dark on a dark site and light on a light one, and switches when the site does. You can hide it on one video or one site, or turn it off in <g4>Options</g4>.",
+   "text": "एक वीडियो पर इंगित करें और उसके ठीक ऊपर (या उसके नीचे, जब पृष्ठ पर ऊपर जगह न हो) एक छोटा <g1>वीडियो डाउनलोड करें</g1> बटन दिखाई देता है, ताकि यह कभी भी तस्वीर को कवर न करे। यह MDM का <g2>एक पृष्ठ से वीडियो डाउनलोड करें</g2> विंडो खोलता है जिसमें उपलब्ध गुणवत्ताएँ होती हैं (देखें <g3>वीडियो डाउनलोड</g3>)। कई पृष्ठों पर यह वीडियो चलने से पहले ही उसे ढूंढ लेता है, उस स्ट्रीम पते से जो पृष्ठ ने अपने प्लेयर के लिए लिखा था। यह पृष्ठ के अपने स्वरूप को अपनाता है, एक डार्क साइट पर डार्क और एक लाइट साइट पर लाइट, और जब साइट बदलती है तो यह भी बदल जाता है। आप इसे एक वीडियो या एक साइट पर छिपा सकते हैं, या <g4>विकल्प</g4> में इसे बंद कर सकते हैं।"
+  },
   "874b7331989b01ca": {
    "source": "Can I bring my download list over from IDM? — Mister Download Manager",
    "text": "क्या मैं अपनी डाउनलोड सूची IDM से ला सकता हूँ? — Mister Download Manager"
@@ -10520,7 +10520,7 @@
   },
   "87ece29f4c3b6033": {
    "source": "The edges of the phone's bars and cards",
-   "text": "फ़ोन के बार और कार्ड के किनारे"
+   "text": "फ़ोन की बार और कार्ड के किनारे"
   },
   "87fdb00b527c2d1d": {
    "source": "What is different",
@@ -10556,7 +10556,7 @@
   },
   "886265d0b60e8070": {
    "source": "<g1>How pairing proves who's who.</g1> The code is never sent over the network. Both MDMs run SPAKE2, a password-authenticated key exchange, over it: each side gets the same key only if it used the same code, and each proves it holds that key with a check over the whole exchange, which names the certificate the receiving MDM serves and the one the sending MDM saw. So someone else on the network who doesn't know the code gets one guess per try (and the tries are limited as for a typed code), and someone relaying between the two, with a certificate of its own, is found out: the check names the wrong certificate, and nothing is paired. Once paired, the sending MDM keeps the other's certificate and checks it on every connection: if it ever changes, nothing is sent and MDM says so; pair again only if you trust it. A device that moved to another address (a new DHCP lease) is found again on the network by itself, recognised by that certificate.",
-   "text": "<g1>युग्मन कैसे साबित करता है कि कौन कौन है।</g1> कोड कभी भी नेटवर्क पर नहीं भेजा जाता है। दोनों MDM उस पर SPAKE2, एक पासवर्ड-प्रमाणीकृत कुंजी विनिमय चलाते हैं: प्रत्येक पक्ष को एक ही कुंजी तभी मिलती है जब उसने एक ही कोड का उपयोग किया हो, और प्रत्येक पूरे विनिमय पर एक जाँच के साथ यह साबित करता है कि वह उस कुंजी को रखता है, जो प्राप्त करने वाले MDM द्वारा प्रदान किए गए प्रमाणपत्र और भेजने वाले MDM द्वारा देखे गए प्रमाणपत्र का नाम बताता है। इसलिए नेटवर्क पर कोई और जो कोड नहीं जानता है, उसे प्रति प्रयास एक अनुमान मिलता है (और प्रयासों को टाइप किए गए कोड के लिए सीमित किया जाता है), और दो के बीच रिले करने वाला कोई व्यक्ति, अपने स्वयं के प्रमाणपत्र के साथ, पकड़ा जाता है: जाँच गलत प्रमाणपत्र का नाम बताती है, और कुछ भी युग्मित नहीं होता है। एक बार युग्मित होने के बाद, भेजने वाला MDM दूसरे का प्रमाणपत्र रखता है और हर कनेक्शन पर उसकी जाँच करता है: यदि यह कभी बदलता है, तो कुछ भी नहीं भेजा जाता है और MDM ऐसा कहता है; यदि आप उस पर भरोसा करते हैं तो ही फिर से युग्मित करें। एक डिवाइस जो दूसरे पते पर चला गया (एक नया DHCP लीज़) नेटवर्क पर अपने आप फिर से मिल जाता है, उस प्रमाणपत्र द्वारा पहचाना जाता है।"
+   "text": "<g1>युग्मन कैसे साबित करता है कि कौन कौन है।</g1> कोड कभी भी नेटवर्क पर नहीं भेजा जाता है। दोनों MDM उस पर SPAKE2, एक पासवर्ड-प्रमाणीकृत कुंजी विनिमय चलाते हैं: प्रत्येक पक्ष को एक ही कुंजी तभी मिलती है जब उसने एक ही कोड का उपयोग किया हो, और प्रत्येक पूरे विनिमय पर एक जांच के साथ यह साबित करता है कि वह उस कुंजी को रखता है, जो प्राप्त करने वाले MDM द्वारा सेवा दिए गए प्रमाणपत्र और भेजने वाले MDM द्वारा देखे गए प्रमाणपत्र का नाम देती है। इसलिए नेटवर्क पर कोई और जो कोड नहीं जानता है उसे प्रति प्रयास एक अनुमान मिलता है (और प्रयासों को टाइप किए गए कोड के लिए सीमित किया जाता है), और दो के बीच रिले करने वाला कोई व्यक्ति, अपने स्वयं के प्रमाणपत्र के साथ, पता चल जाता है: जांच गलत प्रमाणपत्र का नाम देती है, और कुछ भी युग्मित नहीं होता है। एक बार युग्मित होने के बाद, भेजने वाला MDM दूसरे का प्रमाणपत्र रखता है और हर कनेक्शन पर उसकी जांच करता है: यदि यह कभी बदलता है, तो कुछ भी नहीं भेजा जाता है और MDM ऐसा कहता है; यदि आप उस पर भरोसा करते हैं तो ही फिर से युग्मित करें। एक डिवाइस जो दूसरे पते पर चला गया (एक नई DHCP लीज) नेटवर्क पर अपने आप फिर से मिल जाता है, उस प्रमाणपत्र द्वारा पहचाना जाता है।"
   },
   "887417a3d46d42f9": {
    "source": "The same list is in MDM under <g1>Help → Keyboard shortcuts</g1>, and the menus show each command's keys beside it. On a Mac, <g2>⌘</g2> (Command) takes the place of <g3>Ctrl</g3>: <g4>⌘N</g4> adds a download.",
@@ -10632,7 +10632,7 @@
   },
   "8920490294bbbe4c": {
    "source": "A download's folder, name, connections and speed limit; changing its connections takes effect at its next start, its speed limit at once.",
-   "text": "एक डाउनलोड का फ़ोल्डर, नाम, कनेक्शन और गति सीमा; उसके कनेक्शन बदलने पर अगली बार शुरू होने पर असर होता है, उसकी गति सीमा तुरंत।"
+   "text": "एक डाउनलोड का फ़ोल्डर, नाम, कनेक्शन और गति सीमा; इसके कनेक्शन बदलने पर अगली बार शुरू होने पर असर होता है, इसकी गति सीमा तुरंत।"
   },
   "894d2bebd4ddcc38": {
    "source": "Or tick <g1>Exit Mister Download Manager when done</g1>.",
@@ -10668,7 +10668,7 @@
   },
   "898818f2b5b4cc92": {
    "source": "Made for aria2? It works with MDM.",
-   "text": "aria2 के लिए बनाया गया? यह MDM के साथ काम करता है।"
+   "text": "aria2 के लिए बना है? यह MDM के साथ काम करता है।"
   },
   "89aa9cc25fd54817": {
    "source": "AriaNg, add-ons and scripts",
@@ -10864,7 +10864,7 @@
   },
   "8c53b522ef0ea7b8": {
    "source": "A paused download's bar on the phone",
-   "text": "फ़ोन पर रुके हुए डाउनलोड का बार"
+   "text": "फ़ोन पर एक रुके हुए डाउनलोड की बार"
   },
   "8c6583c8229f13c3": {
    "source": "Downloads and torrents in one app, stable on Android",
@@ -11064,7 +11064,7 @@
   },
   "8f04ec0bf51d3f52": {
    "source": "A button's bottom edge on the phone",
-   "text": "फ़ोन पर बटन का निचला किनारा"
+   "text": "फ़ोन पर एक बटन का निचला किनारा"
   },
   "8f085588eab5dbf1": {
    "source": "<g1>RSS feeds</g1><g2>Follow torrent feeds, and let rules add the new episodes you want, each one only once.</g2>",
@@ -11132,7 +11132,7 @@
   },
   "8fde967b5a46f048": {
    "source": "A go action's face (Start download, Add link): MDM's green",
-   "text": "किसी क्रिया का मुख (डाउनलोड शुरू करें, लिंक जोड़ें): MDM का हरा रंग"
+   "text": "एक “आगे बढ़ें” क्रिया का मुख (डाउनलोड शुरू करें, लिंक जोड़ें): MDM का हरा रंग"
   },
   "8fe7cc9878663c27": {
    "source": "To watch a video while it downloads, tick <g1>Download in order</g1> (see <g2>Download in order</g2>).",
@@ -11356,7 +11356,7 @@
   },
   "92e7e76684e53831": {
    "source": "A sound saved alone has no picture, so music players show an empty square. With <g1>Put the video's thumbnail in the audio file as its cover</g1> ticked in <g2>Download video</g2> (under <g3>Embed chapters</g3>), the picture the site shows for that video becomes the file's cover once it is saved.",
-   "text": "अकेले सहेजी गई ध्वनि में कोई तस्वीर नहीं होती है, इसलिए संगीत प्लेयर एक खाली वर्ग दिखाते हैं। <g2>वीडियो डाउनलोड करें</g2> में <g1>वीडियो का थंबनेल ऑडियो फ़ाइल में उसके कवर के रूप में डालें</g1> पर टिक करने के साथ (<g3>अध्याय एम्बेड करें</g3> के तहत), साइट उस वीडियो के लिए जो तस्वीर दिखाती है वह फ़ाइल का कवर बन जाती है एक बार जब वह सहेज ली जाती है।"
+   "text": "अकेले सहेजी गई ध्वनि में कोई तस्वीर नहीं होती है, इसलिए संगीत प्लेयर एक खाली वर्ग दिखाते हैं। <g2>वीडियो डाउनलोड करें</g2> में (<g3>अध्याय एम्बेड करें</g3> के तहत) <g1>वीडियो का थंबनेल ऑडियो फ़ाइल में उसके कवर के रूप में डालें</g1> पर टिक करने पर, साइट उस वीडियो के लिए जो तस्वीर दिखाती है, वह सहेजे जाने के बाद फ़ाइल का कवर बन जाती है।"
   },
   "92f5cb69284697ba": {
    "source": "The new address has to point at the same file. If it doesn't, MDM stops with <g1>the file changed on the server</g1>.",
@@ -11416,7 +11416,7 @@
   },
   "93662f671c411c39": {
    "source": "On the other device, turn on its remote control (as above) and choose <g1>Pair a device...</g1>: it shows a code.",
-   "text": "दूसरे डिवाइस पर, उसका रिमोट कंट्रोल चालू करें (जैसा कि ऊपर है) और <g1>डिवाइस युग्मित करें...</g1> चुनें: यह एक कोड दिखाता है।"
+   "text": "दूसरे डिवाइस पर, उसका रिमोट कंट्रोल चालू करें (जैसा कि ऊपर बताया गया है) और <g1>डिवाइस युग्मित करें...</g1> चुनें: यह एक कोड दिखाता है।"
   },
   "93733437b7badc86": {
    "source": "Our benchmark: IDM 6.42 (licensed copy) and MDM on the same PC, downloading from a test server on that PC (loopback, no internet in between), in alternating runs; medians, Mann-Whitney p &lt; 0.001 · <g1>charts, report and raw data</g1>",
@@ -11444,7 +11444,7 @@
   },
   "93c1af55235224da": {
    "source": "The phone's accent: the chosen tab's bar, a chosen chip, a switch that is on",
-   "text": "फ़ोन का एक्सेंट: चुनी हुई टैब का बार, चुनी हुई चिप, चालू स्विच"
+   "text": "फ़ोन का एक्सेंट: चुनी हुई टैब की बार, एक चुनी हुई चिप, एक चालू स्विच"
   },
   "93c39d173fb1932a": {
    "source": "<g1>A click on a link to a file type MDM takes</g1> goes to MDM. A download the page starts by itself (a script, or a link with no file name in its address that the server answers with a file) stays with Safari: use right-click → <g2>Download with Mister Download Manager</g2> for those.",
@@ -11568,7 +11568,7 @@
   },
   "95658b87f8658456": {
    "source": "The phone's pages' background",
-   "text": "फ़ोन के पेजों की पृष्ठभूमि"
+   "text": "फ़ोन के पृष्ठों की पृष्ठभूमि"
   },
   "957586493c3498f8": {
    "source": "Is it a copy or a crack of Internet Download Manager? — Mister Download Manager",
@@ -11601,6 +11601,10 @@
   "95c10421608930fc": {
    "source": "The proxy's password moves to the system's keychain: Windows Credential Manager, the keyring on Linux, the macOS keychain.",
    "text": "प्रॉक्सी का पासवर्ड सिस्टम की कीचेन में चला जाता है: Windows क्रेडेंशियल मैनेजर, Linux पर कीरिंग, macOS कीचेन।"
+  },
+  "95c236e7f6a2de15": {
+   "source": "Point at a video on a web page and a small tab appears just outside it, above its top right corner (top left in a right-to-left language), so it never covers the picture: MDM's logo and a green <g1>Download video</g1> part, an arrow for its list and <g2>✕</g2> to hide it on this video. It wears the page's own look: dark on a dark site and light on a light one, whatever the system's setting (from what the page declares, else the colour behind the video; the system's light or dark mode only when the page says nothing), and it switches with the site's own theme switch. Its menu follows it. As it appears, MDM looks the video up (when MDM is running), and the button then names the best quality it found (<g3>1080p</g3>, <g4>4K</g4>). Click it and that quality downloads at once, with only its progress window; MDM's main window stays where it is (with <g5>Do not start downloading, only add files to the queue</g5> on in Options, it goes in the queue instead). Clicking while MDM is still looking works too: it takes the best quality as soon as it is known. A video that plays a plain file (not a stream) needs no look-up: the button shows its picture size and downloads the file itself. When nothing could be looked up (MDM wasn't running, yt-dlp isn't installed, the page is a playlist, or you send downloads to another MDM), a click opens the <g6>Download video from a page</g6> window, which says why and offers what to do.",
+   "text": "किसी वेब पेज पर वीडियो पर पॉइंट करें और उसके ठीक बाहर, उसके ऊपर दाहिने कोने (दाएँ से बाएँ भाषा में ऊपर बाएँ) में एक छोटा टैब दिखाई देता है, ताकि वह कभी भी तस्वीर को न ढके: MDM का लोगो और एक हरा <g1>वीडियो डाउनलोड करें</g1> भाग, उसकी सूची के लिए एक तीर और <g2>✕</g2> इसे इस वीडियो पर छिपाने के लिए। यह पेज के अपने लुक को अपनाता है: एक डार्क साइट पर डार्क और एक लाइट साइट पर लाइट, सिस्टम की सेटिंग कुछ भी हो (जो पेज घोषित करता है, अन्यथा वीडियो के पीछे का रंग; सिस्टम का लाइट या डार्क मोड केवल तभी जब पेज कुछ न कहे), और यह साइट के अपने थीम स्विच के साथ बदलता है। इसका मेनू इसके साथ चलता है। जैसे ही यह दिखाई देता है, MDM वीडियो को देखता है (जब MDM चल रहा होता है), और बटन फिर उसे मिली सर्वोत्तम गुणवत्ता का नाम बताता है (<g3>1080p</g3>, <g4>4K</g4>)। इस पर क्लिक करें और वह गुणवत्ता तुरंत डाउनलोड हो जाती है, केवल उसकी प्रगति विंडो के साथ; MDM की मुख्य विंडो वहीं रहती है जहाँ वह है (विकल्पों में <g5>स्वचालित रूप से डाउनलोड करना प्रारंभ न करें, केवल फ़ाइलें कतार में जोड़ें</g5> चालू होने पर, यह इसके बजाय कतार में चला जाता है)। जब MDM अभी भी देख रहा हो तब भी क्लिक करने से काम होता है: जैसे ही सर्वोत्तम गुणवत्ता ज्ञात होती है, वह उसे ले लेता है। एक वीडियो जो एक सादी फ़ाइल (स्ट्रीम नहीं) चलाता है उसे देखने की आवश्यकता नहीं होती है: बटन उसकी तस्वीर का आकार दिखाता है और फ़ाइल को ही डाउनलोड करता है। जब कुछ भी नहीं देखा जा सका (MDM नहीं चल रहा था, yt-dlp स्थापित नहीं है, पेज एक प्लेलिस्ट है, या आप डाउनलोड किसी अन्य MDM को भेजते हैं), तो एक क्लिक <g6>एक पृष्ठ से वीडियो डाउनलोड करें</g6> विंडो खोलता है, जो बताता है कि क्यों और क्या करना है।"
   },
   "95cd68fe730a5e09": {
    "source": "And on the other desktops it was checked on:",
@@ -11716,7 +11720,7 @@
   },
   "96bd80fde39b1ea5": {
    "source": "<g1>The Play edition</g1> answers <x2/> and refuses YouTube's addresses at <x3/>, as the app's own gate does for addresses typed or shared on the phone; files handed over are what it receives instead.",
-   "text": "<g1>Play संस्करण</g1> <x2/> का जवाब देता है और <x3/> पर YouTube के पतों को अस्वीकार करता है, जैसा कि ऐप का अपना गेट फ़ोन पर टाइप किए गए या साझा किए गए पतों के लिए करता है; सौंपे गए फ़ाइलें इसके बजाय प्राप्त होती हैं।"
+   "text": "<g1>Play संस्करण</g1> <x2/> का जवाब देता है और <x3/> पर YouTube के पतों को अस्वीकार करता है, जैसा कि ऐप का अपना गेट फ़ोन पर टाइप किए गए या साझा किए गए पतों के लिए करता है; इसके बजाय हैंडओवर की गई फ़ाइलें वही होती हैं जो उसे प्राप्त होती हैं।"
   },
   "96ceaf273cda2fb2": {
    "source": "The official places to get it:",
@@ -11772,11 +11776,11 @@
   },
   "9766982f0f7b3fc8": {
    "source": "<g1>GIDs.</g1> A download added this way keeps the GID it was given (MDM saves it with the list, so it is the same after a restart). MDM's other downloads have GIDs too, made from their place in the list (<x2/>). A GID's first digits are enough when only one download starts with them.",
-   "text": "<g1>GIDs।</g1> इस तरह जोड़ा गया डाउनलोड उसे दिया गया GID रखता है (MDM इसे सूची के साथ सहेजता है, इसलिए पुनरारंभ के बाद भी यह वही रहता है)। MDM के अन्य डाउनलोड में भी GID होते हैं, जो सूची में उनके स्थान से बनते हैं (<x2/>)। GID के पहले अंक पर्याप्त होते हैं जब केवल एक डाउनलोड उनसे शुरू होता है।"
+   "text": "<g1>GIDs।</g1> इस तरह जोड़ा गया डाउनलोड उसे दिया गया GID रखता है (MDM इसे सूची के साथ सहेजता है, इसलिए पुनरारंभ के बाद भी यह वही रहता है)। MDM के अन्य डाउनलोड में भी GIDs होते हैं, जो सूची में उनकी जगह से बनते हैं (<x2/>)। एक GID के पहले अंक पर्याप्त होते हैं जब केवल एक डाउनलोड उनसे शुरू होता है।"
   },
   "976d574e1b7c1095": {
    "source": "A text box's inside on the phone",
-   "text": "फ़ोन पर टेक्स्ट बॉक्स का अंदरूनी हिस्सा"
+   "text": "फ़ोन पर एक टेक्स्ट बॉक्स का अंदरूनी भाग"
   },
   "976e1bc04dee0c02": {
    "source": "Both the address you clicked and the one its redirects led to are checked, so a site you excluded stays excluded even when it sends you to another server. Everything else stays with the browser. Changes in Options reach the browser within a minute; you don't need to restart it.",
@@ -12048,7 +12052,7 @@
   },
   "9a47c8a10255fbac": {
    "source": "The changes apply when you click <g1>OK</g1> in Options.",
-   "text": "जब आप विकल्पों में <g1>ठीक है</g1> पर क्लिक करते हैं तो परिवर्तन लागू होते हैं।"
+   "text": "जब आप विकल्प में <g1>ठीक है</g1> पर क्लिक करते हैं तो परिवर्तन लागू होते हैं।"
   },
   "9a73f9f579495b43": {
    "source": "<g1>Add</g1>: a download's address or a magnet link, or a <x2/> file from the phone. Pick a <g3>Category</g3> (or let the file's type pick it), and <g4>When</g4>: <g5>Start now</g5>, or wait in a queue. A torrent is added with all its files, once MDM has read them (a magnet link can take a moment).",
@@ -12172,7 +12176,7 @@
   },
   "9c3e0236fc4eb7ef": {
    "source": "If the graphics card is reset while MDM runs (a driver update, or a driver that resets by itself, as some older Radeon cards' do with Direct3D 12), MDM starts again by itself. Lost twice in 10 minutes, it goes back to OpenGL, and <g1>View → Draw with</g1> says why. If the card isn't back yet when MDM starts again, that start draws another way (OpenGL, or WARP), and the next start tries the card again.",
-   "text": "यदि MDM चलते समय ग्राफ़िक्स कार्ड रीसेट हो जाता है (ड्राइवर अपडेट, या ऐसा ड्राइवर जो अपने आप रीसेट हो जाता है, जैसा कि कुछ पुराने Radeon कार्ड Direct3D 12 के साथ करते हैं), तो MDM अपने आप फिर से शुरू हो जाता है। यदि यह 10 मिनट में दो बार बंद हो जाता है, तो यह OpenGL पर वापस चला जाता है, और <g1>देखें → इसके साथ ड्रा करें</g1> बताता है कि ऐसा क्यों हुआ। यदि MDM के फिर से शुरू होने पर कार्ड वापस नहीं आता है, तो वह शुरुआत दूसरे तरीके से (OpenGL, या WARP) ड्रा करती है, और अगली शुरुआत में कार्ड को फिर से आज़माया जाता है।"
+   "text": "यदि MDM चलते समय ग्राफ़िक्स कार्ड रीसेट हो जाता है (ड्राइवर अपडेट, या कोई ड्राइवर जो अपने आप रीसेट हो जाता है, जैसा कि कुछ पुराने Radeon कार्ड Direct3D 12 के साथ करते हैं), तो MDM अपने आप फिर से शुरू हो जाता है। यदि यह 10 मिनट में दो बार बंद होता है, तो यह OpenGL पर वापस चला जाता है, और <g1>देखें → इसके साथ ड्रा करें</g1> बताता है कि ऐसा क्यों हुआ। यदि MDM के फिर से शुरू होने पर कार्ड वापस नहीं आता है, तो वह शुरुआत दूसरे तरीके से (OpenGL, या WARP) ड्रा करती है, और अगली शुरुआत कार्ड को फिर से आज़माती है।"
   },
   "9c4861e08c9b1cf2": {
    "source": "Download manager command line and automation API",
@@ -12244,7 +12248,7 @@
   },
   "9d379caad2efbf52": {
    "source": "aria2's RPC for AriaNg and aria2's other programs: <x1/> (off by default, <g2>how</g2>)",
-   "text": "AriaNg और aria2 के अन्य प्रोग्राम के लिए aria2 का RPC: <x1/> (डिफ़ॉल्ट रूप से बंद, <g2>कैसे</g2>)"
+   "text": "AriaNg और aria2 के अन्य प्रोग्रामों के लिए aria2 का RPC: <x1/> (डिफ़ॉल्ट रूप से बंद, <g2>कैसे</g2>)"
   },
   "9d58761b3eb880a9": {
    "source": "Luna",
@@ -12253,10 +12257,6 @@
   "9d5b2429780e94aa": {
    "source": "Latest",
    "text": "नवीनतम"
-  },
-  "9d68b46f0b3fadeb": {
-   "source": "<g1>Move it</g1>: drag it by its dots to any spot over the video, to another corner or edge, or outside the player, above, under or beside it (for a site that covers its player or draws its own controls where the button would be); near an edge or outside, the edge and the spots it snaps to (the corners and the middle) show. Outside the player it stays inside on that edge when the window has no room there (a player at the top of the window, full screen). It stays where you put it on that site; the menu's <g2>Put the button back in its corner</g2> brings it back, and the add-on's popup has <g3>Settings → Download button over videos → Reset</g3> for every site (its filters too).",
-   "text": "<g1>इसे स्थानांतरित करें</g1>: इसे इसके बिंदुओं से वीडियो पर किसी भी स्थान पर, दूसरे कोने या किनारे पर, या प्लेयर के बाहर, ऊपर, नीचे या बगल में खींचें (एक ऐसी साइट के लिए जो अपने प्लेयर को कवर करती है या अपने स्वयं के नियंत्रण बनाती है जहाँ बटन होगा); एक किनारे के पास या बाहर, किनारा और वे स्थान जहाँ यह चिपकता है (कोने और मध्य) दिखाई देते हैं। प्लेयर के बाहर यह उस किनारे पर अंदर रहता है जब विंडो में वहाँ जगह नहीं होती है (विंडो के शीर्ष पर एक प्लेयर, पूर्ण स्क्रीन)। यह वहीं रहता है जहाँ आपने इसे उस साइट पर रखा था; मेनू का <g2>बटन को वापस उसके कोने में रखें</g2> इसे वापस लाता है, और ऐड-ऑन के पॉपअप में हर साइट के लिए <g3>सेटिंग्स → वीडियो पर डाउनलोड बटन → रीसेट</g3> होता है (इसके फ़िल्टर भी)।"
   },
   "9d98aff073986aca": {
    "source": "Options → Archives",
@@ -12700,7 +12700,7 @@
   },
   "a2b068e202a6701d": {
    "source": "<g1>Only downloads</g1>: a paired device lists, adds, pauses, starts and removes downloads, hands over finished files (into the category's folder, under a name of their own, never over another file), and starts and stops queues. It can't change settings, open windows on the computer, or see folders (the list it gets has no paths).",
-   "text": "<g1>केवल डाउनलोड</g1>: एक युग्मित डिवाइस डाउनलोड को सूचीबद्ध करता है, जोड़ता है, रोकता है, शुरू करता है और हटाता है, पूरी हुई फ़ाइलें सौंपता है (श्रेणी के फ़ोल्डर में, अपने स्वयं के नाम के तहत, कभी भी किसी अन्य फ़ाइल के ऊपर नहीं), और कतारों को शुरू और बंद करता है। यह सेटिंग्स नहीं बदल सकता, कंप्यूटर पर विंडो नहीं खोल सकता, या फ़ोल्डर नहीं देख सकता (उसे मिलने वाली सूची में कोई पथ नहीं होता है)।"
+   "text": "<g1>केवल डाउनलोड</g1>: एक युग्मित डिवाइस डाउनलोड को सूचीबद्ध करता है, जोड़ता है, रोकता है, शुरू करता है और हटाता है, पूरी हुई फ़ाइलें सौंपता है (श्रेणी के फ़ोल्डर में, अपने स्वयं के नाम के तहत, कभी भी किसी अन्य फ़ाइल के ऊपर नहीं), और कतारें शुरू और बंद करता है। यह सेटिंग्स नहीं बदल सकता, कंप्यूटर पर विंडो नहीं खोल सकता, या फ़ोल्डर नहीं देख सकता (जो सूची इसे मिलती है उसमें कोई पथ नहीं होता है)।"
   },
   "a2bc0741291e5a76": {
    "source": "A freeze report will say whether MDM's window ran all along (a loop), waited (on a lock, the disk or the network), or hardly ran at all. That last kind usually means a computer too busy to run MDM, most likely not a bug in MDM, and those reports share one signature so they find one issue instead of many. macOS doesn't measure this yet. The window's title will be in MDM's language too, and the report will keep its own lines in every language, left to right in Arabic and Persian.",
@@ -12796,7 +12796,7 @@
   },
   "a406494affc5416c": {
    "source": "<g1>Computer → phone:</g1> the phone's remote control listens while the app's download service runs; its <g2>Pair a device...</g2> shows the code, typed on the computer. Android may stop a background app's network: the computer then says the device doesn't answer.",
-   "text": "<g1>कंप्यूटर → फ़ोन:</g1> फ़ोन का रिमोट कंट्रोल तब सुनता है जब ऐप की डाउनलोड सेवा चल रही होती है; उसका <g2>डिवाइस युग्मित करें...</g2> कोड दिखाता है, जिसे कंप्यूटर पर टाइप किया जाता है। Android एक बैकग्राउंड ऐप के नेटवर्क को रोक सकता है: तब कंप्यूटर कहता है कि डिवाइस जवाब नहीं दे रहा है।"
+   "text": "<g1>कंप्यूटर → फ़ोन:</g1> फ़ोन का रिमोट कंट्रोल तब सुनता है जब ऐप की डाउनलोड सेवा चल रही होती है; उसका <g2>डिवाइस युग्मित करें...</g2> कोड दिखाता है, जिसे कंप्यूटर पर टाइप किया जाता है। Android किसी बैकग्राउंड ऐप के नेटवर्क को रोक सकता है: तब कंप्यूटर कहता है कि डिवाइस जवाब नहीं दे रहा है।"
   },
   "a40812e719ece398": {
    "source": "Your rating",
@@ -12928,7 +12928,7 @@
   },
   "a55b106a39cbd484": {
    "source": "<g1>Send to device</g1>: discovery only lists devices, sending needs a pairing, the paired device's certificate is pinned when paired, and only local network addresses (and this computer's) are paired with or sent to, never through a proxy.",
-   "text": "<g1>डिवाइस पर भेजें</g1>: खोज केवल डिवाइसों को सूचीबद्ध करती है, भेजने के लिए एक युग्मन की आवश्यकता होती है, युग्मित होने पर युग्मित डिवाइस का प्रमाणपत्र पिन किया जाता है, और केवल स्थानीय नेटवर्क पते (और इस कंप्यूटर के) के साथ युग्मित या भेजे जाते हैं, कभी भी प्रॉक्सी के माध्यम से नहीं।"
+   "text": "<g1>डिवाइस पर भेजें</g1>: खोज केवल डिवाइसों को सूचीबद्ध करती है, भेजने के लिए एक युग्मन की आवश्यकता होती है, युग्मित डिवाइस का प्रमाणपत्र युग्मित होने पर पिन किया जाता है, और केवल स्थानीय नेटवर्क पते (और इस कंप्यूटर के) युग्मित किए जाते हैं या भेजे जाते हैं, कभी भी प्रॉक्सी के माध्यम से नहीं।"
   },
   "a55c59b0ebf8abf9": {
    "source": "<g1>Set file creation date as provided by the server</g1> — give finished files the date the server reports, not the date you downloaded them.",
@@ -12964,7 +12964,7 @@
   },
   "a5c90d8db416439c": {
    "source": "<g1>A video</g1> (and an image gallery) is downloaded here first, then its file is sent: the other device doesn't need yt-dlp.",
-   "text": "<g1>एक वीडियो</g1> (और एक छवि गैलरी) पहले यहाँ डाउनलोड किया जाता है, फिर उसकी फ़ाइल भेजी जाती है: दूसरे डिवाइस को yt-dlp की आवश्यकता नहीं होती है।"
+   "text": "<g1>एक वीडियो</g1> (और एक छवि गैलरी) पहले यहां डाउनलोड किया जाता है, फिर उसकी फ़ाइल भेजी जाती है: दूसरे डिवाइस को yt-dlp की आवश्यकता नहीं होती है।"
   },
   "a5cb66e2ebdfd80c": {
    "source": "Right-click, or the button over a video",
@@ -13192,7 +13192,7 @@
   },
   "a8bcdeee522edca9": {
    "source": "Its number of connections (the smaller of the two), within MDM's limit (32, or 128 when Options allow more).",
-   "text": "उसके कनेक्शनों की संख्या (दोनों में से छोटी), MDM की सीमा के भीतर (32, या 128 जब विकल्प अधिक की अनुमति देते हैं)।"
+   "text": "इसके कनेक्शनों की संख्या (दोनों में से छोटी), MDM की सीमा के भीतर (32, या 128 जब विकल्प अधिक की अनुमति देते हैं)।"
   },
   "a8c0d394645445a0": {
    "source": "MDM fetches only each file's own bytes, unpacks it, and checks it against the checksum (CRC-32) and size the archive gives for it. A file that doesn't match is not kept, and the download says so.",
@@ -13248,7 +13248,7 @@
   },
   "a9b057138b319d38": {
    "source": "While its remote control listens on a local network address, MDM announces itself there with DNS-SD (multicast DNS, the service <x1/>), with its name and an id that changes each time MDM starts, so the others can list it without anyone typing an address and nobody can follow it from one day to the next. Looking for devices goes on while <g2>Send to devices...</g2> is open, and stops a minute after; nothing about discovery listens on the network otherwise. <g3>Found on this network</g3> only lists: pairing still needs the code the device shows, and an announcement is never trusted for anything else. Some networks (guest Wi-Fi, some office networks) block multicast: type the address there (<g4>Options → Remote</g4> on the other device shows it).",
-   "text": "जबकि उसका रिमोट कंट्रोल एक स्थानीय नेटवर्क पते पर सुनता है, MDM DNS-SD (मल्टीकास्ट DNS, सेवा <x1/>) के साथ, अपने नाम और एक आईडी के साथ खुद को वहाँ घोषित करता है जो हर बार MDM शुरू होने पर बदलता है, ताकि दूसरे इसे बिना किसी के पता टाइप किए सूचीबद्ध कर सकें और कोई भी इसे एक दिन से दूसरे दिन तक ट्रैक न कर सके। डिवाइस की तलाश तब तक जारी रहती है जब तक <g2>डिवाइस पर भेजें...</g2> खुला रहता है, और एक मिनट बाद रुक जाता है; अन्यथा नेटवर्क पर खोज के बारे में कुछ भी नहीं सुनता है। <g3>इस नेटवर्क पर मिला</g3> केवल सूचीबद्ध करता है: युग्मन के लिए अभी भी डिवाइस द्वारा दिखाया गया कोड चाहिए, और एक घोषणा पर किसी और चीज़ के लिए कभी भरोसा नहीं किया जाता है। कुछ नेटवर्क (अतिथि वाई-फाई, कुछ कार्यालय नेटवर्क) मल्टीकास्ट को ब्लॉक करते हैं: वहाँ पता टाइप करें (दूसरे डिवाइस पर <g4>विकल्प → रिमोट</g4> इसे दिखाता है)।"
+   "text": "जबकि उसका रिमोट कंट्रोल एक स्थानीय नेटवर्क पते पर सुनता है, MDM DNS-SD (मल्टीकास्ट DNS, सेवा <x1/>) के साथ खुद को वहां घोषित करता है, अपने नाम और एक आईडी के साथ जो हर बार MDM शुरू होने पर बदल जाती है, ताकि दूसरे इसे बिना किसी के पता टाइप किए सूचीबद्ध कर सकें और कोई भी इसे एक दिन से दूसरे दिन तक ट्रैक न कर सके। डिवाइस की तलाश तब तक जारी रहती है जब तक <g2>डिवाइस पर भेजें...</g2> खुला रहता है, और एक मिनट बाद रुक जाता है; अन्यथा खोज के बारे में कुछ भी नेटवर्क पर नहीं सुनता है। <g3>इस नेटवर्क पर मिला</g3> केवल सूचीबद्ध करता है: युग्मन के लिए अभी भी डिवाइस द्वारा दिखाया गया कोड चाहिए, और एक घोषणा पर किसी और चीज़ के लिए कभी भरोसा नहीं किया जाता है। कुछ नेटवर्क (अतिथि वाई-फाई, कुछ कार्यालय नेटवर्क) मल्टीकास्ट को ब्लॉक करते हैं: वहां पता टाइप करें (दूसरे डिवाइस पर <g4>विकल्प → रिमोट</g4> इसे दिखाता है)।"
   },
   "a9b764a74de896a3": {
    "source": "Finding devices on the network",
@@ -13272,7 +13272,7 @@
   },
   "a9dfe81943faa73b": {
    "source": "Download duration",
-   "text": "डाउनलोड की अवधि"
+   "text": "डाउनलोड अवधि"
   },
   "a9e931861de964cf": {
    "source": "Catch downloads from your browser",
@@ -13616,7 +13616,7 @@
   },
   "ae40cabff424dbc3": {
    "source": "<g1>Unpairing:</g1> select the device in <g2>Send to devices...</g2> and click <g3>Remove</g3>: it is unpaired on both sides (on the other one as soon as it answers). On the other device, removing this computer from its <g4>Paired devices</g4> does the same: the next send says it was unpaired, and it leaves the list.",
-   "text": "<g1>युग्मन हटाना:</g1> <g2>डिवाइस पर भेजें...</g2> में डिवाइस का चयन करें और <g3>हटाएँ</g3> पर क्लिक करें: यह दोनों तरफ से युग्मित नहीं होता है (दूसरे पर जैसे ही वह जवाब देता है)। दूसरे डिवाइस पर, इस कंप्यूटर को उसकी <g4>युग्मित डिवाइस</g4> से हटाने से भी यही होता है: अगला भेजना कहता है कि यह युग्मित नहीं था, और यह सूची से हट जाता है।"
+   "text": "<g1>युग्मन रद्द करना:</g1> <g2>डिवाइस पर भेजें...</g2> में डिवाइस का चयन करें और <g3>हटाएँ</g3> पर क्लिक करें: यह दोनों तरफ से युग्मित नहीं होता है (दूसरे पर जैसे ही वह जवाब देता है)। दूसरे डिवाइस पर, इस कंप्यूटर को उसकी <g4>युग्मित डिवाइस</g4> से हटाने से भी यही होता है: अगला भेजना कहता है कि यह युग्मित नहीं था, और यह सूची से हट जाता है।"
   },
   "ae55fbed6cc1702a": {
    "source": "<g1>docker/compose.yml</g1> does the same with Docker Compose.",
@@ -13744,7 +13744,7 @@
   },
   "afa3b9d2b52747a2": {
    "source": "The phone's bars, cards and lists",
-   "text": "फ़ोन के बार, कार्ड और सूचियाँ"
+   "text": "फ़ोन की बार, कार्ड और सूचियाँ"
   },
   "afac950b4d9222c1": {
    "source": "Motrix",
@@ -13840,7 +13840,7 @@
   },
   "b0e8647c1a1e033d": {
    "source": "Mister Download Manager answers aria2's JSON-RPC over HTTP and WebSocket, so AriaNg, aria2 browser add-ons, NAS tools and scripts can add, pause and remove its downloads. Off by default, with a secret.",
-   "text": "Mister Download Manager HTTP और WebSocket पर aria2 के JSON-RPC का जवाब देता है, इसलिए AriaNg, aria2 ब्राउज़र ऐड-ऑन, NAS टूल और स्क्रिप्ट इसके डाउनलोड को जोड़, रोक और हटा सकते हैं। डिफ़ॉल्ट रूप से बंद, एक सीक्रेट के साथ।"
+   "text": "Mister Download Manager HTTP और WebSocket पर aria2 के JSON-RPC का जवाब देता है, ताकि AriaNg, aria2 ब्राउज़र ऐड-ऑन, NAS उपकरण और स्क्रिप्ट इसके डाउनलोड जोड़ सकें, रोक सकें और हटा सकें। डिफ़ॉल्ट रूप से बंद, एक सीक्रेट के साथ।"
   },
   "b0ee9b152e4c0ce7": {
    "source": "marks the keyboard letter of a menu item or button. Keep one <x1/> before a letter of your translation.",
@@ -14388,7 +14388,7 @@
   },
   "b764b9ffc7008f2e": {
    "source": "The list's <g1>Save To</g1> column shows the folder each download is saved in, so a file you sent somewhere else is easy to spot. Click its title, or choose <g2>View → Arrange files → By Save Path</g2>, to sort the list by folder. An optional <g3>Download duration</g3> column (hidden by default) shows how long each download was actively running (<x4/> or <x5/>, excluding pauses and torrent seeding) and sorts by clicking its title. Like every column, right-click any column title to show or hide it, and drag it where you want it. <g6>Columns...</g6> in that menu (or <g7>View → Customize URL List...</g7>) opens a window to choose them all and their order at once, from the keyboard too.",
-   "text": "सूची का <g1>इसमें सहेजें</g1> कॉलम दिखाता है कि प्रत्येक डाउनलोड किस फ़ोल्डर में सहेजा गया है, ताकि आपके द्वारा कहीं और भेजी गई फ़ाइल को आसानी से देखा जा सके। सूची को फ़ोल्डर के अनुसार सॉर्ट करने के लिए इसके शीर्षक पर क्लिक करें, या <g2>देखें → फ़ाइलें व्यवस्थित करें → सेव पाथ के अनुसार</g2> चुनें। एक वैकल्पिक <g3>डाउनलोड अवधि</g3> कॉलम (डिफ़ॉल्ट रूप से छिपा हुआ) दिखाता है कि प्रत्येक डाउनलोड कितनी देर तक सक्रिय रूप से चल रहा था (<x4/> या <x5/>, जिसमें ठहराव और टोरेंट सीडिंग शामिल नहीं है) और इसके शीर्षक पर क्लिक करके सॉर्ट करता है। हर कॉलम की तरह, किसी भी कॉलम शीर्षक पर राइट-क्लिक करके उसे दिखाएं या छिपाएं, और उसे अपनी इच्छानुसार खींचें। उस मेनू में <g6>कॉलम...</g6> (या <g7>देखें → URL सूची अनुकूलित करें...</g7>) एक विंडो खोलता है जिससे आप उन सभी को और उनके क्रम को एक साथ चुन सकते हैं, कीबोर्ड से भी।"
+   "text": "सूची का <g1>इसमें सहेजें</g1> कॉलम दिखाता है कि प्रत्येक डाउनलोड किस फ़ोल्डर में सहेजा गया है, ताकि आपके द्वारा कहीं और भेजी गई फ़ाइल को पहचानना आसान हो। सूची को फ़ोल्डर के अनुसार सॉर्ट करने के लिए इसके शीर्षक पर क्लिक करें, या <g2>देखें → फ़ाइलें व्यवस्थित करें → सेव पाथ के अनुसार</g2> चुनें। एक वैकल्पिक <g3>डाउनलोड अवधि</g3> कॉलम (डिफ़ॉल्ट रूप से छिपा हुआ) दिखाता है कि प्रत्येक डाउनलोड कितनी देर तक सक्रिय रूप से चल रहा था (<x4/> या <x5/>, जिसमें ठहराव और टॉरेंट सीडिंग शामिल नहीं है) और इसके शीर्षक पर क्लिक करके सॉर्ट करता है। हर कॉलम की तरह, इसे दिखाने या छिपाने के लिए किसी भी कॉलम शीर्षक पर राइट-क्लिक करें, और इसे जहाँ चाहें वहाँ खींचें। उस मेनू में <g6>कॉलम...</g6> (या <g7>देखें → URL सूची अनुकूलित करें...</g7>) एक विंडो खोलता है जिससे आप उन सभी को और उनके क्रम को एक साथ चुन सकते हैं, कीबोर्ड से भी।"
   },
   "b774439cca0b2a3c": {
    "source": "Bullets, ticks and submenu arrows",
@@ -14508,11 +14508,11 @@
   },
   "b8eeaf0bdd2d28e3": {
    "source": "From then on, <g1>Send to ▸</g1> lists it.",
-   "text": "तब से, <g1>यहां भेजें ▸</g1> उसे सूचीबद्ध करता है।"
+   "text": "तब से, <g1>भेजें ▸</g1> इसे सूचीबद्ध करता है।"
   },
   "b8f02e407877374a": {
    "source": "The Android app's side comes next, on the same code: the phone runs this same remote control.",
-   "text": "Android ऐप का पक्ष अगले, उसी कोड पर आता है: फ़ोन यही रिमोट कंट्रोल चलाता है।"
+   "text": "Android ऐप का पक्ष आगे आता है, उसी कोड पर: फ़ोन इसी रिमोट कंट्रोल को चलाता है।"
   },
   "b8f523f6d03addc1": {
    "source": "Browser integration is set up by MDM itself at each start (the browsers installed then are found); add the extension as in <g1>Browser integration</g1>. Firefox installed as a Snap (Ubuntu's) reaches MDM once you allow it; other Snap and Flatpak browsers can't (see <g2>Flatpak and Snap browsers</g2>). The tray icon, Dark Mode support and Launch on startup work on GNOME (Ubuntu's), KDE Plasma, Xfce and Cinnamon. Running downloads show their progress on MDM's icon in docks that can show it, such as Ubuntu Dock and KDE Plasma's task manager, as on the Windows taskbar (<g3>more</g3>).",
@@ -14592,7 +14592,7 @@
   },
   "b9f84de12d133e4d": {
    "source": "<g1>Statuses.</g1> Downloading (and a torrent sharing) is <x2/>; waiting in a queue or added for later is <x3/>; stopped is <x4/>; then <x5/>, <x6/>, and <x7/>.",
-   "text": "<g1>स्थितियाँ।</g1> डाउनलोड हो रहा (और एक टॉरेंट साझा कर रहा) <x2/> है; कतार में प्रतीक्षा कर रहा या बाद के लिए जोड़ा गया <x3/> है; रोका गया <x4/> है; फिर <x5/>, <x6/>, और <x7/>।"
+   "text": "<g1>स्थितियाँ।</g1> डाउनलोड हो रहा है (और एक टॉरेंट साझा कर रहा है) <x2/> है; एक कतार में प्रतीक्षा कर रहा है या बाद के लिए जोड़ा गया <x3/> है; रोका गया <x4/> है; फिर <x5/>, <x6/>, और <x7/>।"
   },
   "ba0da96d77379606": {
    "source": "All the ways to add a download →",
@@ -14600,7 +14600,7 @@
   },
   "ba3676819274a544": {
    "source": "Pauses a running download; a waiting one leaves its queue until it is resumed.",
-   "text": "चल रहे डाउनलोड को रोक देता है; प्रतीक्षा कर रहा डाउनलोड तब तक अपनी कतार से बाहर रहता है जब तक उसे फिर से शुरू नहीं किया जाता।"
+   "text": "चल रहे डाउनलोड को रोकता है; एक प्रतीक्षा कर रहा डाउनलोड अपनी कतार छोड़ देता है जब तक उसे फिर से शुरू नहीं किया जाता।"
   },
   "ba396576420ac8b0": {
    "source": "<g1>A Hugging Face model or dataset</g1>: <x2/> or <x3/>, the whole repository.",
@@ -14632,7 +14632,7 @@
   },
   "ba81b4e202405d61": {
    "source": "<g1>This computer only, unless you allow the network.</g1> It listens on <x2/>; with the local network allowed, on the remote control's local network addresses too, never on every address at once, so an adapter the internet reaches is never opened by surprise. Don't forward its port on your router: use a VPN to reach it from outside.",
-   "text": "<g1>केवल यह कंप्यूटर, जब तक आप नेटवर्क की अनुमति नहीं देते।</g1> यह <x2/> पर सुनता है; स्थानीय नेटवर्क की अनुमति होने पर, रिमोट कंट्रोल के स्थानीय नेटवर्क पतों पर भी, कभी भी एक साथ हर पते पर नहीं, इसलिए इंटरनेट तक पहुँचने वाला एक एडेप्टर कभी भी आश्चर्यचकित होकर नहीं खुलता है। अपने राउटर पर इसके पोर्ट को फ़ॉरवर्ड न करें: बाहर से इस तक पहुँचने के लिए VPN का उपयोग करें।"
+   "text": "<g1>केवल यह कंप्यूटर, जब तक आप नेटवर्क की अनुमति नहीं देते।</g1> यह <x2/> पर सुनता है; स्थानीय नेटवर्क की अनुमति होने पर, रिमोट कंट्रोल के स्थानीय नेटवर्क पतों पर भी, कभी भी एक साथ हर पते पर नहीं, इसलिए इंटरनेट तक पहुंचने वाला एक एडाप्टर कभी भी आश्चर्यचकित होकर नहीं खुलता है। अपने राउटर पर इसका पोर्ट फॉरवर्ड न करें: इसे बाहर से एक्सेस करने के लिए VPN का उपयोग करें।"
   },
   "ba81ef3a5c14665b": {
    "source": "<g1>Browser extension</g1>: each browser MDM found, with <g2>Add the extension</g2> for it, as in <g3>Browser integration</g3>. Left out when a browser's extension already reached MDM, or in a portable copy.",
@@ -15132,7 +15132,7 @@
   },
   "c1bb7fd6ee3a8675": {
    "source": "<g1>It needs ffmpeg.</g1> Without it, or when the picture can't be had, the file is saved as before, without a cover, and the download's log says why.",
-   "text": "<g1>इसके लिए ffmpeg की आवश्यकता है।</g1> इसके बिना, या जब तस्वीर नहीं मिल पाती है, तो फ़ाइल पहले की तरह, बिना कवर के सहेजी जाती है, और डाउनलोड का लॉग बताता है कि क्यों।"
+   "text": "<g1>इसे ffmpeg की आवश्यकता है।</g1> इसके बिना, या जब तस्वीर नहीं मिल पाती है, तो फ़ाइल पहले की तरह, बिना कवर के सहेजी जाती है, और डाउनलोड का लॉग कारण बताता है।"
   },
   "c1d77bb835bb6ef4": {
    "source": "Debrid service accounts",
@@ -15148,7 +15148,7 @@
   },
   "c1ee5121d4e1b141": {
    "source": "The GID it gets.",
-   "text": "उसे मिलने वाला GID।"
+   "text": "इसे मिलने वाला GID।"
   },
   "c20486b8df788844": {
    "source": "Choose before you add",
@@ -15216,7 +15216,7 @@
   },
   "c2d3e34629589317": {
    "source": "<g1><g2>Use MDM as an aria2 RPC server</g2></g1> — AriaNg, browser add-ons made for aria2, NAS tools and scripts send their downloads to MDM over aria2's JSON-RPC.",
-   "text": "<g1><g2>MDM को aria2 RPC सर्वर के रूप में उपयोग करें</g2></g1> — AriaNg, aria2 के लिए बने ब्राउज़र ऐड-ऑन, NAS टूल और स्क्रिप्ट अपने डाउनलोड को aria2 के JSON-RPC के माध्यम से MDM पर भेजते हैं।"
+   "text": "<g1><g2>MDM को aria2 RPC सर्वर के रूप में उपयोग करें</g2></g1> — AriaNg, aria2 के लिए बने ब्राउज़र ऐड-ऑन, NAS टूल और स्क्रिप्ट अपने डाउनलोड aria2 के JSON-RPC पर MDM को भेजते हैं।"
   },
   "c2de271b4bf47c85": {
    "source": "Open a drop-down list",
@@ -15444,7 +15444,7 @@
   },
   "c5ccdbe0fe1e70d0": {
    "source": "checked by its SHA-256 and placed: the list's answer (<x1/>); <x2/> <x3/>, <x4/> <x5/> (sent again from the start)",
-   "text": "उसके SHA-256 से जाँच की गई और रखा गया: सूची का उत्तर (<x1/>); <x2/> <x3/>, <x4/> <x5/> (शुरू से फिर से भेजा गया)"
+   "text": "उसके SHA-256 द्वारा जाँचा गया और रखा गया: सूची का उत्तर (<x1/>); <x2/> <x3/>, <x4/> <x5/> (शुरू से फिर से भेजा गया)"
   },
   "c5ddef5d4d228288": {
    "source": "Downloads are smaller: setup.exe 23 → 16 MB, AppImage 36 → 20 MB, .deb 27 → 17 MB.",
@@ -15524,7 +15524,7 @@
   },
   "c6f69c7ae8a4c1bc": {
    "source": "More and more videos come with their sound in several languages: the one they were made in, the original, and others dubbed (YouTube's dubbed and automatically dubbed tracks, for one). When the site names each track's language, <g1>Download video</g1> has a <g2>Sound</g2> list under <g3>File name</g3>, the original first and marked: <x4/>, then <x5/>, <x6/>... (each language in its own words, and in English when that differs). A video in one language has no such list and looks as before.",
-   "text": "अधिक से अधिक वीडियो अपनी ध्वनि कई भाषाओं में लेकर आते हैं: जिस भाषा में वे बनाए गए थे, मूल भाषा, और अन्य डब की गई (उदाहरण के लिए, YouTube के डब किए गए और स्वचालित रूप से डब किए गए ट्रैक)। जब साइट प्रत्येक ट्रैक की भाषा का नाम बताती है, तो <g1>वीडियो डाउनलोड करें</g1> में <g3>फ़ाइल का नाम</g3> के तहत एक <g2>ध्वनि</g2> सूची होती है, जिसमें मूल पहले और चिह्नित होता है: <x4/>, फिर <x5/>, <x6/>... (प्रत्येक भाषा अपने शब्दों में, और जब यह भिन्न हो तो अंग्रेज़ी में)। एक भाषा में वीडियो में ऐसी कोई सूची नहीं होती है और वह पहले जैसा दिखता है।"
+   "text": "अधिक से अधिक वीडियो कई भाषाओं में अपनी ध्वनि के साथ आते हैं: जिस भाषा में वे बनाए गए थे, मूल, और अन्य डब किए गए (उदाहरण के लिए, YouTube के डब किए गए और स्वचालित रूप से डब किए गए ट्रैक)। जब साइट प्रत्येक ट्रैक की भाषा का नाम देती है, तो <g1>वीडियो डाउनलोड करें</g1> में <g3>फ़ाइल का नाम</g3> के तहत एक <g2>ध्वनि</g2> सूची होती है, जिसमें मूल पहले और चिह्नित होता है: <x4/>, फिर <x5/>, <x6/>... (प्रत्येक भाषा अपने शब्दों में, और अंग्रेजी में जब वह भिन्न हो)। एक भाषा में वीडियो में ऐसी कोई सूची नहीं होती है और वह पहले जैसा दिखता है।"
   },
   "c6fd6136f623cd9a": {
    "source": "Yes, from web players<g1><g2>3</g2></g1>",
@@ -15661,6 +15661,10 @@
   "c8ba363cbc97f3b4": {
    "source": "The macOS builds are fresh and still experimental: we haven't tried them on a Mac ourselves yet, so you'd be among the first. Please <g1>tell us how it went</g1>, good or bad.",
    "text": "macOS बिल्ड नए और अभी प्रायोगिक हैं: हमने उन्हें अभी तक खुद Mac पर नहीं आज़माया है, इसलिए आप पहले लोगों में से होंगे। कृपया <g1>हमें बताएं कि यह कैसा रहा</g1>, अच्छा या बुरा।"
+  },
+  "c8d0975c4268fa20": {
+   "source": "It stays out of the way: it shows only while you move the pointer over a video (or the player has the keyboard's focus; <g1>Tab</g1> then moves to the button), turns faint 1.5 seconds after the pointer stops, or a moment after it leaves the video, and goes 3 seconds later; faint, it is still there to find, and pointing at it brings it back whole. It never fades while its menu is open, and with the system's reduced motion it changes without the fade. It leaves out small videos and short muted loops (animated pictures, backgrounds). Where there's no room above the player (a player at the top of the window) or the page has its own buttons or its header bar there, it goes just under the player's bottom corner instead; only where neither fits (full screen, a player filling the window) or both would cover the page's buttons (a thumbnail between rows of links) does it sit over the video, in its top corner. There it doesn't cover the page's own buttons either: when one lies under any part of that corner (a player's feedback or settings button, a thumbnail's watch-later button), it takes the next free corner and keeps it while the player shows and hides its buttons, so it stays put as you reach for it. Over a preview that plays while the pointer is on a thumbnail (YouTube's home page, a search, a channel), the page stops the preview as the pointer reaches the button; the button stays where it was while the pointer is on it, and a click downloads that preview's video. Playing or pausing the video doesn't bring it back. As installed (<g2>Button size: Automatic</g2> in Options, below), it is only its logo, its arrow and <g3>✕</g3> over a video in a feed (Facebook, X, LinkedIn, Instagram, Reddit, YouTube's home and the like) and over a small player, and the whole button, with its words, over a big player such as a watch page's; on a video under 360 pixels wide, or where its words wouldn't fit, it is always that round button. <g4>Full</g4> keeps its words wherever they fit; <g5>Compact</g5> makes it the round button on every video. In fullscreen it follows the video when the player allows it, and entering full screen leaves it out of the way until you move the pointer again.",
+   "text": "यह रास्ते से हटकर रहता है: यह केवल तभी दिखाई देता है जब आप पॉइंटर को किसी वीडियो पर ले जाते हैं (या प्लेयर का कीबोर्ड पर फ़ोकस होता है; <g1>Tab</g1> फिर बटन पर चला जाता है), पॉइंटर रुकने के 1.5 सेकंड बाद, या वीडियो छोड़ने के एक पल बाद हल्का हो जाता है, और 3 सेकंड बाद चला जाता है; हल्का होने पर भी, यह अभी भी खोजने के लिए मौजूद होता है, और इस पर पॉइंट करने से यह पूरा वापस आ जाता है। जब इसका मेनू खुला होता है तो यह कभी फीका नहीं पड़ता, और सिस्टम की कम गति के साथ यह फीका हुए बिना बदल जाता है। यह छोटे वीडियो और छोटी म्यूटेड लूप (एनिमेटेड चित्र, पृष्ठभूमि) को छोड़ देता है। जहाँ प्लेयर के ऊपर जगह नहीं होती है (विंडो के शीर्ष पर एक प्लेयर) या पेज के अपने बटन या उसकी हेडर बार वहाँ होती है, तो यह इसके बजाय प्लेयर के निचले कोने के ठीक नीचे चला जाता है; केवल जहाँ दोनों फिट नहीं होते हैं (पूर्ण स्क्रीन, विंडो को भरने वाला एक प्लेयर) या दोनों पेज के बटनों को ढक देंगे (लिंक की पंक्तियों के बीच एक थंबनेल) तो यह वीडियो के ऊपर, उसके ऊपरी कोने में बैठता है। वहाँ यह पेज के अपने बटनों को भी नहीं ढकता है: जब कोई उस कोने के किसी भी हिस्से के नीचे होता है (एक प्लेयर का फ़ीडबैक या सेटिंग्स बटन, एक थंबनेल का बाद में देखें बटन), तो यह अगला खाली कोना लेता है और उसे तब तक रखता है जब तक प्लेयर अपने बटन दिखाता और छिपाता है, ताकि आप उस तक पहुँचने के लिए यह वहीं रहे। एक पूर्वावलोकन पर जो थंबनेल पर पॉइंटर होने पर चलता है (YouTube का होम पेज, एक खोज, एक चैनल), पेज पूर्वावलोकन को रोक देता है जैसे ही पॉइंटर बटन तक पहुँचता है; पॉइंटर उस पर होने पर बटन वहीं रहता है जहाँ वह था, और एक क्लिक उस पूर्वावलोकन के वीडियो को डाउनलोड करता है। वीडियो चलाने या रोकने से यह वापस नहीं आता है। जैसा कि स्थापित है (विकल्पों में <g2>बटन का आकार: स्वचालित</g2>, नीचे), यह केवल उसका लोगो, उसका तीर और <g3>✕</g3> एक फ़ीड में एक वीडियो पर (Facebook, X, LinkedIn, Instagram, Reddit, YouTube का होम और इसी तरह) और एक छोटे प्लेयर पर, और पूरा बटन, उसके शब्दों के साथ, एक बड़े प्लेयर पर जैसे कि एक वॉच पेज का; 360 पिक्सेल चौड़े से कम वीडियो पर, या जहाँ उसके शब्द फिट नहीं होंगे, यह हमेशा वह गोल बटन होता है। <g4>पूर्ण</g4> उसके शब्दों को जहाँ भी वे फिट होते हैं, रखता है; <g5>कॉम्पैक्ट</g5> इसे हर वीडियो पर गोल बटन बनाता है। पूर्णस्क्रीन में यह वीडियो का अनुसरण करता है जब प्लेयर इसकी अनुमति देता है, और पूर्ण स्क्रीन में प्रवेश करने पर यह रास्ते से हटकर रहता है जब तक आप पॉइंटर को फिर से नहीं ले जाते।"
   },
   "c8dea75326c8ffe6": {
    "source": "Report a problem",
@@ -15840,7 +15844,7 @@
   },
   "cb2839db4eae5f73": {
    "source": "A download added this way is like any other in MDM: it goes in its category (and its folder), shows in the list, follows the speed limits and the queues, and tells you when it's done. A magnet link or a <x1/> file becomes a torrent of the list.",
-   "text": "इस तरह से जोड़ा गया डाउनलोड MDM में किसी भी अन्य डाउनलोड की तरह है: यह अपनी श्रेणी (और अपने फ़ोल्डर) में जाता है, सूची में दिखता है, गति सीमाओं और कतारों का पालन करता है, और पूरा होने पर आपको बताता है। एक मैग्नेट लिंक या एक <x1/> फ़ाइल सूची का एक टॉरेंट बन जाती है।"
+   "text": "इस तरह जोड़ा गया डाउनलोड MDM में किसी भी अन्य डाउनलोड जैसा ही होता है: यह अपनी श्रेणी (और अपने फ़ोल्डर) में जाता है, सूची में दिखता है, गति सीमाओं और कतारों का पालन करता है, और पूरा होने पर आपको बताता है। एक मैग्नेट लिंक या एक <x1/> फ़ाइल सूची का एक टॉरेंट बन जाती है।"
   },
   "cb288ec3e9d09fc0": {
    "source": "Show a new code to pair a phone or remote browser with the running app's remote control: its web addresses, pairing code and a QR code.",
@@ -16194,10 +16198,6 @@
    "source": "A greyed toolbar label",
    "text": "एक ग्रे किया हुआ टूलबार लेबल"
   },
-  "cfcdcc878c97ef73": {
-   "source": "Last updated 2026-11-29 · applies to the app, the browser extension and misterdownloadmanager.com",
-   "text": "अंतिम अपडेट 2026-11-29 · ऐप, ब्राउज़र एक्सटेंशन और misterdownloadmanager.com पर लागू होता है"
-  },
   "cfddefff24fc39b6": {
    "source": "Your debrid service accounts (Real-Debrid, AllDebrid, Premiumize, TorBox, Mega-Debrid; experimental): <g1>Add...</g1> signs in by code in the browser, with your user name and password, or with your API token or key; a link from a host the service supports is then downloaded through it. The list's order is the order accounts are asked. See <g2>Debrid service accounts</g2>.",
    "text": "आपके डीब्रिड सेवा खाते (Real-Debrid, AllDebrid, Premiumize, TorBox, Mega-Debrid; प्रायोगिक): <g1>जोड़ें...</g1> ब्राउज़र में कोड द्वारा, आपके उपयोगकर्ता नाम और पासवर्ड के साथ, या आपके API टोकन या कुंजी के साथ साइन इन करता है; सेवा द्वारा समर्थित होस्ट से एक लिंक फिर उसके माध्यम से डाउनलोड किया जाता है। सूची का क्रम वह क्रम है जिसमें खातों से पूछा जाता है। <g2>डीब्रिड सेवा खाते</g2> देखें।"
@@ -16252,11 +16252,11 @@
   },
   "d0542a2ec6990953": {
    "source": "Turn it on in <g1>Options → Remote → aria2 RPC...</g1>, then give a program the address (<x2/>, aria2's own port) and the secret MDM made. It adds downloads, magnet links and <x3/> files, sees the list, pauses, resumes and removes, as it would with aria2. Over a WebSocket, MDM tells it when a download starts, pauses, finishes or fails.",
-   "text": "<g1>विकल्प → रिमोट → aria2 RPC...</g1> में इसे चालू करें, फिर एक प्रोग्राम को पता (<x2/>, aria2 का अपना पोर्ट) और MDM द्वारा बनाया गया सीक्रेट दें। यह डाउनलोड, मैग्नेट लिंक और <x3/> फ़ाइलें जोड़ता है, सूची देखता है, रोकता है, फिर से शुरू करता है और हटाता है, जैसा कि यह aria2 के साथ करता। एक WebSocket पर, MDM इसे बताता है कि डाउनलोड कब शुरू होता है, रुकता है, पूरा होता है या विफल होता है।"
+   "text": "<g1>विकल्प → रिमोट → aria2 RPC...</g1> में इसे चालू करें, फिर किसी प्रोग्राम को पता (<x2/>, aria2 का अपना पोर्ट) और MDM द्वारा बनाया गया सीक्रेट दें। यह डाउनलोड, मैग्नेट लिंक और <x3/> फ़ाइलें जोड़ता है, सूची देखता है, रोकता है, फिर से शुरू करता है और हटाता है, जैसा कि यह aria2 के साथ करता है। एक WebSocket पर, MDM इसे बताता है कि डाउनलोड कब शुरू होता है, रुकता है, पूरा होता है या विफल होता है।"
   },
   "d05c0cdc3c0e40ce": {
    "source": "A category chip that isn't chosen",
-   "text": "एक श्रेणी चिप जो नहीं चुनी गई है"
+   "text": "एक श्रेणी चिप जो चुनी हुई नहीं है"
   },
   "d0629fe96aa4a936": {
    "source": "Really well done, I recommend it.",
@@ -16276,7 +16276,7 @@
   },
   "d0ba446fb5b81e81": {
    "source": "<g1>One sound track per file.</g1> The file has the language chosen, never two.",
-   "text": "<g1>प्रति फ़ाइल एक ध्वनि ट्रैक।</g1> फ़ाइल में चुनी गई भाषा होती है, कभी दो नहीं।"
+   "text": "<g1>प्रति फ़ाइल एक ध्वनि ट्रैक।</g1> फ़ाइल में चुनी गई भाषा होती है, कभी भी दो नहीं।"
   },
   "d0d09410613074ec": {
    "source": "Drag MDM to Applications and start it once. MDM's <g1>Add Mister Download Manager to your browser</g1> window lists Safari: <g2>How to Add</g2> shows the steps below.",
@@ -16284,7 +16284,7 @@
   },
   "d0d70a28ea377e42": {
    "source": "Its own speed limit.",
-   "text": "उसकी अपनी गति सीमा।"
+   "text": "इसकी अपनी गति सीमा।"
   },
   "d100800d4f0e156a": {
    "source": "MDM downloads BitTorrent files from magnet links and .torrent files. Torrents appear in the same list as other downloads, marked Torrent in the Source…",
@@ -16384,7 +16384,7 @@
   },
   "d24bab9a841d229e": {
    "source": "<g1>The secret is full control of your downloads.</g1> Whoever has it can add downloads (to MDM's folders, or, for a program on this computer, any folder), pause and remove them, change the speed limit and how many run at once, and see every download in the list, with its address whole: a signed link's query (its token, its signature) included. Only downloads from a private window are never shown. Give it only to programs you trust, as you would a password, and make a new one (<g2>New secret</g2>) if one may have leaked.",
-   "text": "<g1>सीक्रेट आपके डाउनलोड पर पूरा नियंत्रण है।</g1> जिसके पास भी यह है, वह डाउनलोड जोड़ सकता है (MDM के फ़ोल्डरों में, या, इस कंप्यूटर पर एक प्रोग्राम के लिए, किसी भी फ़ोल्डर में), उन्हें रोक सकता है और हटा सकता है, गति सीमा और एक साथ चलने वाले डाउनलोड की संख्या बदल सकता है, और सूची में हर डाउनलोड को उसके पूरे पते के साथ देख सकता है: एक हस्ताक्षरित लिंक की क्वेरी (उसका टोकन, उसका हस्ताक्षर) शामिल है। केवल निजी विंडो से डाउनलोड कभी नहीं दिखाए जाते हैं। इसे केवल उन प्रोग्रामों को दें जिन पर आप भरोसा करते हैं, जैसे आप पासवर्ड देते हैं, और यदि कोई लीक हो गया हो तो एक नया (<g2>नया सीक्रेट</g2>) बनाएँ।"
+   "text": "<g1>रहस्य आपके डाउनलोड पर पूर्ण नियंत्रण है।</g1> जिसके पास यह है वह डाउनलोड जोड़ सकता है (MDM के फ़ोल्डरों में, या, इस कंप्यूटर पर एक प्रोग्राम के लिए, किसी भी फ़ोल्डर में), उन्हें रोक सकता है और हटा सकता है, गति सीमा और एक साथ चलने वाले डाउनलोड की संख्या बदल सकता है, और सूची में हर डाउनलोड को उसके पूरे पते के साथ देख सकता है: एक हस्ताक्षरित लिंक की क्वेरी (उसका टोकन, उसका हस्ताक्षर) शामिल है। केवल निजी विंडो से डाउनलोड कभी नहीं दिखाए जाते हैं। इसे केवल उन प्रोग्राम को दें जिन पर आप भरोसा करते हैं, जैसे आप पासवर्ड देते हैं, और यदि कोई लीक हो गया हो तो एक नया बनाएं (<g2>नया रहस्य</g2>)।"
   },
   "d250be66b21be102": {
    "source": "The Chromium (MV3) and Firefox extension",
@@ -16580,7 +16580,7 @@
   },
   "d4a7ef052eaba8e6": {
    "source": "<g1>Answer aria2 RPC calls</g1> (off by default).",
-   "text": "<g1>aria2 RPC कॉल का उत्तर दें</g1> (डिफ़ॉल्ट रूप से बंद)।"
+   "text": "<g1>aria2 RPC कॉल्स का जवाब दें</g1> (डिफ़ॉल्ट रूप से बंद)।"
   },
   "d4ad3bf9b2a8e7ad": {
    "source": "Search engines may index it, AI tools may use it to answer questions, and it may be used to train AI models. Mister Download Manager is free, open-source software (GPL-3.0); its site is here to be found and understood.",
@@ -16608,7 +16608,7 @@
   },
   "d4d75f5e1f4e133d": {
    "source": "<g1>A secret on every call.</g1> Each call must carry the secret (<x2/>), each one inside <x3/> too; only <x4/> and <x5/>, which say nothing about you, don't need it. A wrong or missing secret is answered <x6/>, and no other secret in the same request is read (a batch or a multicall tries one secret, not hundreds). After a wrong one, nothing from that address is read for a second; a web page on this computer is counted apart, so a page that guesses slows only itself. All callers together get ten wrong secrets a second at most. A secret you type needs at least 16 characters.",
-   "text": "<g1>हर कॉल पर एक सीक्रेट।</g1> हर कॉल में सीक्रेट (<x2/>) होना चाहिए, हर एक <x3/> के अंदर भी; केवल <x4/> और <x5/>, जो आपके बारे में कुछ नहीं कहते, उन्हें इसकी आवश्यकता नहीं होती है। एक गलत या गुम सीक्रेट का जवाब <x6/> होता है, और उसी अनुरोध में कोई अन्य सीक्रेट नहीं पढ़ा जाता है (एक बैच या एक मल्टीकॉल एक सीक्रेट आज़माता है, सैकड़ों नहीं)। एक गलत सीक्रेट के बाद, उस पते से एक सेकंड के लिए कुछ भी नहीं पढ़ा जाता है; इस कंप्यूटर पर एक वेब पेज को अलग से गिना जाता है, इसलिए एक पेज जो अनुमान लगाता है वह केवल खुद को धीमा करता है। सभी कॉल करने वालों को एक सेकंड में अधिकतम दस गलत सीक्रेट मिलते हैं। आपके द्वारा टाइप किए गए सीक्रेट में कम से कम 16 अक्षर होने चाहिए।"
+   "text": "<g1>हर कॉल पर एक रहस्य।</g1> प्रत्येक कॉल में रहस्य (<x2/>) होना चाहिए, प्रत्येक <x3/> के अंदर भी; केवल <x4/> और <x5/>, जो आपके बारे में कुछ नहीं कहते, उन्हें इसकी आवश्यकता नहीं होती। एक गलत या गुम रहस्य का उत्तर <x6/> दिया जाता है, और उसी अनुरोध में कोई अन्य रहस्य नहीं पढ़ा जाता है (एक बैच या एक मल्टीकॉल एक रहस्य का प्रयास करता है, सैकड़ों का नहीं)। एक गलत रहस्य के बाद, उस पते से एक सेकंड के लिए कुछ भी नहीं पढ़ा जाता है; इस कंप्यूटर पर एक वेब पेज को अलग से गिना जाता है, इसलिए एक पेज जो अनुमान लगाता है वह केवल खुद को धीमा करता है। सभी कॉल करने वालों को एक सेकंड में अधिकतम दस गलत रहस्य मिलते हैं। आपके द्वारा टाइप किए गए रहस्य में कम से कम 16 वर्ण होने चाहिए।"
   },
   "d4d9745a5bb19a52": {
    "source": "Link grabber and archive extraction",
@@ -16964,7 +16964,7 @@
   },
   "d9da677103b0adea": {
    "source": "Many programs know how to hand a download to <g1>aria2</g1> over its JSON-RPC interface: AriaNg and other web front-ends, browser add-ons made to send downloads to aria2, NAS dashboards, scripts and userscripts. MDM answers the same calls, so all of them can send their downloads to MDM with no change on their side: give them MDM's address and secret instead of aria2's.",
-   "text": "कई प्रोग्राम <g1>aria2</g1> को उसके JSON-RPC इंटरफ़ेस के माध्यम से डाउनलोड सौंपना जानते हैं: AriaNg और अन्य वेब फ्रंट-एंड, aria2 को डाउनलोड भेजने के लिए बनाए गए ब्राउज़र ऐड-ऑन, NAS डैशबोर्ड, स्क्रिप्ट और यूज़रस्क्रिप्ट। MDM उन्हीं कॉलों का उत्तर देता है, इसलिए वे सभी अपने डाउनलोड MDM को बिना किसी बदलाव के भेज सकते हैं: उन्हें aria2 के बजाय MDM का पता और सीक्रेट दें।"
+   "text": "कई प्रोग्राम <g1>aria2</g1> को उसके JSON-RPC इंटरफ़ेस पर डाउनलोड सौंपना जानते हैं: AriaNg और अन्य वेब फ्रंट-एंड, aria2 को डाउनलोड भेजने के लिए बनाए गए ब्राउज़र ऐड-ऑन, NAS डैशबोर्ड, स्क्रिप्ट और यूज़रस्क्रिप्ट। MDM उन्हीं कॉल्स का जवाब देता है, इसलिए वे सभी अपने डाउनलोड MDM को बिना किसी बदलाव के भेज सकते हैं: उन्हें aria2 के बजाय MDM का पता और सीक्रेट दें।"
   },
   "d9dcf7778d51f367": {
    "source": "<g1>Through a proxy</g1>, MDM only sees the proxy, so it says <g2>through a proxy</g2> (with the proxy's country when it knows it) instead of guessing the server's. A VPN that works at the system level can't be seen: the country is then the server's, but the time includes the VPN's detour.",
@@ -17404,7 +17404,7 @@
   },
   "e0e96e96baa31e6a": {
    "source": "Clears finished, failed and removed downloads from aria2's view; MDM's list keeps the finished and failed ones.",
-   "text": "पूरे हुए, विफल हुए और हटाए गए डाउनलोड को aria2 के दृश्य से साफ़ करता है; MDM की सूची पूरे हुए और विफल हुए डाउनलोड को रखती है।"
+   "text": "aria2 के दृश्य से पूरे हुए, विफल और हटाए गए डाउनलोड साफ़ करता है; MDM की सूची पूरे हुए और विफल डाउनलोड को रखती है।"
   },
   "e0f4ab5df9c8188d": {
    "source": "A running queue starts its downloads in list order, a few at a time (four by default). When one fails, it moves to the end of the queue and is tried again 30 seconds later. The queue stops when nothing is left to download.",
@@ -17536,7 +17536,7 @@
   },
   "e249a02fc8ce0bb1": {
    "source": "A text box's border on the phone",
-   "text": "फ़ोन पर टेक्स्ट बॉक्स की सीमा"
+   "text": "फ़ोन पर एक टेक्स्ट बॉक्स की सीमा"
   },
   "e24c3cf8a9bf8c03": {
    "source": "More in Organising",
@@ -17564,7 +17564,7 @@
   },
   "e2dc3bacc74bfac1": {
    "source": "<g1>Global options</g1> MDM has no use for (aria2's log, its session file, a new folder for every download) are accepted and ignored.",
-   "text": "<g1>ग्लोबल विकल्प</g1> MDM के लिए अनुपयोगी (aria2 का लॉग, उसकी सेशन फ़ाइल, हर डाउनलोड के लिए एक नया फ़ोल्डर) स्वीकार किए जाते हैं और अनदेखा किए जाते हैं।"
+   "text": "<g1>वैश्विक विकल्प</g1> MDM के लिए कोई उपयोग नहीं है (aria2 का लॉग, इसकी सत्र फ़ाइल, हर डाउनलोड के लिए एक नया फ़ोल्डर) स्वीकार किए जाते हैं और अनदेखा किए जाते हैं।"
   },
   "e2e30d683ce66b3d": {
    "source": "<g1>Zen on Windows:</g1> Zen 1.21.15b and later have a bug of their own that keeps add-ons from reaching their helper program (<g2>zen-browser/desktop#15432</g2>), with any add-on that uses one. Until Zen fixes it, Zen 1.21.14b works.",
@@ -17652,7 +17652,7 @@
   },
   "e3e98d38d45f2e9e": {
    "source": "Every other option of aria2's own is accepted and left to MDM's settings; a name aria2 doesn't know is refused, as aria2 refuses it.",
-   "text": "aria2 के हर दूसरे विकल्प को स्वीकार किया जाता है और MDM की सेटिंग्स पर छोड़ दिया जाता है; एक नाम जिसे aria2 नहीं जानता उसे अस्वीकार कर दिया जाता है, जैसे aria2 उसे अस्वीकार करता है।"
+   "text": "aria2 के हर दूसरे विकल्प को स्वीकार किया जाता है और MDM की सेटिंग्स पर छोड़ दिया जाता है; एक नाम जिसे aria2 नहीं जानता उसे अस्वीकार कर दिया जाता है, जैसे aria2 इसे अस्वीकार करता है।"
   },
   "e3eba271b7c54f2e": {
    "source": "Options → Accounts",
@@ -17764,7 +17764,7 @@
   },
   "e54802a7c836aa84": {
    "source": "A download added this way is like any other in MDM: its category and folder, its place in the list, the speed limits and queues, the notice when it's done. The options programs send come along: the folder and file name, the headers and cookies, the Referer and User-Agent, the number of connections, a proxy, a speed limit, a torrent's files, a checksum to check.",
-   "text": "इस तरह से जोड़ा गया डाउनलोड MDM में किसी भी अन्य डाउनलोड की तरह है: इसकी श्रेणी और फ़ोल्डर, सूची में इसका स्थान, गति सीमा और कतारें, पूरा होने पर सूचना। प्रोग्राम द्वारा भेजे गए विकल्प साथ आते हैं: फ़ोल्डर और फ़ाइल नाम, हेडर और कुकीज़, रेफरर और यूज़र-एजेंट, कनेक्शन की संख्या, एक प्रॉक्सी, एक गति सीमा, एक टॉरेंट की फ़ाइलें, जाँचने के लिए एक चेकसम।"
+   "text": "इस तरह जोड़ा गया डाउनलोड MDM में किसी भी अन्य डाउनलोड की तरह है: उसकी श्रेणी और फ़ोल्डर, सूची में उसका स्थान, गति सीमा और कतारें, पूरा होने पर सूचना। प्रोग्राम द्वारा भेजे गए विकल्प साथ आते हैं: फ़ोल्डर और फ़ाइल नाम, हेडर और कुकीज़, Referer और यूज़र-एजेंट, कनेक्शन की संख्या, एक प्रॉक्सी, एक गति सीमा, एक टॉरेंट की फ़ाइलें, जाँचने के लिए एक चेकसम।"
   },
   "e54db90504acbb23": {
    "source": "It comes <g1>without any warranty</g1>: use it at your own risk.",
@@ -17820,7 +17820,7 @@
   },
   "e5c29bf009a21046": {
    "source": "How long the download was active (<x1/> or <x2/>, paused time and torrent seeding excluded). Hidden by default; enable it from the column header menu or <g3>Columns...</g3>.",
-   "text": "डाउनलोड कितने समय तक सक्रिय रहा (<x1/> या <x2/>, रोके गए समय और टोरेंट सीडिंग को छोड़कर)। डिफ़ॉल्ट रूप से छिपा हुआ; इसे कॉलम हेडर मेनू या <g3>कॉलम...</g3> से सक्षम करें।"
+   "text": "डाउनलोड कितनी देर तक सक्रिय रहा (<x1/> या <x2/>, रोके गए समय और टॉरेंट सीडिंग को छोड़कर)। डिफ़ॉल्ट रूप से छिपा हुआ; इसे कॉलम हेडर मेनू या <g3>कॉलम...</g3> से सक्षम करें।"
   },
   "e5e7d99f0e0838f2": {
    "source": "#1 Rust repository of the day and of the week",
@@ -17864,7 +17864,7 @@
   },
   "e64a2b825759640a": {
    "source": "gives a folder with no file types. A category taken out of the list stays, because it is saved with the settings.",
-   "text": "यह बिना किसी फ़ाइल प्रकार वाला फ़ोल्डर देता है। सूची से हटाई गई श्रेणी बनी रहती है, क्योंकि यह सेटिंग्स के साथ सहेजी जाती है।"
+   "text": "फ़ाइल प्रकारों के बिना एक फ़ोल्डर देता है। सूची से हटाई गई श्रेणी बनी रहती है, क्योंकि यह सेटिंग्स के साथ सहेजी जाती है।"
   },
   "e655ba486d16b2e5": {
    "source": "When the browser can't hand a download to MDM, it keeps the download itself, so nothing is lost. The extension's toolbar button then shows a red <g1>!</g1>. Click it to see what's wrong, then <g2>How to fix it</g2> brings you to the matching section below.",
@@ -17940,7 +17940,7 @@
   },
   "e73e854d90c484cc": {
    "source": "In AriaNg, open <g1>AriaNg Settings</g1>, then the <g2>RPC</g2> tab (<x3/> at the top), and set: - <g4>Aria2 RPC Address</g4>: <x5/>, port <x6/> (MDM's), path <x7/> - <g8>Aria2 RPC Protocol</g8>: <x9/> (or <x10/>) - <g11>Aria2 RPC Secret Token</g11>: MDM's secret (<g12>Copy secret</g12>)",
-   "text": "AriaNg में, <g1>AriaNg सेटिंग्स</g1> खोलें, फिर <g2>RPC</g2> टैब (शीर्ष पर <x3/>), और सेट करें: - <g4>Aria2 RPC पता</g4>: <x5/>, पोर्ट <x6/> (MDM का), पाथ <x7/> - <g8>Aria2 RPC प्रोटोकॉल</g8>: <x9/> (या <x10/>) - <g11>Aria2 RPC सीक्रेट टोकन</g11>: MDM का सीक्रेट (<g12>सीक्रेट कॉपी करें</g12>)"
+   "text": "AriaNg में, <g1>AriaNg सेटिंग्स</g1> खोलें, फिर <g2>RPC</g2> टैब (<x3/> ऊपर), और सेट करें: - <g4>Aria2 RPC पता</g4>: <x5/>, पोर्ट <x6/> (MDM का), पाथ <x7/> - <g8>Aria2 RPC प्रोटोकॉल</g8>: <x9/> (या <x10/>) - <g11>Aria2 RPC सीक्रेट टोकन</g11>: MDM का सीक्रेट (<g12>सीक्रेट कॉपी करें</g12>)"
   },
   "e74158e5348133d6": {
    "source": "<g1>Your own yt-dlp and ffmpeg</g1> (<g2>#51</g2>): <g3>Download video from a page → Helpers...</g3> shows where each comes from, and <g4>Use another program...</g4> takes a copy you already have instead of MDM's own (checked once, then used by the window and the command line alike; MDM leaves its updates to you). <g5>Use MDM's own copy</g5> goes back.",
@@ -17984,7 +17984,7 @@
   },
   "e79f6d1b41354346": {
    "source": "starts a file handover, or goes on with one: <x1/>, <x2/> the bytes it holds; <x3/> the address it came from, for its mark; <x4/> <x5/>, <x6/> <x7/> (eight at once per device)",
-   "text": "एक फ़ाइल हस्तांतरण शुरू करता है, या एक के साथ जारी रहता है: <x1/>, <x2/> इसमें मौजूद बाइट्स; <x3/> वह पता जहाँ से यह आया था, उसके निशान के लिए; <x4/> <x5/>, <x6/> <x7/> (प्रति डिवाइस एक साथ आठ)"
+   "text": "एक फ़ाइल हस्तांतरण शुरू करता है, या एक के साथ जारी रहता है: <x1/>, <x2/> इसमें मौजूद बाइट्स; <x3/> वह पता जहां से यह आया था, उसके निशान के लिए; <x4/> <x5/>, <x6/> <x7/> (प्रति डिवाइस एक साथ आठ)"
   },
   "e7a7f415761a49e1": {
    "source": "IDM's layout, your IDM list imported, free and open source. Compared with nine other free download managers.",
@@ -18068,7 +18068,7 @@
   },
   "e885f46a9f484872": {
    "source": "<g1>Nothing private in the answers.</g1> Answers never include a download's headers or cookies, and an address's password is left out (its query isn't: see above).",
-   "text": "<g1>जवाबों में कुछ भी निजी नहीं।</g1> जवाबों में कभी भी डाउनलोड के हेडर या कुकीज़ शामिल नहीं होते हैं, और एक पते का पासवर्ड छोड़ दिया जाता है (उसकी क्वेरी नहीं: ऊपर देखें)।"
+   "text": "<g1>उत्तरों में कुछ भी निजी नहीं।</g1> उत्तरों में कभी भी डाउनलोड के हेडर या कुकीज़ शामिल नहीं होते हैं, और एक पते का पासवर्ड छोड़ दिया जाता है (उसकी क्वेरी नहीं: ऊपर देखें)।"
   },
   "e88a839b4e8d456b": {
    "source": "<g1>Command line</g1><g2>IDM's command-line switches, a terminal downloader with JSON output, and a local API for other programs.</g2>",
@@ -18120,7 +18120,7 @@
   },
   "e90d69b94b1df2ce": {
    "source": "<g1>How</g1>: MDM brings the picture in with its own connections (your proxy and network adapter, as every download), from where the site says that video's picture is, nothing from anywhere else. ffmpeg puts it into the file as its cover (Opus files as the picture comment music players read in them), copying the sound as it is: nothing is encoded again. A WebP picture is made a JPEG first.",
-   "text": "<g1>कैसे</g1>: MDM अपनी खुद की कनेक्शनों (आपका प्रॉक्सी और नेटवर्क एडाप्टर, हर डाउनलोड की तरह) के साथ तस्वीर लाता है, जहाँ साइट कहती है कि उस वीडियो की तस्वीर है, कहीं और से कुछ भी नहीं। ffmpeg इसे फ़ाइल में उसके कवर के रूप में डालता है (Opus फ़ाइलों को तस्वीर टिप्पणी संगीत प्लेयर उनमें पढ़ते हैं), ध्वनि को वैसे ही कॉपी करता है जैसे वह है: कुछ भी फिर से एन्कोड नहीं किया जाता है। एक WebP तस्वीर को पहले JPEG बनाया जाता है।"
+   "text": "<g1>कैसे</g1>: MDM अपनी खुद की कनेक्शनों (आपका प्रॉक्सी और नेटवर्क एडाप्टर, हर डाउनलोड की तरह) के साथ तस्वीर लाता है, जहाँ साइट कहती है कि उस वीडियो की तस्वीर है, कहीं और से कुछ भी नहीं। ffmpeg इसे फ़ाइल में उसके कवर के रूप में डालता है (Opus फ़ाइलों को तस्वीर टिप्पणी संगीत प्लेयर उनमें पढ़ते हैं), ध्वनि को वैसे ही कॉपी करता है: कुछ भी फिर से एन्कोड नहीं किया जाता है। एक WebP तस्वीर को पहले JPEG बनाया जाता है।"
   },
   "e90f73157a673f0e": {
    "source": "Right-click a download → Verify checksum...",
@@ -18148,7 +18148,7 @@
   },
   "e992759b8a09f5eb": {
    "source": "Text in the accent: the chosen tab, a row's Pause and Resume",
-   "text": "एक्सेंट में टेक्स्ट: चुनी हुई टैब, पंक्ति का रोकें और फिर से शुरू करें"
+   "text": "एक्सेंट में टेक्स्ट: चुनी हुई टैब, एक पंक्ति का रोकें और फिर से शुरू करें"
   },
   "e9a1262d1fa986ca": {
    "source": "<g1>Declaration of contents</g1><g2>As each one lists it · checked November 2026 · sources below</g2>",
@@ -18164,7 +18164,7 @@
   },
   "e9ca3106b9e00394": {
    "source": "A good answer on the phone (Resume capability: Yes)",
-   "text": "फ़ोन पर एक अच्छा जवाब (फिर से शुरू करने की क्षमता: हाँ)"
+   "text": "फ़ोन पर एक अच्छा उत्तर (फिर से शुरू करने की क्षमता: हाँ)"
   },
   "e9cb93b41503bd76": {
    "source": "A helper you can check",
@@ -18556,7 +18556,7 @@
   },
   "ee95d3ce3a334418": {
    "source": "Every call is a JSON-RPC 2.0 request posted to the address, its secret first, as <x1/>:",
-   "text": "हर कॉल एक JSON-RPC 2.0 अनुरोध है जिसे पते पर पोस्ट किया जाता है, उसका सीक्रेट पहले, <x1/> के रूप में:"
+   "text": "हर कॉल एक JSON-RPC 2.0 अनुरोध है जिसे पते पर पोस्ट किया जाता है, उसका सीक्रेट पहले, जैसे <x1/>:"
   },
   "eea0683af36fb9e8": {
    "source": "Something not working? We'd like to know.",
@@ -18888,7 +18888,7 @@
   },
   "f288e7aea60f58f8": {
    "source": "<g1>A download that isn't finished</g1> goes as its address, with what its request needs: the page it came from, the browser's cookies for it, its User-Agent and its file name. It starts there at once, in the category its type gives. The cookies go only to the paired device, inside the encrypted connection, and are never written to a log.",
-   "text": "<g1>एक डाउनलोड जो पूरा नहीं हुआ है</g1> अपने पते के रूप में जाता है, जिसमें उसके अनुरोध के लिए आवश्यक चीजें होती हैं: वह पृष्ठ जहाँ से वह आया था, उसके लिए ब्राउज़र की कुकीज़, उसका यूज़र-एजेंट और उसका फ़ाइल नाम। यह तुरंत वहाँ शुरू होता है, उस श्रेणी में जो उसका प्रकार देता है। कुकीज़ केवल युग्मित डिवाइस पर, एन्क्रिप्टेड कनेक्शन के अंदर जाती हैं, और कभी भी लॉग में नहीं लिखी जाती हैं।"
+   "text": "<g1>एक डाउनलोड जो पूरा नहीं हुआ है</g1> अपने पते के रूप में जाता है, जिसमें उसके अनुरोध की आवश्यकता होती है: वह पृष्ठ जहां से यह आया था, उसके लिए ब्राउज़र की कुकीज़, उसका यूज़र-एजेंट और उसका फ़ाइल नाम। यह तुरंत वहां शुरू होता है, उस श्रेणी में जो उसका प्रकार देता है। कुकीज़ केवल युग्मित डिवाइस पर, एन्क्रिप्टेड कनेक्शन के अंदर जाती हैं, और कभी भी लॉग में नहीं लिखी जाती हैं।"
   },
   "f29ec92eef928d56": {
    "source": "Community packages",
@@ -19156,7 +19156,7 @@
   },
   "f68bb033b756b521": {
    "source": "A torrent's files to download (<x1/>).",
-   "text": "डाउनलोड करने के लिए एक टॉरेंट की फ़ाइलें (<x1/>)।"
+   "text": "एक टॉरेंट की डाउनलोड करने वाली फ़ाइलें (<x1/>)।"
   },
   "f68c356aa7dd9acb": {
    "source": "Any other page address that turns out to be a web page, not a file, is offered to the video window too. On a site yt-dlp has no reader of its own for, the video is the one the page says it is about, when it names one (in what it tells search engines and link previews: its JSON-LD, <x1/> or <x2/>), rather than the first player written in its HTML, and the file is named as the page names it.",
@@ -19172,7 +19172,7 @@
   },
   "f6b7864ba24c1964": {
    "source": "In MDM, tick <g1>Answer aria2 RPC calls</g1> and <g2>Let web pages use it</g2>, and click <g3>OK</g3>.",
-   "text": "MDM में, <g1>aria2 RPC कॉल का उत्तर दें</g1> और <g2>वेब पेजों को इसका उपयोग करने दें</g2> को टिक करें, और <g3>ठीक है</g3> पर क्लिक करें।"
+   "text": "MDM में, <g1>aria2 RPC कॉल्स का जवाब दें</g1> और <g2>वेब पेजों को इसका उपयोग करने दें</g2> को टिक करें, और <g3>ठीक है</g3> पर क्लिक करें।"
   },
   "f6e7d3e76b5dcc8e": {
    "source": "What is sent:",
@@ -19204,7 +19204,7 @@
   },
   "f7843dd7eefa0a9d": {
    "source": "A button's border on the phone",
-   "text": "फ़ोन पर बटन की सीमा"
+   "text": "फ़ोन पर एक बटन की सीमा"
   },
   "f791db2a2728b6dd": {
    "source": "Not offered on its website<g1><g2>3</g2></g1>",
@@ -19328,7 +19328,7 @@
   },
   "f964b982777b32fc": {
    "source": "<g1>50 items a folder.</g1> Drive's page lists a folder's first 50 items, so a folder (or a subfolder) with more shows only 50 of them. The Source line says so when a folder shows 50; Drive's own <g2>Download</g2> on the folder gets all of it, as a zip, which the browser add-on hands to MDM.",
-   "text": "<g1>एक फ़ोल्डर में 50 आइटम।</g1> Drive का पेज एक फ़ोल्डर के पहले 50 आइटमों को सूचीबद्ध करता है, इसलिए 50 से अधिक वाले फ़ोल्डर (या सबफ़ोल्डर) उनमें से केवल 50 दिखाते हैं। स्रोत पंक्ति ऐसा कहती है जब एक फ़ोल्डर 50 दिखाता है; फ़ोल्डर पर Drive का अपना <g2>डाउनलोड</g2> इसे एक ज़िप के रूप में प्राप्त करता है, जिसे ब्राउज़र ऐड-ऑन MDM को सौंपता है।"
+   "text": "<g1>एक फ़ोल्डर में 50 आइटम।</g1> Drive का पेज एक फ़ोल्डर के पहले 50 आइटमों को सूचीबद्ध करता है, इसलिए 50 से अधिक वाले फ़ोल्डर (या एक सबफ़ोल्डर) उनमें से केवल 50 दिखाते हैं। स्रोत पंक्ति ऐसा कहती है जब एक फ़ोल्डर 50 दिखाता है; Drive का अपना <g2>डाउनलोड</g2> फ़ोल्डर पर इसे एक ज़िप के रूप में प्राप्त करता है, जिसे ब्राउज़र ऐड-ऑन MDM को सौंपता है।"
   },
   "f968baf33894961a": {
    "source": "Models, datasets and releases",
@@ -19476,7 +19476,7 @@
   },
   "faae1866a4e797cf": {
    "source": "<g1>Also from the local network (Remote's Listen on)</g1> — off: only programs on this computer can call it (<x2/>). On: also the devices on your local network, on the addresses chosen in <g3>Options → Remote → Listen on</g3> (every private local network address, unless you chose one). Never on an address the internet reaches by itself.",
-   "text": "<g1>स्थानीय नेटवर्क से भी (रिमोट का “इस पर सुनें”)</g1> — बंद: केवल इस कंप्यूटर पर चल रहे प्रोग्राम ही इसे कॉल कर सकते हैं (<x2/>)। चालू: आपके स्थानीय नेटवर्क पर मौजूद डिवाइस भी, <g3>विकल्प → रिमोट → इस पर सुनें</g3> में चुने गए पतों पर (हर निजी स्थानीय नेटवर्क पता, जब तक कि आपने कोई एक न चुना हो)। इंटरनेट द्वारा सीधे पहुँचने वाले किसी भी पते पर कभी नहीं।"
+   "text": "<g1>स्थानीय नेटवर्क से भी (रिमोट का 'इस पर सुनें')</g1> — बंद: केवल इस कंप्यूटर पर चल रहे प्रोग्राम ही इसे कॉल कर सकते हैं (<x2/>)। चालू: आपके स्थानीय नेटवर्क पर मौजूद डिवाइस भी, <g3>विकल्प → रिमोट → इस पर सुनें</g3> में चुने गए पतों पर (हर निजी स्थानीय नेटवर्क पता, जब तक आपने कोई एक न चुना हो)। कभी भी ऐसे पते पर नहीं जिसे इंटरनेट स्वयं एक्सेस कर सके।"
   },
   "fac6b9216d050977": {
    "source": "Grabbing the videos its browser extension finds on a page",
@@ -19508,7 +19508,7 @@
   },
   "fb0ef0c9f7ac6c6a": {
    "source": "MDM can also hand a download to another MDM on the same network, a phone's or another computer's, so it downloads there instead of here: right-click a download → <g1>Send to ▸</g1> and the device's name. <g2>Download File Info</g2> and <g3>Download video</g3> have a <g4>Send to</g4> button too.",
-   "text": "MDM उसी नेटवर्क पर किसी अन्य MDM को, फ़ोन या किसी अन्य कंप्यूटर को डाउनलोड सौंप सकता है, ताकि वह यहाँ के बजाय वहाँ डाउनलोड हो: किसी डाउनलोड पर राइट-क्लिक करें → <g1>यहां भेजें ▸</g1> और डिवाइस का नाम। <g2>फ़ाइल जानकारी डाउनलोड करें</g2> और <g3>वीडियो डाउनलोड करें</g3> में भी एक <g4>यहां भेजें</g4> बटन होता है।"
+   "text": "MDM उसी नेटवर्क पर किसी अन्य MDM, फ़ोन या किसी अन्य कंप्यूटर को डाउनलोड सौंप सकता है, ताकि वह यहां के बजाय वहां डाउनलोड हो: किसी डाउनलोड पर राइट-क्लिक करें → <g1>भेजें ▸</g1> और डिवाइस का नाम। <g2>फ़ाइल जानकारी डाउनलोड करें</g2> और <g3>वीडियो डाउनलोड करें</g3> में भी एक <g4>भेजें</g4> बटन होता है।"
   },
   "fb1900915c99672a": {
    "source": "After a cut connection",
@@ -19596,7 +19596,7 @@
   },
   "fbbb9efba80ee4ad": {
    "source": "Takes a download off MDM's list, its file kept (a running one is stopped first). Its result stays, <x1/>, until cleared.",
-   "text": "MDM की सूची से एक डाउनलोड हटा देता है, उसकी फ़ाइल रखी रहती है (चल रहे डाउनलोड को पहले रोका जाता है)। उसका परिणाम तब तक रहता है, <x1/>, जब तक उसे साफ़ नहीं किया जाता।"
+   "text": "MDM की सूची से डाउनलोड हटाता है, उसकी फ़ाइल रखता है (चल रहे डाउनलोड को पहले रोका जाता है)। इसका परिणाम <x1/> तक रहता है, जब तक साफ़ न किया जाए।"
   },
   "fbc5c79e5fad811f": {
    "source": "<g1>VS Code</g1>: in <x2/>, or <g3>MCP: Add Server</g3> in the command palette:",
@@ -19776,7 +19776,7 @@
   },
   "fdb829271131d3dc": {
    "source": "A download's first request (<x1/>) follows redirects and the pages that lead on to a file by themselves (a waiting page's refresh). Sites whose links aren't the file's address have a module in <x2/> (Google Drive: <x3/>, its shared folders' pages read there and listed by <x4/>; MediaFire: <x5/>; Rapidgator: <x6/>; LuluStream: <x7/>): it turns the link into the file's address, reads the site's own pages (a confirmation form, a download button, an error page), names its refusals (<x8/>) and, where the file's addresses expire, the page that gives a fresh one (<x9/>, asked again when a connection meets an expired address, at most once per expiry and never again at once for an address it then refused; Rapidgator's page is the browser's tab the download came from, <x10/>), with pure functions tested without a network. A page whose file comes only once its form is sent back (LuluStream's quality page) says so with <x11/>: <x12/> posts that form's fields (<x13/>) with its next request only and reads the answer as a page; a site that answers with its form again is posted again after a short, growing pause (<x14/>), up to <x15/>, and then refuses in the site's name (<x16/>). The lab server plays such a site on its real host names for the end-to-end tests (<x17/>, <x18/>, <x19/>, <x20/>).",
-   "text": "डाउनलोड का पहला अनुरोध (<x1/>) रीडायरेक्ट और उन पृष्ठों का अनुसरण करता है जो स्वयं एक फ़ाइल की ओर ले जाते हैं (एक प्रतीक्षा पृष्ठ का रीफ़्रेश)। जिन साइटों के लिंक फ़ाइल का पता नहीं होते हैं, उनमें <x2/> में एक मॉड्यूल होता है (Google Drive: <x3/>, उसके साझा फ़ोल्डरों के पृष्ठ वहाँ पढ़े जाते हैं और <x4/> द्वारा सूचीबद्ध किए जाते हैं; MediaFire: <x5/>; Rapidgator: <x6/>; LuluStream: <x7/>): यह लिंक को फ़ाइल के पते में बदल देता है, साइट के अपने पृष्ठों को पढ़ता है (एक पुष्टिकरण फ़ॉर्म, एक डाउनलोड बटन, एक त्रुटि पृष्ठ), उसके अस्वीकरणों को नाम देता है (<x8/>) और, जहाँ फ़ाइल के पते समाप्त हो जाते हैं, वह पृष्ठ जो एक नया पता देता है (<x9/>, जब कोई कनेक्शन समाप्त पते से मिलता है, तो फिर से पूछा जाता है, प्रति समाप्ति अधिकतम एक बार और फिर कभी एक साथ उस पते के लिए जिसे उसने तब अस्वीकार कर दिया था; Rapidgator का पृष्ठ ब्राउज़र का टैब है जहाँ से डाउनलोड आया था, <x10/>), बिना नेटवर्क के परीक्षण किए गए शुद्ध फ़ंक्शन के साथ। एक पृष्ठ जिसकी फ़ाइल केवल उसका फ़ॉर्म वापस भेजे जाने के बाद आती है (LuluStream का गुणवत्ता पृष्ठ) <x11/> के साथ ऐसा कहता है: <x12/> उस फ़ॉर्म के फ़ील्ड्स (<x13/>) को केवल अपने अगले अनुरोध के साथ पोस्ट करता है और उत्तर को एक पृष्ठ के रूप में पढ़ता है; एक साइट जो अपने फ़ॉर्म के साथ फिर से उत्तर देती है, उसे एक छोटे, बढ़ते हुए विराम (<x14/>) के बाद फिर से पोस्ट किया जाता है, <x15/> तक, और फिर साइट के नाम पर अस्वीकार कर देती है (<x16/>)। लैब सर्वर एंड-टू-एंड परीक्षणों के लिए अपने वास्तविक होस्ट नामों पर ऐसी साइट चलाता है (<x17/>, <x18/>, <x19/>, <x20/>)।"
+   "text": "डाउनलोड का पहला अनुरोध (<x1/>) रीडायरेक्ट और उन पृष्ठों का अनुसरण करता है जो स्वयं फ़ाइल तक ले जाते हैं (एक प्रतीक्षा पृष्ठ का रीफ़्रेश)। जिन साइटों के लिंक फ़ाइल का पता नहीं होते हैं, उनमें <x2/> में एक मॉड्यूल होता है (Google Drive: <x3/>, उसके साझा फ़ोल्डरों के पृष्ठ वहाँ पढ़े जाते हैं और <x4/> द्वारा सूचीबद्ध होते हैं; MediaFire: <x5/>; Rapidgator: <x6/>; LuluStream: <x7/>): यह लिंक को फ़ाइल के पते में बदलता है, साइट के अपने पृष्ठों को पढ़ता है (एक पुष्टिकरण फ़ॉर्म, एक डाउनलोड बटन, एक त्रुटि पृष्ठ), उसके अस्वीकरणों को नाम देता है (<x8/>) और, जहाँ फ़ाइल के पते समाप्त हो जाते हैं, वह पृष्ठ जो एक नया पता देता है (<x9/>, जब कोई कनेक्शन एक समाप्त पते से मिलता है तो फिर से पूछा जाता है, प्रति समाप्ति अधिकतम एक बार और फिर कभी एक साथ उस पते के लिए जिसे उसने तब अस्वीकार कर दिया था; Rapidgator का पृष्ठ ब्राउज़र का टैब है जहाँ से डाउनलोड आया था, <x10/>), नेटवर्क के बिना परीक्षण किए गए शुद्ध कार्यों के साथ। एक पृष्ठ जिसकी फ़ाइल केवल एक बार उसका फ़ॉर्म वापस भेजे जाने पर आती है (LuluStream का गुणवत्ता पृष्ठ) <x11/> के साथ ऐसा कहता है: <x12/> उस फ़ॉर्म के फ़ील्ड्स (<x13/>) को केवल अपने अगले अनुरोध के साथ पोस्ट करता है और उत्तर को एक पृष्ठ के रूप में पढ़ता है; एक साइट जो अपने फ़ॉर्म के साथ फिर से उत्तर देती है उसे एक छोटे, बढ़ते विराम (<x14/>) के बाद फिर से पोस्ट किया जाता है, <x15/> तक, और फिर साइट के नाम पर अस्वीकार कर देती है (<x16/>)। लैब सर्वर एंड-टू-एंड परीक्षणों के लिए अपने वास्तविक होस्ट नामों पर ऐसी साइट चलाता है (<x17/>, <x18/>, <x19/>, <x20/>)।"
   },
   "fdc70071f8979731": {
    "source": "Warnings",

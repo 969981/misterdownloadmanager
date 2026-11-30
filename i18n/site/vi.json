@@ -76,7 +76,7 @@
   },
   "01579d403b821195": {
    "source": "<x1/> pull requests",
-   "text": "<x1/> yêu cầu kéo"
+   "text": "<x1/> pull request"
   },
   "015f73be8184c2cb": {
    "source": "Yes. MDM writes its progress as it goes, so after a lost connection, a crash or a restart it carries on where it stopped. Before resuming it checks that the file on the server hasn't changed. When a download address has expired, <g1>Refresh download address</g1> lets you give it a fresh one and keep the data. See <g2>Resume a broken download</g2>.",
@@ -240,7 +240,7 @@
   },
   "030e42728ee6a418": {
    "source": "<g1>Pull requests</g1><g2><x3/> people</g2>",
-   "text": "<g1>Yêu cầu kéo</g1><g2><x3/> người</g2>"
+   "text": "<g1>Người gửi pull request</g1><g2><x3/> người</g2>"
   },
   "031da5c20d1881e4": {
    "source": "Everything the Scheduler can do →",
@@ -304,7 +304,7 @@
   },
   "03f69ec578a8eefc": {
    "source": "<g1>AriaNg</g1>, the web page many people use to control aria2, shows MDM's downloads and adds to them: point its RPC settings at MDM and tick <g2>Let web pages use it</g2>. Browser add-ons that send their downloads to aria2 send them to MDM the same way, and a script needs a few lines of JSON. NAS users set it with <x3/> on <g4>a server without a window</g4>.",
-   "text": "<g1>AriaNg</g1>, trang web mà nhiều người dùng để điều khiển aria2, hiển thị các lượt tải xuống của MDM và thêm vào chúng: trỏ cài đặt RPC của nó vào MDM và chọn <g2>Cho phép các trang web sử dụng nó</g2>. Các tiện ích bổ sung trình duyệt gửi lượt tải xuống của chúng đến aria2 cũng gửi chúng đến MDM theo cùng một cách, và một script chỉ cần vài dòng JSON. Người dùng NAS thiết lập nó bằng <x3/> trên <g4>máy chủ không có cửa sổ</g4>."
+   "text": "<g1>AriaNg</g1>, trang web mà nhiều người dùng để điều khiển aria2, hiển thị các lượt tải xuống của MDM và thêm vào chúng: trỏ cài đặt RPC của nó vào MDM và chọn <g2>Cho phép các trang web sử dụng nó</g2>. Các tiện ích bổ sung trình duyệt gửi các lượt tải xuống của chúng đến aria2 cũng gửi chúng đến MDM theo cùng một cách, và một script chỉ cần vài dòng JSON. Người dùng NAS thiết lập nó bằng <x3/> trên <g4>máy chủ không có cửa sổ</g4>."
   },
   "03f8c46be74abce4": {
    "source": "<g1>Where a download's server is</g1> (<g2>#140</g2>): <g3>Download File Info</g3>, the progress window and <g4>Properties</g4> show the server's country, with its flag, and its round trip, such as <g5>about 24 ms (near)</g5>, in green, amber or red. The country comes from a table that ships with MDM (<g6>IP to Country Lite by DB-IP</g6>, CC BY 4.0, refreshed with each release), looked up on the computer: no address is sent anywhere. The time is measured from the download's own connections, with nothing extra sent. Through a proxy MDM says so instead of guessing, and a CDN's server (Cloudflare, CloudFront, Fastly, Akamai and others) is said to be the CDN's, not the site owner's. Properties keeps what the last run saw. MDM is about 770 KB larger (the table 674 KB, the flags 95 KB).",
@@ -488,7 +488,7 @@
   },
   "0619ca50bf84b594": {
    "source": "<g1>A Google Drive folder.</g1> Paste a shared folder's link (<x2/>) in <g3>Add URL</g3> or here, or right-click it in the browser and choose <g4>Download with Mister Download Manager</g4>, and MDM lists every file in it and in its subfolders. See <g5>Google Drive folders</g5>.",
-   "text": "<g1>Một thư mục Google Drive.</g1> Dán liên kết của thư mục được chia sẻ (<x2/>) vào <g3>Thêm URL</g3> hoặc tại đây, hoặc nhấp chuột phải vào liên kết đó trong trình duyệt và chọn <g4>Tải xuống bằng Mister Download Manager</g4>, và MDM sẽ liệt kê mọi tệp trong thư mục đó và các thư mục con của nó. Xem <g5>Thư mục Google Drive</g5>."
+   "text": "<g1>Một thư mục Google Drive.</g1> Dán liên kết của thư mục được chia sẻ (<x2/>) vào <g3>Thêm URL</g3> hoặc tại đây, hoặc nhấp chuột phải vào liên kết đó trong trình duyệt và chọn <g4>Tải xuống bằng Mister Download Manager</g4>, và MDM sẽ liệt kê mọi tệp trong thư mục đó và trong các thư mục con của nó. Xem <g5>Thư mục Google Drive</g5>."
   },
   "061f476958c76686": {
    "source": "Verify a download's checksum (MD5, SHA-256) — Mister Download Manager",
@@ -992,7 +992,7 @@
   },
   "0bc792cb600aca13": {
    "source": "The options an add takes, as aria2 writes them:",
-   "text": "Các tùy chọn mà một lượt thêm vào chấp nhận, như aria2 viết:"
+   "text": "Các tùy chọn mà một lượt thêm vào nhận, như aria2 viết:"
   },
   "0bf05d42ffbd0dfa": {
    "source": "<g1>The DNS you choose.</g1> With a DNS other than the system's in <g2>Options → Connection → DNS</g2> (Cloudflare, Google, Quad9, AdGuard, NextDNS or your own), MDM asks it, over HTTPS, TLS or TCP, for the addresses of the servers it downloads from. That service sees those names and your IP address, under its own privacy terms.",
@@ -1040,7 +1040,7 @@
   },
   "0c7bc9ed7120c6b4": {
    "source": "<g1>Clearing results</g1> hides them from aria2's programs only, and the hidden ones stay hidden after a restart; a finished or failed download stays in MDM's list until you remove it there.",
-   "text": "<g1>Xóa kết quả</g1> chỉ ẩn chúng khỏi các chương trình của aria2, và các mục bị ẩn vẫn ẩn sau khi khởi động lại; một lượt tải xuống đã hoàn tất hoặc thất bại vẫn nằm trong danh sách của MDM cho đến khi bạn xóa nó ở đó."
+   "text": "<g1>Xóa kết quả</g1> chỉ ẩn chúng khỏi các chương trình của aria2, và các mục bị ẩn vẫn ẩn sau khi khởi động lại; một lượt tải xuống đã hoàn tất hoặc thất bại vẫn còn trong danh sách của MDM cho đến khi bạn xóa nó ở đó."
   },
   "0c8a10d45ddc4891": {
    "source": "<g1>Help → Check for updates</g1> updates each copy to the files for its own processor.",
@@ -1080,7 +1080,7 @@
   },
   "0ced7f462d56f19b": {
    "source": "Many programs hand downloads to aria2 over its JSON-RPC. MDM answers the same calls, so AriaNg, the add-ons and userscripts made for aria2, NAS dashboards and your scripts send their downloads to MDM instead, with nothing to change on their side but the address and the secret.",
-   "text": "Nhiều chương trình chuyển các lượt tải xuống cho aria2 qua JSON-RPC của nó. MDM trả lời các lệnh gọi tương tự, vì vậy AriaNg, các tiện ích bổ sung và userscript được tạo cho aria2, bảng điều khiển NAS và các script của bạn sẽ gửi lượt tải xuống của chúng đến MDM thay thế, mà không cần thay đổi gì ở phía chúng ngoài địa chỉ và khóa bí mật."
+   "text": "Nhiều chương trình chuyển các lượt tải xuống cho aria2 qua JSON-RPC của nó. MDM trả lời các lệnh gọi tương tự, vì vậy AriaNg, các tiện ích bổ sung và userscript được tạo cho aria2, bảng điều khiển NAS và các script của bạn sẽ gửi các lượt tải xuống của chúng đến MDM thay thế, mà không cần thay đổi gì ở phía chúng ngoài địa chỉ và khóa bí mật."
   },
   "0d03d14add627780": {
    "source": "That is already your rating. Pick another number of stars to change it.",
@@ -1272,7 +1272,7 @@
   },
   "0fe74c223a5346ef": {
    "source": "aria2's JSON-RPC (#2171): <x1/> over HTTP and WebSocket on 127.0.0.1 (and, when allowed, the remote control's local network addresses); each call checked (<x2/> secret, <x3/>, <x4/>) and asked of the app as an <x5/>; the notifications from what changed in the list",
-   "text": "JSON-RPC của aria2 (#2171): <x1/> qua HTTP và WebSocket trên 127.0.0.1 (và, khi được phép, các địa chỉ mạng cục bộ của điều khiển từ xa); mỗi lệnh gọi được kiểm tra (<x2/> bí mật, <x3/>, <x4/>) và được hỏi ứng dụng dưới dạng <x5/>; các thông báo về những gì đã thay đổi trong danh sách"
+   "text": "JSON-RPC của aria2 (#2171): <x1/> qua HTTP và WebSocket trên 127.0.0.1 (và, khi được phép, các địa chỉ mạng cục bộ của điều khiển từ xa); mỗi lệnh gọi được kiểm tra (<x2/> bí mật, <x3/>, <x4/>) và yêu cầu ứng dụng dưới dạng <x5/>; các thông báo về những gì đã thay đổi trong danh sách"
   },
   "10068bf8d08f9e51": {
    "source": "A download's progress window can go there as well, with its Minimize or with its <g1>Hide to the notification area</g1> button: a short dash with an arrow down to the corner.",
@@ -1284,7 +1284,7 @@
   },
   "100d4e493d69a8c6": {
    "source": "MDM for Android comes in two editions: the full one (GitHub, F-Droid), which downloads every address as the desktop does, and the Google Play one, which <g1>never downloads from YouTube or its video servers</g1> (<x2/>, <x3/>, <x4/>, <x5/>), whoever sends the address. A computer sending such a download to a Play edition knows it (each MDM says its edition when asked) and downloads it itself, then hands the finished file over: the phone receives a file from your own paired computer and never contacts YouTube. If the address is sent anyway, the phone refuses it.",
-   "text": "MDM cho Android có hai phiên bản: phiên bản đầy đủ (GitHub, F-Droid), tải xuống mọi địa chỉ như trên máy tính để bàn, và phiên bản Google Play, <g1>không bao giờ tải xuống từ YouTube hoặc các máy chủ video của nó</g1> (<x2/>, <x3/>, <x4/>, <x5/>), bất kể ai gửi địa chỉ. Một máy tính gửi một lượt tải xuống như vậy đến một phiên bản Play biết điều đó (mỗi MDM nói phiên bản của nó khi được hỏi) và tự tải xuống, sau đó chuyển tệp đã hoàn tất: điện thoại nhận một tệp từ máy tính đã ghép nối của bạn và không bao giờ liên hệ với YouTube. Nếu địa chỉ vẫn được gửi, điện thoại sẽ từ chối nó."
+   "text": "MDM cho Android có hai phiên bản: phiên bản đầy đủ (GitHub, F-Droid), tải xuống mọi địa chỉ như phiên bản máy tính để bàn, và phiên bản Google Play, <g1>không bao giờ tải xuống từ YouTube hoặc các máy chủ video của nó</g1> (<x2/>, <x3/>, <x4/>, <x5/>), bất kể ai gửi địa chỉ. Một máy tính gửi một lượt tải xuống như vậy đến phiên bản Play biết điều đó (mỗi MDM cho biết phiên bản của nó khi được hỏi) và tự tải xuống, sau đó chuyển giao tệp đã hoàn tất: điện thoại nhận một tệp từ máy tính đã ghép nối của bạn và không bao giờ liên hệ với YouTube. Nếu địa chỉ vẫn được gửi, điện thoại sẽ từ chối nó."
   },
   "101d3ce9bd048a45": {
    "source": "<g1>Check for updates</g1>: the release notes scroll (the wheel, a trackpad, their scroll bar, and the arrow, Page and Home/End keys); their lines no longer break mid-sentence, and links show as their text (issue #5).",
@@ -1432,7 +1432,7 @@
   },
   "121547227d53b1ef": {
    "source": "What MDM answers",
-   "text": "Những gì MDM phản hồi"
+   "text": "Những gì MDM trả lời"
   },
   "122b4774c8baea8e": {
    "source": "With the MDM extension, clicking a download link in your browser hands the download to MDM. MDM gets the address together with the page it came from (the referrer), your cookies for the site and the browser's User-Agent, so downloads that need you to be signed in still work. It also gets the address the browser's own download had reached: when a site refuses MDM the link itself (a one-time link the browser has already used, or a site that lets only browsers ask for its links), MDM goes on from there once, without your cookies if it is another site. When a site's bot check (Cloudflare's, for one) or its refusal of programs (FileHippo's <g1>412 Precondition Failed</g1>) turns MDM's own connection away, MDM asks once more connecting the way your browser does (the same handshake, settings and order of headers), with your browser's User-Agent and its cookies for that site only, and downloads on it with as many connections as any download, each asking for its part of the file (on one connection when the site refuses parts there); your proxy, network adapter and speed limits apply as usual. The pieces of a video stream (HLS, DASH) go the same way when the site's check refuses them. Some checks (SourceForge's) refuse anything that calls itself a browser without connecting exactly like one, and let a program that says what it is through: when that connection is refused too, MDM asks once more under its own name (<x2/> and its version, or the User-Agent you typed in <g3>Options → Downloads</g3>), with the same cookies and referrer, and remembers the site until MDM closes, so its next downloads, and a paused one when it resumes, go that way at once. It solves no challenge: a site that still wants one answered (some Cloudflare checks ask it of every visitor, for the site's pages too) refuses again, and MDM says <g4>this site lets only browsers through</g4>; Alt+click the link to leave the download to the browser, which opens the link, passes the check and keeps the file.",
@@ -1708,7 +1708,7 @@
   },
   "156effe48a5051f6": {
    "source": "<g1>Videos' sound</g1> — the language a video's sound comes in when the site has it in several (dubbed videos): <g2>Each video's original</g2> (the default), or a language, which every video looked up and every playlist downloads with when it has it. A video without it comes with its original sound, and <g3>Download video</g3> can choose another for one video (<g4>The sound's language</g4>).",
-   "text": "<g1>Âm thanh của video</g1> — ngôn ngữ âm thanh của video khi trang web có nhiều ngôn ngữ (video lồng tiếng): <g2>Bản gốc của mỗi video</g2> (mặc định), hoặc một ngôn ngữ cụ thể, mà mọi video được tìm kiếm và mọi danh sách phát sẽ tải xuống nếu có. Video không có ngôn ngữ đó sẽ tải xuống với âm thanh gốc, và <g3>Tải xuống video</g3> có thể chọn ngôn ngữ khác cho một video (<g4>Ngôn ngữ âm thanh</g4>)."
+   "text": "<g1>Âm thanh của video</g1> — ngôn ngữ âm thanh của video khi trang web có nhiều ngôn ngữ (video lồng tiếng): <g2>Bản gốc của mỗi video</g2> (mặc định), hoặc một ngôn ngữ, mà mọi video được tìm kiếm và mọi danh sách phát sẽ tải xuống nếu có. Video không có ngôn ngữ đã chọn sẽ tải xuống với âm thanh gốc, và <g3>Tải xuống video</g3> có thể chọn ngôn ngữ khác cho một video (<g4>Ngôn ngữ âm thanh</g4>)."
   },
   "1570f55bb1a43ac7": {
    "source": "Queue big files during the day and let MDM download them at night, when nobody needs the connection. It can turn the computer off when it is done.",
@@ -1996,7 +1996,7 @@
   },
   "1943ab260b03b984": {
    "source": "A download takes your cookies with it, as the browser sends them: those of the link's site, and of every site the link sent the browser on to (a sign-in step, a file host's download server), the one the download ended at included, with the page's partitioned cookies. Cookies a site sets along the way are kept for the next step, as a browser keeps them. Each site only ever gets its own cookies, and none go from a secure (https) address down to a plain http one.",
-   "text": "Một lượt tải xuống sẽ mang theo cookie của bạn, giống như trình duyệt gửi chúng đi: cookie của trang web liên kết, và của mọi trang web mà liên kết đã chuyển trình duyệt đến (bước đăng nhập, máy chủ tải xuống của nhà cung cấp tệp), bao gồm cả trang web mà lượt tải xuống kết thúc, cùng với cookie được phân vùng của trang. Cookie mà một trang web đặt trên đường đi sẽ được giữ lại cho bước tiếp theo, giống như trình duyệt giữ chúng. Mỗi trang web chỉ nhận được cookie của riêng mình, và không có cookie nào đi từ địa chỉ bảo mật (https) xuống địa chỉ http thông thường."
+   "text": "Một lượt tải xuống sẽ mang theo cookie của bạn, giống như trình duyệt gửi chúng: cookie của trang web liên kết, và của mọi trang web mà liên kết đã chuyển trình duyệt đến (bước đăng nhập, máy chủ tải xuống của máy chủ tệp), bao gồm cả trang web mà quá trình tải xuống kết thúc, cùng với cookie được phân vùng của trang. Cookie mà một trang web đặt trên đường đi sẽ được giữ lại cho bước tiếp theo, giống như trình duyệt giữ chúng. Mỗi trang web chỉ nhận được cookie của riêng mình, và không có cookie nào đi từ địa chỉ bảo mật (HTTPS) xuống địa chỉ HTTP thông thường."
   },
   "1958a01b370ca326": {
    "source": "It is most likely a false alarm. Some antivirus programs judge a program they don't know by an educated guess, not by a known virus: detection names such as <x1/>, <x2/>, <x3/> or <x4/> mean such a guess. What they flag most is a new download few people have run yet, from a small project, without a publisher's signature; MDM's installer isn't code-signed yet. On VirusTotal, a handful of engines flagging a new setup while most stay clean is the usual sign of a false positive.",
@@ -2312,7 +2312,7 @@
   },
   "1d0ee9eee63e6f99": {
    "source": "<g1>Web pages kept out.</g1> A request must be sent to one of this computer's names or addresses, so a web page that points its own name at your computer (DNS rebinding) is refused. A web page of another site can't call it, nor read its answers, unless you tick <g2>Let web pages use it</g2>; even then, only with the secret. JSONP isn't answered. A WebSocket must send a call with the secret within 10 seconds or it is closed, and it is told of downloads only after it has.",
-   "text": "<g1>Các trang web bị chặn.</g1> Một yêu cầu phải được gửi đến một trong các tên hoặc địa chỉ của máy tính này, vì vậy một trang web trỏ tên riêng của nó vào máy tính của bạn (DNS rebinding) sẽ bị từ chối. Một trang web của một trang khác không thể gọi nó, cũng không đọc câu trả lời của nó, trừ khi bạn chọn <g2>Cho phép các trang web sử dụng</g2>; ngay cả khi đó, chỉ với mật khẩu. JSONP không được trả lời. Một WebSocket phải gửi một lệnh gọi với mật khẩu trong vòng 10 giây nếu không nó sẽ bị đóng, và nó chỉ được thông báo về các lượt tải xuống sau khi đã gửi."
+   "text": "<g1>Các trang web bị loại trừ.</g1> Một yêu cầu phải được gửi đến một trong các tên hoặc địa chỉ của máy tính này, vì vậy một trang web trỏ tên của chính nó vào máy tính của bạn (DNS rebinding) sẽ bị từ chối. Một trang web của một trang khác không thể gọi nó, cũng không thể đọc các câu trả lời của nó, trừ khi bạn chọn <g2>Cho phép các trang web sử dụng nó</g2>; ngay cả khi đó, chỉ với bí mật. JSONP không được trả lời. Một WebSocket phải gửi một cuộc gọi với bí mật trong vòng 10 giây hoặc nó sẽ bị đóng, và nó chỉ được thông báo về các lượt tải xuống sau khi đã gửi."
   },
   "1d26bf9aebfa246c": {
    "source": "The main window in Arabic, laid out right to left.",
@@ -2460,7 +2460,7 @@
   },
   "1f328badb5e83522": {
    "source": "<g1>The button over a video</g1> says the language of each line's sound in its menu, and its <g2>Audio</g2> tab has each other language's sound as the site has it too.",
-   "text": "<g1>Nút trên video</g1> hiển thị ngôn ngữ của âm thanh của mỗi dòng trong menu của nó, và tab <g2>Âm thanh</g2> của nó cũng có âm thanh của mỗi ngôn ngữ khác như trang web có."
+   "text": "<g1>Nút trên một video</g1> hiển thị ngôn ngữ của âm thanh mỗi dòng trong menu của nó, và tab <g2>Âm thanh</g2> của nó cũng có âm thanh của mỗi ngôn ngữ khác như trang web có."
   },
   "1f65e62d97ecd48e": {
    "source": "Mister Download Manager's main window in day mode: web and torrent downloads in one list, with categories, sizes, progress, speeds and dates.",
@@ -2514,6 +2514,10 @@
    "source": "Download Mister Download Manager 0.5.2 — free for Windows, macOS and Linux",
    "text": "Tải xuống Mister Download Manager 0.5.2 — miễn phí cho Windows, macOS và Linux"
   },
+  "200ca60723e2fbc1": {
+   "source": "<g1>Move it</g1>: drag it by its dots to any spot over the video, to a corner or edge, or elsewhere outside the player, above, under or beside it (for a site that covers its player or draws its own controls where the button would be); near an edge or outside, the edge and the spots it snaps to (the corners and the middle) show. Outside the player it stays inside on that edge when the window has no room there (a player at the top of the window, full screen). It stays where you put it on that site; the menu's <g2>Put the button back in its corner</g2> brings it back to its own place outside the player, and the add-on's popup has <g3>Settings → Download button over videos → Reset</g3> for every site (its filters too).",
+   "text": "<g1>Di chuyển nó</g1>: kéo nó bằng các chấm của nó đến bất kỳ vị trí nào trên video, đến một góc hoặc cạnh, hoặc nơi khác bên ngoài trình phát, phía trên, phía dưới hoặc bên cạnh nó (đối với một trang web che trình phát của nó hoặc vẽ các điều khiển riêng của nó ở nơi nút sẽ ở); gần một cạnh hoặc bên ngoài, cạnh và các điểm nó bám vào (các góc và giữa) sẽ hiển thị. Bên ngoài trình phát, nó vẫn nằm bên trong trên cạnh đó khi cửa sổ không có chỗ ở đó (một trình phát ở đầu cửa sổ, toàn màn hình). Nó vẫn ở nơi bạn đặt nó trên trang web đó; <g2>Đặt lại nút về vị trí cũ</g2> trong menu sẽ đưa nó trở lại vị trí riêng của nó bên ngoài trình phát, và cửa sổ bật lên của tiện ích bổ sung có <g3>Cài đặt → Nút tải xuống trên video → Đặt lại</g3> cho mọi trang web (cả bộ lọc của nó nữa)."
+  },
   "205082935db97950": {
    "source": "It works with assistants that support MCP, the Model Context Protocol: Claude Desktop, Claude Code, Cursor, VS Code and others.",
    "text": "Nó hoạt động với các trợ lý hỗ trợ MCP, Giao thức Ngữ cảnh Mô hình: Claude Desktop, Claude Code, Cursor, VS Code và các ứng dụng khác."
@@ -2524,7 +2528,7 @@
   },
   "2059c6bd482215a1": {
    "source": "<g1>aria2 RPC...</g1> — programs made for aria2 (AriaNg, browser add-ons, scripts) send their downloads to MDM: on or off (off by default), its port (6800), whether the local network and web pages may call it, and its secret. Beside the button, what it does now. See <g2>Use MDM as an aria2 RPC server</g2>.",
-   "text": "<g1>aria2 RPC...</g1> — các chương trình được tạo cho aria2 (AriaNg, tiện ích mở rộng trình duyệt, script) gửi các lượt tải xuống của chúng đến MDM: bật hoặc tắt (mặc định là tắt), cổng của nó (6800), liệu mạng cục bộ và các trang web có thể gọi nó hay không, và khóa bí mật của nó. Bên cạnh nút, hiển thị trạng thái hiện tại. Xem <g2>Sử dụng MDM làm máy chủ aria2 RPC</g2>."
+   "text": "<g1>aria2 RPC...</g1> — các chương trình được tạo cho aria2 (AriaNg, tiện ích mở rộng trình duyệt, tập lệnh) gửi các lượt tải xuống của chúng đến MDM: bật hoặc tắt (mặc định là tắt), cổng của nó (6800), liệu mạng cục bộ và các trang web có thể gọi nó hay không, và khóa bí mật của nó. Bên cạnh nút là trạng thái hiện tại. Xem <g2>Sử dụng MDM làm máy chủ aria2 RPC</g2>."
   },
   "20614bb35ecf2799": {
    "source": "It notes where page loads' redirects started and ended (in memory, for two minutes), so MDM gets the address you clicked, not only where it led.",
@@ -2564,7 +2568,7 @@
   },
   "20b8ddc4a8565539": {
    "source": "<g1>Let web pages use it (AriaNg in a browser tab)</g1> — off: programs, scripts and browser add-ons can call MDM, but a web page of another site can't (as aria2 without its <x2/>). Tick it to use AriaNg in a browser tab.",
-   "text": "<g1>Cho phép các trang web sử dụng nó (AriaNg trong tab trình duyệt)</g1> — tắt: các chương trình, tập lệnh và tiện ích mở rộng trình duyệt có thể gọi MDM, nhưng một trang web của trang khác thì không thể (như aria2 không có <x2/>). Đánh dấu vào đây để sử dụng AriaNg trong một tab trình duyệt."
+   "text": "<g1>Cho phép các trang web sử dụng nó (AriaNg trong tab trình duyệt)</g1> — tắt: các chương trình, tập lệnh và tiện ích mở rộng trình duyệt có thể gọi MDM, nhưng một trang web từ một trang khác thì không thể (như aria2 không có <x2/>). Đánh dấu vào đây để sử dụng AriaNg trong một tab trình duyệt."
   },
   "20bfe390ea3f70e6": {
    "source": "Can I use it without installing it?",
@@ -2580,7 +2584,7 @@
   },
   "20e88b64287fefa7": {
    "source": "<g1>Secret</g1> — what every call carries, aria2's \"RPC secret token\". MDM makes a long random one the first time; <g2>Copy secret</g2> copies it, <g3>New secret</g3> makes another (programs then need the new one), and you can type your own (at least 16 characters, no spaces).",
-   "text": "<g1>Mật khẩu</g1> — mỗi lệnh gọi đều mang theo, là “mã thông báo bí mật RPC” của aria2. MDM tạo một mật khẩu ngẫu nhiên dài lần đầu tiên; <g2>Sao chép mật khẩu</g2> để sao chép nó, <g3>Mật khẩu mới</g3> để tạo một mật khẩu khác (các chương trình sau đó cần mật khẩu mới), và bạn có thể tự nhập mật khẩu của mình (ít nhất 16 ký tự, không có khoảng trắng)."
+   "text": "<g1>Khóa bí mật</g1> — thứ mà mọi lệnh gọi đều mang theo, \"mã thông báo bí mật RPC\" của aria2. MDM tạo một mã ngẫu nhiên dài lần đầu tiên; <g2>Sao chép khóa bí mật</g2> sẽ sao chép nó, <g3>Khóa bí mật mới</g3> sẽ tạo một mã khác (các chương trình sau đó cần mã mới), và bạn có thể tự nhập mã của mình (ít nhất 16 ký tự, không có khoảng trắng)."
   },
   "20f267a167115451": {
    "source": "<g1>Direct3D 12, Vulkan and Metal support:</g1> MDM draws with Direct3D 12 on Windows; Vulkan on Linux and Metal on macOS are options.",
@@ -2772,7 +2776,7 @@
   },
   "23166e908cba2fd2": {
    "source": "<g1>Folders.</g1> A program on this computer may choose any folder, as MDM's command line can, but a network share (<x2/>) only when it is one of MDM's download folders. Everyone else (a web page, a browser add-on, a device on the local network) may only choose one of MDM's download folders or a folder inside one, never a network share or a <x3/> path. A file's name is always a plain name.",
-   "text": "<g1>Thư mục.</g1> Một chương trình trên máy tính này có thể chọn bất kỳ thư mục nào, như dòng lệnh của MDM có thể, nhưng một chia sẻ mạng (<x2/>) chỉ khi nó là một trong các thư mục tải xuống của MDM. Mọi người khác (một trang web, một tiện ích mở rộng trình duyệt, một thiết bị trên mạng cục bộ) chỉ có thể chọn một trong các thư mục tải xuống của MDM hoặc một thư mục bên trong một thư mục, không bao giờ là chia sẻ mạng hoặc đường dẫn <x3/>. Tên tệp luôn là một tên đơn giản."
+   "text": "<g1>Thư mục.</g1> Một chương trình trên máy tính này có thể chọn bất kỳ thư mục nào, như dòng lệnh của MDM có thể, nhưng một chia sẻ mạng (<x2/>) chỉ khi nó là một trong các thư mục tải xuống của MDM. Mọi người khác (một trang web, một tiện ích mở rộng trình duyệt, một thiết bị trên mạng cục bộ) chỉ có thể chọn một trong các thư mục tải xuống của MDM hoặc một thư mục bên trong đó, không bao giờ là chia sẻ mạng hoặc đường dẫn <x3/>. Tên tệp luôn là một tên đơn giản."
   },
   "231728c894d7a9d9": {
    "source": "Changing it later",
@@ -2804,7 +2808,7 @@
   },
   "235e6316fb65eedd": {
    "source": "CI runs a desktop MDM on the runner and the app in an emulator, which reaches it at <x1/>.",
-   "text": "CI chạy MDM trên máy tính để bàn trên runner và ứng dụng trong trình giả lập, trình giả lập này truy cập nó tại <x1/>."
+   "text": "CI chạy MDM máy tính để bàn trên runner và ứng dụng trong trình giả lập, trình giả lập này truy cập nó tại <x1/>."
   },
   "2365e47d5b9e0466": {
    "source": "Accounts: your debrid accounts.",
@@ -2828,7 +2832,7 @@
   },
   "23a0195755db8cf1": {
    "source": "MDM's own browser add-on does more for MDM than these can: it hands over the cookies and page a download needs, the browser's own download once MDM has it, and videos and link lists. See <g1>Browser integration</g1>.",
-   "text": "Tiện ích mở rộng trình duyệt riêng của MDM làm được nhiều hơn cho MDM so với các tiện ích này: nó chuyển giao cookie và trang mà một lượt tải xuống cần, lượt tải xuống riêng của trình duyệt sau khi MDM đã có nó, và video cùng danh sách liên kết. Xem <g1>Tích hợp trình duyệt</g1>."
+   "text": "Tiện ích mở rộng trình duyệt riêng của MDM làm được nhiều hơn cho MDM so với các tiện ích này: nó chuyển các cookie và trang mà một lượt tải xuống cần, lượt tải xuống riêng của trình duyệt sau khi MDM đã có nó, và các video và danh sách liên kết. Xem <g1>Tích hợp trình duyệt</g1>."
   },
   "23a248be6a89bd47": {
    "source": "<g1>All questions</g1><g2>Troubleshooting</g2><g3>Report an issue</g3>",
@@ -2900,7 +2904,7 @@
   },
   "2467f9b3a3d789dc": {
    "source": "Right-click a download, choose <g1>Send to</g1>, and pick a paired phone or computer: it downloads there instead. Pair once in <g2>Options → Remote → Send to devices...</g2>: the MDMs on your network are listed, no address to type, and you enter the code the other one shows. A download that isn't finished goes as its address, with its cookies and file name; a finished one goes as its file, checked at the end, and goes on where it stopped if the Wi-Fi drops. Finding a device only lists it: sending always needs the pairing.",
-   "text": "Nhấp chuột phải vào một mục tải xuống, chọn <g1>Gửi đến</g1>, rồi chọn điện thoại hoặc máy tính đã ghép nối: mục đó sẽ được tải xuống ở đó. Ghép nối một lần trong <g2>Tùy chọn → Điều khiển từ xa → Gửi đến thiết bị...</g2>: các MDM trong mạng của bạn sẽ được liệt kê, không cần nhập địa chỉ, và bạn nhập mã mà thiết bị kia hiển thị. Một mục tải xuống chưa hoàn tất sẽ được gửi dưới dạng địa chỉ của nó, kèm theo cookie và tên tệp; một mục đã hoàn tất sẽ được gửi dưới dạng tệp của nó, được kiểm tra khi kết thúc và tiếp tục từ nơi nó dừng lại nếu Wi-Fi bị ngắt kết nối. Việc tìm thấy một thiết bị chỉ liệt kê nó: việc gửi luôn cần ghép nối."
+   "text": "Nhấp chuột phải vào một mục tải xuống, chọn <g1>Gửi đến</g1>, rồi chọn điện thoại hoặc máy tính đã ghép nối: tệp sẽ được tải xuống ở đó thay vì trên thiết bị hiện tại. Ghép nối một lần trong <g2>Tùy chọn → Điều khiển từ xa → Gửi đến thiết bị...</g2>: các MDM trong mạng của bạn sẽ được liệt kê, không cần nhập địa chỉ, và bạn nhập mã mà thiết bị kia hiển thị. Một mục tải xuống chưa hoàn tất sẽ được gửi dưới dạng địa chỉ, kèm theo cookie và tên tệp; một mục đã hoàn tất sẽ được gửi dưới dạng tệp, được kiểm tra khi kết thúc và tiếp tục từ nơi đã dừng nếu Wi-Fi bị ngắt kết nối. Việc tìm thấy một thiết bị chỉ liệt kê nó: việc gửi luôn cần ghép nối."
   },
   "246896eedd2eb25a": {
    "source": "<g1>Mister Download Manager</g1> appears. Make sure it is turned on.",
@@ -2956,7 +2960,7 @@
   },
   "24f19c529a71d5ab": {
    "source": "<g1>Folders shared with your account only.</g1> Sign in to Google in your browser, right-click the folder's link there and choose <g2>Download with Mister Download Manager</g2>: the browser add-on passes your Google sign-in with it, and MDM uses it for the folder's pages and its files, on Google Drive only. Pasted without one, the folder's row says <g3>Needs a sign-in</g3>.",
-   "text": "<g1>Thư mục chỉ được chia sẻ với tài khoản của bạn.</g1> Đăng nhập vào Google trong trình duyệt của bạn, nhấp chuột phải vào liên kết của thư mục ở đó và chọn <g2>Tải xuống bằng Mister Download Manager</g2>: tiện ích mở rộng trình duyệt sẽ chuyển thông tin đăng nhập Google của bạn cùng với nó, và MDM sử dụng thông tin đó cho các trang của thư mục và các tệp của nó, chỉ trên Google Drive. Nếu dán mà không có thông tin đăng nhập, hàng của thư mục sẽ hiển thị <g3>Yêu cầu đăng nhập</g3>."
+   "text": "<g1>Thư mục chỉ được chia sẻ với tài khoản của bạn.</g1> Đăng nhập vào Google trong trình duyệt của bạn, nhấp chuột phải vào liên kết của thư mục ở đó và chọn <g2>Tải xuống bằng Mister Download Manager</g2>: tiện ích mở rộng trình duyệt sẽ chuyển thông tin đăng nhập Google của bạn cùng với liên kết, và MDM sẽ sử dụng nó cho các trang của thư mục và các tệp của nó, chỉ trên Google Drive. Nếu dán mà không có thông tin đăng nhập, hàng của thư mục sẽ hiển thị <g3>Yêu cầu đăng nhập</g3>."
   },
   "24fd327a01fbb7a5": {
    "source": "An old torrent whose trackers went quiet can sit at zero peers. Turn on <g1>Add the trackers of this public list to public torrents</g1> in <g2>Tasks → Torrent settings...</g2>, and your public torrents, those already in your list and each one you add, also ask the trackers of <g3>ngosang/trackerslist</g3>'s best list, or of a list at an address you choose. MDM fetches the list once a day, through your proxy and network adapter, and keeps the last good copy, so adding a torrent never waits for it. Private torrents never get them: they may only ask their own trackers. The command line's <x4/> follows the same switch.",
@@ -3152,7 +3156,7 @@
   },
   "27569ab930f2a776": {
    "source": "<g1>Not answered:</g1> <x2/>, <x3/>, <x4/>, <x5/> and <x6/> (MDM isn't shut down over RPC). Programs that call them get aria2's \"method not found\".",
-   "text": "<g1>Không trả lời:</g1> <x2/>, <x3/>, <x4/>, <x5/> và <x6/> (MDM không bị tắt qua RPC). Các chương trình gọi chúng sẽ nhận được thông báo \"method not found\" của aria2."
+   "text": "<g1>Không được trả lời:</g1> <x2/>, <x3/>, <x4/>, <x5/> và <x6/> (MDM không bị tắt qua RPC). Các chương trình gọi chúng sẽ nhận được thông báo \"method not found\" của aria2."
   },
   "27697049fdab5d97": {
    "source": "What a report contains",
@@ -3244,7 +3248,7 @@
   },
   "285f9660234b4a77": {
    "source": "it answers the local network too (in Docker: publish <x1/> and set this)",
-   "text": "nó cũng trả lời mạng cục bộ (trong Docker: công bố <x1/> và đặt tùy chọn này)"
+   "text": "nó cũng trả lời mạng cục bộ (trong Docker: công khai <x1/> và đặt tùy chọn này)"
   },
   "2868ce2360dd7819": {
    "source": "In place, for a nearly full disk",
@@ -3292,7 +3296,7 @@
   },
   "28f5e2c314ef25d5": {
    "source": ": <x1/> is <x2/> or <x3/> (an unknown one is taken as the strictest), <x4/> the install's id (said to paired MDMs only)",
-   "text": ": <x1/> là <x2/> hoặc <x3/> (một cái không xác định được coi là nghiêm ngặt nhất), <x4/> id của cài đặt (chỉ nói với các MDM đã ghép nối)"
+   "text": ": <x1/> là <x2/> hoặc <x3/> (một cái không xác định được coi là nghiêm ngặt nhất), <x4/> là ID cài đặt (chỉ nói với các MDM đã ghép nối)"
   },
   "291af5108373e0c4": {
    "source": "MDM downloads yt-dlp, ffmpeg and gallery-dl from their official releases on GitHub. Where GitHub can't be reached or is very slow, as often in mainland…",
@@ -3324,7 +3328,7 @@
   },
   "29c0b6d1e224fa3a": {
    "source": "Send to device (automation API): the MDMs the running app sends to and those found on the network; pair with another MDM's remote control with the code it shows; send it downloads of the list (a finished one as its file) or an address; unpair, on both sides. See <g1>Send downloads to a phone or another computer</g1>.",
-   "text": "Gửi đến thiết bị (API tự động hóa): các MDM mà ứng dụng đang chạy gửi đến và các MDM được tìm thấy trên mạng; ghép nối với điều khiển từ xa của một MDM khác bằng mã mà nó hiển thị; gửi cho nó các lượt tải xuống trong danh sách (một lượt đã hoàn tất dưới dạng tệp của nó) hoặc một địa chỉ; hủy ghép nối, ở cả hai phía. Xem <g1>Gửi tải xuống đến điện thoại hoặc máy tính khác</g1>."
+   "text": "Gửi đến thiết bị (API tự động hóa): các MDM mà ứng dụng đang chạy gửi đến và các MDM được tìm thấy trên mạng; ghép nối với điều khiển từ xa của một MDM khác bằng mã mà nó hiển thị; gửi cho nó các tải xuống từ danh sách (một tệp đã hoàn thành dưới dạng tệp của nó) hoặc một địa chỉ; hủy ghép nối, ở cả hai phía. Xem <g1>Gửi tải xuống đến điện thoại hoặc máy tính khác</g1>."
   },
   "29c62272ce90056c": {
    "source": "Archive extraction (#37): zip, tar, gz and xz in process; 7z and RAR through an installed 7-Zip, run as its own program; in place through HatchZip when asked. Archive tests (<x1/>, #1661): <x2/>, a ZIP in process without it, and a ZIP's damaged entries placed in the file",
@@ -3356,7 +3360,7 @@
   },
   "2a1ab6796e42f2d0": {
    "source": "If the site no longer offers that language when the download starts, the video comes with its original sound.",
-   "text": "Nếu trang web không còn cung cấp ngôn ngữ đó khi quá trình tải xuống bắt đầu, video sẽ đi kèm với âm thanh gốc của nó."
+   "text": "Nếu trang web không còn cung cấp ngôn ngữ đó khi quá trình tải xuống bắt đầu, video sẽ có âm thanh gốc."
   },
   "2a1c06f26ea84eee": {
    "source": "<g1>pywal itself:</g1> once <x2/> has run, <g3>View → Theme</g3> lists <g4>pywal</g4>, read straight from where pywal writes its colours: <x5/> (on Windows <x6/>, where winwal and pywal write it; <x7/> or <x8/> when you set them). Pick it and MDM follows your wallpaper: each time <x9/> writes new colours, MDM takes them within two seconds. It looks only at the file's date and size, every two seconds, and only while pywal is the theme. A copy added with <g10>Add a theme file…</g10> keeps the colours it had.",
@@ -3608,7 +3612,7 @@
   },
   "2d4ad5a90e57aed8": {
    "source": "<g1>Which files</g1>: an M4A as the site has it (<g2>Audio only, original M4A</g2>), and an MP3, Opus or FLAC. A WebM (<g3>Audio only, original WEBM</g3>, YouTube's Opus as it comes) can't hold a cover: choose M4A or Opus instead. Videos are saved as they are.",
-   "text": "<g1>Những tệp nào</g1>: một M4A như trang web có (<g2>Chỉ âm thanh, M4A gốc</g2>), và một MP3, Opus hoặc FLAC. Một WebM (<g3>Chỉ âm thanh, WEBM gốc</g3>, Opus của YouTube như nó có) không thể chứa ảnh bìa: hãy chọn M4A hoặc Opus thay thế. Video được lưu như nguyên bản."
+   "text": "<g1>Những tệp nào</g1>: M4A như trang web có (<g2>Chỉ âm thanh, M4A gốc</g2>), và MP3, Opus hoặc FLAC. Một WebM (<g3>Chỉ âm thanh, WEBM gốc</g3>, Opus của YouTube như nó có) không thể chứa ảnh bìa: hãy chọn M4A hoặc Opus thay thế. Video được lưu như chúng vốn có."
   },
   "2d50da445abfcf69": {
    "source": "Is it a copy or a crack of Internet Download Manager?",
@@ -3812,7 +3816,7 @@
   },
   "2f7d3d8f6f279b45": {
    "source": "<g1>Names.</g1> Drive lets a name hold characters a disk doesn't take (<x2/>, <x3/>) or be a Windows device's name (<x4/>); MDM makes them plain names (<x5/>, <x6/>, <x7/>), as for any download. A name that is only dots (<x8/>) is left out, and the Source line counts it. A file's address is made from its Drive ID, never taken from the page.",
-   "text": "<g1>Tên.</g1> Drive cho phép một tên chứa các ký tự mà đĩa không chấp nhận (<x2/>, <x3/>) hoặc là tên của một thiết bị Windows (<x4/>); MDM biến chúng thành tên đơn giản (<x5/>, <x6/>, <x7/>), như đối với bất kỳ lượt tải xuống nào. Một tên chỉ có dấu chấm (<x8/>) sẽ bị bỏ qua, và dòng Nguồn sẽ đếm nó. Địa chỉ của một tệp được tạo từ ID Drive của nó, không bao giờ lấy từ trang."
+   "text": "<g1>Tên.</g1> Drive cho phép tên chứa các ký tự mà đĩa không chấp nhận (<x2/>, <x3/>) hoặc là tên của một thiết bị Windows (<x4/>); MDM biến chúng thành tên đơn giản (<x5/>, <x6/>, <x7/>), như đối với bất kỳ lượt tải xuống nào. Một tên chỉ có dấu chấm (<x8/>) sẽ bị bỏ qua, và dòng Nguồn sẽ đếm nó. Địa chỉ của một tệp được tạo từ ID Drive của nó, không bao giờ lấy từ trang."
   },
   "2f8778f636a6a38d": {
    "source": "Connections and speed →",
@@ -3908,7 +3912,7 @@
   },
   "3118b89d42f99e88": {
    "source": "Programs made for aria2 (#2171) call <x1/> as they call aria2 (its manual's RPC interface, not its code). <x2/> reads a request or a batch, checks the secret on every call (each one in <x3/> too), reads each method's parameters and aria2's options (<x4/>), and asks the app through the command channel: <x5/> (every download as aria2 sees it, a <x6/>), <x7/>, <x8/> and <x9/> by GID. The app answers from its own list (<x10/>, a child module of <x11/>): an add goes through <x12/> and <x13/> as the remote control's does, with the request's own settings in <x14/>; a torrent through the same look-up as a paired device's. A download's GID is saved with it (<x15/>), or made from its id. The removed downloads' results and the torrents being looked up are kept in memory, as aria2 keeps its results.",
-   "text": "Các chương trình được tạo cho aria2 (#2171) gọi <x1/> giống như cách chúng gọi aria2 (giao diện RPC trong hướng dẫn của nó, không phải mã của nó). <x2/> đọc một yêu cầu hoặc một lô, kiểm tra bí mật trên mỗi lệnh gọi (mỗi lệnh trong <x3/> nữa), đọc các tham số của mỗi phương thức và các tùy chọn của aria2 (<x4/>), và hỏi ứng dụng thông qua kênh lệnh: <x5/> (mỗi lượt tải xuống như aria2 thấy, một <x6/>), <x7/>, <x8/> và <x9/> theo GID. Ứng dụng trả lời từ danh sách riêng của nó (<x10/>, một mô-đun con của <x11/>): một lượt thêm đi qua <x12/> và <x13/> như điều khiển từ xa, với các cài đặt riêng của yêu cầu trong <x14/>; một torrent thông qua cùng một tìm kiếm như của một thiết bị được ghép nối. GID của một lượt tải xuống được lưu cùng với nó (<x15/>), hoặc được tạo từ ID của nó. Kết quả của các lượt tải xuống đã xóa và các torrent đang được tìm kiếm được giữ trong bộ nhớ, như aria2 giữ kết quả của nó."
+   "text": "Các chương trình được tạo cho aria2 (#2171) gọi <x1/> như cách chúng gọi aria2 (giao diện RPC trong hướng dẫn của nó, không phải mã của nó). <x2/> đọc một yêu cầu hoặc một lô, kiểm tra khóa bí mật trên mỗi lệnh gọi (mỗi lệnh trong <x3/> nữa), đọc các tham số của mỗi phương thức và các tùy chọn của aria2 (<x4/>), và yêu cầu ứng dụng thông qua kênh lệnh: <x5/> (mỗi lượt tải xuống như aria2 thấy, một <x6/>), <x7/>, <x8/> và <x9/> theo GID. Ứng dụng trả lời từ danh sách của riêng nó (<x10/>, một mô-đun con của <x11/>): một lượt thêm đi qua <x12/> và <x13/> như của điều khiển từ xa, với các cài đặt riêng của yêu cầu trong <x14/>; một torrent thông qua cùng một quy trình tra cứu như của thiết bị đã ghép nối. GID của một lượt tải xuống được lưu cùng với nó (<x15/>), hoặc được tạo từ ID của nó. Kết quả của các lượt tải xuống đã xóa và các torrent đang được tra cứu được giữ trong bộ nhớ, như aria2 giữ kết quả của nó."
   },
   "3119a32ef52a6c93": {
    "source": "A window's headline (Tahoma Bold): the browser extension's, the helpers'",
@@ -4032,7 +4036,7 @@
   },
   "32ebfe08c9b71383": {
    "source": "checks each request before reading it: the generation (a restart, a new secret, closes what was open), <x1/> (the remote control's <x2/>, against DNS rebinding), who sends it (no <x3/>, an extension's or the server's own; another site's page only when the user lets pages in, and then with CORS for it), and a caller's pace after a wrong secret. The WebSocket answers calls the same way and carries the notifications: while one is open, the server asks for the list every second (at once after a change) and <x4/> says what moved. It is held to 127.0.0.1 in tests and test copies, as the remote control is (<x5/>).",
-   "text": "kiểm tra từng yêu cầu trước khi đọc nó: thế hệ (khởi động lại, bí mật mới, đóng những gì đã mở), <x1/> (điều khiển từ xa <x2/>, chống lại DNS rebinding), ai gửi nó (không <x3/>, của tiện ích mở rộng hoặc của máy chủ; trang của trang web khác chỉ khi người dùng cho phép các trang vào, và sau đó với CORS cho nó), và tốc độ của người gọi sau một bí mật sai. WebSocket trả lời các lệnh gọi theo cùng một cách và mang các thông báo: khi một cái đang mở, máy chủ yêu cầu danh sách mỗi giây (ngay lập tức sau khi thay đổi) và <x4/> nói những gì đã di chuyển. Nó được giữ ở 127.0.0.1 trong các thử nghiệm và bản sao thử nghiệm, như điều khiển từ xa (<x5/>)."
+   "text": "kiểm tra từng yêu cầu trước khi đọc nó: thế hệ (khởi động lại, khóa bí mật mới, đóng những gì đã mở), <x1/> (của điều khiển từ xa <x2/>, chống lại DNS rebinding), ai gửi nó (không <x3/>, của tiện ích mở rộng hoặc của máy chủ; trang của một trang web khác chỉ khi người dùng cho phép các trang vào, và sau đó với CORS cho nó), và tốc độ của người gọi sau một khóa bí mật sai. WebSocket trả lời các lệnh gọi theo cùng một cách và mang các thông báo: khi một cái đang mở, máy chủ yêu cầu danh sách mỗi giây (ngay lập tức sau khi có thay đổi) và <x4/> cho biết những gì đã di chuyển. Nó được giữ ở 127.0.0.1 trong các thử nghiệm và bản sao thử nghiệm, như điều khiển từ xa (<x5/>)."
   },
   "32fb24f8fa4bd39c": {
    "source": "<g1>Type</g1>: what the proxy speaks. <g2>HTTP</g2> (the usual web proxy), <g3>HTTPS</g3> (a web proxy reached over an encrypted connection), <g4>SOCKS5</g4> or <g5>SOCKS4</g5>.",
@@ -4300,7 +4304,7 @@
   },
   "374a0bc07e8df70a": {
    "source": "Use MDM as an aria2 RPC server — Mister Download Manager help",
-   "text": "Sử dụng MDM làm máy chủ aria2 RPC — Trợ giúp Mister Download Manager"
+   "text": "Dùng MDM làm máy chủ RPC aria2 — Trợ giúp Mister Download Manager"
   },
   "374c7ca1306e3af5": {
    "source": "Numbers your language's way, and buttons that fit",
@@ -4340,7 +4344,7 @@
   },
   "37e02ae15fc68495": {
    "source": "Its downloads leave the way the app's do: through <g1>Options → Proxy / Socks</g1> (no proxy, <g2>Use system settings</g2> with its <x3/> / <x4/> / <x5/> variables and the system's automatic configuration script, an automatic configuration script, fetched before the command starts, or a manual proxy with its login) and its <g6>Network adapter</g6>, with the DNS of <g7>Options → Connection</g7>. That covers <x8/>, <x9/>, the video, playlist and gallery commands (yt-dlp and gallery-dl too), the <x10/> commands, and torrents when Torrent settings' <g11>Use the proxy</g11> is on. For one run, <x12/> takes the place of Options' proxy: <x13/> (direct, yt-dlp and gallery-dl too, whatever the system's proxy), <x14/>, or a proxy's address, <x15/>, <x16/>, <x17/>, <x18/> (the proxy looks the sites' names up), <x19/>, <x20/>. A password is never taken on the command line, where other programs can read it: write the user name in the address (<x21/>) and put the password in the <x22/> environment variable. <x23/> and <x24/> also have <x25/> and <x26/>, and <x27/> and <x28/> <x29/> (<x30/> for none), for the same.",
-   "text": "Các lượt tải xuống của nó thoát ra theo cách của ứng dụng: thông qua <g1>Tùy chọn → Proxy / Socks</g1> (không có proxy, <g2>Sử dụng cài đặt hệ thống</g2> với các biến <x3/> / <x4/> / <x5/> và script cấu hình tự động của hệ thống, một script cấu hình tự động được tìm nạp trước khi lệnh bắt đầu, hoặc một proxy thủ công với thông tin đăng nhập của nó) và <g6>Bộ điều hợp mạng</g6> của nó, với DNS của <g7>Tùy chọn → Kết nối</g7>. Điều đó bao gồm <x8/>, <x9/>, các lệnh video, danh sách phát và thư viện (cả yt-dlp và gallery-dl), các lệnh <x10/> và torrent khi <g11>Sử dụng proxy</g11> trong Cài đặt torrent được bật. Đối với một lần chạy, <x12/> thay thế proxy của Tùy chọn: <x13/> (trực tiếp, cả yt-dlp và gallery-dl, bất kể proxy của hệ thống), <x14/>, hoặc địa chỉ proxy, <x15/>, <x16/>, <x17/>, <x18/> (proxy tra cứu tên trang web), <x19/>, <x20/>. Mật khẩu không bao giờ được nhập trên dòng lệnh, nơi các chương trình khác có thể đọc nó: hãy viết tên người dùng vào địa chỉ (<x21/>) và đặt mật khẩu vào biến môi trường <x22/>. <x23/> và <x24/> cũng có <x25/> và <x26/>, và <x27/> và <x28/> <x29/> (<x30/> cho không có), cho cùng một mục đích."
+   "text": "Các lượt tải xuống của nó hoạt động giống như của ứng dụng: thông qua <g1>Tùy chọn → Proxy / Socks</g1> (không proxy, <g2>Sử dụng cài đặt hệ thống</g2> với các biến <x3/> / <x4/> / <x5/> và tập lệnh cấu hình tự động của hệ thống, một tập lệnh cấu hình tự động được tìm nạp trước khi lệnh bắt đầu, hoặc một proxy thủ công với thông tin đăng nhập của nó) và <g6>Bộ điều hợp mạng</g6> của nó, với DNS của <g7>Tùy chọn → Kết nối</g7>. Điều đó bao gồm <x8/>, <x9/>, các lệnh video, danh sách phát và thư viện (cả yt-dlp và gallery-dl), các lệnh <x10/> và torrent khi <g11>Sử dụng proxy</g11> trong Cài đặt torrent được bật. Đối với một lần chạy, <x12/> thay thế proxy của Tùy chọn: <x13/> (trực tiếp, cả yt-dlp và gallery-dl, bất kể proxy của hệ thống), <x14/>, hoặc địa chỉ proxy, <x15/>, <x16/>, <x17/>, <x18/> (proxy tra cứu tên trang web), <x19/>, <x20/>. Mật khẩu không bao giờ được nhập trên dòng lệnh, nơi các chương trình khác có thể đọc nó: hãy viết tên người dùng vào địa chỉ (<x21/>) và đặt mật khẩu vào biến môi trường <x22/>. <x23/> và <x24/> cũng có <x25/> và <x26/>, và <x27/> và <x28/> <x29/> (<x30/> cho không có), cho cùng mục đích."
   },
   "37e5b61875886da6": {
    "source": "<g1>Network adapter</g1><g2>Every connection MDM opens goes out through the adapter you pick, and stops when it disconnects.</g2>",
@@ -4416,7 +4420,7 @@
   },
   "38591f4314df0fbb": {
    "source": "<g1>aria2 RPC</g1><g2>AriaNg, browser add-ons made for aria2, NAS tools and scripts send their downloads to MDM, unchanged.</g2><g3><x4/>Coming with version 0.6.0</g3>",
-   "text": "<g1>aria2 RPC</g1><g2>AriaNg, các tiện ích mở rộng trình duyệt dành cho aria2, công cụ và script NAS gửi các tệp tải xuống của chúng đến MDM mà không thay đổi.</g2><g3><x4/>Sẽ có trong phiên bản 0.6.0</g3>"
+   "text": "<g1>aria2 RPC</g1><g2>AriaNg, tiện ích mở rộng trình duyệt dành cho aria2, công cụ NAS và script gửi các lượt tải xuống của chúng đến MDM, không thay đổi.</g2><g3><x4/>Sẽ có trong phiên bản 0.6.0</g3>"
   },
   "38984160b93de55e": {
    "source": "<g1>Options → File types → Don't start downloading automatically from the following sites</g1> must not list the site. Names are separated by spaces; a name covers its subdomains (<x2/> covers <x3/>, as <x4/> covers <x5/>; <x6/> matches anything, as in <x7/>), and the files the site's pages link to on another server (a CDN), told by the page the download came from (its referrer). <g8>Edit list ...</g8> below it lists whole addresses to leave alone, one per line (<x9/>).",
@@ -4504,7 +4508,7 @@
   },
   "397af4b043876ded": {
    "source": "Paste a shared folder's link, the one Drive's <g1>Share → Copy link</g1> gives (<x2/>), in <g3>Add URL</g3> (<g4>Ctrl+N</g4>) or in Link grabber with <g5>Ctrl+V</g5>. MDM reads the folder's page, the one your browser opens, and its subfolders' pages, one after the other, and opens Link grabber with all their files in one package, <g6>ticked</g6>, each with its name and size and the subfolder it is in. Its <g7>Save to</g7> is a folder of the Drive folder's name under your download folder (<g8>Options → Save to</g8>), and each file keeps its subfolders inside it: <x9/> of a folder named <x10/> goes to <x11/>. <g12>Start</g12> or <g13>Add to queue</g13> adds them as one group, with one summary when the last is done.",
-   "text": "Dán liên kết của thư mục được chia sẻ, liên kết mà <g1>Chia sẻ → Sao chép liên kết</g1> của Drive cung cấp (<x2/>), vào <g3>Thêm URL</g3> (<g4>Ctrl+N</g4>) hoặc vào Trình lấy liên kết bằng <g5>Ctrl+V</g5>. MDM đọc trang của thư mục, trang mà trình duyệt của bạn mở, và các trang của thư mục con của nó, lần lượt, và mở Trình lấy liên kết với tất cả các tệp của chúng trong một gói, <g6>đã chọn</g6>, mỗi tệp có tên và kích thước của nó và thư mục con mà nó nằm trong. <g7>Lưu vào</g7> của nó là một thư mục có tên của thư mục Drive nằm trong thư mục tải xuống của bạn (<g8>Tùy chọn → Lưu vào</g8>), và mỗi tệp giữ các thư mục con của nó bên trong: <x9/> của một thư mục tên <x10/> sẽ đi đến <x11/>. <g12>Bắt đầu</g12> hoặc <g13>Thêm vào hàng đợi</g13> thêm chúng vào làm một nhóm, với một bản tóm tắt khi tệp cuối cùng hoàn tất."
+   "text": "Dán liên kết của thư mục được chia sẻ, liên kết mà <g1>Chia sẻ → Sao chép liên kết</g1> của Drive cung cấp (<x2/>), vào <g3>Thêm URL</g3> (<g4>Ctrl+N</g4>) hoặc vào Trình lấy liên kết bằng <g5>Ctrl+V</g5>. MDM đọc trang của thư mục, trang mà trình duyệt của bạn mở, và các trang của thư mục con của nó, lần lượt, và mở Trình lấy liên kết với tất cả các tệp của chúng trong một gói, <g6>đã chọn</g6>, mỗi tệp với tên và kích thước của nó và thư mục con mà nó nằm trong. <g7>Lưu vào</g7> của nó là một thư mục có tên của thư mục Drive nằm trong thư mục tải xuống của bạn (<g8>Tùy chọn → Lưu vào</g8>), và mỗi tệp giữ các thư mục con của nó bên trong: <x9/> của một thư mục tên <x10/> sẽ đi đến <x11/>. <g12>Bắt đầu</g12> hoặc <g13>Thêm vào hàng đợi</g13> thêm chúng vào làm một nhóm, với một bản tóm tắt khi tệp cuối cùng hoàn tất."
   },
   "3985471191b1778f": {
    "source": "<g1>macOS Apple Silicon</g1><g2>.dmg · M1 and later · experimental</g2>",
@@ -4544,7 +4548,7 @@
   },
   "39f69afa6e85f9d1": {
    "source": "<g1>Issues</g1><g2><x3/> people</g2>",
-   "text": "<g1>Vấn đề</g1><g2><x3/> người</g2>"
+   "text": "<g1>Người báo cáo vấn đề</g1><g2><x3/> người</g2>"
   },
   "3a14e0e8b14737d7": {
    "source": "Choose <g1>Downloads → Speed Limiter → Turn on</g1>.",
@@ -4676,7 +4680,7 @@
   },
   "3ba8c2bc0a728158": {
    "source": "<g1>Port</g1> — 6800 by default, aria2's own, the one its programs try first. If aria2 itself runs on this computer, choose another port (or stop aria2): the window says when the port is taken.",
-   "text": "<g1>Cổng</g1> — mặc định là 6800, cổng riêng của aria2, cổng mà các chương trình của nó thử đầu tiên. Nếu aria2 đang chạy trên máy tính này, hãy chọn một cổng khác (hoặc dừng aria2): cửa sổ sẽ thông báo khi cổng đã được sử dụng."
+   "text": "<g1>Cổng</g1> — mặc định là 6800, cổng riêng của aria2, cổng mà các chương trình của nó thử trước. Nếu aria2 đang chạy trên máy tính này, hãy chọn một cổng khác (hoặc dừng aria2): cửa sổ sẽ thông báo khi cổng đã được sử dụng."
   },
   "3babdeb29911f643": {
    "source": "Its download links lead to GitHub Releases",
@@ -4693,10 +4697,6 @@
   "3bc526b424f56195": {
    "source": "The main window in the Aero theme",
    "text": "Cửa sổ chính trong giao diện Aero"
-  },
-  "3bca89c3d77cea30": {
-   "source": "The button over a video. Drag it along the edge; it stays where you put it.",
-   "text": "Nút trên video. Kéo nó dọc theo cạnh; nó sẽ ở lại nơi bạn đặt."
   },
   "3be7c9bf17b63dcf": {
    "source": "A public tracker list",
@@ -4740,7 +4740,7 @@
   },
   "3c88139e800446b4": {
    "source": "<g1>Limits.</g1> A request is at most 16 MB from this computer and 4 MB from the local network, refused by its length before it is read; a few are read at once, each within 30 seconds; a request holding too many JSON values (or a batch of more than 256 calls) is refused before it is parsed; a WebSocket message is at most 2 MB (a larger <x2/> file goes over HTTP), and at most 16 WebSockets are open at once; a connection idle for 30 seconds is closed. Anything that isn't proper JSON-RPC is answered with an error, never taken.",
-   "text": "<g1>Giới hạn.</g1> Một yêu cầu tối đa 16 MB từ máy tính này và 4 MB từ mạng cục bộ, bị từ chối bởi độ dài của nó trước khi được đọc; một vài yêu cầu được đọc cùng lúc, mỗi yêu cầu trong vòng 30 giây; một yêu cầu chứa quá nhiều giá trị JSON (hoặc một lô hơn 256 lệnh gọi) bị từ chối trước khi được phân tích cú pháp; một tin nhắn WebSocket tối đa 2 MB (một tệp <x2/> lớn hơn sẽ qua HTTP), và tối đa 16 WebSocket được mở cùng lúc; một kết nối không hoạt động trong 30 giây sẽ bị đóng. Bất cứ thứ gì không phải JSON-RPC hợp lệ đều được trả lời bằng lỗi, không bao giờ được chấp nhận."
+   "text": "<g1>Giới hạn.</g1> Một yêu cầu tối đa 16 MB từ máy tính này và 4 MB từ mạng cục bộ, bị từ chối bởi độ dài của nó trước khi được đọc; một vài yêu cầu được đọc cùng lúc, mỗi yêu cầu trong vòng 30 giây; một yêu cầu chứa quá nhiều giá trị JSON (hoặc một lô hơn 256 cuộc gọi) bị từ chối trước khi được phân tích cú pháp; một tin nhắn WebSocket tối đa 2 MB (một tệp <x2/> lớn hơn sẽ qua HTTP), và tối đa 16 WebSocket được mở cùng lúc; một kết nối không hoạt động trong 30 giây sẽ bị đóng. Bất cứ điều gì không phải là JSON-RPC hợp lệ đều được trả lời bằng lỗi, không bao giờ được chấp nhận."
   },
   "3c89d1c70832ff5f": {
    "source": "MDM checks a secure server's certificate the way your browser does: with your system's trusted certificates (Windows', macOS's, or the Linux CA bundle), and with Mozilla's, the ones Firefox carries. On Windows, Mozilla's are used only when Windows' own don't complete the chain; on macOS and Linux they are added to the system's. A Windows 10 or 11 that hasn't been updated for a while fetches the roots it trusts from Windows Update only when a site first needs one, and behind a proxy that can fail: MDM then goes by Firefox's list, so such a site still downloads. One consequence: a root you removed from the system's store, or marked as not trusted, is still trusted by MDM when Mozilla's list has it, as Firefox trusts it.",
@@ -4948,7 +4948,7 @@
   },
   "3f02a6a8bbcc5128": {
    "source": "Here: <g1>Options → Remote → Send to devices...</g1> (or right-click a download → <g2>Send to ▸ Pair a device...</g2>). The MDMs on this network are listed under <g3>Found on this network</g3>: click one, or type its address. Type the code it shows and click <g4>Pair</g4>.",
-   "text": "Tại đây: <g1>Tùy chọn → Điều khiển từ xa → Gửi đến thiết bị...</g1> (hoặc nhấp chuột phải vào một lượt tải xuống → <g2>Gửi đến ▸ Ghép nối thiết bị...</g2>). Các MDM trên mạng này được liệt kê dưới <g3>Tìm thấy trên mạng này</g3>: nhấp vào một cái, hoặc nhập địa chỉ của nó. Nhập mã nó hiển thị và nhấp <g4>Ghép nối</g4>."
+   "text": "Tại đây: <g1>Tùy chọn → Điều khiển từ xa → Gửi đến thiết bị...</g1> (hoặc nhấp chuột phải vào một lượt tải xuống → <g2>Gửi đến ▸ Ghép nối thiết bị...</g2>). Các MDM trên mạng này được liệt kê trong <g3>Tìm thấy trên mạng này</g3>: nhấp vào một thiết bị, hoặc nhập địa chỉ của nó. Nhập mã mà nó hiển thị và nhấp <g4>Ghép nối</g4>."
   },
   "3f11ebeb619b7f7f": {
    "source": "ARM64",
@@ -4980,7 +4980,7 @@
   },
   "3f52e45184e3607e": {
    "source": "Headers sent with the download's requests (<x1/> among them); a <x2/> or <x3/> header goes as those.",
-   "text": "Tiêu đề được gửi cùng với các yêu cầu tải xuống (<x1/> trong số đó); một tiêu đề <x2/> hoặc <x3/> được gửi như vậy."
+   "text": "Tiêu đề được gửi cùng với các yêu cầu tải xuống (trong đó có <x1/>); tiêu đề <x2/> hoặc <x3/> được gửi như vậy."
   },
   "3f535cb4028857c0": {
    "source": "With the MDM extension, clicking a download link in your browser hands the download to MDM. MDM gets the address together with the page it came from (the…",
@@ -5128,7 +5128,7 @@
   },
   "413b2ec3bae000fb": {
    "source": "The lines between the rows of a card or a list on the phone",
-   "text": "Các đường phân cách giữa các hàng của thẻ hoặc danh sách trên điện thoại"
+   "text": "Các đường kẻ giữa các hàng của thẻ hoặc danh sách trên điện thoại"
   },
   "413ea94686ccd93b": {
    "source": "When an address is already in the list, MDM asks what to do, or follows the answer you chose in <g1>Options → Downloads → If a duplicate download link is added</g1>.",
@@ -5180,7 +5180,7 @@
   },
   "41e271365480c5e4": {
    "source": "Text and glyphs on a go action",
-   "text": "Văn bản và biểu tượng trên hành động bắt đầu"
+   "text": "Văn bản và biểu tượng trên hành động “đi”"
   },
   "42096c4007ec5640": {
    "source": "Then choose:",
@@ -5220,7 +5220,7 @@
   },
   "42a83f3a1e50b06c": {
    "source": "<g1>No proxy/socks</g1> — connect directly. This is the default. Chosen here (clicked, or with <g2>Use proxy/socks from a browser's request…</g2> unticked while it's on), video pages and image galleries connect directly too: yt-dlp and gallery-dl are kept off Windows' proxy and the <x3/> / <x4/> / <x5/> variables. Left at the default, they still follow those, as they always did.",
-   "text": "<g1>Không có proxy/socks</g1> — kết nối trực tiếp. Đây là cài đặt mặc định. Khi chọn tùy chọn này (nhấp vào, hoặc bỏ chọn <g2>Sử dụng proxy/socks từ yêu cầu của trình duyệt…</g2> trong khi nó đang bật), các trang video và thư viện hình ảnh cũng kết nối trực tiếp: yt-dlp và gallery-dl sẽ không dùng proxy của Windows và các biến <x3/> / <x4/> / <x5/>. Nếu để mặc định, chúng vẫn tuân theo các cài đặt đó, như trước đây."
+   "text": "<g1>Không có proxy/socks</g1> — kết nối trực tiếp. Đây là cài đặt mặc định. Khi chọn tùy chọn này (nhấp vào, hoặc bỏ chọn <g2>Sử dụng proxy/socks từ yêu cầu của trình duyệt…</g2> trong khi nó đang bật), các trang video và thư viện hình ảnh cũng kết nối trực tiếp: yt-dlp và gallery-dl sẽ không dùng proxy của Windows và các biến <x3/> / <x4/> / <x5/>. Nếu để mặc định, chúng vẫn sẽ tuân theo các cài đặt đó, như chúng vẫn luôn làm."
   },
   "42bd9026482d491d": {
    "source": "gallery-dl itself",
@@ -5588,7 +5588,7 @@
   },
   "47fbf6e90114ad09": {
    "source": "<g1>aria2's RPC</g1>: programs made for aria2 (AriaNg, browser add-ons, NAS tools, scripts) send their downloads to MDM with aria2's own JSON-RPC calls: see <g2>Use MDM as an aria2 RPC server</g2>.",
-   "text": "<g1>RPC của aria2</g1>: các chương trình được tạo cho aria2 (AriaNg, tiện ích mở rộng trình duyệt, công cụ NAS, script) gửi các lượt tải xuống của chúng đến MDM bằng các lệnh gọi JSON-RPC của aria2: xem <g2>Sử dụng MDM làm máy chủ RPC của aria2</g2>."
+   "text": "<g1>RPC của aria2</g1>: các chương trình được tạo cho aria2 (AriaNg, tiện ích mở sung trình duyệt, công cụ NAS, script) gửi các lượt tải xuống của chúng đến MDM bằng các lệnh gọi JSON-RPC của riêng aria2: xem <g2>Sử dụng MDM làm máy chủ RPC của aria2</g2>."
   },
   "4809c370b5c131eb": {
    "source": "its picture: the one your file manager shows (Windows' thumbnail of a photo, a video, a PDF or a document, a program's own icon; on Linux your desktop's thumbnail, or one MDM makes of a photo or a video's frame), else its file type's large icon. Only a finished file has one;",
@@ -5736,7 +5736,7 @@
   },
   "4a0e4bbe05d4e715": {
    "source": "aria2's calls, MDM's downloads",
-   "text": "Lệnh gọi của aria2, lượt tải xuống của MDM"
+   "text": "Các lệnh gọi của aria2, các lượt tải xuống của MDM"
   },
   "4a0f34047feec52c": {
    "source": "For Linux on x86-64 (and ARM64 from version 0.6.0): an AppImage for most distributions, a <x1/> for Ubuntu, Debian, Mint and Pop!_OS, an <x2/> for Fedora, openSUSE and RHEL, and a <x3/> of the plain programs. For macOS 11 and later, on Apple Silicon or Intel, <x4/> files still marked <x5/>. Please <g6>tell us how it went</g6>, good or bad.",
@@ -6022,6 +6022,10 @@
    "source": "Many sites hand out links that only work for a while, or only while you are signed in. Resuming then fails, because the old address no longer answers.",
    "text": "Nhiều trang web cung cấp liên kết chỉ hoạt động trong một thời gian hoặc chỉ khi bạn đã đăng nhập. Khi đó, không thể tiếp tục tải xuống vì địa chỉ cũ không còn phản hồi."
   },
+  "4db18341411b5fbf": {
+   "source": "The button beside a video. Drag it anywhere along the player; it stays where you put it.",
+   "text": "Nút bên cạnh video. Kéo nó đến bất cứ đâu trên trình phát; nó sẽ ở yên vị trí bạn đặt."
+  },
   "4db4decb0b5987fc": {
    "source": "Copied several links at once, a list or a whole forum post? Choose <g1>Tasks → Add batch download from clipboard</g1> (<g2>Ctrl+B</g2>, also in the tray icon's menu). MDM reads the clipboard then, and only then, and finds every download link in the text: <x3/>, <x4/>, <x5/> and magnet links, one per line or among other words, in Markdown (<x6/>) or between <x7/> and <x8/>. Each one is listed once in <g9>Link grabber</g9>, ticked and sorted into packages: pick a folder for each package, then <g10>Start</g10> or <g11>Add to queue</g11>. Downloads added together end with one <g12>Downloads complete</g12> summary. Magnet links are added as torrents with all their files once their files are known. <x13/>, <x14/> and <x15/> links count as the address wrapped in them, here and for a single copied link. A copied address with a number in its name, such as <x16/>, opens <g17>Batch download</g17> instead (below). If the clipboard holds no text, or no link, MDM says so.",
    "text": "Đã sao chép nhiều liên kết cùng lúc, một danh sách hoặc toàn bộ bài đăng trên diễn đàn? Chọn <g1>Tác vụ → Thêm tải xuống hàng loạt từ bảng tạm</g1> (<g2>Ctrl+B</g2>, cũng có trong menu biểu tượng khay hệ thống). MDM đọc bảng tạm sau đó, và chỉ sau đó, và tìm thấy mọi liên kết tải xuống trong văn bản: <x3/>, <x4/>, <x5/> và liên kết magnet, mỗi liên kết một dòng hoặc giữa các từ khác, trong Markdown (<x6/>) hoặc giữa <x7/> và <x8/>. Mỗi liên kết được liệt kê một lần trong <g9>Trình lấy liên kết</g9>, được đánh dấu và sắp xếp thành các gói: chọn một thư mục cho mỗi gói, sau đó <g10>Bắt đầu</g10> hoặc <g11>Thêm vào hàng đợi</g11>. Các lượt tải xuống được thêm cùng nhau kết thúc bằng một bản tóm tắt <g12>Tải xuống hoàn tất</g12>. Liên kết magnet được thêm dưới dạng torrent với tất cả các tệp của chúng sau khi các tệp của chúng được biết. Các liên kết <x13/>, <x14/> và <x15/> được tính là địa chỉ được mã hóa trong chúng, ở đây và đối với một liên kết đơn được sao chép. Một địa chỉ được sao chép có số trong tên của nó, chẳng hạn như <x16/>, sẽ mở <g17>Tải xuống hàng loạt</g17> thay thế (bên dưới). Nếu bảng tạm không chứa văn bản hoặc không có liên kết, MDM sẽ thông báo điều đó."
@@ -6052,7 +6056,7 @@
   },
   "4e247aa006a26a1c": {
    "source": "The checksum the finished file must have (<x1/>, <x2/>, <x3/>, <x4/>).",
-   "text": "Tổng kiểm tra mà tệp đã hoàn tất phải có (<x1/>, <x2/>, <x3/>, <x4/>)."
+   "text": "Tổng kiểm mà tệp đã hoàn tất phải có (<x1/>, <x2/>, <x3/>, <x4/>)."
   },
   "4e2c245c44f6b6ff": {
    "source": "The files go next to the archive, into a folder named after it when it holds several things (or always, or never: you choose in Options). A file that is already there is kept, and the new one is numbered: <x1/>.",
@@ -6169,10 +6173,6 @@
   "50344e9c00abc1e4": {
    "source": "<g1>Add to queue</g1> adds the ticked links to the <g2>Main download queue</g2>, as the import always did, and <g3>Start</g3> starts the queue as well. An <x4/> file still brings each download's referrer and cookies. See <g5>Link grabber and archives</g5>.",
    "text": "<g1>Thêm vào hàng đợi</g1> sẽ thêm các liên kết đã chọn vào <g2>Hàng đợi tải xuống chính</g2>, như cách nhập luôn làm, và <g3>Bắt đầu</g3> cũng sẽ khởi động hàng đợi. Một tệp <x4/> vẫn mang theo referrer và cookie của mỗi bản tải xuống. Xem <g5>Trình lấy liên kết và kho lưu trữ</g5>."
-  },
-  "503fb2098665fecb": {
-   "source": "Last updated 2026-11-29",
-   "text": "Cập nhật lần cuối 2026-11-29"
   },
   "505a599d74a09b57": {
    "source": "The gallery gets one row in your download list. Its size grows as the pictures arrive, and its log says how many were saved.",
@@ -6310,13 +6310,17 @@
    "source": "A scroll bar's thumb and arrows",
    "text": "Nút kéo và mũi tên của thanh cuộn"
   },
+  "51d3ab91f98f9960": {
+   "source": "Last updated 2026-11-30",
+   "text": "Cập nhật lần cuối 30-11-2026"
+  },
   "51e27b7270cba82d": {
    "source": "What it shows",
    "text": "Nội dung hiển thị"
   },
   "51e700b030bffe93": {
    "source": "On a server without a window (<g1>Run MDM on a server</g1>), the same settings come from the environment: <x2/>, <x3/>, <x4/>, <x5/> and <x6/> (or <x7/>, <x8/>, <x9/>, <x10/>). Without <x11/>, MDM makes a secret (or keeps the one it made before) and writes it to the file <x12/> in its data folder, readable by that user only; at start it says where that file is, never the secret itself (a server's output often ends up in logs other people can read). In Docker, publish the port (<x13/>) and set <x14/>: the container's own address is a local network address.",
-   "text": "Trên một máy chủ không có cửa sổ (<g1>Chạy MDM trên máy chủ</g1>), các cài đặt tương tự đến từ môi trường: <x2/>, <x3/>, <x4/>, <x5/> và <x6/> (hoặc <x7/>, <x8/>, <x9/>, <x10/>). Nếu không có <x11/>, MDM sẽ tạo một mật khẩu (hoặc giữ mật khẩu đã tạo trước đó) và ghi vào tệp <x12/> trong thư mục dữ liệu của nó, chỉ người dùng đó mới đọc được; khi khởi động, nó sẽ cho biết vị trí của tệp đó, không bao giờ hiển thị chính mật khẩu (đầu ra của máy chủ thường kết thúc trong nhật ký mà người khác có thể đọc). Trong Docker, hãy công bố cổng (<x13/>) và đặt <x14/>: địa chỉ riêng của container là địa chỉ mạng cục bộ."
+   "text": "Trên một máy chủ không có cửa sổ (<g1>Chạy MDM trên máy chủ</g1>), các cài đặt tương tự đến từ môi trường: <x2/>, <x3/>, <x4/>, <x5/> và <x6/> (hoặc <x7/>, <x8/>, <x9/>, <x10/>). Nếu không có <x11/>, MDM sẽ tạo một khóa bí mật (hoặc giữ khóa đã tạo trước đó) và ghi nó vào tệp <x12/> trong thư mục dữ liệu của nó, chỉ người dùng đó mới có thể đọc được; khi khởi động, nó sẽ cho biết tệp đó ở đâu, không bao giờ hiển thị chính khóa bí mật (đầu ra của máy chủ thường kết thúc trong nhật ký mà người khác có thể đọc). Trong Docker, hãy công bố cổng (<x13/>) và đặt <x14/>: địa chỉ riêng của vùng chứa là một địa chỉ mạng cục bộ."
   },
   "51f9118b92c21123": {
    "source": "Crash reports: a freeze whose window had recovered by the time its dump was taken is reported as a freeze, not as a crash in MDM's own watchdog (<g1>#420</g1>).",
@@ -6400,7 +6404,7 @@
   },
   "5311f827c1bf3948": {
    "source": "<g1>The qualities follow it.</g1> Every line in the list is then in that language: a video line joins its picture with that language's sound and its size is theirs, and <g2>Audio only</g2> (as the site has it), <g3>MP3</g3>, <g4>Opus</g4> and <g5>FLAC</g5> take that language's sound. A video line whose file carries another language's sound (YouTube's 360p in one file) isn't offered for a dubbed language; without ffmpeg, which joins a picture and a sound, only the sound in that language is.",
-   "text": "<g1>Chất lượng theo sau nó.</g1> Mỗi dòng trong danh sách sau đó sẽ bằng ngôn ngữ đó: một dòng video kết hợp hình ảnh với âm thanh của ngôn ngữ đó và kích thước là của chúng, và <g2>Chỉ âm thanh</g2> (như trang web có), <g3>MP3</g3>, <g4>Opus</g4> và <g5>FLAC</g5> lấy âm thanh của ngôn ngữ đó. Một dòng video có tệp chứa âm thanh của ngôn ngữ khác (YouTube 360p trong một tệp) không được cung cấp cho ngôn ngữ lồng tiếng; nếu không có ffmpeg, phần mềm kết hợp hình ảnh và âm thanh, thì chỉ có âm thanh bằng ngôn ngữ đó."
+   "text": "<g1>Chất lượng theo sau nó.</g1> Mỗi dòng trong danh sách sau đó sẽ bằng ngôn ngữ đó: một dòng video kết hợp hình ảnh với âm thanh của ngôn ngữ đó và kích thước của nó là của chúng, và <g2>Chỉ âm thanh</g2> (như trang web có), <g3>MP3</g3>, <g4>Opus</g4> và <g5>FLAC</g5> lấy âm thanh của ngôn ngữ đó. Một dòng video có tệp mang âm thanh của ngôn ngữ khác (YouTube 360p trong một tệp) không được cung cấp cho ngôn ngữ lồng tiếng; nếu không có ffmpeg, thứ kết hợp hình ảnh và âm thanh, thì chỉ có âm thanh bằng ngôn ngữ đó."
   },
   "531dcc0b52cbdb34": {
    "source": "JSON for scripts and programs",
@@ -6704,7 +6708,7 @@
   },
   "572a4cab2a31e7cd": {
    "source": ": the sender's SPAKE2 message (<x1/>, identities <x2/> / <x3/>), its own certificate's SHA-256 and its name. Paced and counted as a typed code (one try a second, five per address, twenty in all). Answered <x4/>: the receiver's message (<x5/>) and its proof, HMAC-SHA256 under the key of <x6/>, the role, both messages, the receiver's certificate's SHA-256 (as it serves it) and the sender's, each with its length.",
-   "text": ": thông báo SPAKE2 của người gửi (<x1/>, danh tính <x2/> / <x3/>), SHA-256 của chứng chỉ riêng của nó và tên của nó. Được điều chỉnh tốc độ và đếm như một mã được gõ (một lần thử mỗi giây, năm lần mỗi địa chỉ, tổng cộng hai mươi lần). Được trả lời <x4/>: thông báo của người nhận (<x5/>) và bằng chứng của nó, HMAC-SHA256 dưới khóa của <x6/>, vai trò, cả hai thông báo, SHA-256 của chứng chỉ của người nhận (khi nó phục vụ nó) và của người gửi, mỗi cái với độ dài của nó."
+   "text": ": thông báo SPAKE2 của người gửi (<x1/>, định danh <x2/> / <x3/>), SHA-256 của chứng chỉ riêng của nó và tên của nó. Được điều chỉnh tốc độ và đếm như một mã được gõ (một lần thử mỗi giây, năm lần cho mỗi địa chỉ, tổng cộng hai mươi lần). Được trả lời <x4/>: thông báo của người nhận (<x5/>) và bằng chứng của nó, HMAC-SHA256 dưới khóa của <x6/>, vai trò, cả hai thông báo, SHA-256 của chứng chỉ người nhận (khi nó phục vụ nó) và của người gửi, mỗi cái với độ dài của nó."
   },
   "5730437f2b40d7c8": {
    "source": "You can also <g1>open the form yourself</g1>; it asks for the same details.",
@@ -6748,7 +6752,7 @@
   },
   "57df30288a29fe94": {
    "source": "Made possible by these amazing humans",
-   "text": "Được tạo nên bởi những con người tuyệt vời này"
+   "text": "Được thực hiện nhờ những con người tuyệt vời này"
   },
   "57e101e4403fd046": {
    "source": "Command",
@@ -6808,7 +6812,7 @@
   },
   "5887a9bd344b6a9d": {
    "source": "<g1>The sound's language</g1>: every video of the list downloads with <g2>Options → Regional → Videos' sound</g2>'s language when it has it, else its original (<g3>The sound's language</g3>).",
-   "text": "<g1>Ngôn ngữ của âm thanh</g1>: mọi video trong danh sách tải xuống với ngôn ngữ của <g2>Tùy chọn → Khu vực → Âm thanh của video</g2> nếu có, nếu không thì là bản gốc của nó (<g3>Ngôn ngữ của âm thanh</g3>)."
+   "text": "<g1>Ngôn ngữ của âm thanh</g1>: mọi video trong danh sách tải xuống với ngôn ngữ của <g2>Tùy chọn → Khu vực → Âm thanh của video</g2> nếu có, nếu không thì là bản gốc (<g3>Ngôn ngữ của âm thanh</g3>)."
   },
   "5887d550311226da": {
    "source": "Open that menu (Windows and Linux)",
@@ -6888,11 +6892,11 @@
   },
   "5978e35ad323bcc0": {
    "source": "It is off until you turn it on. Every call needs the secret, and a program that guesses wrong is slowed down. It answers only this computer unless you allow your local network, and web pages of other sites can't use it unless you say so, and even then only with the secret. Nothing it is sent ever runs a command, and its answers never show a download's cookies or headers.",
-   "text": "Nó bị tắt cho đến khi bạn bật nó. Mọi lệnh gọi đều cần khóa bí mật, và một chương trình đoán sai sẽ bị làm chậm. Nó chỉ trả lời máy tính này trừ khi bạn cho phép mạng cục bộ của mình, và các trang web của các trang khác không thể sử dụng nó trừ khi bạn cho phép, và ngay cả khi đó cũng chỉ với khóa bí mật. Không có gì được gửi đến nó từng chạy một lệnh, và các câu trả lời của nó không bao giờ hiển thị cookie hoặc tiêu đề của lượt tải xuống."
+   "text": "Nó tắt cho đến khi bạn bật nó. Mọi lệnh gọi đều cần khóa bí mật, và một chương trình đoán sai sẽ bị làm chậm. Nó chỉ trả lời máy tính này trừ khi bạn cho phép mạng cục bộ của mình, và các trang web của các trang khác không thể sử dụng nó trừ khi bạn cho phép, và ngay cả khi đó cũng chỉ với khóa bí mật. Không có gì được gửi đến nó từng chạy một lệnh, và các câu trả lời của nó không bao giờ hiển thị cookie hoặc tiêu đề của lượt tải xuống."
   },
   "597958441decae54": {
    "source": "The windows are drawn with OpenGL (eframe's glow) or with the system's own graphics API through eframe's wgpu, with that one backend only: Direct3D 12 on Windows (the default there), Vulkan on Linux, Metal on macOS (choices there; OpenGL stays their default until real graphics cards have tried them, #206). View → Draw with picks one, from the next start. One code path does it on every system (<x1/>): when the chosen one can't start, the other one is tried, so the windows always open. A watched start with the system's API leaves a marker until its first frame is drawn: a start that ends before it (a crash inside the driver), one whose first frame doesn't come within 10 seconds (MDM then starts again with OpenGL), or a graphics card lost twice in 10 minutes is remembered with its reason, which the menu shows. A way that can't start within 10 minutes of a lost card isn't remembered: its driver may still be resetting (#1974: Direct3D 12 then finds only WARP), so the next start tries it again. With OpenGL, a window eframe can't paint (its context can't be made current on it, its frame can't be shown) is skipped and painted again 100 ms later; one whose paints keep failing for seconds is a lost device too (MDM starts again; twice in 10 minutes, OpenGL is remembered as failing on Windows). wgpu-core unwraps some of the driver's results instead of calling the device-lost callback (#2128: <x2/> on Direct3D 12's DXGI_ERROR_DEVICE_REMOVED): the panic hook (<x3/>) hands such a panic, from wgpu's own code, to the same loss handling (<x4/>), so it starts MDM again rather than end it with a report. On Windows, a freeze or a crash whose report shows the window's or the crashed thread inside OpenGL's driver is remembered too, by the crash report's window (<x5/>), from the stack's modules (#847, #1659). The fork's eframe tells MDM through its viewport hooks (<x6/>, #1448).",
-   "text": "Các cửa sổ được vẽ bằng OpenGL (glow của eframe) hoặc bằng API đồ họa của hệ thống thông qua wgpu của eframe, chỉ với một backend đó: Direct3D 12 trên Windows (mặc định ở đó), Vulkan trên Linux, Metal trên macOS (các lựa chọn ở đó; OpenGL vẫn là mặc định cho đến khi các card đồ họa thực đã thử chúng, #206). Xem → Vẽ bằng chọn một, từ lần khởi động tiếp theo. Một đường dẫn mã thực hiện điều đó trên mọi hệ thống (<x1/>): khi cái được chọn không thể khởi động, cái kia sẽ được thử, để các cửa sổ luôn mở. Một lần khởi động được theo dõi bằng API của hệ thống sẽ để lại một dấu hiệu cho đến khi khung hình đầu tiên của nó được vẽ: một lần khởi động kết thúc trước đó (một sự cố bên trong trình điều khiển), một lần mà khung hình đầu tiên không xuất hiện trong vòng 10 giây (MDM sau đó khởi động lại bằng OpenGL), hoặc một card đồ họa bị mất hai lần trong 10 phút được ghi nhớ cùng với lý do của nó, mà menu hiển thị. Một cách không thể khởi động trong vòng 10 phút sau khi mất card không được ghi nhớ: trình điều khiển của nó có thể vẫn đang đặt lại (#1974: Direct3D 12 sau đó chỉ tìm thấy WARP), vì vậy lần khởi động tiếp theo sẽ thử lại. Với OpenGL, một cửa sổ mà eframe không thể vẽ (ngữ cảnh của nó không thể được đặt hiện tại trên đó, khung hình của nó không thể được hiển thị) sẽ bị bỏ qua và vẽ lại sau 100 ms; một cửa sổ mà các lần vẽ liên tục thất bại trong vài giây cũng là một thiết bị bị mất (MDM khởi động lại; hai lần trong 10 phút, OpenGL được ghi nhớ là thất bại trên Windows). wgpu-core giải nén một số kết quả của trình điều khiển thay vì gọi lại hàm gọi lại thiết bị bị mất (#2128: <x2/> trên DXGI_ERROR_DEVICE_REMOVED của Direct3D 12): hook panic (<x3/>) xử lý một panic như vậy, từ mã của wgpu, đến cùng một xử lý mất mát (<x4/>), vì vậy nó khởi động lại MDM thay vì kết thúc nó bằng một báo cáo. Trên Windows, một sự cố đóng băng hoặc sự cố mà báo cáo của nó hiển thị cửa sổ hoặc luồng bị lỗi bên trong trình điều khiển của OpenGL cũng được ghi nhớ, bởi cửa sổ báo cáo sự cố (<x5/>), từ các mô-đun của stack (#847, #1659). eframe của fork thông báo cho MDM thông qua các hook viewport của nó (<x6/>, #1448)."
+   "text": "Các cửa sổ được vẽ bằng OpenGL (glow của eframe) hoặc bằng API đồ họa của hệ thống thông qua wgpu của eframe, chỉ với một backend đó: Direct3D 12 trên Windows (mặc định ở đó), Vulkan trên Linux, Metal trên macOS (các lựa chọn ở đó; OpenGL vẫn là mặc định cho đến khi các card đồ họa thực sự đã thử chúng, #206). Xem → Vẽ bằng chọn một, từ lần khởi động tiếp theo. Một đường dẫn mã thực hiện điều đó trên mọi hệ thống (<x1/>): khi cái được chọn không thể khởi động, cái kia sẽ được thử, để các cửa sổ luôn mở. Một lần khởi động được theo dõi bằng API của hệ thống sẽ để lại một dấu hiệu cho đến khi khung hình đầu tiên của nó được vẽ: một lần khởi động kết thúc trước đó (một sự cố bên trong trình điều khiển), một lần mà khung hình đầu tiên không xuất hiện trong vòng 10 giây (MDM sau đó khởi động lại với OpenGL), hoặc một card đồ họa bị mất hai lần trong 10 phút được ghi nhớ cùng với lý do của nó, mà menu hiển thị. Một cách không thể khởi động trong vòng 10 phút sau khi mất card không được ghi nhớ: trình điều khiển của nó có thể vẫn đang đặt lại (#1974: Direct3D 12 sau đó chỉ tìm thấy WARP), vì vậy lần khởi động tiếp theo sẽ thử lại. Với OpenGL, một cửa sổ mà eframe không thể vẽ (ngữ cảnh của nó không thể được đặt hiện tại trên đó, khung hình của nó không thể được hiển thị) sẽ bị bỏ qua và vẽ lại 100 ms sau đó; một cửa sổ mà các lần vẽ liên tục thất bại trong vài giây cũng là một thiết bị bị mất (MDM khởi động lại; hai lần trong 10 phút, OpenGL được ghi nhớ là thất bại trên Windows). wgpu-core giải nén một số kết quả của trình điều khiển thay vì gọi callback thiết bị bị mất (#2128: <x2/> trên DXGI_ERROR_DEVICE_REMOVED của Direct3D 12): hook panic (<x3/>) xử lý một panic như vậy, từ mã của wgpu, đến cùng một xử lý mất mát (<x4/>), vì vậy nó khởi động lại MDM thay vì kết thúc nó bằng một báo cáo. Trên Windows, một sự đóng băng hoặc một sự cố mà báo cáo của nó hiển thị cửa sổ hoặc luồng bị lỗi bên trong trình điều khiển của OpenGL cũng được ghi nhớ, bởi cửa sổ báo cáo sự cố (<x5/>), từ các mô-đun của stack (#847, #1659). eframe của fork thông báo cho MDM thông qua các hook viewport của nó (<x6/>, #1448)."
   },
   "598886119cab837f": {
    "source": "<g1>A web page's address.</g1> Paste or copy the address of a page (<x2/>) and MDM reads the page and lists the links on it, as the browser's <g3>Download all links</g3> does, in a package named after the page. The page itself is left unticked. This works for addresses that came on their own (pasted, copied, typed, in a list), not for the links found on a page, so MDM never wanders off through a site. MDM reads only what the page itself holds: links a page's scripts add after it loads come only through the browser.",
@@ -7332,7 +7336,7 @@
   },
   "5f333c4eb29d0711": {
    "source": "AriaNg shows MDM's list: what is downloading, waiting and paused, and what finished, failed or was removed. Pause, resume and remove work on MDM's downloads, and MDM's speed limit for all downloads and its main queue's downloads at once are AriaNg's <g1>Global Download Speed Limit</g1> and <g2>Max Concurrent Downloads</g2>. Its <g3>Aria2 Status</g3> page says the version is 1.37.0, and among the features, <g4>Mister Download Manager</g4> and its version.",
-   "text": "AriaNg hiển thị danh sách của MDM: những gì đang tải xuống, đang chờ và đã tạm dừng, và những gì đã hoàn tất, thất bại hoặc đã bị xóa. Tạm dừng, tiếp tục và xóa hoạt động trên các lượt tải xuống của MDM, và giới hạn tốc độ của MDM cho tất cả các lượt tải xuống và các lượt tải xuống trong hàng đợi chính của nó cùng lúc là <g1>Giới hạn tốc độ tải xuống toàn cầu</g1> và <g2>Số lượt tải xuống đồng thời tối đa</g2> của AriaNg. Trang <g3>Trạng thái Aria2</g3> của nó cho biết phiên bản là 1.37.0, và trong số các tính năng, có <g4>Mister Download Manager</g4> và phiên bản của nó."
+   "text": "AriaNg hiển thị danh sách của MDM: những gì đang tải xuống, đang chờ và đã tạm dừng, và những gì đã hoàn tất, thất bại hoặc đã bị xóa. Tạm dừng, tiếp tục và xóa hoạt động trên các lượt tải xuống của MDM, và giới hạn tốc độ của MDM cho tất cả các lượt tải xuống và các lượt tải xuống trong hàng đợi chính cùng lúc là <g1>Giới hạn tốc độ tải xuống toàn cầu</g1> và <g2>Số lượt tải xuống đồng thời tối đa</g2> của AriaNg. Trang <g3>Trạng thái Aria2</g3> của nó cho biết phiên bản là 1.37.0, và trong số các tính năng, <g4>Mister Download Manager</g4> và phiên bản của nó."
   },
   "5f3bc376c2f41291": {
    "source": "Tests and benchmarks",
@@ -7348,7 +7352,7 @@
   },
   "5f5b524c4b8007ec": {
    "source": "A go action's bottom edge",
-   "text": "Cạnh dưới của hành động bắt đầu"
+   "text": "Cạnh dưới của hành động “đi”"
   },
   "5f724f5f6e6beb8e": {
    "source": "<g1>The main window</g1> you know: categories, the download list, the progress window with every connection's share, queues and the <g2>Scheduler</g2>, the speed limiter, Sites Logins, and <g3>Options</g3> where you expect them, every control working. Day and dark mode.",
@@ -7790,10 +7794,6 @@
    "source": "the programs: <x1/>, <x2/> (the browser helper), <x3/> and <x4/>;",
    "text": "các chương trình: <x1/>, <x2/> (trợ giúp trình duyệt), <x3/> và <x4/>;"
   },
-  "64cc24a1446a1da1": {
-   "source": "Point at a video and a small <g1>Download video</g1> button appears at its edge. It opens MDM's <g2>Download video from a page</g2> window with the qualities on offer (see <g3>video downloads</g3>). On many pages it finds the video before it plays, from the stream address the page wrote for its player. You can hide it on one video or one site, or turn it off in <g4>Options</g4>.",
-   "text": "Khi bạn trỏ chuột vào một video, một nút nhỏ <g1>Tải xuống video</g1> sẽ xuất hiện ở cạnh video. Nút này mở cửa sổ <g2>Tải xuống video từ một trang</g2> của MDM với các tùy chọn chất lượng có sẵn (xem <g3>tải xuống video</g3>). Trên nhiều trang, nó tìm thấy video trước khi phát, từ địa chỉ luồng mà trang đã viết cho trình phát của nó. Bạn có thể ẩn nút này trên một video hoặc một trang web, hoặc tắt nó trong <g4>Tùy chọn</g4>."
-  },
   "64e4c03c8252a3bc": {
    "source": "<g1>Test archives when their download completes, up to 4 GB</g1> (on by default) — a ZIP, 7z or RAR archive (a split one once its last volume is in) is read back and every file in it checked before its download counts as done, with the 7-Zip named below (a ZIP without 7-Zip by MDM itself). A larger one isn't tested by itself, as a test reads the whole file: right-click → <g2>Test archive</g2> tests it. A damaged ZIP's damaged files are downloaded again; any other damaged archive is offered for <g3>Redownload</g3>. See <g4>Testing archives</g4>.",
    "text": "<g1>Kiểm tra kho lưu trữ khi tải xuống hoàn tất, tối đa 4 GB</g1> (mặc định bật) — một kho lưu trữ ZIP, 7z hoặc RAR (một kho lưu trữ chia nhỏ sau khi tập cuối cùng của nó được tải xuống) sẽ được đọc lại và mọi tệp trong đó được kiểm tra trước khi quá trình tải xuống được tính là hoàn tất, với 7-Zip được nêu tên bên dưới (ZIP không có 7-Zip sẽ do MDM tự kiểm tra). Một tệp lớn hơn sẽ không được tự kiểm tra, vì một lần kiểm tra sẽ đọc toàn bộ tệp: nhấp chuột phải → <g2>Kiểm tra kho lưu trữ</g2> để kiểm tra. Các tệp bị hỏng trong ZIP bị hỏng sẽ được tải xuống lại; bất kỳ kho lưu trữ bị hỏng nào khác sẽ được đề xuất <g3>Tải xuống lại</g3>. Xem <g4>Kiểm tra kho lưu trữ</g4>."
@@ -7856,7 +7856,7 @@
   },
   "65d77274f66bcf3a": {
    "source": "A torrent stopped by one of these says so in its event log, and isn't shared again when MDM starts. Raise or turn off the limit to share it again. - <g1>Limit uploading for all torrents to</g1> — off by default. Caps what all your torrents together send to other peers, while they download and while they share. A torrent's own upload limit, in its progress window, applies on top of it. - <g2>Open magnet links and .torrent files with Mister Download Manager</g2> — Windows then opens magnet links in your browser and <x3/> files in Explorer with MDM. This is for your Windows account only. It also lists MDM in Windows' <g4>Settings → Apps → Default apps</g4> for <x5/> and <x6/>. A program already chosen there (or in <g7>Open with</g7>) stays first, because Windows lets only you change that choice: when you turn the setting on and Windows still opens them with another program, MDM says which and opens its own <g8>Default apps</g8> page, where you set <g9>MAGNET</g9> and <g10>.torrent</g10> to Mister Download Manager. Firefox can keep a choice of its own for magnet links: when <g11>magnet</g11> is listed in its <g12>Settings → General → Applications</g12>, set its action to Mister Download Manager (shown as the default once Windows has it) or to <g13>Always ask</g13>. The setup can turn it on for you. It also decides whether the browser add-on hands <x14/> downloads and plain clicks on <x15/> links to MDM: off, they stay with the browser for your own torrent program, even with <x16/> in <g17>Options → File types</g17> (right-click → <g18>Download with Mister Download Manager</g18> still sends them). It starts as you chose in the setup; a portable copy, or an MDM updated from an earlier version, starts with it on when your system already opens <x19/> files with this MDM (or you had ticked it), off otherwise. From then on it stays as you leave it. On Linux it makes MDM your desktop's default app for them; on macOS, their default app (Finder offers MDM in <g20>Open With</g20> for <x21/> files either way, and a double-click opens them in MDM when no other app is their default).",
-   "text": "Một torrent bị dừng bởi một trong các giới hạn này sẽ hiển thị trong nhật ký sự kiện của nó và sẽ không được chia sẻ lại khi MDM khởi động. Tăng hoặc tắt giới hạn để chia sẻ lại. - <g1>Giới hạn tải lên cho tất cả torrent thành</g1> — tắt theo mặc định. Giới hạn tổng dung lượng tất cả torrent của bạn gửi đến các peer khác, cả khi chúng đang tải xuống và khi chúng đang chia sẻ. Giới hạn tải lên riêng của một torrent, trong cửa sổ tiến trình của nó, sẽ được áp dụng thêm vào. - <g2>Mở liên kết magnet và tệp .torrent bằng Mister Download Manager</g2> — Windows sau đó sẽ mở liên kết magnet trong trình duyệt của bạn và tệp <x3/> trong Explorer bằng MDM. Điều này chỉ dành cho tài khoản Windows của bạn. Nó cũng liệt kê MDM trong <g4>Cài đặt → Ứng dụng → Ứng dụng mặc định</g4> của Windows cho <x5/> và <x6/>. Một chương trình đã được chọn ở đó (hoặc trong <g7>Mở bằng</g7>) vẫn được ưu tiên, vì Windows chỉ cho phép bạn thay đổi lựa chọn đó: khi bạn bật cài đặt và Windows vẫn mở chúng bằng một chương trình khác, MDM sẽ cho biết đó là chương trình nào và mở trang <g8>Ứng dụng mặc định</g8> của chính nó, nơi bạn đặt <g9>MAGNET</g9> và <g10>.torrent</g10> thành Mister Download Manager. Firefox có thể giữ lựa chọn riêng của nó cho liên kết magnet: khi <g11>magnet</g11> được liệt kê trong <g12>Cài đặt → Chung → Ứng dụng</g12> của nó, hãy đặt hành động của nó thành Mister Download Manager (hiển thị là mặc định khi Windows đã có nó) hoặc thành <g13>Luôn hỏi</g13>. Trình cài đặt có thể bật nó cho bạn. Nó cũng quyết định xem tiện ích mở rộng trình duyệt có chuyển các lượt tải xuống <x14/> và các nhấp chuột đơn giản vào liên kết <x15/> cho MDM hay không: nếu tắt, chúng sẽ vẫn ở lại trình duyệt cho chương trình torrent của riêng bạn, ngay cả khi có <x16/> trong <g17>Tùy chọn → Loại tệp</g17> (nhấp chuột phải → <g18>Tải xuống bằng Mister Download Manager</g18> vẫn gửi chúng). Nó bắt đầu như bạn đã chọn trong trình cài đặt; một bản sao di động, hoặc một MDM được cập nhật từ phiên bản trước, sẽ bắt đầu với nó được bật khi hệ thống của bạn đã mở tệp <x19/> bằng MDM này (hoặc bạn đã đánh dấu chọn nó), nếu không thì tắt. Từ đó trở đi, nó sẽ giữ nguyên như bạn đã để. Trên Linux, nó biến MDM thành ứng dụng mặc định của máy tính để bàn của bạn cho chúng; trên macOS, ứng dụng mặc định của chúng (Finder cung cấp MDM trong <g20>Mở bằng</g20> cho tệp <x21/> trong cả hai trường hợp, và nhấp đúp sẽ mở chúng trong MDM khi không có ứng dụng nào khác là mặc định của chúng)."
+   "text": "Một torrent bị dừng bởi một trong các giới hạn này sẽ hiển thị trong nhật ký sự kiện của nó và không được chia sẻ lại khi MDM khởi động. Tăng hoặc tắt giới hạn để chia sẻ lại. - <g1>Giới hạn tải lên cho tất cả torrent thành</g1> — tắt theo mặc định. Giới hạn tổng dung lượng tất cả torrent của bạn gửi đến các peer khác, cả khi chúng đang tải xuống và khi chúng đang chia sẻ. Giới hạn tải lên riêng của một torrent, trong cửa sổ tiến trình của nó, sẽ được áp dụng thêm vào giới hạn này. - <g2>Mở liên kết magnet và tệp .torrent bằng Mister Download Manager</g2> — Windows sau đó sẽ mở liên kết magnet trong trình duyệt của bạn và tệp <x3/> trong Explorer bằng MDM. Điều này chỉ áp dụng cho tài khoản Windows của bạn. Nó cũng liệt kê MDM trong <g4>Cài đặt → Ứng dụng → Ứng dụng mặc định</g4> của Windows cho <x5/> và <x6/>. Một chương trình đã được chọn ở đó (hoặc trong <g7>Mở bằng</g7>) vẫn được ưu tiên, vì Windows chỉ cho phép bạn thay đổi lựa chọn đó: khi bạn bật cài đặt này và Windows vẫn mở chúng bằng một chương trình khác, MDM sẽ cho biết chương trình nào và mở trang <g8>Ứng dụng mặc định</g8> của chính nó, nơi bạn đặt <g9>MAGNET</g9> và <g10>.torrent</g10> thành Mister Download Manager. Firefox có thể giữ lựa chọn riêng của nó cho liên kết magnet: khi <g11>magnet</g11> được liệt kê trong <g12>Cài đặt → Chung → Ứng dụng</g12> của nó, hãy đặt hành động của nó thành Mister Download Manager (hiển thị là mặc định khi Windows đã có nó) hoặc thành <g13>Luôn hỏi</g13>. Trình cài đặt có thể bật nó cho bạn. Nó cũng quyết định liệu tiện ích mở rộng trình duyệt có chuyển các lượt tải xuống <x14/> và các nhấp chuột thông thường vào liên kết <x15/> cho MDM hay không: nếu tắt, chúng sẽ ở lại với trình duyệt cho chương trình torrent của riêng bạn, ngay cả khi có <x16/> trong <g17>Tùy chọn → Loại tệp</g17> (nhấp chuột phải → <g18>Tải xuống bằng Mister Download Manager</g18> vẫn gửi chúng). Nó bắt đầu như bạn đã chọn trong trình cài đặt; một bản sao di động, hoặc một MDM được cập nhật từ phiên bản trước, sẽ bắt đầu với cài đặt này được bật khi hệ thống của bạn đã mở tệp <x19/> bằng MDM này (hoặc bạn đã đánh dấu chọn nó), nếu không thì tắt. Từ đó trở đi, nó sẽ giữ nguyên như bạn đã để. Trên Linux, nó biến MDM thành ứng dụng mặc định của máy tính để bàn của bạn cho chúng; trên macOS, ứng dụng mặc định của chúng (Finder cung cấp MDM trong <g20>Mở bằng</g20> cho tệp <x21/> trong cả hai trường hợp, và nhấp đúp sẽ mở chúng trong MDM khi không có ứng dụng nào khác là mặc định của chúng)."
   },
   "662e8cdda4078826": {
    "source": "32 MiB, one connection in three crawls at 128 KB/s",
@@ -8004,7 +8004,7 @@
   },
   "6825836dc67dd8b5": {
    "source": "Add-ons that send the browser's downloads to aria2 (such as Aria2 Explorer for Chrome and Edge) send them to MDM the same way: in the add-on's settings, set the RPC address to <x1/> and its secret to MDM's. An add-on calls from its own extension origin, so <g2>Let web pages use it</g2> isn't needed.",
-   "text": "Các tiện ích mở rộng gửi lượt tải xuống của trình duyệt đến aria2 (chẳng hạn như Aria2 Explorer cho Chrome và Edge) gửi chúng đến MDM theo cùng một cách: trong cài đặt của tiện ích mở rộng, đặt địa chỉ RPC thành <x1/> và mật khẩu của nó thành mật khẩu của MDM. Một tiện ích mở rộng gọi từ nguồn gốc tiện ích mở rộng riêng của nó, vì vậy không cần <g2>Cho phép các trang web sử dụng nó</g2>."
+   "text": "Các tiện ích mở rộng gửi lượt tải xuống của trình duyệt đến aria2 (chẳng hạn như Aria2 Explorer cho Chrome và Edge) gửi chúng đến MDM theo cùng một cách: trong cài đặt của tiện ích mở rộng, đặt địa chỉ RPC thành <x1/> và khóa bí mật của nó thành khóa bí mật của MDM. Một tiện ích mở rộng gọi từ nguồn gốc tiện ích mở rộng riêng của nó, vì vậy không cần <g2>Cho phép các trang web sử dụng nó</g2>."
   },
   "6827e4a6218bda8d": {
    "source": "7z and RAR archives keep their files in blocks whose place in the file 7-Zip's test doesn't give, and a split archive's volumes are separate downloads: those are tested, and offered for <g1>Redownload</g1> when damaged, never repaired in part.",
@@ -8012,7 +8012,7 @@
   },
   "682b40df2ac84974": {
    "source": "<g1>What a pairing allows:</g1> another MDM paired this way may say what it is, add a download (with what its request needs) and hand over files, nothing else: it can't list, pause or remove your downloads. A phone's browser or the browser add-on keeps what it always had (list, add an address, pause, start, remove, queues) and can't hand over files.",
-   "text": "<g1>Những gì một ghép nối cho phép:</g1> một MDM khác được ghép nối theo cách này có thể nói nó là gì, thêm một lượt tải xuống (với những gì yêu cầu của nó cần) và chuyển giao tệp, không có gì khác: nó không thể liệt kê, tạm dừng hoặc xóa các lượt tải xuống của bạn. Trình duyệt của điện thoại hoặc tiện ích mở rộng trình duyệt giữ những gì nó luôn có (liệt kê, thêm địa chỉ, tạm dừng, bắt đầu, xóa, hàng đợi) và không thể chuyển giao tệp."
+   "text": "<g1>Những gì một ghép nối cho phép:</g1> một MDM khác được ghép nối theo cách này có thể cho biết nó là gì, thêm một lượt tải xuống (với những gì yêu cầu của nó cần) và chuyển giao tệp, không có gì khác: nó không thể liệt kê, tạm dừng hoặc xóa các lượt tải xuống của bạn. Trình duyệt của điện thoại hoặc tiện ích mở rộng trình duyệt giữ những gì nó luôn có (liệt kê, thêm địa chỉ, tạm dừng, bắt đầu, xóa, hàng đợi) và không thể chuyển giao tệp."
   },
   "684645667b5fa81d": {
    "source": "2. Save downloads to the stick",
@@ -8296,7 +8296,7 @@
   },
   "6c1c0e309b290a29": {
    "source": "<g1>The secret on disk</g1> is kept in the system's keychain (Windows Credential Manager, the Secret Service, the macOS keychain), as MDM's other passwords. A server without a window that made its own keeps it in <x2/> in its data folder, readable by its user only.",
-   "text": "<g1>Mật khẩu trên đĩa</g1> được giữ trong chuỗi khóa của hệ thống (Windows Credential Manager, Secret Service, chuỗi khóa macOS), giống như các mật khẩu khác của MDM. Một máy chủ không có cửa sổ đã tự tạo mật khẩu sẽ giữ nó trong <x2/> trong thư mục dữ liệu của nó, chỉ người dùng của nó mới đọc được."
+   "text": "<g1>Bí mật trên đĩa</g1> được giữ trong chuỗi khóa của hệ thống (Windows Credential Manager, Secret Service, chuỗi khóa macOS), giống như các mật khẩu khác của MDM. Một máy chủ không có cửa sổ tự tạo sẽ giữ nó trong <x2/> trong thư mục dữ liệu của nó, chỉ người dùng của nó mới có thể đọc được."
   },
   "6c26b27e293ab3fe": {
    "source": "The extension now reaches MDM from Ubuntu's Snap Firefox and from Brave Origin.",
@@ -8720,7 +8720,7 @@
   },
   "7100bc127f86e04a": {
    "source": "its secret (at least 16 characters); without it, MDM makes one and keeps it in <x1/> in the data folder, readable by that user only (never printed)",
-   "text": "mật khẩu bí mật (ít nhất 16 ký tự); nếu không có, MDM sẽ tạo một mật khẩu và lưu trong <x1/> trong thư mục dữ liệu, chỉ người dùng đó mới đọc được (không bao giờ in ra)"
+   "text": "mật khẩu của nó (ít nhất 16 ký tự); nếu không có, MDM sẽ tạo một mật khẩu và lưu vào <x1/> trong thư mục dữ liệu, chỉ người dùng đó mới đọc được (không bao giờ in ra)"
   },
   "710eaa2a188af9f5": {
    "source": "Trackers, the DHT and other peers tell MDM where a torrent's peers are. MDM follows the same rule for them as for trackers: it only connects to a peer on the internet. An address on your own computer or your local network is left alone, whoever names it, so a list of peers can't point MDM at your router or another device at home.",
@@ -9126,10 +9126,6 @@
    "source": "Download acceleration and crash-safe resume — Mister Download Manager",
    "text": "Tăng tốc tải xuống và tiếp tục an toàn sau sự cố — Mister Download Manager"
   },
-  "7691b6b987bd0ca0": {
-   "source": "It stays out of the way: it shows only while you move the pointer over a video (or the player has the keyboard's focus; <g1>Tab</g1> then moves to the button), turns faint 1.5 seconds after the pointer stops, or a moment after it leaves the video, and goes 3 seconds later; faint, it is still there to find, and pointing at it brings it back whole. It never fades while its menu is open, and with the system's reduced motion it changes without the fade. It leaves out small videos and short muted loops (animated pictures, backgrounds). It doesn't cover the page's own buttons: when one lies under any part of its corner (a player's feedback or settings button, a thumbnail's watch-later button), it takes the next free corner and keeps it while the player shows and hides its buttons, so it stays put as you reach for it. Over a preview that plays while the pointer is on a thumbnail (YouTube's home page, a search, a channel), the page stops the preview as the pointer reaches the button; the button stays where it was while the pointer is on it, and a click downloads that preview's video. Playing or pausing the video doesn't bring it back. As installed (<g2>Button size: Automatic</g2> in Options, below), it is only its logo, its arrow and <g3>✕</g3> over a video in a feed (Facebook, X, LinkedIn, Instagram, Reddit, YouTube's home and the like) and over a small player, and the whole button, with its words, over a big player such as a watch page's; on a video under 360 pixels wide, or where its words wouldn't fit, it is always that round button. <g4>Full</g4> keeps its words wherever they fit; <g5>Compact</g5> makes it the round button on every video. In fullscreen it follows the video when the player allows it, and entering full screen leaves it out of the way until you move the pointer again.",
-   "text": "Nút này không làm vướng víu: nó chỉ hiện ra khi bạn di chuyển con trỏ chuột qua video (hoặc trình phát đang được chọn bằng bàn phím; <g1>Tab</g1> sau đó di chuyển đến nút), mờ đi 1,5 giây sau khi con trỏ dừng lại, hoặc một lát sau khi rời khỏi video, và biến mất sau 3 giây; khi mờ, nó vẫn ở đó để bạn tìm thấy, và chỉ vào nó sẽ làm nó hiện rõ trở lại. Nó không bao giờ mờ đi khi menu của nó đang mở, và với chế độ giảm chuyển động của hệ thống, nó thay đổi mà không có hiệu ứng mờ. Nó bỏ qua các video nhỏ và các đoạn lặp ngắn không tiếng (ảnh động, hình nền). Nó không che các nút riêng của trang: khi một nút nằm dưới bất kỳ phần nào của góc của nó (nút phản hồi hoặc cài đặt của trình phát, nút xem sau của hình thu nhỏ), nó sẽ chiếm góc trống tiếp theo và giữ nguyên vị trí đó trong khi trình phát hiển thị và ẩn các nút của nó, để nó không di chuyển khi bạn chạm vào. Trên một bản xem trước phát khi con trỏ ở trên hình thu nhỏ (trang chủ YouTube, tìm kiếm, kênh), trang sẽ dừng bản xem trước khi con trỏ chạm vào nút; nút vẫn ở vị trí cũ khi con trỏ ở trên đó, và một cú nhấp chuột sẽ tải xuống video của bản xem trước đó. Phát hoặc tạm dừng video không làm nó hiện lại. Khi cài đặt (<g2>Kích thước nút: Tự động</g2> trong Tùy chọn, bên dưới), nó chỉ là logo của MDM, mũi tên và <g3>✕</g3> trên video trong nguồn cấp dữ liệu (Facebook, X, LinkedIn, Instagram, Reddit, trang chủ YouTube và tương tự) và trên trình phát nhỏ, và toàn bộ nút, với chữ, trên trình phát lớn như trang xem; trên video rộng dưới 360 pixel, hoặc nơi chữ không vừa, nó luôn là nút tròn đó. <g4>Đầy đủ</g4> giữ chữ của nó ở bất cứ đâu chúng vừa; <g5>Thu gọn</g5> biến nó thành nút tròn trên mọi video. Ở chế độ toàn màn hình, nó đi theo video khi trình phát cho phép, và khi vào toàn màn hình, nó không làm vướng víu cho đến khi bạn di chuyển con trỏ lần nữa."
-  },
   "76996fdfd38c41df": {
    "source": "<g1>The browser.</g1> Right-click a page for <g2>Download all links with Mister Download Manager</g2>, or select part of it for <g3>Download selected links with Mister Download Manager</g3>. The page's referrer and cookies go with each link. Both also send the pictures located on the page (or in the selection), hidden at first (see <g4>Hide images located on this web page</g4> below).",
    "text": "<g1>Trình duyệt.</g1> Nhấp chuột phải vào một trang để <g2>Tải xuống tất cả liên kết bằng Mister Download Manager</g2>, hoặc chọn một phần của trang để <g3>Tải xuống các liên kết đã chọn bằng Mister Download Manager</g3>. Referrer và cookie của trang sẽ đi kèm với mỗi liên kết. Cả hai tùy chọn này cũng gửi các hình ảnh trên trang (hoặc trong vùng chọn), ban đầu bị ẩn (xem <g4>Ẩn hình ảnh trên trang web này</g4> bên dưới)."
@@ -9232,7 +9228,7 @@
   },
   "7808c5fac823345b": {
    "source": "A handover's id is the same for the same file from the same device, so one cut off goes on after a restart of either side; one left a week is removed with its part file.",
-   "text": "ID của một lần chuyển giao là như nhau đối với cùng một tệp từ cùng một thiết bị, vì vậy một lần bị cắt đứt sẽ tiếp tục sau khi khởi động lại một trong hai bên; một lần để lại một tuần sẽ bị xóa cùng với tệp một phần của nó."
+   "text": "ID của một lần chuyển giao là như nhau đối với cùng một tệp từ cùng một thiết bị, vì vậy một lần bị ngắt sẽ tiếp tục sau khi khởi động lại một trong hai bên; một lần để lại một tuần sẽ bị xóa cùng với tệp một phần của nó."
   },
   "7814441e459d9368": {
    "source": "Answer",
@@ -9344,7 +9340,7 @@
   },
   "79cfd89e18540e74": {
    "source": "<g1>For every video and playlist</g1>: <g2>Options → Regional → Videos' sound</g2> chooses one language, which every video looked up starts on when it has it (in <g3>Download video</g3>, where you can still choose another, and in the button over a video) and which every video of a playlist downloads with. A video without that language comes with its original sound. <g4>Each video's original</g4>, the default, keeps every video in the language it was made in.",
-   "text": "<g1>Đối với mọi video và danh sách phát</g1>: <g2>Tùy chọn → Khu vực → Âm thanh của video</g2> chọn một ngôn ngữ, mà mọi video được tìm kiếm sẽ bắt đầu với ngôn ngữ đó nếu có (trong <g3>Tải xuống video</g3>, nơi bạn vẫn có thể chọn ngôn ngữ khác, và trong nút trên video) và mọi video trong danh sách phát sẽ tải xuống với ngôn ngữ đó. Video không có ngôn ngữ đó sẽ đi kèm với âm thanh gốc của nó. <g4>Bản gốc của mỗi video</g4>, mặc định, giữ mọi video bằng ngôn ngữ mà nó được tạo ra."
+   "text": "<g1>Đối với mọi video và danh sách phát</g1>: <g2>Tùy chọn → Khu vực → Âm thanh của video</g2> chọn một ngôn ngữ, mà mọi video được tìm kiếm sẽ bắt đầu với ngôn ngữ đó nếu có (trong <g3>Tải xuống video</g3>, nơi bạn vẫn có thể chọn ngôn ngữ khác, và trong nút trên một video) và mọi video trong danh sách phát sẽ tải xuống với ngôn ngữ đó. Video không có ngôn ngữ đó sẽ có âm thanh gốc. <g4>Bản gốc của mỗi video</g4>, mặc định, giữ mọi video bằng ngôn ngữ mà nó được tạo ra."
   },
   "79d1afa0e65a1570": {
    "source": "<g1>Video helpers</g1> (below).",
@@ -9484,7 +9480,7 @@
   },
   "7bbf03f5b17c81f6": {
    "source": "A <x1/> file or a plain click on a <x2/> link goes to MDM only while <g3>Tasks → Torrent settings → Open magnet links and .torrent files with Mister Download Manager</g3> is on. Off, the browser keeps it and opens it in your own torrent program; right-click → <g4>Download with Mister Download Manager</g4> sends it either way. See <g5>Torrents</g5>.",
-   "text": "Một tệp <x1/> hoặc một cú nhấp chuột thông thường vào liên kết <x2/> sẽ được chuyển đến MDM chỉ khi <g3>Tác vụ → Cài đặt torrent → Mở liên kết magnet và tệp .torrent bằng Mister Download Manager</g3> đang bật. Nếu tắt, trình duyệt sẽ giữ lại và mở bằng chương trình torrent của bạn; nhấp chuột phải → <g4>Tải xuống bằng Mister Download Manager</g4> sẽ gửi nó đi bằng mọi cách. Xem <g5>Torrent</g5>."
+   "text": "Một tệp <x1/> hoặc một cú nhấp chuột đơn giản vào liên kết <x2/> sẽ được gửi đến MDM chỉ khi <g3>Tác vụ → Cài đặt torrent → Mở liên kết magnet và tệp .torrent bằng Mister Download Manager</g3> đang bật. Nếu tắt, trình duyệt sẽ giữ lại và mở bằng chương trình torrent của bạn; nhấp chuột phải → <g4>Tải xuống bằng Mister Download Manager</g4> sẽ gửi nó đi bằng mọi cách. Xem <g5>Torrent</g5>."
   },
   "7bbfd6a588b5c2c4": {
    "source": "Where a tooltip's text wraps",
@@ -9516,7 +9512,7 @@
   },
   "7c066710376cf26f": {
    "source": "<g1>A finished download</g1> goes as its file: handed over in pieces, so a connection that drops goes on where it stopped when you send it again, and checked at the end against its SHA-256. It lands in the category's folder there, under a name of its own (never over another file), and joins its list as finished, <g2>Received from</g2> this computer. It is marked as coming from the internet, naming the address it was downloaded from, as every download is (<g3>Options → Save to</g3>'s \"Mark downloaded files as coming from the internet\").",
-   "text": "<g1>Một lượt tải xuống đã hoàn tất</g1> được gửi dưới dạng tệp của nó: được chuyển từng phần, để một kết nối bị ngắt sẽ tiếp tục từ nơi nó dừng lại khi bạn gửi lại, và được kiểm tra ở cuối bằng SHA-256 của nó. Nó sẽ nằm trong thư mục của danh mục ở đó, dưới một tên riêng của nó (không bao giờ ghi đè lên tệp khác), và tham gia danh sách của nó dưới dạng đã hoàn tất, <g2>Đã nhận từ</g2> máy tính này. Nó được đánh dấu là đến từ internet, nêu tên địa chỉ mà nó được tải xuống từ, như mọi lượt tải xuống khác (\"Đánh dấu các tệp đã tải xuống là đến từ internet\" của <g3>Tùy chọn → Lưu vào</g3>)."
+   "text": "<g1>Một lượt tải xuống đã hoàn tất</g1> được gửi dưới dạng tệp của nó: được chuyển từng phần, để một kết nối bị gián đoạn sẽ tiếp tục từ nơi nó dừng lại khi bạn gửi lại, và được kiểm tra ở cuối bằng SHA-256 của nó. Nó được lưu vào thư mục của danh mục ở đó, dưới một tên riêng (không bao giờ ghi đè lên tệp khác), và tham gia danh sách của nó dưới dạng đã hoàn tất, <g2>Đã nhận từ</g2> máy tính này. Nó được đánh dấu là đến từ internet, nêu tên địa chỉ mà nó được tải xuống, như mọi lượt tải xuống khác (<g3>Tùy chọn → Lưu vào</g3> của \"Đánh dấu các tệp đã tải xuống là đến từ internet\")."
   },
   "7c13b99aeb6bd7c5": {
    "source": "A playlist is listed whole, as its videos come in: the line above the list says how far it is (\"Listing the videos: 1,200 of 6,000\"). <g1>Stop listing</g1> keeps the ones listed so far, and <g2>List the rest</g2> carries on from there. If the site stops answering part-way (YouTube may, when it's asked too often), the window says after how many videos and why, and <g3>List the rest</g3> tries again from there.",
@@ -9529,10 +9525,6 @@
   "7c20476510c27bb9": {
    "source": "<g1></g1>Open (GPL-3.0)",
    "text": "<g1></g1>Mã nguồn mở (GPL-3.0)"
-  },
-  "7c262f198bfdda86": {
-   "source": "Point at a video on a web page and a small tab appears at its top corner: MDM's logo and a green <g1>Download video</g1> part, an arrow for its list and <g2>✕</g2> to hide it on this video. It follows Windows' light or dark mode. As it appears, MDM looks the video up (when MDM is running), and the button then names the best quality it found (<g3>1080p</g3>, <g4>4K</g4>). Click it and that quality downloads at once, with only its progress window; MDM's main window stays where it is (with <g5>Do not start downloading, only add files to the queue</g5> on in Options, it goes in the queue instead). Clicking while MDM is still looking works too: it takes the best quality as soon as it is known. A video that plays a plain file (not a stream) needs no look-up: the button shows its picture size and downloads the file itself. When nothing could be looked up (MDM wasn't running, yt-dlp isn't installed, the page is a playlist, or you send downloads to another MDM), a click opens the <g6>Download video from a page</g6> window, which says why and offers what to do.",
-   "text": "Khi bạn di chuột qua một video trên trang web, một tab nhỏ sẽ xuất hiện ở góc trên cùng của video: logo của MDM và phần <g1>Tải xuống video</g1> màu xanh lá cây, một mũi tên cho danh sách của nó và <g2>✕</g2> để ẩn nó trên video này. Nó tuân theo chế độ sáng hoặc tối của Windows. Khi nó xuất hiện, MDM sẽ tìm kiếm video (khi MDM đang chạy), và nút đó sau đó sẽ hiển thị chất lượng tốt nhất mà nó tìm thấy (<g3>1080p</g3>, <g4>4K</g4>). Nhấp vào đó và chất lượng đó sẽ được tải xuống ngay lập tức, chỉ với cửa sổ tiến trình của nó; cửa sổ chính của MDM vẫn ở nguyên vị trí (với tùy chọn <g5>Không bắt đầu tải xuống, chỉ thêm tệp vào hàng đợi</g5> được bật trong Tùy chọn, nó sẽ được thêm vào hàng đợi thay thế). Nhấp khi MDM vẫn đang tìm kiếm cũng hoạt động: nó sẽ chọn chất lượng tốt nhất ngay khi biết được. Một video phát một tệp đơn giản (không phải luồng) không cần tìm kiếm: nút hiển thị kích thước hình ảnh của nó và tải xuống chính tệp đó. Khi không thể tìm kiếm được gì (MDM không chạy, yt-dlp chưa được cài đặt, trang là danh sách phát hoặc bạn gửi các lượt tải xuống đến một MDM khác), một cú nhấp sẽ mở cửa sổ <g6>Tải xuống video từ một trang</g6>, cửa sổ này sẽ cho biết lý do và đề xuất những việc cần làm."
   },
   "7c4ecfb6f966c30e": {
    "source": "Emerald",
@@ -9600,7 +9592,7 @@
   },
   "7d1f8c5f16b85637": {
    "source": "<g1>Contents</g1><g2>28 features, every one free · 1 coming with version 0.6.0</g2>",
-   "text": "<g1>Mục lục</g1><g2>28 tính năng, tất cả đều miễn phí · 1 tính năng sẽ có trong phiên bản 0.6.0</g2>"
+   "text": "<g1>Nội dung</g1><g2>28 tính năng, tất cả đều miễn phí · 1 tính năng sẽ có trong phiên bản 0.6.0</g2>"
   },
   "7d2368183a8b4aea": {
    "source": "How many times faster MDM finished, from command to finished file. The whisker is the 95% interval of the ratio; the scale is logarithmic.",
@@ -9732,7 +9724,7 @@
   },
   "7e5b9242c40a1e15": {
    "source": "How it differs from aria2",
-   "text": "Điểm khác biệt so với aria2"
+   "text": "Khác biệt với aria2 như thế nào"
   },
   "7e65341170033bf2": {
    "source": "The user guide and tutorials, this file, the benchmark data; the website makes the guide its help pages, which Help opens",
@@ -10150,6 +10142,10 @@
    "source": "In <g1>Downloads → Speed Limiter → Settings...</g1>, tick <g2>Limit all downloads together to</g2> and type a speed in KBytes/sec. However many files are downloading, together they stay under it. It works on its own: there is nothing else to turn on. About two thirds of your connection's speed is a good start.",
    "text": "Trong <g1>Tải xuống → Giới hạn tốc độ → Cài đặt...</g1>, đánh dấu <g2>Giới hạn tất cả các lượt tải xuống cùng nhau thành</g2> và nhập tốc độ tính bằng KB/giây. Dù có bao nhiêu tệp đang tải xuống, tổng tốc độ của chúng vẫn nằm dưới giới hạn đó. Nó tự hoạt động: không cần bật thêm gì khác. Khoảng hai phần ba tốc độ kết nối của bạn là một khởi đầu tốt."
   },
+  "830dbbb5f1e71ae2": {
+   "source": "Last updated 2026-11-30 · applies to the app, the browser extension and misterdownloadmanager.com",
+   "text": "Cập nhật lần cuối 30-11-2026 · áp dụng cho ứng dụng, tiện ích mở rộng trình duyệt và misterdownloadmanager.com"
+  },
   "830e6b2a6c422a1e": {
    "source": "The Download panels settings: the button on or off, its size, and the sites it never shows on",
    "text": "Cài đặt Bảng điều khiển tải xuống: bật hoặc tắt nút, kích thước của nó và các trang web mà nó không bao giờ hiển thị trên đó"
@@ -10478,6 +10474,10 @@
    "source": "<g1><x2/><x3/></g1><g4>3 stars:</g4><g5><g6></g6></g5><g7><x8/></g7><g9>Yours</g9>",
    "text": "<g1><x2/><x3/></g1><g4>3 sao:</g4><g5><g6></g6></g5><g7><x8/></g7><g9>Của bạn</g9>"
   },
+  "8737712c8c6ef5c4": {
+   "source": "Point at a video and a small <g1>Download video</g1> button appears just above it (or under it, when the page has no room above), so it never covers the picture. It opens MDM's <g2>Download video from a page</g2> window with the qualities on offer (see <g3>video downloads</g3>). On many pages it finds the video before it plays, from the stream address the page wrote for its player. It wears the page's own look, dark on a dark site and light on a light one, and switches when the site does. You can hide it on one video or one site, or turn it off in <g4>Options</g4>.",
+   "text": "Khi bạn trỏ chuột vào một video, một nút nhỏ <g1>Tải xuống video</g1> sẽ xuất hiện ngay phía trên (hoặc bên dưới, nếu trang không có đủ không gian phía trên), để không bao giờ che khuất hình ảnh. Nút này mở cửa sổ <g2>Tải xuống video từ một trang</g2> của MDM với các chất lượng có sẵn (xem <g3>tải xuống video</g3>). Trên nhiều trang, nó tìm thấy video trước khi phát, từ địa chỉ luồng mà trang đã viết cho trình phát của mình. Nút này mang giao diện của trang, màu tối trên trang tối và màu sáng trên trang sáng, và sẽ thay đổi khi trang thay đổi. Bạn có thể ẩn nó trên một video hoặc một trang web, hoặc tắt nó trong <g4>Tùy chọn</g4>."
+  },
   "874b7331989b01ca": {
    "source": "Can I bring my download list over from IDM? — Mister Download Manager",
    "text": "Tôi có thể chuyển danh sách tải xuống từ IDM sang được không? — Mister Download Manager"
@@ -10556,7 +10556,7 @@
   },
   "886265d0b60e8070": {
    "source": "<g1>How pairing proves who's who.</g1> The code is never sent over the network. Both MDMs run SPAKE2, a password-authenticated key exchange, over it: each side gets the same key only if it used the same code, and each proves it holds that key with a check over the whole exchange, which names the certificate the receiving MDM serves and the one the sending MDM saw. So someone else on the network who doesn't know the code gets one guess per try (and the tries are limited as for a typed code), and someone relaying between the two, with a certificate of its own, is found out: the check names the wrong certificate, and nothing is paired. Once paired, the sending MDM keeps the other's certificate and checks it on every connection: if it ever changes, nothing is sent and MDM says so; pair again only if you trust it. A device that moved to another address (a new DHCP lease) is found again on the network by itself, recognised by that certificate.",
-   "text": "<g1>Cách ghép nối chứng minh ai là ai.</g1> Mã không bao giờ được gửi qua mạng. Cả hai MDM đều chạy SPAKE2, một giao thức trao đổi khóa được xác thực bằng mật khẩu, qua đó: mỗi bên chỉ nhận được cùng một khóa nếu nó sử dụng cùng một mã, và mỗi bên chứng minh nó giữ khóa đó bằng một kiểm tra trên toàn bộ quá trình trao đổi, trong đó nêu tên chứng chỉ mà MDM nhận phục vụ và chứng chỉ mà MDM gửi đã thấy. Vì vậy, một người khác trên mạng không biết mã sẽ có một lần đoán cho mỗi lần thử (và số lần thử bị giới hạn như đối với mã được gõ), và một người chuyển tiếp giữa hai bên, với chứng chỉ riêng của mình, sẽ bị phát hiện: kiểm tra nêu tên chứng chỉ sai, và không có gì được ghép nối. Sau khi ghép nối, MDM gửi giữ chứng chỉ của bên kia và kiểm tra nó trên mỗi kết nối: nếu nó thay đổi, không có gì được gửi và MDM sẽ thông báo; chỉ ghép nối lại nếu bạn tin tưởng nó. Một thiết bị đã chuyển sang địa chỉ khác (một thuê bao DHCP mới) sẽ tự động được tìm thấy lại trên mạng, được nhận dạng bằng chứng chỉ đó."
+   "text": "<g1>Cách ghép nối chứng minh ai là ai.</g1> Mã không bao giờ được gửi qua mạng. Cả hai MDM đều chạy SPAKE2, một trao đổi khóa được xác thực bằng mật khẩu, qua mạng: mỗi bên chỉ nhận được cùng một khóa nếu nó sử dụng cùng một mã, và mỗi bên chứng minh nó giữ khóa đó bằng một kiểm tra trên toàn bộ quá trình trao đổi, trong đó nêu tên chứng chỉ mà MDM nhận phục vụ và chứng chỉ mà MDM gửi đã thấy. Vì vậy, người khác trên mạng không biết mã sẽ có một lần đoán cho mỗi lần thử (và số lần thử bị giới hạn như đối với mã được gõ), và người chuyển tiếp giữa hai bên, với chứng chỉ riêng của mình, sẽ bị phát hiện: kiểm tra nêu tên chứng chỉ sai, và không có gì được ghép nối. Sau khi ghép nối, MDM gửi giữ chứng chỉ của bên kia và kiểm tra nó trên mỗi kết nối: nếu nó thay đổi, không có gì được gửi và MDM sẽ thông báo; chỉ ghép nối lại nếu bạn tin tưởng nó. Một thiết bị đã chuyển sang địa chỉ khác (một thuê bao DHCP mới) sẽ tự động được tìm thấy lại trên mạng, được nhận dạng bằng chứng chỉ đó."
   },
   "887417a3d46d42f9": {
    "source": "The same list is in MDM under <g1>Help → Keyboard shortcuts</g1>, and the menus show each command's keys beside it. On a Mac, <g2>⌘</g2> (Command) takes the place of <g3>Ctrl</g3>: <g4>⌘N</g4> adds a download.",
@@ -10632,7 +10632,7 @@
   },
   "8920490294bbbe4c": {
    "source": "A download's folder, name, connections and speed limit; changing its connections takes effect at its next start, its speed limit at once.",
-   "text": "Thư mục, tên, kết nối và giới hạn tốc độ của một lượt tải xuống; thay đổi kết nối sẽ có hiệu lực ở lần bắt đầu tiếp theo, giới hạn tốc độ có hiệu lực ngay lập tức."
+   "text": "Thư mục, tên, số kết nối và giới hạn tốc độ của một lượt tải xuống; thay đổi số kết nối sẽ có hiệu lực ở lần bắt đầu tiếp theo, giới hạn tốc độ có hiệu lực ngay lập tức."
   },
   "894d2bebd4ddcc38": {
    "source": "Or tick <g1>Exit Mister Download Manager when done</g1>.",
@@ -10864,7 +10864,7 @@
   },
   "8c53b522ef0ea7b8": {
    "source": "A paused download's bar on the phone",
-   "text": "Thanh của lượt tải xuống bị tạm dừng trên điện thoại"
+   "text": "Thanh của lượt tải xuống đã tạm dừng trên điện thoại"
   },
   "8c6583c8229f13c3": {
    "source": "Downloads and torrents in one app, stable on Android",
@@ -11132,7 +11132,7 @@
   },
   "8fde967b5a46f048": {
    "source": "A go action's face (Start download, Add link): MDM's green",
-   "text": "Mặt của hành động bắt đầu (Bắt đầu tải xuống, Thêm liên kết): màu xanh lá cây của MDM"
+   "text": "Mặt của hành động “đi” (Bắt đầu tải xuống, Thêm liên kết): màu xanh lá của MDM"
   },
   "8fe7cc9878663c27": {
    "source": "To watch a video while it downloads, tick <g1>Download in order</g1> (see <g2>Download in order</g2>).",
@@ -11152,7 +11152,7 @@
   },
   "90428b566bb68fff": {
    "source": "A pairing link's <x1/> (the QR code) gives the pin before the first connection. A token from this pairing is another MDM's: <x2/>, <x3/>, <x4/> and <x5/> only (<x6/> elsewhere); a browser's token (<x7/>) keeps the page's routes and adds an address alone.",
-   "text": "Một liên kết ghép nối <x1/> (mã QR) cung cấp mã pin trước kết nối đầu tiên. Một token từ ghép nối này là của một MDM khác: <x2/>, <x3/>, <x4/> và <x5/> chỉ (<x6/> ở nơi khác); token của trình duyệt (<x7/>) giữ các tuyến đường của trang và chỉ thêm một địa chỉ."
+   "text": "Một liên kết ghép nối <x1/> (mã QR) cung cấp mã pin trước kết nối đầu tiên. Một mã thông báo từ ghép nối này là của một MDM khác: <x2/>, <x3/>, <x4/> và <x5/> chỉ (<x6/> ở nơi khác); mã thông báo của trình duyệt (<x7/>) giữ các tuyến đường của trang và tự thêm một địa chỉ."
   },
   "9043acfd376ea96d": {
    "source": "Corner radius of egui's own widgets",
@@ -11160,7 +11160,7 @@
   },
   "904debe3867eee16": {
    "source": "When the video's sound comes in several languages, choose one in <g1>Sound</g1> (see <g2>The sound's language</g2>). Choose <g3>Subtitles</g3> if you want them (see below). <g4>Embed chapters</g4> is ticked: see <g5>Chapters</g5>. To keep only a stretch of it, tick <g6>Only a part</g6>: see <g7>Download only a part</g7>. For a sound alone, <g8>Put the video's thumbnail in the audio file as its cover</g8> is ticked: see <g9>A cover for the sound</g9>.",
-   "text": "Khi âm thanh của video có nhiều ngôn ngữ, hãy chọn một ngôn ngữ trong <g1>Âm thanh</g1> (xem <g2>Ngôn ngữ của âm thanh</g2>). Chọn <g3>Phụ đề</g3> nếu bạn muốn (xem bên dưới). <g4>Nhúng chương</g4> được chọn: xem <g5>Chương</g5>. Để chỉ giữ một phần của video, hãy chọn <g6>Chỉ một phần</g6>: xem <g7>Chỉ tải xuống một phần</g7>. Đối với chỉ âm thanh, <g8>Đặt hình thu nhỏ của video vào tệp âm thanh làm ảnh bìa</g8> được chọn: xem <g9>Ảnh bìa cho âm thanh</g9>."
+   "text": "Khi âm thanh của video có nhiều ngôn ngữ, hãy chọn một ngôn ngữ trong <g1>Âm thanh</g1> (xem <g2>Ngôn ngữ của âm thanh</g2>). Chọn <g3>Phụ đề</g3> nếu bạn muốn (xem bên dưới). <g4>Nhúng chương</g4> được chọn: xem <g5>Chương</g5>. Để chỉ giữ một phần, hãy chọn <g6>Chỉ một phần</g6>: xem <g7>Chỉ tải xuống một phần</g7>. Đối với chỉ âm thanh, <g8>Đặt hình thu nhỏ của video vào tệp âm thanh làm ảnh bìa</g8> được chọn: xem <g9>Ảnh bìa cho âm thanh</g9>."
   },
   "906a0cbc955706d5": {
    "source": "Not yet",
@@ -11288,7 +11288,7 @@
   },
   "92055d4da1d101c5": {
    "source": "<x1/> people who sent a pull request, reported a problem or joined a conversation on GitHub. <g2>Meet them all</g2>",
-   "text": "<x1/> những người đã gửi yêu cầu kéo, báo cáo sự cố hoặc tham gia thảo luận trên GitHub. <g2>Gặp gỡ tất cả</g2>"
+   "text": "<x1/> những người đã gửi pull request, báo cáo sự cố hoặc tham gia thảo luận trên GitHub. <g2>Gặp gỡ tất cả</g2>"
   },
   "92078a4a178bf949": {
    "source": "A title bar MDM draws, while its window isn't the active one (transparent: as when active)",
@@ -11356,7 +11356,7 @@
   },
   "92e7e76684e53831": {
    "source": "A sound saved alone has no picture, so music players show an empty square. With <g1>Put the video's thumbnail in the audio file as its cover</g1> ticked in <g2>Download video</g2> (under <g3>Embed chapters</g3>), the picture the site shows for that video becomes the file's cover once it is saved.",
-   "text": "Một âm thanh được lưu riêng không có hình ảnh, vì vậy các trình phát nhạc hiển thị một ô trống. Với <g1>Đặt hình thu nhỏ của video vào tệp âm thanh làm ảnh bìa</g1> được chọn trong <g2>Tải xuống video</g2> (dưới <g3>Nhúng chương</g3>), hình ảnh mà trang web hiển thị cho video đó sẽ trở thành ảnh bìa của tệp sau khi được lưu."
+   "text": "Một âm thanh được lưu riêng không có hình ảnh, vì vậy trình phát nhạc hiển thị một ô vuông trống. Với tùy chọn <g1>Đặt hình thu nhỏ của video vào tệp âm thanh làm ảnh bìa</g1> được chọn trong <g2>Tải xuống video</g2> (dưới <g3>Nhúng chương</g3>), hình ảnh mà trang web hiển thị cho video đó sẽ trở thành ảnh bìa của tệp sau khi được lưu."
   },
   "92f5cb69284697ba": {
    "source": "The new address has to point at the same file. If it doesn't, MDM stops with <g1>the file changed on the server</g1>.",
@@ -11602,6 +11602,10 @@
    "source": "The proxy's password moves to the system's keychain: Windows Credential Manager, the keyring on Linux, the macOS keychain.",
    "text": "Mật khẩu của proxy được chuyển đến chuỗi khóa của hệ thống: Trình quản lý thông tin xác thực của Windows, keyring trên Linux, chuỗi khóa macOS."
   },
+  "95c236e7f6a2de15": {
+   "source": "Point at a video on a web page and a small tab appears just outside it, above its top right corner (top left in a right-to-left language), so it never covers the picture: MDM's logo and a green <g1>Download video</g1> part, an arrow for its list and <g2>✕</g2> to hide it on this video. It wears the page's own look: dark on a dark site and light on a light one, whatever the system's setting (from what the page declares, else the colour behind the video; the system's light or dark mode only when the page says nothing), and it switches with the site's own theme switch. Its menu follows it. As it appears, MDM looks the video up (when MDM is running), and the button then names the best quality it found (<g3>1080p</g3>, <g4>4K</g4>). Click it and that quality downloads at once, with only its progress window; MDM's main window stays where it is (with <g5>Do not start downloading, only add files to the queue</g5> on in Options, it goes in the queue instead). Clicking while MDM is still looking works too: it takes the best quality as soon as it is known. A video that plays a plain file (not a stream) needs no look-up: the button shows its picture size and downloads the file itself. When nothing could be looked up (MDM wasn't running, yt-dlp isn't installed, the page is a playlist, or you send downloads to another MDM), a click opens the <g6>Download video from a page</g6> window, which says why and offers what to do.",
+   "text": "Khi bạn di chuyển con trỏ chuột qua một video trên trang web, một tab nhỏ sẽ xuất hiện ngay bên ngoài video, phía trên góc phải trên cùng (góc trái trên cùng trong ngôn ngữ đọc từ phải sang trái), để không bao giờ che khuất hình ảnh: đó là logo của MDM và phần <g1>Tải xuống video</g1> màu xanh lá cây, một mũi tên cho danh sách của nó và <g2>✕</g2> để ẩn nó trên video này. Nó mang giao diện của trang web: tối trên trang tối và sáng trên trang sáng, bất kể cài đặt hệ thống (từ những gì trang web khai báo, nếu không thì màu nền phía sau video; chế độ sáng hoặc tối của hệ thống chỉ khi trang web không nói gì), và nó sẽ chuyển đổi theo chủ đề của trang web. Menu của nó đi theo nó. Khi nó xuất hiện, MDM sẽ tìm kiếm video (khi MDM đang chạy), và nút đó sẽ hiển thị chất lượng tốt nhất mà nó tìm thấy (<g3>1080p</g3>, <g4>4K</g4>). Nhấp vào đó và chất lượng đó sẽ được tải xuống ngay lập tức, chỉ với cửa sổ tiến trình của nó; cửa sổ chính của MDM vẫn ở nguyên vị trí (với tùy chọn <g5>Không bắt đầu tải xuống, chỉ thêm tệp vào hàng đợi</g5> được bật trong Tùy chọn, nó sẽ được thêm vào hàng đợi thay thế). Nhấp chuột khi MDM vẫn đang tìm kiếm cũng hoạt động: nó sẽ chọn chất lượng tốt nhất ngay khi biết được. Một video phát một tệp đơn giản (không phải luồng) không cần tìm kiếm: nút sẽ hiển thị kích thước hình ảnh và tải xuống chính tệp đó. Khi không thể tìm kiếm được gì (MDM không chạy, yt-dlp chưa được cài đặt, trang là danh sách phát hoặc bạn gửi tải xuống đến một MDM khác), một cú nhấp chuột sẽ mở cửa sổ <g6>Tải xuống video từ một trang</g6>, cửa sổ này sẽ giải thích lý do và đề xuất các hành động cần làm."
+  },
   "95cd68fe730a5e09": {
    "source": "And on the other desktops it was checked on:",
    "text": "Và trên các máy tính để bàn khác đã được kiểm tra:"
@@ -11716,7 +11720,7 @@
   },
   "96bd80fde39b1ea5": {
    "source": "<g1>The Play edition</g1> answers <x2/> and refuses YouTube's addresses at <x3/>, as the app's own gate does for addresses typed or shared on the phone; files handed over are what it receives instead.",
-   "text": "<g1>Phiên bản Play</g1> trả lời <x2/> và từ chối các địa chỉ của YouTube tại <x3/>, như cổng riêng của ứng dụng làm đối với các địa chỉ được nhập hoặc chia sẻ trên điện thoại; các tệp được chuyển giao là những gì nó nhận được thay thế."
+   "text": "<g1>Phiên bản Play</g1> trả lời <x2/> và từ chối các địa chỉ YouTube tại <x3/>, giống như cổng riêng của ứng dụng làm đối với các địa chỉ được nhập hoặc chia sẻ trên điện thoại; các tệp được chuyển giao là những gì nó nhận được thay thế."
   },
   "96ceaf273cda2fb2": {
    "source": "The official places to get it:",
@@ -12172,7 +12176,7 @@
   },
   "9c3e0236fc4eb7ef": {
    "source": "If the graphics card is reset while MDM runs (a driver update, or a driver that resets by itself, as some older Radeon cards' do with Direct3D 12), MDM starts again by itself. Lost twice in 10 minutes, it goes back to OpenGL, and <g1>View → Draw with</g1> says why. If the card isn't back yet when MDM starts again, that start draws another way (OpenGL, or WARP), and the next start tries the card again.",
-   "text": "Nếu card đồ họa bị đặt lại khi MDM đang chạy (cập nhật driver, hoặc driver tự đặt lại như một số card Radeon cũ với Direct3D 12), MDM sẽ tự khởi động lại. Nếu bị mất hai lần trong 10 phút, MDM sẽ chuyển về OpenGL, và <g1>Xem → Vẽ bằng</g1> sẽ giải thích lý do. Nếu card chưa hoạt động trở lại khi MDM khởi động lại, lần khởi động đó sẽ vẽ bằng cách khác (OpenGL, hoặc WARP), và lần khởi động tiếp theo sẽ thử lại card đồ họa."
+   "text": "Nếu card đồ họa bị đặt lại khi MDM đang chạy (do cập nhật trình điều khiển, hoặc trình điều khiển tự đặt lại như một số card Radeon cũ với Direct3D 12), MDM sẽ tự khởi động lại. Nếu bị mất hai lần trong 10 phút, nó sẽ chuyển về OpenGL, và <g1>Xem → Vẽ bằng</g1> sẽ giải thích lý do. Nếu card chưa hoạt động trở lại khi MDM khởi động lại, lần khởi động đó sẽ vẽ bằng cách khác (OpenGL, hoặc WARP), và lần khởi động tiếp theo sẽ thử lại card."
   },
   "9c4861e08c9b1cf2": {
    "source": "Download manager command line and automation API",
@@ -12244,7 +12248,7 @@
   },
   "9d379caad2efbf52": {
    "source": "aria2's RPC for AriaNg and aria2's other programs: <x1/> (off by default, <g2>how</g2>)",
-   "text": "RPC của aria2 cho AriaNg và các chương trình khác của aria2: <x1/> (tắt theo mặc định, <g2>cách thực hiện</g2>)"
+   "text": "RPC của aria2 cho AriaNg và các chương trình khác của aria2: <x1/> (mặc định tắt, <g2>cách thực hiện</g2>)"
   },
   "9d58761b3eb880a9": {
    "source": "Luna",
@@ -12253,10 +12257,6 @@
   "9d5b2429780e94aa": {
    "source": "Latest",
    "text": "Mới nhất"
-  },
-  "9d68b46f0b3fadeb": {
-   "source": "<g1>Move it</g1>: drag it by its dots to any spot over the video, to another corner or edge, or outside the player, above, under or beside it (for a site that covers its player or draws its own controls where the button would be); near an edge or outside, the edge and the spots it snaps to (the corners and the middle) show. Outside the player it stays inside on that edge when the window has no room there (a player at the top of the window, full screen). It stays where you put it on that site; the menu's <g2>Put the button back in its corner</g2> brings it back, and the add-on's popup has <g3>Settings → Download button over videos → Reset</g3> for every site (its filters too).",
-   "text": "<g1>Di chuyển nó</g1>: kéo nó bằng các chấm của nó đến bất kỳ vị trí nào trên video, đến một góc hoặc cạnh khác, hoặc ra ngoài trình phát, phía trên, phía dưới hoặc bên cạnh nó (đối với một trang web che trình phát của nó hoặc vẽ các điều khiển riêng ở vị trí nút sẽ ở); gần một cạnh hoặc bên ngoài, cạnh và các điểm nó bám vào (các góc và giữa) sẽ hiển thị. Bên ngoài trình phát, nó vẫn ở bên trong trên cạnh đó khi cửa sổ không có chỗ ở đó (trình phát ở đầu cửa sổ, toàn màn hình). Nó vẫn ở vị trí bạn đặt trên trang web đó; <g2>Đặt lại nút về vị trí cũ</g2> trong menu sẽ đưa nó trở lại, và cửa sổ bật lên của tiện ích bổ sung có <g3>Cài đặt → Nút tải xuống trên video → Đặt lại</g3> cho mọi trang web (cả bộ lọc của nó)."
   },
   "9d98aff073986aca": {
    "source": "Options → Archives",
@@ -12280,7 +12280,7 @@
   },
   "9dc2267dbe05fb45": {
    "source": "<g1>The Google Play edition</g1> of the Android app doesn't download from YouTube, whoever sends the address: such an add is refused.",
-   "text": "<g1>Phiên bản Google Play</g1> của ứng dụng Android không tải xuống từ YouTube, dù ai gửi địa chỉ: địa chỉ đó bị từ chối."
+   "text": "<g1>Phiên bản Google Play</g1> của ứng dụng Android không tải xuống từ YouTube, bất kể ai gửi địa chỉ: liên kết đó bị từ chối."
   },
   "9dd2cffc726c6f48": {
    "source": "Headless downloads with progress (<x1/>, <x2/>), videos, torrents and the automation API's commands: a library the app's program runs (<x3/>), and <x4/>, a small launcher that starts it with the same arguments, terminal and exit code",
@@ -12700,7 +12700,7 @@
   },
   "a2b068e202a6701d": {
    "source": "<g1>Only downloads</g1>: a paired device lists, adds, pauses, starts and removes downloads, hands over finished files (into the category's folder, under a name of their own, never over another file), and starts and stops queues. It can't change settings, open windows on the computer, or see folders (the list it gets has no paths).",
-   "text": "<g1>Chỉ tải xuống</g1>: một thiết bị đã ghép nối liệt kê, thêm, tạm dừng, bắt đầu và xóa các lượt tải xuống, chuyển giao các tệp đã hoàn tất (vào thư mục của danh mục, dưới một tên riêng của chúng, không bao giờ ghi đè lên tệp khác), và bắt đầu và dừng hàng đợi. Nó không thể thay đổi cài đặt, mở cửa sổ trên máy tính, hoặc xem thư mục (danh sách nó nhận được không có đường dẫn)."
+   "text": "<g1>Chỉ tải xuống</g1>: một thiết bị đã ghép nối liệt kê, thêm, tạm dừng, bắt đầu và xóa các lượt tải xuống, chuyển giao các tệp đã hoàn tất (vào thư mục của danh mục, dưới tên riêng của chúng, không bao giờ ghi đè lên tệp khác), và bắt đầu và dừng hàng đợi. Nó không thể thay đổi cài đặt, mở cửa sổ trên máy tính hoặc xem thư mục (danh sách nó nhận được không có đường dẫn)."
   },
   "a2bc0741291e5a76": {
    "source": "A freeze report will say whether MDM's window ran all along (a loop), waited (on a lock, the disk or the network), or hardly ran at all. That last kind usually means a computer too busy to run MDM, most likely not a bug in MDM, and those reports share one signature so they find one issue instead of many. macOS doesn't measure this yet. The window's title will be in MDM's language too, and the report will keep its own lines in every language, left to right in Arabic and Persian.",
@@ -12748,7 +12748,7 @@
   },
   "a3764a42ac129112": {
    "source": "Over a WebSocket, MDM sends aria2's notifications: <x1/>, <x2/>, <x3/>, <x4/>, <x5/> and <x6/> (a torrent that finished and goes on sharing), within a second of the change.",
-   "text": "Qua WebSocket, MDM gửi các thông báo của aria2: <x1/>, <x2/>, <x3/>, <x4/>, <x5/> và <x6/> (một torrent đã hoàn tất và tiếp tục chia sẻ), trong vòng một giây kể từ khi thay đổi."
+   "text": "Qua một WebSocket, MDM gửi các thông báo của aria2: <x1/>, <x2/>, <x3/>, <x4/>, <x5/> và <x6/> (một torrent đã hoàn tất và tiếp tục chia sẻ), trong vòng một giây kể từ khi thay đổi."
   },
   "a38402946943e3ca": {
    "source": "<g1>Report a bug</g1><g2>Something broken or odd? Tell us what you saw.</g2>",
@@ -12796,7 +12796,7 @@
   },
   "a406494affc5416c": {
    "source": "<g1>Computer → phone:</g1> the phone's remote control listens while the app's download service runs; its <g2>Pair a device...</g2> shows the code, typed on the computer. Android may stop a background app's network: the computer then says the device doesn't answer.",
-   "text": "<g1>Máy tính → điện thoại:</g1> điều khiển từ xa của điện thoại lắng nghe trong khi dịch vụ tải xuống của ứng dụng đang chạy; <g2>Ghép nối thiết bị...</g2> của nó hiển thị mã, được nhập trên máy tính. Android có thể dừng mạng của một ứng dụng chạy nền: máy tính sau đó sẽ báo thiết bị không trả lời."
+   "text": "<g1>Máy tính → điện thoại:</g1> điều khiển từ xa của điện thoại lắng nghe trong khi dịch vụ tải xuống của ứng dụng đang chạy; <g2>Ghép nối thiết bị...</g2> của nó hiển thị mã, được nhập trên máy tính. Android có thể dừng mạng của ứng dụng chạy nền: máy tính sau đó sẽ báo thiết bị không trả lời."
   },
   "a40812e719ece398": {
    "source": "Your rating",
@@ -12928,7 +12928,7 @@
   },
   "a55b106a39cbd484": {
    "source": "<g1>Send to device</g1>: discovery only lists devices, sending needs a pairing, the paired device's certificate is pinned when paired, and only local network addresses (and this computer's) are paired with or sent to, never through a proxy.",
-   "text": "<g1>Gửi đến thiết bị</g1>: khám phá chỉ liệt kê thiết bị, việc gửi cần một ghép nối, chứng chỉ của thiết bị đã ghép nối được ghim khi ghép nối, và chỉ các địa chỉ mạng cục bộ (và của máy tính này) được ghép nối hoặc gửi đến, không bao giờ thông qua proxy."
+   "text": "<g1>Gửi đến thiết bị</g1>: việc khám phá chỉ liệt kê các thiết bị, việc gửi cần một ghép nối, chứng chỉ của thiết bị đã ghép nối được ghim khi ghép nối, và chỉ các địa chỉ mạng cục bộ (và của máy tính này) được ghép nối hoặc gửi đến, không bao giờ thông qua proxy."
   },
   "a55c59b0ebf8abf9": {
    "source": "<g1>Set file creation date as provided by the server</g1> — give finished files the date the server reports, not the date you downloaded them.",
@@ -12964,7 +12964,7 @@
   },
   "a5c90d8db416439c": {
    "source": "<g1>A video</g1> (and an image gallery) is downloaded here first, then its file is sent: the other device doesn't need yt-dlp.",
-   "text": "<g1>Một video</g1> (và một thư viện hình ảnh) được tải xuống ở đây trước, sau đó tệp của nó được gửi: thiết bị kia không cần yt-dlp."
+   "text": "<g1>Một video</g1> (và một thư viện ảnh) được tải xuống ở đây trước, sau đó tệp của nó được gửi: thiết bị kia không cần yt-dlp."
   },
   "a5cb66e2ebdfd80c": {
    "source": "Right-click, or the button over a video",
@@ -13192,7 +13192,7 @@
   },
   "a8bcdeee522edca9": {
    "source": "Its number of connections (the smaller of the two), within MDM's limit (32, or 128 when Options allow more).",
-   "text": "Số lượng kết nối của nó (số nhỏ hơn trong hai số), trong giới hạn của MDM (32, hoặc 128 khi Tùy chọn cho phép nhiều hơn)."
+   "text": "Số kết nối của nó (số nhỏ hơn trong hai số), trong giới hạn của MDM (32, hoặc 128 khi Tùy chọn cho phép nhiều hơn)."
   },
   "a8c0d394645445a0": {
    "source": "MDM fetches only each file's own bytes, unpacks it, and checks it against the checksum (CRC-32) and size the archive gives for it. A file that doesn't match is not kept, and the download says so.",
@@ -13248,7 +13248,7 @@
   },
   "a9b057138b319d38": {
    "source": "While its remote control listens on a local network address, MDM announces itself there with DNS-SD (multicast DNS, the service <x1/>), with its name and an id that changes each time MDM starts, so the others can list it without anyone typing an address and nobody can follow it from one day to the next. Looking for devices goes on while <g2>Send to devices...</g2> is open, and stops a minute after; nothing about discovery listens on the network otherwise. <g3>Found on this network</g3> only lists: pairing still needs the code the device shows, and an announcement is never trusted for anything else. Some networks (guest Wi-Fi, some office networks) block multicast: type the address there (<g4>Options → Remote</g4> on the other device shows it).",
-   "text": "Trong khi điều khiển từ xa của nó lắng nghe trên một địa chỉ mạng cục bộ, MDM tự thông báo ở đó bằng DNS-SD (multicast DNS, dịch vụ <x1/>), với tên của nó và một id thay đổi mỗi khi MDM khởi động, để những người khác có thể liệt kê nó mà không cần ai nhập địa chỉ và không ai có thể theo dõi nó từ ngày này sang ngày khác. Việc tìm kiếm thiết bị diễn ra trong khi <g2>Gửi đến thiết bị...</g2> đang mở, và dừng lại một phút sau đó; không có gì liên quan đến khám phá lắng nghe trên mạng nếu không. <g3>Tìm thấy trên mạng này</g3> chỉ liệt kê: việc ghép nối vẫn cần mã mà thiết bị hiển thị, và một thông báo không bao giờ được tin cậy cho bất cứ điều gì khác. Một số mạng (Wi-Fi khách, một số mạng văn phòng) chặn multicast: nhập địa chỉ ở đó (<g4>Tùy chọn → Điều khiển từ xa</g4> trên thiết bị kia sẽ hiển thị nó)."
+   "text": "Trong khi điều khiển từ xa của nó lắng nghe trên một địa chỉ mạng cục bộ, MDM tự thông báo ở đó bằng DNS-SD (multicast DNS, dịch vụ <x1/>), với tên của nó và một ID thay đổi mỗi khi MDM khởi động, để các thiết bị khác có thể liệt kê nó mà không cần ai nhập địa chỉ và không ai có thể theo dõi nó từ ngày này sang ngày khác. Việc tìm kiếm thiết bị tiếp tục trong khi <g2>Gửi đến thiết bị...</g2> đang mở, và dừng lại một phút sau đó; không có gì liên quan đến việc khám phá lắng nghe trên mạng nếu không. <g3>Tìm thấy trên mạng này</g3> chỉ liệt kê: việc ghép nối vẫn cần mã mà thiết bị hiển thị, và một thông báo không bao giờ được tin cậy cho bất kỳ điều gì khác. Một số mạng (Wi-Fi khách, một số mạng văn phòng) chặn multicast: nhập địa chỉ ở đó (<g4>Tùy chọn → Điều khiển từ xa</g4> trên thiết bị kia sẽ hiển thị nó)."
   },
   "a9b764a74de896a3": {
    "source": "Finding devices on the network",
@@ -13616,7 +13616,7 @@
   },
   "ae40cabff424dbc3": {
    "source": "<g1>Unpairing:</g1> select the device in <g2>Send to devices...</g2> and click <g3>Remove</g3>: it is unpaired on both sides (on the other one as soon as it answers). On the other device, removing this computer from its <g4>Paired devices</g4> does the same: the next send says it was unpaired, and it leaves the list.",
-   "text": "<g1>Hủy ghép nối:</g1> chọn thiết bị trong <g2>Gửi đến thiết bị...</g2> và nhấp <g3>Xóa</g3>: nó được hủy ghép nối ở cả hai bên (ở bên kia ngay khi nó trả lời). Trên thiết bị kia, việc xóa máy tính này khỏi <g4>Thiết bị đã ghép nối</g4> của nó cũng làm tương tự: lần gửi tiếp theo sẽ nói rằng nó đã bị hủy ghép nối, và nó rời khỏi danh sách."
+   "text": "<g1>Hủy ghép nối:</g1> chọn thiết bị trong <g2>Gửi đến thiết bị...</g2> và nhấp <g3>Xóa</g3>: nó sẽ bị hủy ghép nối ở cả hai bên (ở bên kia ngay khi nó trả lời). Trên thiết bị kia, việc xóa máy tính này khỏi <g4>Thiết bị đã ghép nối</g4> của nó cũng làm tương tự: lần gửi tiếp theo sẽ thông báo rằng nó đã bị hủy ghép nối, và nó rời khỏi danh sách."
   },
   "ae55fbed6cc1702a": {
    "source": "<g1>docker/compose.yml</g1> does the same with Docker Compose.",
@@ -13744,7 +13744,7 @@
   },
   "afa3b9d2b52747a2": {
    "source": "The phone's bars, cards and lists",
-   "text": "Các thanh, thẻ và danh sách của điện thoại"
+   "text": "Các thanh, thẻ và danh sách trên điện thoại"
   },
   "afac950b4d9222c1": {
    "source": "Motrix",
@@ -13832,7 +13832,7 @@
   },
   "b0e2b5364539b188": {
    "source": "<g1>Each file as a single Drive file.</g1> Every file downloads the way a Drive file's own link does (<g2>Google Drive links</g2>): from Google's own servers, through MDM's connections, speed limits and proxy, past the <g3>can't scan this file for viruses</g3> page as <g4>Download anyway</g4> does. When Drive refuses one (too many downloads lately, a sign-in needed, no access), that file says so in its row, and the others go on.",
-   "text": "<g1>Mỗi tệp là một tệp Drive riêng lẻ.</g1> Mỗi tệp được tải xuống theo cách liên kết của chính tệp Drive đó (<g2>Liên kết Google Drive</g2>): từ máy chủ của Google, thông qua các kết nối, giới hạn tốc độ và proxy của MDM, vượt qua trang <g3>không thể quét tệp này để tìm virus</g3> như <g4>Vẫn tải xuống</g4> làm. Khi Drive từ chối một tệp (quá nhiều lượt tải xuống gần đây, cần đăng nhập, không có quyền truy cập), tệp đó sẽ hiển thị thông báo trong hàng của nó, và các tệp khác vẫn tiếp tục."
+   "text": "<g1>Mỗi tệp là một tệp Drive riêng lẻ.</g1> Mỗi tệp được tải xuống theo cách liên kết của tệp Drive riêng lẻ (<g2>Liên kết Google Drive</g2>): từ các máy chủ của Google, thông qua các kết nối, giới hạn tốc độ và proxy của MDM, vượt qua trang <g3>không thể quét tệp này để tìm vi-rút</g3> như <g4>Vẫn tải xuống</g4> làm. Khi Drive từ chối một tệp (quá nhiều lượt tải xuống gần đây, cần đăng nhập, không có quyền truy cập), tệp đó sẽ hiển thị thông báo trong hàng của nó, và các tệp khác vẫn tiếp tục."
   },
   "b0e63b6f1d0bd265": {
    "source": "Adds a <x1/> file (Base64), up to 10 MB.",
@@ -14240,7 +14240,7 @@
   },
   "b55250e8c160cdc9": {
    "source": "web pages of other sites may call it (AriaNg in a browser tab), with the secret",
-   "text": "các trang web khác có thể gọi nó (AriaNg trong một tab trình duyệt), với mật khẩu"
+   "text": "các trang web khác có thể gọi nó (AriaNg trong tab trình duyệt), kèm theo mật khẩu"
   },
   "b554ac9fec63fa6a": {
    "source": "<g1><x2/></g1> — corner radii, border widths, font sizes and row heights, in pixels.",
@@ -14388,7 +14388,7 @@
   },
   "b764b9ffc7008f2e": {
    "source": "The list's <g1>Save To</g1> column shows the folder each download is saved in, so a file you sent somewhere else is easy to spot. Click its title, or choose <g2>View → Arrange files → By Save Path</g2>, to sort the list by folder. An optional <g3>Download duration</g3> column (hidden by default) shows how long each download was actively running (<x4/> or <x5/>, excluding pauses and torrent seeding) and sorts by clicking its title. Like every column, right-click any column title to show or hide it, and drag it where you want it. <g6>Columns...</g6> in that menu (or <g7>View → Customize URL List...</g7>) opens a window to choose them all and their order at once, from the keyboard too.",
-   "text": "Cột <g1>Lưu vào</g1> của danh sách hiển thị thư mục mà mỗi bản tải xuống được lưu, giúp bạn dễ dàng tìm thấy tệp đã gửi đến nơi khác. Nhấp vào tiêu đề cột, hoặc chọn <g2>Xem → Sắp xếp tệp → Theo đường dẫn lưu</g2>, để sắp xếp danh sách theo thư mục. Cột <g3>Thời lượng tải xuống</g3> tùy chọn (mặc định bị ẩn) hiển thị thời gian mỗi bản tải xuống đã chạy tích cực (<x4/> hoặc <x5/>, không bao gồm tạm dừng và chia sẻ torrent) và sắp xếp bằng cách nhấp vào tiêu đề cột. Giống như mọi cột, nhấp chuột phải vào bất kỳ tiêu đề cột nào để hiển thị hoặc ẩn nó, và kéo nó đến vị trí bạn muốn. <g6>Cột...</g6> trong menu đó (hoặc <g7>Xem → Tùy chỉnh Danh sách URL...</g7>) mở một cửa sổ để chọn tất cả các cột và thứ tự của chúng cùng một lúc, kể cả từ bàn phím."
+   "text": "Cột <g1>Lưu vào</g1> của danh sách hiển thị thư mục mà mỗi lượt tải xuống được lưu, giúp bạn dễ dàng tìm thấy tệp đã gửi đến nơi khác. Nhấp vào tiêu đề cột, hoặc chọn <g2>Xem → Sắp xếp tệp → Theo đường dẫn lưu</g2>, để sắp xếp danh sách theo thư mục. Một cột tùy chọn <g3>Thời lượng tải xuống</g3> (mặc định ẩn) hiển thị thời gian mỗi lượt tải xuống hoạt động (<x4/> hoặc <x5/>, không bao gồm tạm dừng và chia sẻ torrent) và sắp xếp bằng cách nhấp vào tiêu đề. Giống như mọi cột, nhấp chuột phải vào tiêu đề bất kỳ để hiển thị hoặc ẩn, và kéo đến vị trí bạn muốn. <g6>Cột...</g6> trong menu đó (hoặc <g7>Xem → Tùy chỉnh Danh sách URL...</g7>) mở một cửa sổ để chọn tất cả các cột và thứ tự của chúng cùng lúc, kể cả bằng bàn phím."
   },
   "b774439cca0b2a3c": {
    "source": "Bullets, ticks and submenu arrows",
@@ -14508,7 +14508,7 @@
   },
   "b8eeaf0bdd2d28e3": {
    "source": "From then on, <g1>Send to ▸</g1> lists it.",
-   "text": "Từ đó trở đi, <g1>Gửi đến ▸</g1> sẽ liệt kê nó."
+   "text": "Từ đó trở đi, <g1>Gửi đến ▸</g1> sẽ liệt kê thiết bị đó."
   },
   "b8f02e407877374a": {
    "source": "The Android app's side comes next, on the same code: the phone runs this same remote control.",
@@ -14588,11 +14588,11 @@
   },
   "b9ee3daef729bd1e": {
    "source": "one piece (at most 4 MB) at length <x1/>: <x2/>; <x3/> <x4/> with its own",
-   "text": "một phần (tối đa 4 MB) có độ dài <x1/>: <x2/>; <x3/> <x4/> với riêng nó"
+   "text": "một phần (tối đa 4 MB) ở độ dài <x1/>: <x2/>; <x3/> <x4/> với phần riêng của nó"
   },
   "b9f84de12d133e4d": {
    "source": "<g1>Statuses.</g1> Downloading (and a torrent sharing) is <x2/>; waiting in a queue or added for later is <x3/>; stopped is <x4/>; then <x5/>, <x6/>, and <x7/>.",
-   "text": "<g1>Trạng thái.</g1> Đang tải xuống (và một torrent đang chia sẻ) là <x2/>; đang chờ trong hàng đợi hoặc được thêm để sau này là <x3/>; đã dừng là <x4/>; sau đó là <x5/>, <x6/> và <x7/>."
+   "text": "<g1>Trạng thái.</g1> Đang tải xuống (và một torrent đang chia sẻ) là <x2/>; đang chờ trong hàng đợi hoặc được thêm vào để sau là <x3/>; đã dừng là <x4/>; sau đó là <x5/>, <x6/> và <x7/>."
   },
   "ba0da96d77379606": {
    "source": "All the ways to add a download →",
@@ -14600,7 +14600,7 @@
   },
   "ba3676819274a544": {
    "source": "Pauses a running download; a waiting one leaves its queue until it is resumed.",
-   "text": "Tạm dừng một lượt tải xuống đang chạy; một lượt đang chờ sẽ rời khỏi hàng đợi cho đến khi được tiếp tục."
+   "text": "Tạm dừng một lượt tải xuống đang chạy; một lượt đang chờ sẽ rời khỏi hàng đợi cho đến khi nó được tiếp tục."
   },
   "ba396576420ac8b0": {
    "source": "<g1>A Hugging Face model or dataset</g1>: <x2/> or <x3/>, the whole repository.",
@@ -14632,7 +14632,7 @@
   },
   "ba81b4e202405d61": {
    "source": "<g1>This computer only, unless you allow the network.</g1> It listens on <x2/>; with the local network allowed, on the remote control's local network addresses too, never on every address at once, so an adapter the internet reaches is never opened by surprise. Don't forward its port on your router: use a VPN to reach it from outside.",
-   "text": "<g1>Chỉ máy tính này, trừ khi bạn cho phép mạng.</g1> Nó lắng nghe trên <x2/>; khi mạng cục bộ được cho phép, nó cũng lắng nghe trên các địa chỉ mạng cục bộ của điều khiển từ xa, không bao giờ trên mọi địa chỉ cùng lúc, vì vậy một bộ điều hợp mà internet có thể tiếp cận sẽ không bao giờ bị mở bất ngờ. Đừng chuyển tiếp cổng của nó trên bộ định tuyến của bạn: hãy dùng VPN để truy cập từ bên ngoài."
+   "text": "<g1>Chỉ máy tính này, trừ khi bạn cho phép mạng.</g1> Nó lắng nghe trên <x2/>; khi mạng cục bộ được cho phép, nó cũng lắng nghe trên các địa chỉ mạng cục bộ của điều khiển từ xa, không bao giờ trên mọi địa chỉ cùng một lúc, vì vậy một bộ điều hợp mà internet có thể tiếp cận không bao giờ bị mở bất ngờ. Đừng chuyển tiếp cổng của nó trên bộ định tuyến của bạn: hãy sử dụng VPN để truy cập nó từ bên ngoài."
   },
   "ba81ef3a5c14665b": {
    "source": "<g1>Browser extension</g1>: each browser MDM found, with <g2>Add the extension</g2> for it, as in <g3>Browser integration</g3>. Left out when a browser's extension already reached MDM, or in a portable copy.",
@@ -15132,7 +15132,7 @@
   },
   "c1bb7fd6ee3a8675": {
    "source": "<g1>It needs ffmpeg.</g1> Without it, or when the picture can't be had, the file is saved as before, without a cover, and the download's log says why.",
-   "text": "<g1>Nó cần ffmpeg.</g1> Nếu không có nó, hoặc khi không thể lấy được hình ảnh, tệp sẽ được lưu như trước, không có ảnh bìa và nhật ký tải xuống sẽ cho biết lý do."
+   "text": "<g1>Nó cần ffmpeg.</g1> Nếu không có nó, hoặc khi không thể có hình ảnh, tệp được lưu như trước, không có ảnh bìa, và nhật ký tải xuống sẽ cho biết lý do."
   },
   "c1d77bb835bb6ef4": {
    "source": "Debrid service accounts",
@@ -15216,7 +15216,7 @@
   },
   "c2d3e34629589317": {
    "source": "<g1><g2>Use MDM as an aria2 RPC server</g2></g1> — AriaNg, browser add-ons made for aria2, NAS tools and scripts send their downloads to MDM over aria2's JSON-RPC.",
-   "text": "<g1><g2>Dùng MDM làm máy chủ RPC aria2</g2></g1> — AriaNg, tiện ích mở rộng trình duyệt dành cho aria2, công cụ NAS và script gửi các lượt tải xuống của chúng đến MDM qua JSON-RPC của aria2."
+   "text": "<g1><g2>Dùng MDM làm máy chủ RPC aria2</g2></g1> — AriaNg, tiện ích trình duyệt dành cho aria2, công cụ NAS và script gửi các lượt tải xuống của chúng đến MDM qua JSON-RPC của aria2."
   },
   "c2de271b4bf47c85": {
    "source": "Open a drop-down list",
@@ -15324,7 +15324,7 @@
   },
   "c47e6653b3ca5f4b": {
    "source": "MDM's downloads and numbers, in aria2's shapes (<x1/> and the pages of <x2/> / <x3/> as aria2 takes them). <x4/> answers an empty list.",
-   "text": "Các lượt tải xuống và số liệu của MDM, theo định dạng của aria2 (<x1/> và các trang của <x2/> / <x3/> như aria2 lấy). <x4/> trả về một danh sách trống."
+   "text": "Các lượt tải xuống và số liệu của MDM, theo định dạng của aria2 (<x1/> và các trang của <x2/> / <x3/> như aria2 nhận). <x4/> trả về một danh sách trống."
   },
   "c48962c07ea187bc": {
    "source": "The video helpers window: yt-dlp and ffmpeg, each with its version and Use another program...",
@@ -15444,7 +15444,7 @@
   },
   "c5ccdbe0fe1e70d0": {
    "source": "checked by its SHA-256 and placed: the list's answer (<x1/>); <x2/> <x3/>, <x4/> <x5/> (sent again from the start)",
-   "text": "được kiểm tra bằng SHA-256 và đặt vào: câu trả lời của danh sách (<x1/>); <x2/> <x3/>, <x4/> <x5/> (gửi lại từ đầu)"
+   "text": "đã kiểm tra bằng SHA-256 và đặt vào: câu trả lời của danh sách (<x1/>); <x2/> <x3/>, <x4/> <x5/> (gửi lại từ đầu)"
   },
   "c5ddef5d4d228288": {
    "source": "Downloads are smaller: setup.exe 23 → 16 MB, AppImage 36 → 20 MB, .deb 27 → 17 MB.",
@@ -15524,7 +15524,7 @@
   },
   "c6f69c7ae8a4c1bc": {
    "source": "More and more videos come with their sound in several languages: the one they were made in, the original, and others dubbed (YouTube's dubbed and automatically dubbed tracks, for one). When the site names each track's language, <g1>Download video</g1> has a <g2>Sound</g2> list under <g3>File name</g3>, the original first and marked: <x4/>, then <x5/>, <x6/>... (each language in its own words, and in English when that differs). A video in one language has no such list and looks as before.",
-   "text": "Ngày càng có nhiều video đi kèm với âm thanh bằng nhiều ngôn ngữ: ngôn ngữ gốc mà video được tạo ra và các ngôn ngữ được lồng tiếng khác (ví dụ: các bản lồng tiếng và tự động lồng tiếng của YouTube). Khi trang web đặt tên ngôn ngữ của từng bản âm thanh, <g1>Tải xuống video</g1> có danh sách <g2>Âm thanh</g2> bên dưới <g3>Tên tệp</g3>, bản gốc đứng đầu và được đánh dấu: <x4/>, sau đó là <x5/>, <x6/>... (mỗi ngôn ngữ bằng từ ngữ riêng của nó và bằng tiếng Anh khi khác biệt). Video chỉ có một ngôn ngữ sẽ không có danh sách này và trông như trước."
+   "text": "Ngày càng có nhiều video có âm thanh bằng nhiều ngôn ngữ: ngôn ngữ gốc và các ngôn ngữ được lồng tiếng khác (ví dụ: các bản lồng tiếng và tự động lồng tiếng của YouTube). Khi trang web đặt tên ngôn ngữ của từng bản âm thanh, <g1>Tải xuống video</g1> có danh sách <g2>Âm thanh</g2> dưới <g3>Tên tệp</g3>, bản gốc đứng đầu và được đánh dấu: <x4/>, sau đó là <x5/>, <x6/>... (mỗi ngôn ngữ bằng từ ngữ riêng của nó và bằng tiếng Anh nếu khác). Video chỉ có một ngôn ngữ sẽ không có danh sách này và trông như trước."
   },
   "c6fd6136f623cd9a": {
    "source": "Yes, from web players<g1><g2>3</g2></g1>",
@@ -15661,6 +15661,10 @@
   "c8ba363cbc97f3b4": {
    "source": "The macOS builds are fresh and still experimental: we haven't tried them on a Mac ourselves yet, so you'd be among the first. Please <g1>tell us how it went</g1>, good or bad.",
    "text": "Các bản dựng macOS còn mới và đang thử nghiệm: chúng tôi chưa tự mình thử chúng trên máy Mac, vì vậy bạn sẽ là một trong những người đầu tiên. Vui lòng <g1>cho chúng tôi biết kết quả</g1>, dù tốt hay xấu."
+  },
+  "c8d0975c4268fa20": {
+   "source": "It stays out of the way: it shows only while you move the pointer over a video (or the player has the keyboard's focus; <g1>Tab</g1> then moves to the button), turns faint 1.5 seconds after the pointer stops, or a moment after it leaves the video, and goes 3 seconds later; faint, it is still there to find, and pointing at it brings it back whole. It never fades while its menu is open, and with the system's reduced motion it changes without the fade. It leaves out small videos and short muted loops (animated pictures, backgrounds). Where there's no room above the player (a player at the top of the window) or the page has its own buttons or its header bar there, it goes just under the player's bottom corner instead; only where neither fits (full screen, a player filling the window) or both would cover the page's buttons (a thumbnail between rows of links) does it sit over the video, in its top corner. There it doesn't cover the page's own buttons either: when one lies under any part of that corner (a player's feedback or settings button, a thumbnail's watch-later button), it takes the next free corner and keeps it while the player shows and hides its buttons, so it stays put as you reach for it. Over a preview that plays while the pointer is on a thumbnail (YouTube's home page, a search, a channel), the page stops the preview as the pointer reaches the button; the button stays where it was while the pointer is on it, and a click downloads that preview's video. Playing or pausing the video doesn't bring it back. As installed (<g2>Button size: Automatic</g2> in Options, below), it is only its logo, its arrow and <g3>✕</g3> over a video in a feed (Facebook, X, LinkedIn, Instagram, Reddit, YouTube's home and the like) and over a small player, and the whole button, with its words, over a big player such as a watch page's; on a video under 360 pixels wide, or where its words wouldn't fit, it is always that round button. <g4>Full</g4> keeps its words wherever they fit; <g5>Compact</g5> makes it the round button on every video. In fullscreen it follows the video when the player allows it, and entering full screen leaves it out of the way until you move the pointer again.",
+   "text": "Nó không gây cản trở: nó chỉ hiển thị khi bạn di chuyển con trỏ chuột qua một video (hoặc trình phát có tiêu điểm bàn phím; <g1>Tab</g1> sau đó di chuyển đến nút), mờ dần 1,5 giây sau khi con trỏ dừng lại, hoặc một lúc sau khi nó rời khỏi video, và biến mất 3 giây sau đó; khi mờ, nó vẫn ở đó để tìm, và chỉ vào nó sẽ làm nó hiện rõ trở lại. Nó không bao giờ mờ đi khi menu của nó đang mở, và với chế độ giảm chuyển động của hệ thống, nó thay đổi mà không có hiệu ứng mờ dần. Nó bỏ qua các video nhỏ và các vòng lặp ngắn không tiếng (ảnh động, hình nền). Ở những nơi không có chỗ phía trên trình phát (một trình phát ở đầu cửa sổ) hoặc trang có các nút riêng hoặc thanh tiêu đề ở đó, nó sẽ nằm ngay dưới góc dưới cùng của trình phát; chỉ khi cả hai vị trí đều không phù hợp (toàn màn hình, trình phát lấp đầy cửa sổ) hoặc cả hai sẽ che các nút của trang (một hình thu nhỏ giữa các hàng liên kết) thì nó mới nằm trên video, ở góc trên cùng của nó. Ở đó, nó cũng không che các nút riêng của trang: khi một nút nằm dưới bất kỳ phần nào của góc đó (nút phản hồi hoặc cài đặt của trình phát, nút xem sau của hình thu nhỏ), nó sẽ chọn góc trống tiếp theo và giữ nguyên vị trí đó trong khi trình phát hiển thị và ẩn các nút của nó, để nó không di chuyển khi bạn chạm vào. Trên một bản xem trước phát khi con trỏ nằm trên hình thu nhỏ (trang chủ YouTube, tìm kiếm, kênh), trang sẽ dừng bản xem trước khi con trỏ chạm vào nút; nút vẫn ở nguyên vị trí khi con trỏ nằm trên đó, và một cú nhấp chuột sẽ tải xuống video của bản xem trước đó. Phát hoặc tạm dừng video không làm nó hiện lại. Khi được cài đặt (<g2>Kích thước nút: Tự động</g2> trong Tùy chọn, bên dưới), nó chỉ là logo, mũi tên và <g3>✕</g3> trên một video trong nguồn cấp dữ liệu (Facebook, X, LinkedIn, Instagram, Reddit, trang chủ YouTube và các trang tương tự) và trên một trình phát nhỏ, và toàn bộ nút, với các từ của nó, trên một trình phát lớn như trang xem; trên một video rộng dưới 360 pixel, hoặc nơi các từ của nó không vừa, nó luôn là nút tròn đó. <g4>Đầy đủ</g4> giữ các từ của nó ở bất cứ đâu chúng vừa; <g5>Thu gọn</g5> biến nó thành nút tròn trên mọi video. Ở chế độ toàn màn hình, nó đi theo video khi trình phát cho phép, và khi vào chế độ toàn màn hình, nó sẽ không gây cản trở cho đến khi bạn di chuyển con trỏ chuột lần nữa."
   },
   "c8dea75326c8ffe6": {
    "source": "Report a problem",
@@ -15840,7 +15844,7 @@
   },
   "cb2839db4eae5f73": {
    "source": "A download added this way is like any other in MDM: it goes in its category (and its folder), shows in the list, follows the speed limits and the queues, and tells you when it's done. A magnet link or a <x1/> file becomes a torrent of the list.",
-   "text": "Một lượt tải xuống được thêm theo cách này giống như bất kỳ lượt tải xuống nào khác trong MDM: nó nằm trong danh mục của nó (và thư mục của nó), hiển thị trong danh sách, tuân theo giới hạn tốc độ và hàng đợi, và thông báo cho bạn khi hoàn tất. Một liên kết magnet hoặc tệp <x1/> trở thành một torrent trong danh sách."
+   "text": "Một lượt tải xuống được thêm theo cách này giống như bất kỳ lượt tải xuống nào khác trong MDM: nó thuộc về danh mục (và thư mục) của nó, hiển thị trong danh sách, tuân theo giới hạn tốc độ và hàng đợi, và thông báo cho bạn khi hoàn tất. Một liên kết magnet hoặc tệp <x1/> trở thành một torrent trong danh sách."
   },
   "cb288ec3e9d09fc0": {
    "source": "Show a new code to pair a phone or remote browser with the running app's remote control: its web addresses, pairing code and a QR code.",
@@ -16104,7 +16108,7 @@
   },
   "ce5bf471e6fccfb8": {
    "source": "<g1>Comments</g1><g2><x3/> people</g2>",
-   "text": "<g1>Bình luận</g1><g2><x3/> người</g2>"
+   "text": "<g1>Người bình luận</g1><g2><x3/> người</g2>"
   },
   "ce6720d5953dad4f": {
    "source": "The previous / next button (greyed ones too: a screen reader says they are unavailable)",
@@ -16172,7 +16176,7 @@
   },
   "cf7fbca474eba4f6": {
    "source": "MDM's folder for new downloads, connections, speed limit for all downloads, and the main queue's downloads at once (the last two can be changed).",
-   "text": "Thư mục của MDM cho các lượt tải xuống mới, số kết nối, giới hạn tốc độ cho tất cả các lượt tải xuống và số lượt tải xuống đồng thời trong hàng đợi chính (hai mục cuối có thể thay đổi)."
+   "text": "Thư mục của MDM cho các lượt tải xuống mới, số kết nối, giới hạn tốc độ cho tất cả các lượt tải xuống và số lượt tải xuống trong hàng đợi chính cùng lúc (hai mục cuối có thể thay đổi)."
   },
   "cf98a5beeacc1f82": {
    "source": "Report what's broken, ask for what's missing, fix a translation or send a pull request. The maintainer reads every issue.",
@@ -16193,10 +16197,6 @@
   "cfadb8fa8b105d9f": {
    "source": "A greyed toolbar label",
    "text": "Nhãn thanh công cụ bị làm mờ"
-  },
-  "cfcdcc878c97ef73": {
-   "source": "Last updated 2026-11-29 · applies to the app, the browser extension and misterdownloadmanager.com",
-   "text": "Cập nhật lần cuối 29-11-2026 · áp dụng cho ứng dụng, tiện ích mở rộng trình duyệt và misterdownloadmanager.com"
   },
   "cfddefff24fc39b6": {
    "source": "Your debrid service accounts (Real-Debrid, AllDebrid, Premiumize, TorBox, Mega-Debrid; experimental): <g1>Add...</g1> signs in by code in the browser, with your user name and password, or with your API token or key; a link from a host the service supports is then downloaded through it. The list's order is the order accounts are asked. See <g2>Debrid service accounts</g2>.",
@@ -16252,7 +16252,7 @@
   },
   "d0542a2ec6990953": {
    "source": "Turn it on in <g1>Options → Remote → aria2 RPC...</g1>, then give a program the address (<x2/>, aria2's own port) and the secret MDM made. It adds downloads, magnet links and <x3/> files, sees the list, pauses, resumes and removes, as it would with aria2. Over a WebSocket, MDM tells it when a download starts, pauses, finishes or fails.",
-   "text": "Bật nó trong <g1>Tùy chọn → Điều khiển từ xa → aria2 RPC...</g1>, sau đó cung cấp cho chương trình địa chỉ (<x2/>, cổng riêng của aria2) và khóa bí mật mà MDM đã tạo. Nó thêm các lượt tải xuống, liên kết magnet và tệp <x3/>, xem danh sách, tạm dừng, tiếp tục và xóa, như nó sẽ làm với aria2. Qua WebSocket, MDM thông báo cho nó khi một lượt tải xuống bắt đầu, tạm dừng, hoàn tất hoặc thất bại."
+   "text": "Bật nó trong <g1>Tùy chọn → Điều khiển từ xa → aria2 RPC...</g1>, sau đó cung cấp cho chương trình địa chỉ (<x2/>, cổng riêng của aria2) và khóa bí mật mà MDM đã tạo. Nó thêm các lượt tải xuống, liên kết magnet và tệp <x3/>, xem danh sách, tạm dừng, tiếp tục và xóa, giống như với aria2. Qua WebSocket, MDM thông báo cho nó khi một lượt tải xuống bắt đầu, tạm dừng, hoàn tất hoặc thất bại."
   },
   "d05c0cdc3c0e40ce": {
    "source": "A category chip that isn't chosen",
@@ -16384,7 +16384,7 @@
   },
   "d24bab9a841d229e": {
    "source": "<g1>The secret is full control of your downloads.</g1> Whoever has it can add downloads (to MDM's folders, or, for a program on this computer, any folder), pause and remove them, change the speed limit and how many run at once, and see every download in the list, with its address whole: a signed link's query (its token, its signature) included. Only downloads from a private window are never shown. Give it only to programs you trust, as you would a password, and make a new one (<g2>New secret</g2>) if one may have leaked.",
-   "text": "<g1>Mật khẩu là quyền kiểm soát hoàn toàn các lượt tải xuống của bạn.</g1> Bất kỳ ai có mật khẩu đều có thể thêm lượt tải xuống (vào các thư mục của MDM, hoặc, đối với một chương trình trên máy tính này, bất kỳ thư mục nào), tạm dừng và xóa chúng, thay đổi giới hạn tốc độ và số lượng chạy cùng lúc, và xem mọi lượt tải xuống trong danh sách, với địa chỉ đầy đủ của nó: bao gồm truy vấn của liên kết đã ký (mã thông báo, chữ ký của nó). Chỉ các lượt tải xuống từ cửa sổ riêng tư mới không bao giờ được hiển thị. Chỉ cung cấp mật khẩu cho các chương trình bạn tin tưởng, như bạn làm với mật khẩu, và tạo một mật khẩu mới (<g2>Mật khẩu mới</g2>) nếu một mật khẩu có thể đã bị lộ."
+   "text": "<g1>Bí mật là kiểm soát hoàn toàn các lượt tải xuống của bạn.</g1> Bất kỳ ai có bí mật này đều có thể thêm lượt tải xuống (vào các thư mục của MDM, hoặc, đối với một chương trình trên máy tính này, bất kỳ thư mục nào), tạm dừng và xóa chúng, thay đổi giới hạn tốc độ và số lượng lượt chạy cùng lúc, cũng như xem mọi lượt tải xuống trong danh sách, với địa chỉ đầy đủ: bao gồm cả truy vấn của liên kết đã ký (mã thông báo, chữ ký của nó). Chỉ các lượt tải xuống từ cửa sổ riêng tư mới không bao giờ được hiển thị. Chỉ cung cấp bí mật này cho các chương trình bạn tin cậy, như bạn sẽ làm với mật khẩu, và tạo một bí mật mới (<g2>Bí mật mới</g2>) nếu một bí mật có thể đã bị lộ."
   },
   "d250be66b21be102": {
    "source": "The Chromium (MV3) and Firefox extension",
@@ -16580,7 +16580,7 @@
   },
   "d4a7ef052eaba8e6": {
    "source": "<g1>Answer aria2 RPC calls</g1> (off by default).",
-   "text": "<g1>Phản hồi các yêu cầu aria2 RPC</g1> (mặc định là tắt)."
+   "text": "<g1>Trả lời lệnh gọi RPC aria2</g1> (mặc định là tắt)."
   },
   "d4ad3bf9b2a8e7ad": {
    "source": "Search engines may index it, AI tools may use it to answer questions, and it may be used to train AI models. Mister Download Manager is free, open-source software (GPL-3.0); its site is here to be found and understood.",
@@ -16608,7 +16608,7 @@
   },
   "d4d75f5e1f4e133d": {
    "source": "<g1>A secret on every call.</g1> Each call must carry the secret (<x2/>), each one inside <x3/> too; only <x4/> and <x5/>, which say nothing about you, don't need it. A wrong or missing secret is answered <x6/>, and no other secret in the same request is read (a batch or a multicall tries one secret, not hundreds). After a wrong one, nothing from that address is read for a second; a web page on this computer is counted apart, so a page that guesses slows only itself. All callers together get ten wrong secrets a second at most. A secret you type needs at least 16 characters.",
-   "text": "<g1>Mật khẩu trong mỗi lệnh gọi.</g1> Mỗi lệnh gọi phải mang theo mật khẩu (<x2/>), mỗi lệnh gọi bên trong <x3/> cũng vậy; chỉ <x4/> và <x5/>, không nói gì về bạn, không cần nó. Một mật khẩu sai hoặc thiếu sẽ được trả lời <x6/>, và không có mật khẩu nào khác trong cùng một yêu cầu được đọc (một lô hoặc một lệnh gọi đa nhiệm chỉ thử một mật khẩu, không phải hàng trăm). Sau một mật khẩu sai, không có gì từ địa chỉ đó được đọc trong một giây; một trang web trên máy tính này được tính riêng, vì vậy một trang đoán mật khẩu chỉ tự làm chậm chính nó. Tất cả người gọi cùng nhau nhận tối đa mười mật khẩu sai mỗi giây. Một mật khẩu bạn nhập cần ít nhất 16 ký tự."
+   "text": "<g1>Một bí mật trong mỗi cuộc gọi.</g1> Mỗi cuộc gọi phải mang bí mật (<x2/>), mỗi cuộc gọi bên trong <x3/> cũng vậy; chỉ <x4/> và <x5/>, không nói gì về bạn, không cần nó. Một bí mật sai hoặc thiếu sẽ được trả lời <x6/>, và không có bí mật nào khác trong cùng một yêu cầu được đọc (một lô hoặc một cuộc gọi đa năng chỉ thử một bí mật, không phải hàng trăm). Sau một bí mật sai, không có gì từ địa chỉ đó được đọc trong một giây; một trang web trên máy tính này được tính riêng, vì vậy một trang đoán sai chỉ tự làm chậm chính nó. Tất cả người gọi cùng nhau nhận tối đa mười bí mật sai mỗi giây. Một bí mật bạn nhập cần ít nhất 16 ký tự."
   },
   "d4d9745a5bb19a52": {
    "source": "Link grabber and archive extraction",
@@ -16832,7 +16832,7 @@
   },
   "d7858a5af05c76c4": {
    "source": "<g1>Off by default.</g1> Nothing listens until you tick <g2>Answer aria2 RPC calls</g2>.",
-   "text": "<g1>Mặc định là tắt.</g1> Không có gì lắng nghe cho đến khi bạn chọn <g2>Phản hồi các yêu cầu aria2 RPC</g2>."
+   "text": "<g1>Mặc định là tắt.</g1> Không có gì lắng nghe cho đến khi bạn chọn <g2>Trả lời các cuộc gọi RPC của aria2</g2>."
   },
   "d793ec1c1910f792": {
    "source": "2.2.1<g1>3 Nov 2026</g1>",
@@ -16964,7 +16964,7 @@
   },
   "d9da677103b0adea": {
    "source": "Many programs know how to hand a download to <g1>aria2</g1> over its JSON-RPC interface: AriaNg and other web front-ends, browser add-ons made to send downloads to aria2, NAS dashboards, scripts and userscripts. MDM answers the same calls, so all of them can send their downloads to MDM with no change on their side: give them MDM's address and secret instead of aria2's.",
-   "text": "Nhiều chương trình biết cách chuyển một lượt tải xuống cho <g1>aria2</g1> qua giao diện JSON-RPC của nó: AriaNg và các giao diện web khác, tiện ích mở rộng trình duyệt được tạo để gửi lượt tải xuống đến aria2, bảng điều khiển NAS, tập lệnh và userscript. MDM phản hồi các lệnh gọi tương tự, vì vậy tất cả chúng có thể gửi lượt tải xuống của mình đến MDM mà không cần thay đổi gì: chỉ cần cung cấp địa chỉ và mật khẩu của MDM thay vì của aria2."
+   "text": "Nhiều chương trình biết cách chuyển một lượt tải xuống cho <g1>aria2</g1> qua giao diện JSON-RPC của nó: AriaNg và các giao diện web khác, tiện ích mở rộng trình duyệt được tạo để gửi lượt tải xuống đến aria2, bảng điều khiển NAS, tập lệnh và userscript. MDM trả lời các lệnh gọi tương tự, vì vậy tất cả chúng có thể gửi lượt tải xuống của mình đến MDM mà không cần thay đổi gì: chỉ cần cung cấp địa chỉ và khóa bí mật của MDM thay vì của aria2."
   },
   "d9dcf7778d51f367": {
    "source": "<g1>Through a proxy</g1>, MDM only sees the proxy, so it says <g2>through a proxy</g2> (with the proxy's country when it knows it) instead of guessing the server's. A VPN that works at the system level can't be seen: the country is then the server's, but the time includes the VPN's detour.",
@@ -17052,7 +17052,7 @@
   },
   "dae88119e0bc8682": {
    "source": "Browser add-ons made for aria2",
-   "text": "Tiện ích mở rộng trình duyệt được tạo cho aria2"
+   "text": "Tiện ích mở rộng trình duyệt dành cho aria2"
   },
   "daf0900c44e24071": {
    "source": "Removes downloads from the list and keeps their files, or deletes the files too when asked. A running download must be paused first.",
@@ -17400,7 +17400,7 @@
   },
   "e0dda6bdd58ed4da": {
    "source": "comma-separated custom categories (<x1/>, <x2/>, or <x3/>)",
-   "text": "các danh mục tùy chỉnh được phân tách bằng dấu phẩy (<x1/>, <x2/> hoặc <x3/>)"
+   "text": "các danh mục tùy chỉnh được phân tách bằng dấu phẩy (<x1/>, <x2/>, hoặc <x3/>)"
   },
   "e0e96e96baa31e6a": {
    "source": "Clears finished, failed and removed downloads from aria2's view; MDM's list keeps the finished and failed ones.",
@@ -17564,7 +17564,7 @@
   },
   "e2dc3bacc74bfac1": {
    "source": "<g1>Global options</g1> MDM has no use for (aria2's log, its session file, a new folder for every download) are accepted and ignored.",
-   "text": "Các <g1>tùy chọn toàn cục</g1> mà MDM không dùng đến (nhật ký của aria2, tệp phiên của nó, một thư mục mới cho mỗi lượt tải xuống) đều được chấp nhận và bỏ qua."
+   "text": "<g1>Các tùy chọn toàn cục</g1> mà MDM không sử dụng (nhật ký của aria2, tệp phiên của nó, một thư mục mới cho mỗi lượt tải xuống) đều được chấp nhận và bỏ qua."
   },
   "e2e30d683ce66b3d": {
    "source": "<g1>Zen on Windows:</g1> Zen 1.21.15b and later have a bug of their own that keeps add-ons from reaching their helper program (<g2>zen-browser/desktop#15432</g2>), with any add-on that uses one. Until Zen fixes it, Zen 1.21.14b works.",
@@ -17652,7 +17652,7 @@
   },
   "e3e98d38d45f2e9e": {
    "source": "Every other option of aria2's own is accepted and left to MDM's settings; a name aria2 doesn't know is refused, as aria2 refuses it.",
-   "text": "Mọi tùy chọn khác của aria2 đều được chấp nhận và để lại cho cài đặt của MDM; một tên mà aria2 không biết sẽ bị từ chối, giống như aria2 từ chối."
+   "text": "Mọi tùy chọn khác của aria2 đều được chấp nhận và để theo cài đặt của MDM; một tên mà aria2 không biết sẽ bị từ chối, giống như aria2 từ chối."
   },
   "e3eba271b7c54f2e": {
    "source": "Options → Accounts",
@@ -17764,7 +17764,7 @@
   },
   "e54802a7c836aa84": {
    "source": "A download added this way is like any other in MDM: its category and folder, its place in the list, the speed limits and queues, the notice when it's done. The options programs send come along: the folder and file name, the headers and cookies, the Referer and User-Agent, the number of connections, a proxy, a speed limit, a torrent's files, a checksum to check.",
-   "text": "Một lượt tải xuống được thêm theo cách này giống như bất kỳ lượt tải xuống nào khác trong MDM: danh mục và thư mục của nó, vị trí của nó trong danh sách, giới hạn tốc độ và hàng đợi, thông báo khi hoàn tất. Các tùy chọn mà chương trình gửi đi kèm: thư mục và tên tệp, tiêu đề và cookie, Referer và User-Agent, số lượng kết nối, proxy, giới hạn tốc độ, tệp torrent, tổng kiểm tra để kiểm tra."
+   "text": "Một lượt tải xuống được thêm theo cách này giống như bất kỳ lượt tải xuống nào khác trong MDM: danh mục và thư mục của nó, vị trí của nó trong danh sách, giới hạn tốc độ và hàng đợi, thông báo khi hoàn tất. Các tùy chọn mà chương trình gửi kèm theo: thư mục và tên tệp, tiêu đề và cookie, Referer và User-Agent, số lượng kết nối, proxy, giới hạn tốc độ, các tệp của torrent, tổng kiểm tra để kiểm tra."
   },
   "e54db90504acbb23": {
    "source": "It comes <g1>without any warranty</g1>: use it at your own risk.",
@@ -17864,7 +17864,7 @@
   },
   "e64a2b825759640a": {
    "source": "gives a folder with no file types. A category taken out of the list stays, because it is saved with the settings.",
-   "text": "cung cấp một thư mục không có loại tệp. Một danh mục đã bị xóa khỏi danh sách vẫn còn, vì nó được lưu cùng với cài đặt."
+   "text": "tạo một thư mục không có loại tệp. Một danh mục bị xóa khỏi danh sách vẫn còn, vì nó được lưu cùng với cài đặt."
   },
   "e655ba486d16b2e5": {
    "source": "When the browser can't hand a download to MDM, it keeps the download itself, so nothing is lost. The extension's toolbar button then shows a red <g1>!</g1>. Click it to see what's wrong, then <g2>How to fix it</g2> brings you to the matching section below.",
@@ -17896,7 +17896,7 @@
   },
   "e6e4ffbd1a17c7e8": {
    "source": "<x1/> pull request",
-   "text": "<x1/> yêu cầu kéo"
+   "text": "<x1/> pull request"
   },
   "e6e9f590b183bea4": {
    "source": "Link grabber: paste many links, MDM groups them, checks which are online, and extracts archives when they arrive.",
@@ -17940,7 +17940,7 @@
   },
   "e73e854d90c484cc": {
    "source": "In AriaNg, open <g1>AriaNg Settings</g1>, then the <g2>RPC</g2> tab (<x3/> at the top), and set: - <g4>Aria2 RPC Address</g4>: <x5/>, port <x6/> (MDM's), path <x7/> - <g8>Aria2 RPC Protocol</g8>: <x9/> (or <x10/>) - <g11>Aria2 RPC Secret Token</g11>: MDM's secret (<g12>Copy secret</g12>)",
-   "text": "Trong AriaNg, mở <g1>Cài đặt AriaNg</g1>, sau đó tab <g2>RPC</g2> (<x3/> ở trên cùng), và đặt: - <g4>Địa chỉ Aria2 RPC</g4>: <x5/>, cổng <x6/> (của MDM), đường dẫn <x7/> - <g8>Giao thức Aria2 RPC</g8>: <x9/> (hoặc <x10/>) - <g11>Mã thông báo bí mật Aria2 RPC</g11>: mật khẩu của MDM (<g12>Sao chép mật khẩu</g12>)"
+   "text": "Trong AriaNg, mở <g1>Cài đặt AriaNg</g1>, sau đó tab <g2>RPC</g2> (<x3/> ở trên cùng), và đặt: - <g4>Địa chỉ RPC Aria2</g4>: <x5/>, cổng <x6/> (của MDM), đường dẫn <x7/> - <g8>Giao thức RPC Aria2</g8>: <x9/> (hoặc <x10/>) - <g11>Mã thông báo bí mật RPC Aria2</g11>: khóa bí mật của MDM (<g12>Sao chép khóa bí mật</g12>)"
   },
   "e74158e5348133d6": {
    "source": "<g1>Your own yt-dlp and ffmpeg</g1> (<g2>#51</g2>): <g3>Download video from a page → Helpers...</g3> shows where each comes from, and <g4>Use another program...</g4> takes a copy you already have instead of MDM's own (checked once, then used by the window and the command line alike; MDM leaves its updates to you). <g5>Use MDM's own copy</g5> goes back.",
@@ -17984,7 +17984,7 @@
   },
   "e79f6d1b41354346": {
    "source": "starts a file handover, or goes on with one: <x1/>, <x2/> the bytes it holds; <x3/> the address it came from, for its mark; <x4/> <x5/>, <x6/> <x7/> (eight at once per device)",
-   "text": "bắt đầu một quá trình chuyển giao tệp, hoặc tiếp tục với một quá trình: <x1/>, <x2/> các byte nó giữ; <x3/> địa chỉ nó đến từ, để đánh dấu; <x4/> <x5/>, <x6/> <x7/> (tám cái cùng lúc cho mỗi thiết bị)"
+   "text": "bắt đầu một quá trình chuyển giao tệp, hoặc tiếp tục với một quá trình: <x1/>, <x2/> số byte nó giữ; <x3/> địa chỉ nó đến từ, để đánh dấu; <x4/> <x5/>, <x6/> <x7/> (tám cái cùng lúc cho mỗi thiết bị)"
   },
   "e7a7f415761a49e1": {
    "source": "IDM's layout, your IDM list imported, free and open source. Compared with nine other free download managers.",
@@ -18104,7 +18104,7 @@
   },
   "e8e61534fd538b56": {
    "source": "Every colour role (201)",
-   "text": "Mọi vai trò màu sắc (201)"
+   "text": "Mọi vai trò màu (201)"
   },
   "e8e7f7d2a428ada0": {
    "source": "(From the AppImage: <x1/>.) Already uninstalled? This removes the same files:",
@@ -18120,7 +18120,7 @@
   },
   "e90d69b94b1df2ce": {
    "source": "<g1>How</g1>: MDM brings the picture in with its own connections (your proxy and network adapter, as every download), from where the site says that video's picture is, nothing from anywhere else. ffmpeg puts it into the file as its cover (Opus files as the picture comment music players read in them), copying the sound as it is: nothing is encoded again. A WebP picture is made a JPEG first.",
-   "text": "<g1>Cách thực hiện</g1>: MDM đưa hình ảnh vào bằng các kết nối riêng của nó (proxy và bộ điều hợp mạng của bạn, như mọi lượt tải xuống), từ nơi trang web cho biết hình ảnh của video đó, không có gì từ bất kỳ nơi nào khác. ffmpeg đưa nó vào tệp làm ảnh bìa (tệp Opus dưới dạng chú thích hình ảnh mà trình phát nhạc đọc trong đó), sao chép âm thanh như nguyên bản: không có gì được mã hóa lại. Một hình ảnh WebP được tạo thành JPEG trước tiên."
+   "text": "<g1>Cách thực hiện</g1>: MDM đưa hình ảnh vào bằng các kết nối riêng của nó (proxy và bộ điều hợp mạng của bạn, như mọi lượt tải xuống), từ nơi trang web cho biết hình ảnh của video đó, không có gì từ bất kỳ nơi nào khác. ffmpeg đưa nó vào tệp làm ảnh bìa (tệp Opus dưới dạng bình luận hình ảnh mà trình phát nhạc đọc trong đó), sao chép âm thanh như nó vốn có: không có gì được mã hóa lại. Một hình ảnh WebP được tạo thành JPEG trước."
   },
   "e90f73157a673f0e": {
    "source": "Right-click a download → Verify checksum...",
@@ -18556,7 +18556,7 @@
   },
   "ee95d3ce3a334418": {
    "source": "Every call is a JSON-RPC 2.0 request posted to the address, its secret first, as <x1/>:",
-   "text": "Mỗi lệnh gọi là một yêu cầu JSON-RPC 2.0 được gửi đến địa chỉ, mật khẩu của nó đứng đầu, dưới dạng <x1/>:"
+   "text": "Mỗi lệnh gọi là một yêu cầu JSON-RPC 2.0 được gửi đến địa chỉ, khóa bí mật của nó đứng đầu, dưới dạng <x1/>:"
   },
   "eea0683af36fb9e8": {
    "source": "Something not working? We'd like to know.",
@@ -18588,7 +18588,7 @@
   },
   "eeed8cd0967fa4ed": {
    "source": "It is ticked to begin with, and stays as you leave it for the next video. It applies to a playlist's sound too.",
-   "text": "Nó được chọn ngay từ đầu và giữ nguyên như bạn đã đặt cho video tiếp theo. Nó cũng áp dụng cho âm thanh của danh sách phát."
+   "text": "Nó được chọn ngay từ đầu và giữ nguyên như bạn đã để lại cho video tiếp theo. Nó cũng áp dụng cho âm thanh của danh sách phát."
   },
   "eef7cd8b9e89ab48": {
    "source": "<g1>The app icon on macOS</g1>: the Dock showed a small, blurry icon while MDM ran; it keeps the app's own now. Elsewhere windows take their icon from a large size (sharp at any scaling).",
@@ -18888,7 +18888,7 @@
   },
   "f288e7aea60f58f8": {
    "source": "<g1>A download that isn't finished</g1> goes as its address, with what its request needs: the page it came from, the browser's cookies for it, its User-Agent and its file name. It starts there at once, in the category its type gives. The cookies go only to the paired device, inside the encrypted connection, and are never written to a log.",
-   "text": "<g1>Một lượt tải xuống chưa hoàn tất</g1> được gửi dưới dạng địa chỉ của nó, cùng với những gì yêu cầu của nó cần: trang mà nó đến từ, cookie của trình duyệt cho nó, User-Agent của nó và tên tệp của nó. Nó bắt đầu ngay lập tức ở đó, trong danh mục mà loại của nó cung cấp. Cookie chỉ đi đến thiết bị đã ghép nối, bên trong kết nối được mã hóa, và không bao giờ được ghi vào nhật ký."
+   "text": "<g1>Một lượt tải xuống chưa hoàn tất</g1> được gửi dưới dạng địa chỉ của nó, cùng với những gì yêu cầu của nó cần: trang mà nó đến từ, cookie của trình duyệt cho nó, User-Agent và tên tệp của nó. Nó bắt đầu ngay lập tức ở đó, trong danh mục mà loại của nó cung cấp. Cookie chỉ được gửi đến thiết bị đã ghép nối, bên trong kết nối được mã hóa, và không bao giờ được ghi vào nhật ký."
   },
   "f29ec92eef928d56": {
    "source": "Community packages",
@@ -18920,7 +18920,7 @@
   },
   "f2f1b3638374b330": {
    "source": "<g1>Folders:</g1> paste a shared folder's link (<x2/>) in <g3>Add URL</g3>, or right-click it in the browser and choose <g4>Download with Mister Download Manager</g4>, and Link grabber lists its files and its subfolders' to download into the same folders. See <g5>Google Drive folders</g5>.",
-   "text": "<g1>Thư mục:</g1> dán liên kết thư mục chia sẻ (<x2/>) vào <g3>Thêm URL</g3>, hoặc nhấp chuột phải vào thư mục đó trong trình duyệt và chọn <g4>Tải xuống bằng Mister Download Manager</g4>, và Trình lấy liên kết sẽ liệt kê các tệp và thư mục con của nó để tải xuống cùng các thư mục đó. Xem <g5>Thư mục Google Drive</g5>."
+   "text": "<g1>Thư mục:</g1> dán liên kết thư mục chia sẻ (<x2/>) vào <g3>Thêm URL</g3>, hoặc nhấp chuột phải vào đó trong trình duyệt và chọn <g4>Tải xuống bằng Mister Download Manager</g4>, và Trình lấy liên kết sẽ liệt kê các tệp và thư mục con của nó để tải xuống cùng thư mục. Xem <g5>Thư mục Google Drive</g5>."
   },
   "f2f8796d887eb2e6": {
    "source": "A page with a PDF viewer of its own (its own page numbers, zoom and buttons, while the address bar keeps the page's address) reads the file itself and draws it. MDM leaves that file to the page: if MDM took it, the page would get nothing and say the document failed to load. To download such a file, open its address in a tab of its own, or use the page's own download button if it has one.",
@@ -19156,7 +19156,7 @@
   },
   "f68bb033b756b521": {
    "source": "A torrent's files to download (<x1/>).",
-   "text": "Các tệp của torrent cần tải xuống (<x1/>)."
+   "text": "Các tệp của một torrent để tải xuống (<x1/>)."
   },
   "f68c356aa7dd9acb": {
    "source": "Any other page address that turns out to be a web page, not a file, is offered to the video window too. On a site yt-dlp has no reader of its own for, the video is the one the page says it is about, when it names one (in what it tells search engines and link previews: its JSON-LD, <x1/> or <x2/>), rather than the first player written in its HTML, and the file is named as the page names it.",
@@ -19172,7 +19172,7 @@
   },
   "f6b7864ba24c1964": {
    "source": "In MDM, tick <g1>Answer aria2 RPC calls</g1> and <g2>Let web pages use it</g2>, and click <g3>OK</g3>.",
-   "text": "Trong MDM, đánh dấu vào <g1>Phản hồi các yêu cầu aria2 RPC</g1> và <g2>Cho phép các trang web sử dụng nó</g2>, sau đó nhấp <g3>OK</g3>."
+   "text": "Trong MDM, đánh dấu vào <g1>Trả lời lệnh gọi RPC aria2</g1> và <g2>Cho phép các trang web sử dụng nó</g2>, rồi nhấp vào <g3>OK</g3>."
   },
   "f6e7d3e76b5dcc8e": {
    "source": "What is sent:",
@@ -19328,7 +19328,7 @@
   },
   "f964b982777b32fc": {
    "source": "<g1>50 items a folder.</g1> Drive's page lists a folder's first 50 items, so a folder (or a subfolder) with more shows only 50 of them. The Source line says so when a folder shows 50; Drive's own <g2>Download</g2> on the folder gets all of it, as a zip, which the browser add-on hands to MDM.",
-   "text": "<g1>50 mục mỗi thư mục.</g1> Trang của Drive liệt kê 50 mục đầu tiên của một thư mục, vì vậy một thư mục (hoặc thư mục con) có nhiều hơn sẽ chỉ hiển thị 50 mục trong số đó. Dòng Nguồn sẽ cho biết khi một thư mục hiển thị 50 mục; <g2>Tải xuống</g2> của chính Drive trên thư mục sẽ tải xuống tất cả, dưới dạng tệp zip, mà tiện ích mở rộng trình duyệt sẽ chuyển cho MDM."
+   "text": "<g1>50 mục mỗi thư mục.</g1> Trang Drive liệt kê 50 mục đầu tiên của một thư mục, vì vậy một thư mục (hoặc thư mục con) có nhiều hơn sẽ chỉ hiển thị 50 mục trong số đó. Dòng Nguồn sẽ cho biết khi một thư mục hiển thị 50 mục; <g2>Tải xuống</g2> của Drive trên thư mục đó sẽ tải xuống tất cả, dưới dạng tệp zip, mà tiện ích mở rộng trình duyệt sẽ chuyển cho MDM."
   },
   "f968baf33894961a": {
    "source": "Models, datasets and releases",
@@ -19476,7 +19476,7 @@
   },
   "faae1866a4e797cf": {
    "source": "<g1>Also from the local network (Remote's Listen on)</g1> — off: only programs on this computer can call it (<x2/>). On: also the devices on your local network, on the addresses chosen in <g3>Options → Remote → Listen on</g3> (every private local network address, unless you chose one). Never on an address the internet reaches by itself.",
-   "text": "<g1>Cũng từ mạng cục bộ (Lắng nghe trên của Điều khiển từ xa)</g1> — tắt: chỉ các chương trình trên máy tính này mới có thể gọi nó (<x2/>). Bật: cả các thiết bị trên mạng cục bộ của bạn, trên các địa chỉ đã chọn trong <g3>Tùy chọn → Điều khiển từ xa → Lắng nghe trên</g3> (mọi địa chỉ mạng cục bộ riêng tư, trừ khi bạn chọn một địa chỉ). Không bao giờ trên một địa chỉ mà internet có thể tự truy cập."
+   "text": "<g1>Cũng từ mạng cục bộ (Nghe trên của Điều khiển từ xa)</g1> — tắt: chỉ các chương trình trên máy tính này mới có thể gọi nó (<x2/>). Bật: cả các thiết bị trên mạng cục bộ của bạn, trên các địa chỉ đã chọn trong <g3>Tùy chọn → Điều khiển từ xa → Nghe trên</g3> (mọi địa chỉ mạng cục bộ riêng tư, trừ khi bạn đã chọn một địa chỉ cụ thể). Không bao giờ trên một địa chỉ mà internet có thể tự truy cập."
   },
   "fac6b9216d050977": {
    "source": "Grabbing the videos its browser extension finds on a page",
@@ -19660,7 +19660,7 @@
   },
   "fc9890b959e20442": {
    "source": "<g1>Nothing runs.</g1> aria2's options that run a command when a download starts or ends (<x2/> and the others) are accepted and never run; its options that write files (<x3/>, <x4/>) are ignored.",
-   "text": "<g1>Không có gì chạy.</g1> Các tùy chọn của aria2 chạy một lệnh khi quá trình tải xuống bắt đầu hoặc kết thúc (<x2/> và các tùy chọn khác) đều được chấp nhận và không bao giờ chạy; các tùy chọn của nó ghi tệp (<x3/>, <x4/>) đều bị bỏ qua."
+   "text": "<g1>Không có gì chạy.</g1> Các tùy chọn của aria2 chạy một lệnh khi một lượt tải xuống bắt đầu hoặc kết thúc (<x2/> và các tùy chọn khác) được chấp nhận và không bao giờ chạy; các tùy chọn của nó ghi tệp (<x3/>, <x4/>) bị bỏ qua."
   },
   "fc9bd77e8e929f1c": {
    "source": "Check <g1>Save to</g1> (the Video category's folder by default) and <g2>File name</g2>, which comes from the video's title. A long title is shortened, at the end of a word, so that the files saved beside the video while it downloads fit the system's limit on a path's length; a name you type is kept as you typed it.",
@@ -19776,7 +19776,7 @@
   },
   "fdb829271131d3dc": {
    "source": "A download's first request (<x1/>) follows redirects and the pages that lead on to a file by themselves (a waiting page's refresh). Sites whose links aren't the file's address have a module in <x2/> (Google Drive: <x3/>, its shared folders' pages read there and listed by <x4/>; MediaFire: <x5/>; Rapidgator: <x6/>; LuluStream: <x7/>): it turns the link into the file's address, reads the site's own pages (a confirmation form, a download button, an error page), names its refusals (<x8/>) and, where the file's addresses expire, the page that gives a fresh one (<x9/>, asked again when a connection meets an expired address, at most once per expiry and never again at once for an address it then refused; Rapidgator's page is the browser's tab the download came from, <x10/>), with pure functions tested without a network. A page whose file comes only once its form is sent back (LuluStream's quality page) says so with <x11/>: <x12/> posts that form's fields (<x13/>) with its next request only and reads the answer as a page; a site that answers with its form again is posted again after a short, growing pause (<x14/>), up to <x15/>, and then refuses in the site's name (<x16/>). The lab server plays such a site on its real host names for the end-to-end tests (<x17/>, <x18/>, <x19/>, <x20/>).",
-   "text": "Yêu cầu đầu tiên của một lượt tải xuống (<x1/>) theo các chuyển hướng và các trang tự động dẫn đến một tệp (làm mới trang chờ). Các trang web có liên kết không phải là địa chỉ của tệp sẽ có một mô-đun trong <x2/> (Google Drive: <x3/>, các trang thư mục chia sẻ của nó được đọc ở đó và liệt kê bởi <x4/>; MediaFire: <x5/>; Rapidgator: <x6/>; LuluStream: <x7/>): nó biến liên kết thành địa chỉ của tệp, đọc các trang riêng của trang web (biểu mẫu xác nhận, nút tải xuống, trang lỗi), đặt tên cho các từ chối của nó (<x8/>) và, nơi địa chỉ của tệp hết hạn, trang cung cấp địa chỉ mới (<x9/>, được hỏi lại khi kết nối gặp địa chỉ đã hết hạn, tối đa một lần cho mỗi lần hết hạn và không bao giờ nữa ngay lập tức cho một địa chỉ mà sau đó nó đã từ chối; trang của Rapidgator là tab trình duyệt mà lượt tải xuống đến từ đó, <x10/>), với các hàm thuần túy được kiểm tra mà không cần mạng. Một trang có tệp chỉ xuất hiện khi biểu mẫu của nó được gửi lại (trang chất lượng của LuluStream) nói rõ điều đó bằng <x11/>: <x12/> gửi các trường của biểu mẫu đó (<x13/>) chỉ với yêu cầu tiếp theo của nó và đọc câu trả lời dưới dạng một trang; một trang web trả lời lại bằng biểu mẫu của nó sẽ được gửi lại sau một khoảng dừng ngắn, tăng dần (<x14/>), lên đến <x15/>, và sau đó từ chối dưới tên của trang web (<x16/>). Máy chủ phòng thí nghiệm đóng vai một trang web như vậy trên các tên máy chủ thực của nó cho các thử nghiệm đầu cuối (<x17/>, <x18/>, <x19/>, <x20/>)."
+   "text": "Yêu cầu đầu tiên của một lượt tải xuống (<x1/>) theo các chuyển hướng và các trang tự động dẫn đến một tệp (làm mới trang chờ). Các trang web có liên kết không phải là địa chỉ của tệp sẽ có một mô-đun trong <x2/> (Google Drive: <x3/>, các trang thư mục chia sẻ của nó được đọc ở đó và liệt kê bởi <x4/>; MediaFire: <x5/>; Rapidgator: <x6/>; LuluStream: <x7/>): nó biến liên kết thành địa chỉ của tệp, đọc các trang riêng của trang web (biểu mẫu xác nhận, nút tải xuống, trang lỗi), đặt tên cho các từ chối của nó (<x8/>) và, nơi địa chỉ của tệp hết hạn, trang cung cấp một địa chỉ mới (<x9/>, được yêu cầu lại khi kết nối gặp địa chỉ hết hạn, tối đa một lần cho mỗi lần hết hạn và không bao giờ nữa ngay lập tức cho một địa chỉ mà sau đó nó đã từ chối; trang của Rapidgator là tab trình duyệt mà lượt tải xuống đến từ, <x10/>), với các hàm thuần túy được kiểm tra mà không cần mạng. Một trang có tệp chỉ đến khi biểu mẫu của nó được gửi lại (trang chất lượng của LuluStream) nói rõ điều đó bằng <x11/>: <x12/> gửi các trường của biểu mẫu đó (<x13/>) chỉ với yêu cầu tiếp theo của nó và đọc câu trả lời như một trang; một trang web trả lời lại bằng biểu mẫu của nó sẽ được gửi lại sau một khoảng tạm dừng ngắn, tăng dần (<x14/>), lên đến <x15/>, và sau đó từ chối dưới tên của trang web (<x16/>). Máy chủ phòng thí nghiệm đóng vai một trang web như vậy trên các tên máy chủ thực của nó cho các thử nghiệm đầu cuối (<x17/>, <x18/>, <x19/>, <x20/>)."
   },
   "fdc70071f8979731": {
    "source": "Warnings",

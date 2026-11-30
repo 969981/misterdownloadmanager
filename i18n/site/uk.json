@@ -44,7 +44,7 @@
   },
   "008a1228b5d2abb6": {
    "source": "MDM remembers the columns, their widths and the sort order. A list from an earlier version gets <g1>Save To</g1> at its end (shown) and <g2>Download duration</g2> after <g3>Time left</g3> (hidden by default); right-click any column title or open <g4>Columns...</g4> to show or hide them.",
-   "text": "MDM запам'ятовує стовпці, їхню ширину та порядок сортування. Список із попередньої версії отримує <g1>Зберегти до</g1> в кінці (відображається) та <g2>Тривалість завантаження</g2> після <g3>Залишилося часу</g3> (приховано за замовчуванням); клацніть правою кнопкою миші на будь-якому заголовку стовпця або відкрийте <g4>Стовпці...</g4>, щоб показати чи приховати їх."
+   "text": "MDM запам'ятовує стовпці, їхню ширину та порядок сортування. Список з попередньої версії отримує <g1>Зберегти до</g1> в кінці (відображається) та <g2>Тривалість завантаження</g2> після <g3>Залишилося часу</g3> (приховано за замовчуванням); клацніть правою кнопкою миші на будь-якому заголовку стовпця або відкрийте <g4>Стовпці...</g4>, щоб показати або приховати їх."
   },
   "00a7253abb008136": {
    "source": "Report a problem with a translation →",
@@ -140,7 +140,7 @@
   },
   "0245d77c13641db8": {
    "source": "Its own HTTP proxy, instead of Options'.",
-   "text": "Власний HTTP-проксі, замість проксі з Параметрів."
+   "text": "Власний HTTP-проксі замість проксі з Параметрів."
   },
   "0255cefc03d71cf4": {
    "source": "<g1><g2>Keep some speed for everything else</g2></g1> — cap MDM so browsing and calls stay smooth.",
@@ -296,7 +296,7 @@
   },
   "03f5e40f80ba93d1": {
    "source": "<g1>AriaNg</g1> is a web page that controls aria2. To point it at MDM:",
-   "text": "<g1>AriaNg</g1> — це веб-сторінка, яка керує aria2. Щоб вказати їй на MDM:"
+   "text": "<g1>AriaNg</g1> — це вебсторінка, яка керує aria2. Щоб вказати на MDM:"
   },
   "03f6065d45b64f00": {
    "source": "Windows: no more crash on a computer where Direct3D can't start, when a window opened during the switch to OpenGL (<g1>#337</g1>).",
@@ -304,7 +304,7 @@
   },
   "03f69ec578a8eefc": {
    "source": "<g1>AriaNg</g1>, the web page many people use to control aria2, shows MDM's downloads and adds to them: point its RPC settings at MDM and tick <g2>Let web pages use it</g2>. Browser add-ons that send their downloads to aria2 send them to MDM the same way, and a script needs a few lines of JSON. NAS users set it with <x3/> on <g4>a server without a window</g4>.",
-   "text": "<g1>AriaNg</g1>, веб-сторінка, яку багато людей використовують для керування aria2, показує завантаження MDM та додає до них: вкажіть її налаштування RPC на MDM та поставте позначку <g2>Дозволити веб-сторінкам використовувати його</g2>. Доповнення браузера, які надсилають свої завантаження до aria2, надсилають їх до MDM таким же чином, а скрипту потрібно кілька рядків JSON. Користувачі NAS налаштовують його за допомогою <x3/> на <g4>сервері без вікна</g4>."
+   "text": "<g1>AriaNg</g1>, веб-сторінка, яку багато людей використовують для керування aria2, показує завантаження MDM та додає до них: вкажіть її налаштування RPC на MDM та поставте позначку <g2>Дозволити веб-сторінкам використовувати це</g2>. Доповнення браузера, які надсилають свої завантаження до aria2, надсилають їх до MDM таким же чином, а скрипту потрібно кілька рядків JSON. Користувачі NAS налаштовують це за допомогою <x3/> на <g4>сервері без вікна</g4>."
   },
   "03f8c46be74abce4": {
    "source": "<g1>Where a download's server is</g1> (<g2>#140</g2>): <g3>Download File Info</g3>, the progress window and <g4>Properties</g4> show the server's country, with its flag, and its round trip, such as <g5>about 24 ms (near)</g5>, in green, amber or red. The country comes from a table that ships with MDM (<g6>IP to Country Lite by DB-IP</g6>, CC BY 4.0, refreshed with each release), looked up on the computer: no address is sent anywhere. The time is measured from the download's own connections, with nothing extra sent. Through a proxy MDM says so instead of guessing, and a CDN's server (Cloudflare, CloudFront, Fastly, Akamai and others) is said to be the CDN's, not the site owner's. Properties keeps what the last run saw. MDM is about 770 KB larger (the table 674 KB, the flags 95 KB).",
@@ -460,7 +460,7 @@
   },
   "05e31972b31126a6": {
    "source": "A folder's icon on the phone",
-   "text": "Значок папки на телефоні"
+   "text": "Піктограма папки на телефоні"
   },
   "05e4107afbf16316": {
    "source": "Open it with <g1>Scheduler</g1> on the toolbar or <g2>Downloads → Scheduler</g2>. Right-clicking a queue and choosing <g3>Schedule</g3> or <g4>Edit queue</g4> opens it on that queue.",
@@ -488,7 +488,7 @@
   },
   "0619ca50bf84b594": {
    "source": "<g1>A Google Drive folder.</g1> Paste a shared folder's link (<x2/>) in <g3>Add URL</g3> or here, or right-click it in the browser and choose <g4>Download with Mister Download Manager</g4>, and MDM lists every file in it and in its subfolders. See <g5>Google Drive folders</g5>.",
-   "text": "<g1>Папка Google Диска.</g1> Вставте посилання на спільну папку (<x2/>) у <g3>Додати URL</g3> або сюди, або клацніть її правою кнопкою миші в браузері та виберіть <g4>Завантажити за допомогою Mister Download Manager</g4>, і MDM перерахує кожен файл у ній та в її підпапках. Дивіться <g5>Папки Google Диска</g5>."
+   "text": "<g1>Папка Google Диска.</g1> Вставте посилання на спільну папку (<x2/>) у <g3>Додати URL</g3> або сюди, або клацніть її правою кнопкою миші в браузері та виберіть <g4>Завантажити за допомогою Mister Download Manager</g4>, і MDM виведе список усіх файлів у ній та в її підпапках. Дивіться <g5>Папки Google Диска</g5>."
   },
   "061f476958c76686": {
    "source": "Verify a download's checksum (MD5, SHA-256) — Mister Download Manager",
@@ -900,7 +900,7 @@
   },
   "0af827a95b219569": {
    "source": "Reload the page. AriaNg shows MDM's downloads, and its <g1>New</g1> adds to MDM.",
-   "text": "Перезавантажте сторінку. AriaNg показує завантаження MDM, а її <g1>Створити</g1> додає до MDM."
+   "text": "Перезавантажте сторінку. AriaNg показує завантаження MDM, а його <g1>Створити</g1> додає до MDM."
   },
   "0afe7d2cb5cea1a9": {
    "source": "Portable mode — Mister Download Manager help",
@@ -1080,7 +1080,7 @@
   },
   "0ced7f462d56f19b": {
    "source": "Many programs hand downloads to aria2 over its JSON-RPC. MDM answers the same calls, so AriaNg, the add-ons and userscripts made for aria2, NAS dashboards and your scripts send their downloads to MDM instead, with nothing to change on their side but the address and the secret.",
-   "text": "Багато програм передають завантаження до aria2 через його JSON-RPC. MDM відповідає на ті ж виклики, тому AriaNg, доповнення та користувацькі скрипти, створені для aria2, панелі керування NAS та ваші скрипти надсилають свої завантаження до MDM, не змінюючи нічого зі свого боку, крім адреси та секрету."
+   "text": "Багато програм передають завантаження до aria2 через його JSON-RPC. MDM відповідає на ті самі виклики, тому AriaNg, доповнення та користувацькі скрипти, створені для aria2, панелі керування NAS та ваші скрипти надсилають свої завантаження до MDM, не змінюючи нічого на своєму боці, крім адреси та секрету."
   },
   "0d03d14add627780": {
    "source": "That is already your rating. Pick another number of stars to change it.",
@@ -1272,7 +1272,7 @@
   },
   "0fe74c223a5346ef": {
    "source": "aria2's JSON-RPC (#2171): <x1/> over HTTP and WebSocket on 127.0.0.1 (and, when allowed, the remote control's local network addresses); each call checked (<x2/> secret, <x3/>, <x4/>) and asked of the app as an <x5/>; the notifications from what changed in the list",
-   "text": "JSON-RPC aria2 (#2171): <x1/> через HTTP та WebSocket на 127.0.0.1 (і, якщо дозволено, локальні мережеві адреси віддаленого керування); кожен виклик перевіряється (<x2/> секрет, <x3/>, <x4/>) і запитується у програми як <x5/>; сповіщення про зміни у списку"
+   "text": "JSON-RPC aria2 (#2171): <x1/> через HTTP та WebSocket на 127.0.0.1 (і, якщо дозволено, локальні мережеві адреси віддаленого керування); кожен виклик перевіряється (<x2/> секрет, <x3/>, <x4/>) та запитується у застосунку як <x5/>; сповіщення про зміни у списку"
   },
   "10068bf8d08f9e51": {
    "source": "A download's progress window can go there as well, with its Minimize or with its <g1>Hide to the notification area</g1> button: a short dash with an arrow down to the corner.",
@@ -1284,7 +1284,7 @@
   },
   "100d4e493d69a8c6": {
    "source": "MDM for Android comes in two editions: the full one (GitHub, F-Droid), which downloads every address as the desktop does, and the Google Play one, which <g1>never downloads from YouTube or its video servers</g1> (<x2/>, <x3/>, <x4/>, <x5/>), whoever sends the address. A computer sending such a download to a Play edition knows it (each MDM says its edition when asked) and downloads it itself, then hands the finished file over: the phone receives a file from your own paired computer and never contacts YouTube. If the address is sent anyway, the phone refuses it.",
-   "text": "MDM для Android випускається у двох виданнях: повне (GitHub, F-Droid), яке завантажує кожну адресу так само, як і настільне, і видання Google Play, яке <g1>ніколи не завантажує з YouTube або його відеосерверів</g1> (<x2/>, <x3/>, <x4/>, <x5/>), незалежно від того, хто надсилає адресу. Комп'ютер, який надсилає таке завантаження до видання Play, знає про це (кожен MDM повідомляє своє видання, коли його запитують) і завантажує його сам, потім передає готовий файл: телефон отримує файл з вашого власного підключеного комп'ютера і ніколи не контактує з YouTube. Якщо адреса все одно надсилається, телефон відмовляється від неї."
+   "text": "MDM для Android випускається у двох виданнях: повне (GitHub, F-Droid), яке завантажує кожну адресу, як і настільна версія, та видання Google Play, яке <g1>ніколи не завантажує з YouTube або його відеосерверів</g1> (<x2/>, <x3/>, <x4/>, <x5/>), незалежно від того, хто надсилає адресу. Комп'ютер, що надсилає таке завантаження на видання Play, знає про це (кожен MDM повідомляє своє видання, коли його запитують) і завантажує його сам, потім передає готовий файл: телефон отримує файл з вашого власного підключеного комп'ютера і ніколи не контактує з YouTube. Якщо адреса все одно надсилається, телефон відмовляється її приймати."
   },
   "101d3ce9bd048a45": {
    "source": "<g1>Check for updates</g1>: the release notes scroll (the wheel, a trackpad, their scroll bar, and the arrow, Page and Home/End keys); their lines no longer break mid-sentence, and links show as their text (issue #5).",
@@ -1432,7 +1432,7 @@
   },
   "121547227d53b1ef": {
    "source": "What MDM answers",
-   "text": "На що відповідає MDM"
+   "text": "Що відповідає MDM"
   },
   "122b4774c8baea8e": {
    "source": "With the MDM extension, clicking a download link in your browser hands the download to MDM. MDM gets the address together with the page it came from (the referrer), your cookies for the site and the browser's User-Agent, so downloads that need you to be signed in still work. It also gets the address the browser's own download had reached: when a site refuses MDM the link itself (a one-time link the browser has already used, or a site that lets only browsers ask for its links), MDM goes on from there once, without your cookies if it is another site. When a site's bot check (Cloudflare's, for one) or its refusal of programs (FileHippo's <g1>412 Precondition Failed</g1>) turns MDM's own connection away, MDM asks once more connecting the way your browser does (the same handshake, settings and order of headers), with your browser's User-Agent and its cookies for that site only, and downloads on it with as many connections as any download, each asking for its part of the file (on one connection when the site refuses parts there); your proxy, network adapter and speed limits apply as usual. The pieces of a video stream (HLS, DASH) go the same way when the site's check refuses them. Some checks (SourceForge's) refuse anything that calls itself a browser without connecting exactly like one, and let a program that says what it is through: when that connection is refused too, MDM asks once more under its own name (<x2/> and its version, or the User-Agent you typed in <g3>Options → Downloads</g3>), with the same cookies and referrer, and remembers the site until MDM closes, so its next downloads, and a paused one when it resumes, go that way at once. It solves no challenge: a site that still wants one answered (some Cloudflare checks ask it of every visitor, for the site's pages too) refuses again, and MDM says <g4>this site lets only browsers through</g4>; Alt+click the link to leave the download to the browser, which opens the link, passes the check and keeps the file.",
@@ -1708,7 +1708,7 @@
   },
   "156effe48a5051f6": {
    "source": "<g1>Videos' sound</g1> — the language a video's sound comes in when the site has it in several (dubbed videos): <g2>Each video's original</g2> (the default), or a language, which every video looked up and every playlist downloads with when it has it. A video without it comes with its original sound, and <g3>Download video</g3> can choose another for one video (<g4>The sound's language</g4>).",
-   "text": "<g1>Звук відео</g1> — мова звукової доріжки відео, якщо сайт має її кількома мовами (дубльовані відео): <g2>Оригінальна звукова доріжка відео</g2> (за замовчуванням) або мова, з якою завантажується кожне знайдене відео та кожен список відтворення, якщо вона доступна. Відео без неї завантажується з оригінальним звуком, а <g3>Завантажити відео</g3> може вибрати іншу для одного відео (<g4>Мова звуку</g4>)."
+   "text": "<g1>Звук відео</g1> — мова звукової доріжки відео, якщо сайт має її кількома мовами (дубльовані відео): <g2>Оригінальна звукова доріжка відео</g2> (за замовчуванням) або мова, з якою завантажується кожне знайдене відео та кожен список відтворення, якщо вона доступна. Відео без неї завантажується з оригінальним звуком, а <g3>Завантажити відео</g3> може вибрати іншу мову для одного відео (<g4>Мова звукової доріжки</g4>)."
   },
   "1570f55bb1a43ac7": {
    "source": "Queue big files during the day and let MDM download them at night, when nobody needs the connection. It can turn the computer off when it is done.",
@@ -1996,7 +1996,7 @@
   },
   "1943ab260b03b984": {
    "source": "A download takes your cookies with it, as the browser sends them: those of the link's site, and of every site the link sent the browser on to (a sign-in step, a file host's download server), the one the download ended at included, with the page's partitioned cookies. Cookies a site sets along the way are kept for the next step, as a browser keeps them. Each site only ever gets its own cookies, and none go from a secure (https) address down to a plain http one.",
-   "text": "Завантаження відбувається з вашими файлами cookie, які надсилає браузер: файли cookie сайту посилання та кожного сайту, на який посилання перенаправляло браузер (крок входу, сервер завантаження файлового хостингу), включно з тим, де завантаження завершилося, з розділеними файлами cookie сторінки. Файли cookie, які сайт встановлює по дорозі, зберігаються для наступного кроку, як їх зберігає браузер. Кожен сайт отримує лише власні файли cookie, і жоден з них не переходить з безпечної (https) адреси на звичайну http."
+   "text": "Завантаження отримує ваші файли cookie, які надсилає браузер: файли cookie сайту посилання та кожного сайту, на який посилання перенаправляло браузер (крок входу, сервер завантаження файлового хостингу), включно з тим, де завантаження завершилося, з розділеними файлами cookie сторінки. Файли cookie, які сайт встановлює по дорозі, зберігаються для наступного кроку, як їх зберігає браузер. Кожен сайт отримує лише власні файли cookie, і жоден не переходить з безпечної (https) адреси на звичайну http."
   },
   "1958a01b370ca326": {
    "source": "It is most likely a false alarm. Some antivirus programs judge a program they don't know by an educated guess, not by a known virus: detection names such as <x1/>, <x2/>, <x3/> or <x4/> mean such a guess. What they flag most is a new download few people have run yet, from a small project, without a publisher's signature; MDM's installer isn't code-signed yet. On VirusTotal, a handful of engines flagging a new setup while most stay clean is the usual sign of a false positive.",
@@ -2312,7 +2312,7 @@
   },
   "1d0ee9eee63e6f99": {
    "source": "<g1>Web pages kept out.</g1> A request must be sent to one of this computer's names or addresses, so a web page that points its own name at your computer (DNS rebinding) is refused. A web page of another site can't call it, nor read its answers, unless you tick <g2>Let web pages use it</g2>; even then, only with the secret. JSONP isn't answered. A WebSocket must send a call with the secret within 10 seconds or it is closed, and it is told of downloads only after it has.",
-   "text": "<g1>Веб-сторінки не допускаються.</g1> Запит має бути надісланий на одне з імен або адрес цього комп'ютера, тому веб-сторінка, яка вказує своє власне ім'я на ваш комп'ютер (DNS rebinding), відхиляється. Веб-сторінка іншого сайту не може викликати його, ані читати його відповіді, якщо ви не поставите позначку <g2>Дозволити веб-сторінкам використовувати його</g2>; навіть тоді, лише з секретом. JSONP не відповідає. WebSocket повинен надіслати виклик із секретом протягом 10 секунд, інакше він буде закритий, і йому повідомляється про завантаження лише після цього."
+   "text": "<g1>Веб-сторінки не допускаються.</g1> Запит має бути надісланий на одне з імен або адрес цього комп’ютера, тому веб-сторінка, яка вказує власне ім’я на ваш комп’ютер (DNS rebinding), відхиляється. Веб-сторінка іншого сайту не може викликати його, а також читати його відповіді, якщо ви не встановите прапорець <g2>Дозволити веб-сторінкам використовувати його</g2>; навіть тоді, лише з секретом. JSONP не відповідає. WebSocket повинен надіслати виклик із секретом протягом 10 секунд, інакше він буде закритий, і йому повідомляється про завантаження лише після цього."
   },
   "1d26bf9aebfa246c": {
    "source": "The main window in Arabic, laid out right to left.",
@@ -2460,7 +2460,7 @@
   },
   "1f328badb5e83522": {
    "source": "<g1>The button over a video</g1> says the language of each line's sound in its menu, and its <g2>Audio</g2> tab has each other language's sound as the site has it too.",
-   "text": "<g1>Кнопка над відео</g1> вказує мову звуку кожного рядка у своєму меню, а її вкладка <g2>Аудіо</g2> також містить звук кожної іншої мови, як це є на сайті."
+   "text": "<g1>Кнопка над відео</g1> вказує мову звуку кожного рядка у своєму меню, а її вкладка <g2>Аудіо</g2> також містить звук кожної іншої мови, як це вказано на сайті."
   },
   "1f65e62d97ecd48e": {
    "source": "Mister Download Manager's main window in day mode: web and torrent downloads in one list, with categories, sizes, progress, speeds and dates.",
@@ -2514,6 +2514,10 @@
    "source": "Download Mister Download Manager 0.5.2 — free for Windows, macOS and Linux",
    "text": "Завантажити Mister Download Manager 0.5.2 — безкоштовно для Windows, macOS та Linux"
   },
+  "200ca60723e2fbc1": {
+   "source": "<g1>Move it</g1>: drag it by its dots to any spot over the video, to a corner or edge, or elsewhere outside the player, above, under or beside it (for a site that covers its player or draws its own controls where the button would be); near an edge or outside, the edge and the spots it snaps to (the corners and the middle) show. Outside the player it stays inside on that edge when the window has no room there (a player at the top of the window, full screen). It stays where you put it on that site; the menu's <g2>Put the button back in its corner</g2> brings it back to its own place outside the player, and the add-on's popup has <g3>Settings → Download button over videos → Reset</g3> for every site (its filters too).",
+   "text": "<g1>Перемістити</g1>: перетягніть її за крапки в будь-яке місце над відео, в кут або до краю, або в інше місце за межами плеєра, над ним, під ним або поруч (для сайту, який закриває свій плеєр або малює власні елементи керування там, де мала б бути кнопка); біля краю або за його межами відображаються край і точки, до яких вона прив'язується (кути та середина). За межами плеєра вона залишається всередині на цьому краю, коли у вікні немає там місця (плеєр у верхній частині вікна, повноекранний режим). Вона залишається там, де ви її розмістили на цьому сайті; <g2>Повернути кнопку на місце</g2> в меню повертає її на власне місце за межами плеєра, а спливаюче вікно доповнення має <g3>Налаштування → Кнопка завантаження над відео → Скинути</g3> для кожного сайту (також її фільтри)."
+  },
   "205082935db97950": {
    "source": "It works with assistants that support MCP, the Model Context Protocol: Claude Desktop, Claude Code, Cursor, VS Code and others.",
    "text": "Він працює з асистентами, які підтримують MCP, Model Context Protocol: Claude Desktop, Claude Code, Cursor, VS Code та інші."
@@ -2524,7 +2528,7 @@
   },
   "2059c6bd482215a1": {
    "source": "<g1>aria2 RPC...</g1> — programs made for aria2 (AriaNg, browser add-ons, scripts) send their downloads to MDM: on or off (off by default), its port (6800), whether the local network and web pages may call it, and its secret. Beside the button, what it does now. See <g2>Use MDM as an aria2 RPC server</g2>.",
-   "text": "<g1>aria2 RPC...</g1> — програми, створені для aria2 (AriaNg, доповнення для браузерів, скрипти), надсилають свої завантаження до MDM: увімкнено чи вимкнено (вимкнено за замовчуванням), його порт (6800), чи може локальна мережа та веб-сторінки викликати його, та його секрет. Поруч із кнопкою — що вона робить зараз. Дивіться <g2>Використовувати MDM як сервер aria2 RPC</g2>."
+   "text": "<g1>aria2 RPC...</g1> — програми, створені для aria2 (AriaNg, розширення браузера, скрипти), надсилають свої завантаження до MDM: увімкнено чи вимкнено (за замовчуванням вимкнено), його порт (6800), чи може локальна мережа та вебсторінки викликати його, та його секрет. Поруч із кнопкою — поточний стан. Дивіться <g2>Використання MDM як сервера aria2 RPC</g2>."
   },
   "20614bb35ecf2799": {
    "source": "It notes where page loads' redirects started and ended (in memory, for two minutes), so MDM gets the address you clicked, not only where it led.",
@@ -2564,7 +2568,7 @@
   },
   "20b8ddc4a8565539": {
    "source": "<g1>Let web pages use it (AriaNg in a browser tab)</g1> — off: programs, scripts and browser add-ons can call MDM, but a web page of another site can't (as aria2 without its <x2/>). Tick it to use AriaNg in a browser tab.",
-   "text": "<g1>Дозволити веб-сторінкам використовувати його (AriaNg у вкладці браузера)</g1> — вимкнено: програми, скрипти та розширення для браузерів можуть викликати MDM, але веб-сторінка іншого сайту не може (як aria2 без свого <x2/>). Поставте галочку, щоб використовувати AriaNg у вкладці браузера."
+   "text": "<g1>Дозволити вебсторінкам використовувати його (AriaNg у вкладці браузера)</g1> — вимкнено: програми, скрипти та розширення браузера можуть викликати MDM, але вебсторінка іншого сайту не може (як aria2 без свого <x2/>). Поставте галочку, щоб використовувати AriaNg у вкладці браузера."
   },
   "20bfe390ea3f70e6": {
    "source": "Can I use it without installing it?",
@@ -2580,7 +2584,7 @@
   },
   "20e88b64287fefa7": {
    "source": "<g1>Secret</g1> — what every call carries, aria2's \"RPC secret token\". MDM makes a long random one the first time; <g2>Copy secret</g2> copies it, <g3>New secret</g3> makes another (programs then need the new one), and you can type your own (at least 16 characters, no spaces).",
-   "text": "<g1>Секрет</g1> — це те, що передається з кожним викликом, «токен RPC-секрету» aria2. MDM створює довгий випадковий секрет під час першого запуску; <g2>Копіювати секрет</g2> копіює його, <g3>Новий секрет</g3> створює інший (тоді програмам потрібен новий), і ви можете ввести свій власний (щонайменше 16 символів, без пробілів)."
+   "text": "<g1>Секрет</g1> — те, що несе кожен виклик, «секретний токен RPC» aria2. MDM створює довгий випадковий секрет вперше; <g2>Копіювати секрет</g2> копіює його, <g3>Створити новий секрет</g3> створює інший (тоді програмам потрібен новий), і ви можете ввести свій власний (щонайменше 16 символів, без пробілів)."
   },
   "20f267a167115451": {
    "source": "<g1>Direct3D 12, Vulkan and Metal support:</g1> MDM draws with Direct3D 12 on Windows; Vulkan on Linux and Metal on macOS are options.",
@@ -2636,7 +2640,7 @@
   },
   "216eae12c95fa610": {
    "source": "Everyone who sent a pull request, opened an issue or commented on GitHub since version <x1/>.",
-   "text": "Усім, хто надсилав запити на злиття, відкривав проблеми або коментував на GitHub з версії <x1/>."
+   "text": "Усім, хто надсилав запити на злиття, відкривав проблеми або коментував на GitHub з моменту випуску версії <x1/>."
   },
   "2171be975f40efe2": {
    "source": "<g1>Moving from IDM</g1><g2>Your IDM list comes over in one file, each download with its address, referrer and cookies.</g2>",
@@ -2772,7 +2776,7 @@
   },
   "23166e908cba2fd2": {
    "source": "<g1>Folders.</g1> A program on this computer may choose any folder, as MDM's command line can, but a network share (<x2/>) only when it is one of MDM's download folders. Everyone else (a web page, a browser add-on, a device on the local network) may only choose one of MDM's download folders or a folder inside one, never a network share or a <x3/> path. A file's name is always a plain name.",
-   "text": "<g1>Папки.</g1> Програма на цьому комп'ютері може вибрати будь-яку папку, як це може командний рядок MDM, але мережевий ресурс (<x2/>) лише тоді, коли він є однією з папок завантажень MDM. Усі інші (веб-сторінка, розширення браузера, пристрій у локальній мережі) можуть вибрати лише одну з папок завантажень MDM або папку всередині неї, ніколи мережевий ресурс або шлях <x3/>. Ім'я файлу завжди є простим ім'ям."
+   "text": "<g1>Папки.</g1> Програма на цьому комп’ютері може вибрати будь-яку папку, як і командний рядок MDM, але мережевий ресурс (<x2/>) лише тоді, коли він є однією з папок завантажень MDM. Усі інші (веб-сторінка, розширення браузера, пристрій у локальній мережі) можуть вибирати лише одну з папок завантажень MDM або папку всередині неї, ніколи мережевий ресурс або шлях <x3/>. Ім’я файлу завжди є простим ім’ям."
   },
   "231728c894d7a9d9": {
    "source": "Changing it later",
@@ -2804,7 +2808,7 @@
   },
   "235e6316fb65eedd": {
    "source": "CI runs a desktop MDM on the runner and the app in an emulator, which reaches it at <x1/>.",
-   "text": "CI запускає настільний MDM на раннері та програму в емуляторі, який досягає його за <x1/>."
+   "text": "CI запускає настільний MDM на раннері та програму в емуляторі, який досягає його за адресою <x1/>."
   },
   "2365e47d5b9e0466": {
    "source": "Accounts: your debrid accounts.",
@@ -2828,7 +2832,7 @@
   },
   "23a0195755db8cf1": {
    "source": "MDM's own browser add-on does more for MDM than these can: it hands over the cookies and page a download needs, the browser's own download once MDM has it, and videos and link lists. See <g1>Browser integration</g1>.",
-   "text": "Власне розширення MDM для браузера робить для MDM більше, ніж ці: воно передає файли cookie та сторінку, які потрібні для завантаження, власне завантаження браузера, коли MDM його отримає, а також відео та списки посилань. Дивіться <g1>Інтеграція з браузером</g1>."
+   "text": "Власне розширення браузера MDM робить для MDM більше, ніж ці: воно передає файли cookie та сторінку, необхідні для завантаження, власне завантаження браузера, коли MDM його отримає, а також відео та списки посилань. Дивіться <g1>Інтеграція з браузером</g1>."
   },
   "23a248be6a89bd47": {
    "source": "<g1>All questions</g1><g2>Troubleshooting</g2><g3>Report an issue</g3>",
@@ -2900,7 +2904,7 @@
   },
   "2467f9b3a3d789dc": {
    "source": "Right-click a download, choose <g1>Send to</g1>, and pick a paired phone or computer: it downloads there instead. Pair once in <g2>Options → Remote → Send to devices...</g2>: the MDMs on your network are listed, no address to type, and you enter the code the other one shows. A download that isn't finished goes as its address, with its cookies and file name; a finished one goes as its file, checked at the end, and goes on where it stopped if the Wi-Fi drops. Finding a device only lists it: sending always needs the pairing.",
-   "text": "Клацніть правою кнопкою миші на завантаженні, виберіть <g1>Надіслати до</g1> та оберіть підключений телефон або комп’ютер: завантаження відбудеться там. Підключіть один раз у <g2>Параметри → Віддалений → Надіслати на пристрої...</g2>: MDM у вашій мережі будуть перелічені, не потрібно вводити адресу, і ви вводите код, який показує інший пристрій. Незавершене завантаження передається як його адреса, з файлами cookie та назвою файлу; завершене передається як його файл, перевіряється в кінці та продовжується з того місця, де зупинилося, якщо зникне Wi-Fi. Пошук пристрою лише відображає його: для надсилання завжди потрібне підключення."
+   "text": "Клацніть правою кнопкою миші на завантаженні, виберіть <g1>Надіслати на</g1> та оберіть підключений телефон або комп’ютер: завантаження відбудеться там. Підключіть один раз у <g2>Параметри → Віддалений → Надіслати на пристрої...</g2>: MDM у вашій мережі будуть перераховані, не потрібно вводити адресу, і ви вводите код, який показує інший пристрій. Незавершене завантаження передається як його адреса, з файлами cookie та назвою файлу; завершене передається як його файл, перевіряється в кінці та продовжується з того місця, де зупинилося, якщо зникне Wi-Fi. Пошук пристрою лише відображає його: для надсилання завжди потрібне підключення."
   },
   "246896eedd2eb25a": {
    "source": "<g1>Mister Download Manager</g1> appears. Make sure it is turned on.",
@@ -2956,7 +2960,7 @@
   },
   "24f19c529a71d5ab": {
    "source": "<g1>Folders shared with your account only.</g1> Sign in to Google in your browser, right-click the folder's link there and choose <g2>Download with Mister Download Manager</g2>: the browser add-on passes your Google sign-in with it, and MDM uses it for the folder's pages and its files, on Google Drive only. Pasted without one, the folder's row says <g3>Needs a sign-in</g3>.",
-   "text": "<g1>Папки, спільні лише з вашим обліковим записом.</g1> Увійдіть у Google у своєму браузері, клацніть правою кнопкою миші посилання на папку там і виберіть <g2>Завантажити за допомогою Mister Download Manager</g2>: додаток браузера передає ваш вхід у Google разом з ним, і MDM використовує його для сторінок папки та її файлів, лише на Google Диску. Вставлена без нього, папка в рядку вказує <g3>Потрібен вхід</g3>."
+   "text": "<g1>Папки, спільні лише з вашим обліковим записом.</g1> Увійдіть у Google у своєму браузері, клацніть правою кнопкою миші посилання на папку там і виберіть <g2>Завантажити за допомогою Mister Download Manager</g2>: додаток браузера передає ваш вхід у Google разом з ним, і MDM використовує його для сторінок папки та її файлів, лише на Google Диску. Вставлені без нього, рядок папки показує <g3>Потрібен вхід</g3>."
   },
   "24fd327a01fbb7a5": {
    "source": "An old torrent whose trackers went quiet can sit at zero peers. Turn on <g1>Add the trackers of this public list to public torrents</g1> in <g2>Tasks → Torrent settings...</g2>, and your public torrents, those already in your list and each one you add, also ask the trackers of <g3>ngosang/trackerslist</g3>'s best list, or of a list at an address you choose. MDM fetches the list once a day, through your proxy and network adapter, and keeps the last good copy, so adding a torrent never waits for it. Private torrents never get them: they may only ask their own trackers. The command line's <x4/> follows the same switch.",
@@ -3152,7 +3156,7 @@
   },
   "27569ab930f2a776": {
    "source": "<g1>Not answered:</g1> <x2/>, <x3/>, <x4/>, <x5/> and <x6/> (MDM isn't shut down over RPC). Programs that call them get aria2's \"method not found\".",
-   "text": "<g1>Без відповіді:</g1> <x2/>, <x3/>, <x4/>, <x5/> та <x6/> (MDM не вимикається через RPC). Програми, які їх викликають, отримують \"метод не знайдено\" від aria2."
+   "text": "<g1>Не відповідає:</g1> <x2/>, <x3/>, <x4/>, <x5/> та <x6/> (MDM не вимикається через RPC). Програми, які їх викликають, отримують повідомлення aria2 «метод не знайдено»."
   },
   "27697049fdab5d97": {
    "source": "What a report contains",
@@ -3324,7 +3328,7 @@
   },
   "29c0b6d1e224fa3a": {
    "source": "Send to device (automation API): the MDMs the running app sends to and those found on the network; pair with another MDM's remote control with the code it shows; send it downloads of the list (a finished one as its file) or an address; unpair, on both sides. See <g1>Send downloads to a phone or another computer</g1>.",
-   "text": "Надіслати на пристрій (API автоматизації): MDM, на які надсилає запущена програма, та ті, що знайдені в мережі; з'єднатися з віддаленим керуванням іншого MDM за допомогою коду, який він показує; надіслати йому завантаження зі списку (завершене як файл) або адресу; роз'єднати, з обох сторін. Дивіться <g1>Надсилання завантажень на телефон або інший комп'ютер</g1>."
+   "text": "Надіслати на пристрій (API автоматизації): MDM, на які запущена програма надсилає дані, та ті, що знайдені в мережі; з’єднайте з пультом дистанційного керування іншого MDM за допомогою коду, який він показує; надішліть йому завантаження зі списку (завершене як його файл) або адресу; роз’єднайте з обох сторін. Див. <g1>Надсилання завантажень на телефон або інший комп’ютер</g1>."
   },
   "29c62272ce90056c": {
    "source": "Archive extraction (#37): zip, tar, gz and xz in process; 7z and RAR through an installed 7-Zip, run as its own program; in place through HatchZip when asked. Archive tests (<x1/>, #1661): <x2/>, a ZIP in process without it, and a ZIP's damaged entries placed in the file",
@@ -3608,7 +3612,7 @@
   },
   "2d4ad5a90e57aed8": {
    "source": "<g1>Which files</g1>: an M4A as the site has it (<g2>Audio only, original M4A</g2>), and an MP3, Opus or FLAC. A WebM (<g3>Audio only, original WEBM</g3>, YouTube's Opus as it comes) can't hold a cover: choose M4A or Opus instead. Videos are saved as they are.",
-   "text": "<g1>Які файли</g1>: M4A, як на сайті (<g2>Лише аудіо, оригінал M4A</g2>), а також MP3, Opus або FLAC. WebM (<g3>Лише аудіо, оригінал WEBM</g3>, Opus від YouTube, як він є) не може містити обкладинку: замість нього виберіть M4A або Opus. Відео зберігаються як є."
+   "text": "<g1>Які файли</g1>: M4A, як це вказано на сайті (<g2>Лише аудіо, оригінал M4A</g2>), а також MP3, Opus або FLAC. WebM (<g3>Лише аудіо, оригінал WEBM</g3>, Opus з YouTube, як він є) не може містити обкладинку: замість нього виберіть M4A або Opus. Відео зберігаються як є."
   },
   "2d50da445abfcf69": {
    "source": "Is it a copy or a crack of Internet Download Manager?",
@@ -3812,7 +3816,7 @@
   },
   "2f7d3d8f6f279b45": {
    "source": "<g1>Names.</g1> Drive lets a name hold characters a disk doesn't take (<x2/>, <x3/>) or be a Windows device's name (<x4/>); MDM makes them plain names (<x5/>, <x6/>, <x7/>), as for any download. A name that is only dots (<x8/>) is left out, and the Source line counts it. A file's address is made from its Drive ID, never taken from the page.",
-   "text": "<g1>Імена.</g1> Диск дозволяє імені містити символи, які диск не приймає (<x2/>, <x3/>) або бути назвою пристрою Windows (<x4/>); MDM робить їх звичайними іменами (<x5/>, <x6/>, <x7/>), як для будь-якого завантаження. Ім'я, що складається лише з крапок (<x8/>), пропускається, а рядок Джерело підраховує його. Адреса файлу створюється з його ідентифікатора Диска, ніколи не береться зі сторінки."
+   "text": "<g1>Імена.</g1> Диск дозволяє імені містити символи, які диск не приймає (<x2/>, <x3/>) або бути назвою пристрою Windows (<x4/>); MDM робить їх простими іменами (<x5/>, <x6/>, <x7/>), як для будь-якого завантаження. Ім'я, що складається лише з крапок (<x8/>), пропускається, і рядок Джерело підраховує його. Адреса файлу створюється з його ідентифікатора Диска, ніколи не береться зі сторінки."
   },
   "2f8778f636a6a38d": {
    "source": "Connections and speed →",
@@ -3908,7 +3912,7 @@
   },
   "3118b89d42f99e88": {
    "source": "Programs made for aria2 (#2171) call <x1/> as they call aria2 (its manual's RPC interface, not its code). <x2/> reads a request or a batch, checks the secret on every call (each one in <x3/> too), reads each method's parameters and aria2's options (<x4/>), and asks the app through the command channel: <x5/> (every download as aria2 sees it, a <x6/>), <x7/>, <x8/> and <x9/> by GID. The app answers from its own list (<x10/>, a child module of <x11/>): an add goes through <x12/> and <x13/> as the remote control's does, with the request's own settings in <x14/>; a torrent through the same look-up as a paired device's. A download's GID is saved with it (<x15/>), or made from its id. The removed downloads' results and the torrents being looked up are kept in memory, as aria2 keeps its results.",
-   "text": "Програми, створені для aria2 (#2171), викликають <x1/> так само, як вони викликають aria2 (інтерфейс RPC з його посібника, а не його код). <x2/> читає запит або пакет, перевіряє секрет при кожному виклику (кожен також у <x3/>), читає параметри кожного методу та опції aria2 (<x4/>) і запитує програму через командний канал: <x5/> (кожне завантаження, як його бачить aria2, <x6/>), <x7/>, <x8/> та <x9/> за GID. Програма відповідає зі свого власного списку (<x10/>, дочірній модуль <x11/>): додавання проходить через <x12/> та <x13/>, як це робить віддалене керування, з власними налаштуваннями запиту в <x14/>; торрент через той самий пошук, що й у парного пристрою. GID завантаження зберігається разом з ним (<x15/>) або створюється з його ідентифікатора. Результати видалених завантажень та торренти, що шукаються, зберігаються в пам'яті, як aria2 зберігає свої результати."
+   "text": "Програми, створені для aria2 (#2171), викликають <x1/> так само, як вони викликають aria2 (інтерфейс RPC з його посібника, а не його код). <x2/> читає запит або пакет, перевіряє секрет при кожному виклику (кожен також у <x3/>), читає параметри кожного методу та опції aria2 (<x4/>), і запитує застосунок через командний канал: <x5/> (кожне завантаження, як його бачить aria2, <x6/>), <x7/>, <x8/> та <x9/> за GID. Застосунок відповідає зі свого власного списку (<x10/>, дочірній модуль <x11/>): додавання проходить через <x12/> та <x13/>, як це робить віддалене керування, з власними налаштуваннями запиту в <x14/>; торрент через той самий пошук, що й у парного пристрою. GID завантаження зберігається разом з ним (<x15/>) або створюється з його ідентифікатора. Результати видалених завантажень та торренти, що шукаються, зберігаються в пам'яті, як aria2 зберігає свої результати."
   },
   "3119a32ef52a6c93": {
    "source": "A window's headline (Tahoma Bold): the browser extension's, the helpers'",
@@ -4032,7 +4036,7 @@
   },
   "32ebfe08c9b71383": {
    "source": "checks each request before reading it: the generation (a restart, a new secret, closes what was open), <x1/> (the remote control's <x2/>, against DNS rebinding), who sends it (no <x3/>, an extension's or the server's own; another site's page only when the user lets pages in, and then with CORS for it), and a caller's pace after a wrong secret. The WebSocket answers calls the same way and carries the notifications: while one is open, the server asks for the list every second (at once after a change) and <x4/> says what moved. It is held to 127.0.0.1 in tests and test copies, as the remote control is (<x5/>).",
-   "text": "перевіряє кожен запит перед його читанням: генерацію (перезапуск, новий секрет, закриває те, що було відкрито), <x1/> (віддалене керування <x2/>, проти DNS rebinding), хто його надсилає (без <x3/>, розширення або власного сервера; сторінка іншого сайту лише тоді, коли користувач дозволяє сторінки, а потім з CORS для нього), і темп абонента після неправильного секрету. WebSocket відповідає на виклики так само і передає сповіщення: поки один відкритий, сервер запитує список кожну секунду (відразу після зміни) і <x4/> повідомляє, що змінилося. Він утримується на 127.0.0.1 у тестах та тестових копіях, як і віддалене керування (<x5/>)."
+   "text": "перевіряє кожен запит перед його читанням: генерацію (перезапуск, новий секрет, закриває те, що було відкрито), <x1/> (віддалене керування <x2/>, проти переприв'язки DNS), хто його надсилає (без <x3/>, розширення або власного сервера; сторінка іншого сайту лише тоді, коли користувач дозволяє сторінки, і тоді з CORS для нього), і темп абонента після неправильного секрету. WebSocket відповідає на виклики так само і передає сповіщення: поки один відкритий, сервер запитує список кожну секунду (відразу після зміни) і <x4/> повідомляє, що змінилося. Він прив'язаний до 127.0.0.1 у тестах та тестових копіях, як і віддалене керування (<x5/>)."
   },
   "32fb24f8fa4bd39c": {
    "source": "<g1>Type</g1>: what the proxy speaks. <g2>HTTP</g2> (the usual web proxy), <g3>HTTPS</g3> (a web proxy reached over an encrypted connection), <g4>SOCKS5</g4> or <g5>SOCKS4</g5>.",
@@ -4300,7 +4304,7 @@
   },
   "374a0bc07e8df70a": {
    "source": "Use MDM as an aria2 RPC server — Mister Download Manager help",
-   "text": "Використання MDM як сервера aria2 RPC — Довідка Mister Download Manager"
+   "text": "Використання MDM як сервера aria2 RPC — довідка Mister Download Manager"
   },
   "374c7ca1306e3af5": {
    "source": "Numbers your language's way, and buttons that fit",
@@ -4340,7 +4344,7 @@
   },
   "37e02ae15fc68495": {
    "source": "Its downloads leave the way the app's do: through <g1>Options → Proxy / Socks</g1> (no proxy, <g2>Use system settings</g2> with its <x3/> / <x4/> / <x5/> variables and the system's automatic configuration script, an automatic configuration script, fetched before the command starts, or a manual proxy with its login) and its <g6>Network adapter</g6>, with the DNS of <g7>Options → Connection</g7>. That covers <x8/>, <x9/>, the video, playlist and gallery commands (yt-dlp and gallery-dl too), the <x10/> commands, and torrents when Torrent settings' <g11>Use the proxy</g11> is on. For one run, <x12/> takes the place of Options' proxy: <x13/> (direct, yt-dlp and gallery-dl too, whatever the system's proxy), <x14/>, or a proxy's address, <x15/>, <x16/>, <x17/>, <x18/> (the proxy looks the sites' names up), <x19/>, <x20/>. A password is never taken on the command line, where other programs can read it: write the user name in the address (<x21/>) and put the password in the <x22/> environment variable. <x23/> and <x24/> also have <x25/> and <x26/>, and <x27/> and <x28/> <x29/> (<x30/> for none), for the same.",
-   "text": "Завантаження виконуються так само, як і в програмі: через <g1>Параметри → Проксі / Socks</g1> (без проксі, <g2>Використовувати системні параметри</g2> зі змінними <x3/> / <x4/> / <x5/> та системним скриптом автоматичної конфігурації, скрипт автоматичної конфігурації, отриманий перед запуском команди, або ручний проксі з його логіном) та його <g6>Мережевий адаптер</g6>, з DNS з <g7>Параметри → Підключення</g7>. Це стосується <x8/>, <x9/>, команд для відео, списків відтворення та галерей (також yt-dlp та gallery-dl), команд <x10/>, а також торрентів, якщо в налаштуваннях торрентів увімкнено <g11>Використовувати проксі</g11>. Для одного запуску <x12/> замінює проксі з Параметрів: <x13/> (пряме, також yt-dlp та gallery-dl, незалежно від системного проксі), <x14/>, або адреса проксі, <x15/>, <x16/>, <x17/>, <x18/> (проксі шукає імена сайтів), <x19/>, <x20/>. Пароль ніколи не передається в командному рядку, де його можуть прочитати інші програми: введіть ім'я користувача в адресі (<x21/>) і помістіть пароль у змінну середовища <x22/>. <x23/> та <x24/> також мають <x25/> та <x26/>, а також <x27/> та <x28/> <x29/> (<x30/> для жодного), для того ж."
+   "text": "Завантаження виконуються так само, як і в програмі: через <g1>Параметри → Проксі / Socks</g1> (без проксі, <g2>Використовувати системні параметри</g2> з його змінними <x3/> / <x4/> / <x5/> та системним скриптом автоматичної конфігурації, скриптом автоматичної конфігурації, отриманим до початку команди, або ручним проксі з його логіном) та його <g6>Мережевий адаптер</g6>, з DNS з <g7>Параметри → Підключення</g7>. Це стосується <x8/>, <x9/>, команд для відео, списків відтворення та галерей (також yt-dlp та gallery-dl), команд <x10/> та торрентів, коли в налаштуваннях торрентів <g11>Використовувати проксі</g11> увімкнено. Для одного запуску <x12/> замінює проксі з Параметрів: <x13/> (пряме, також yt-dlp та gallery-dl, незалежно від системного проксі), <x14/>, або адреса проксі, <x15/>, <x16/>, <x17/>, <x18/> (проксі шукає імена сайтів), <x19/>, <x20/>. Пароль ніколи не вказується в командному рядку, де його можуть прочитати інші програми: напишіть ім'я користувача в адресі (<x21/>) і помістіть пароль у змінну середовища <x22/>. <x23/> та <x24/> також мають <x25/> та <x26/>, а також <x27/> та <x28/> <x29/> (<x30/> для жодного), для того ж."
   },
   "37e5b61875886da6": {
    "source": "<g1>Network adapter</g1><g2>Every connection MDM opens goes out through the adapter you pick, and stops when it disconnects.</g2>",
@@ -4504,7 +4508,7 @@
   },
   "397af4b043876ded": {
    "source": "Paste a shared folder's link, the one Drive's <g1>Share → Copy link</g1> gives (<x2/>), in <g3>Add URL</g3> (<g4>Ctrl+N</g4>) or in Link grabber with <g5>Ctrl+V</g5>. MDM reads the folder's page, the one your browser opens, and its subfolders' pages, one after the other, and opens Link grabber with all their files in one package, <g6>ticked</g6>, each with its name and size and the subfolder it is in. Its <g7>Save to</g7> is a folder of the Drive folder's name under your download folder (<g8>Options → Save to</g8>), and each file keeps its subfolders inside it: <x9/> of a folder named <x10/> goes to <x11/>. <g12>Start</g12> or <g13>Add to queue</g13> adds them as one group, with one summary when the last is done.",
-   "text": "Вставте посилання на спільну папку, те, що надає <g1>Поділитися → Копіювати посилання</g1> Диска (<x2/>), у <g3>Додати URL</g3> (<g4>Ctrl+N</g4>) або в Захоплення посилань за допомогою <g5>Ctrl+V</g5>. MDM читає сторінку папки, ту, яку відкриває ваш браузер, і сторінки її підпапок, одну за одною, і відкриває Захоплення посилань з усіма їхніми файлами в одному пакеті, <g6>позначеними</g6>, кожен зі своєю назвою та розміром і підпапкою, в якій він знаходиться. Його <g7>Зберегти до</g7> — це папка з назвою папки Диска у вашій папці завантажень (<g8>Параметри → Зберегти до</g8>), і кожен файл зберігає свої підпапки всередині неї: <x9/> папки з назвою <x10/> переходить до <x11/>. <g12>Запустити</g12> або <g13>Додати до черги</g13> додає їх як одну групу, з одним підсумком, коли останній буде завершено."
+   "text": "Вставте посилання на спільну папку, те, що надає <g1>Поділитися → Копіювати посилання</g1> Диска (<x2/>), у <g3>Додати URL</g3> (<g4>Ctrl+N</g4>) або в Захоплення посилань за допомогою <g5>Ctrl+V</g5>. MDM читає сторінку папки, ту, яку відкриває ваш браузер, і сторінки її підпапок, одну за одною, і відкриває Захоплення посилань з усіма їхніми файлами в одному пакеті, <g6>позначеними</g6>, кожен зі своєю назвою та розміром і підпапкою, в якій він знаходиться. Його <g7>Зберегти до</g7> — це папка з назвою папки Диска у вашій папці завантажень (<g8>Параметри → Зберегти до</g8>), і кожен файл зберігає свої підпапки всередині неї: <x9/> з папки з назвою <x10/> переходить до <x11/>. <g12>Запустити</g12> або <g13>Додати до черги</g13> додає їх як одну групу, з одним підсумком, коли останній буде виконано."
   },
   "3985471191b1778f": {
    "source": "<g1>macOS Apple Silicon</g1><g2>.dmg · M1 and later · experimental</g2>",
@@ -4624,7 +4628,7 @@
   },
   "3b362aba00db7b15": {
    "source": "Starts a paused download again.",
-   "text": "Знову запускає призупинене завантаження."
+   "text": "Поновлює призупинене завантаження."
   },
   "3b3917328052514f": {
    "source": "Browsers no longer download <x1/> links themselves. Right-click one and choose <g2>Download with Mister Download Manager</g2>, or copy it and use <g3>Add URL</g3>.",
@@ -4676,7 +4680,7 @@
   },
   "3ba8c2bc0a728158": {
    "source": "<g1>Port</g1> — 6800 by default, aria2's own, the one its programs try first. If aria2 itself runs on this computer, choose another port (or stop aria2): the window says when the port is taken.",
-   "text": "<g1>Порт</g1> — 6800 за замовчуванням, власний порт aria2, який програми намагаються використовувати першим. Якщо сама aria2 працює на цьому комп'ютері, виберіть інший порт (або зупиніть aria2): вікно повідомить, коли порт зайнятий."
+   "text": "<g1>Порт</g1> — 6800 за замовчуванням, власний порт aria2, той, який його програми намагаються використовувати першим. Якщо aria2 працює на цьому комп'ютері, виберіть інший порт (або зупиніть aria2): вікно повідомляє, коли порт зайнятий."
   },
   "3babdeb29911f643": {
    "source": "Its download links lead to GitHub Releases",
@@ -4693,10 +4697,6 @@
   "3bc526b424f56195": {
    "source": "The main window in the Aero theme",
    "text": "Головне вікно в темі «Aero»"
-  },
-  "3bca89c3d77cea30": {
-   "source": "The button over a video. Drag it along the edge; it stays where you put it.",
-   "text": "Кнопка над відео. Перетягніть її вздовж краю; вона залишиться там, куди ви її помістили."
   },
   "3be7c9bf17b63dcf": {
    "source": "A public tracker list",
@@ -4740,7 +4740,7 @@
   },
   "3c88139e800446b4": {
    "source": "<g1>Limits.</g1> A request is at most 16 MB from this computer and 4 MB from the local network, refused by its length before it is read; a few are read at once, each within 30 seconds; a request holding too many JSON values (or a batch of more than 256 calls) is refused before it is parsed; a WebSocket message is at most 2 MB (a larger <x2/> file goes over HTTP), and at most 16 WebSockets are open at once; a connection idle for 30 seconds is closed. Anything that isn't proper JSON-RPC is answered with an error, never taken.",
-   "text": "<g1>Обмеження.</g1> Запит становить максимум 16 МБ з цього комп'ютера та 4 МБ з локальної мережі, відхиляється за довжиною до того, як його буде прочитано; кілька читаються одночасно, кожен протягом 30 секунд; запит, що містить занадто багато значень JSON (або пакет з більш ніж 256 викликів), відхиляється до того, як його буде розібрано; повідомлення WebSocket становить максимум 2 МБ (більший файл <x2/> передається через HTTP), і одночасно відкрито не більше 16 WebSockets; з'єднання, що простоює 30 секунд, закривається. Все, що не є належним JSON-RPC, відповідає помилкою, ніколи не приймається."
+   "text": "<g1>Обмеження.</g1> Запит становить не більше 16 МБ з цього комп’ютера та 4 МБ з локальної мережі, відхиляється за довжиною до того, як його буде прочитано; кілька читаються одночасно, кожен протягом 30 секунд; запит, що містить занадто багато значень JSON (або пакет з більш ніж 256 викликів), відхиляється до того, як його буде розібрано; повідомлення WebSocket становить не більше 2 МБ (більший файл <x2/> передається через HTTP), і одночасно відкрито не більше 16 WebSockets; з’єднання, що простоює 30 секунд, закривається. Все, що не є належним JSON-RPC, відповідає помилкою, ніколи не приймається."
   },
   "3c89d1c70832ff5f": {
    "source": "MDM checks a secure server's certificate the way your browser does: with your system's trusted certificates (Windows', macOS's, or the Linux CA bundle), and with Mozilla's, the ones Firefox carries. On Windows, Mozilla's are used only when Windows' own don't complete the chain; on macOS and Linux they are added to the system's. A Windows 10 or 11 that hasn't been updated for a while fetches the roots it trusts from Windows Update only when a site first needs one, and behind a proxy that can fail: MDM then goes by Firefox's list, so such a site still downloads. One consequence: a root you removed from the system's store, or marked as not trusted, is still trusted by MDM when Mozilla's list has it, as Firefox trusts it.",
@@ -4860,7 +4860,7 @@
   },
   "3dbbe757b693d99d": {
    "source": "Text on the accent (a chosen chip)",
-   "text": "Текст на акценті (обраний чип)"
+   "text": "Текст на акценті (вибраний чип)"
   },
   "3dd2bc7374698e2b": {
    "source": "The checked accent pressed",
@@ -4948,7 +4948,7 @@
   },
   "3f02a6a8bbcc5128": {
    "source": "Here: <g1>Options → Remote → Send to devices...</g1> (or right-click a download → <g2>Send to ▸ Pair a device...</g2>). The MDMs on this network are listed under <g3>Found on this network</g3>: click one, or type its address. Type the code it shows and click <g4>Pair</g4>.",
-   "text": "Тут: <g1>Параметри → Віддалений → Надсилати завантаження до пристроїв...</g1> (або клацніть правою кнопкою миші на завантаженні → <g2>Надіслати до ▸ Підключити пристрій...</g2>). MDM у цій мережі перелічені в розділі <g3>Знайдено в цій мережі</g3>: клацніть один або введіть його адресу. Введіть код, який він показує, та натисніть <g4>Підключити</g4>."
+   "text": "Тут: <g1>Параметри → Віддалений → Надіслати на пристрої...</g1> (або клацніть правою кнопкою миші на завантаженні → <g2>Надіслати ▸ Підключити пристрій...</g2>). MDM у цій мережі перераховані в розділі <g3>Знайдено в цій мережі</g3>: клацніть на одному або введіть його адресу. Введіть код, який він показує, і натисніть <g4>Підключити</g4>."
   },
   "3f11ebeb619b7f7f": {
    "source": "ARM64",
@@ -5220,7 +5220,7 @@
   },
   "42a83f3a1e50b06c": {
    "source": "<g1>No proxy/socks</g1> — connect directly. This is the default. Chosen here (clicked, or with <g2>Use proxy/socks from a browser's request…</g2> unticked while it's on), video pages and image galleries connect directly too: yt-dlp and gallery-dl are kept off Windows' proxy and the <x3/> / <x4/> / <x5/> variables. Left at the default, they still follow those, as they always did.",
-   "text": "<g1>Без проксі/SOCKS</g1> — підключатися безпосередньо. Це значення за замовчуванням. Якщо вибрано тут (натиснуто або знято позначку з <g2>Використовувати проксі/SOCKS із запиту браузера…</g2>, коли воно увімкнене), сторінки відео та галереї зображень також підключаються безпосередньо: yt-dlp та gallery-dl не використовують проксі Windows та змінні <x3/> / <x4/> / <x5/>. Якщо залишити значення за замовчуванням, вони все одно дотримуватимуться їх, як і раніше."
+   "text": "<g1>Без проксі/SOCKS</g1> — підключатися безпосередньо. Це значення за замовчуванням. Якщо вибрано тут (натиснуто або знято прапорець <g2>Використовувати проксі/SOCKS із запиту браузера…</g2>, коли він увімкнений), сторінки відео та галереї зображень також підключаються безпосередньо: yt-dlp і gallery-dl не використовують проксі Windows та змінні <x3/> / <x4/> / <x5/>. Якщо залишити значення за замовчуванням, вони все одно дотримуватимуться їх, як і завжди."
   },
   "42bd9026482d491d": {
    "source": "gallery-dl itself",
@@ -5588,7 +5588,7 @@
   },
   "47fbf6e90114ad09": {
    "source": "<g1>aria2's RPC</g1>: programs made for aria2 (AriaNg, browser add-ons, NAS tools, scripts) send their downloads to MDM with aria2's own JSON-RPC calls: see <g2>Use MDM as an aria2 RPC server</g2>.",
-   "text": "<g1>RPC aria2</g1>: програми, створені для aria2 (AriaNg, доповнення браузера, інструменти NAS, скрипти), надсилають свої завантаження до MDM за допомогою власних викликів JSON-RPC aria2: дивіться <g2>Використання MDM як RPC-сервера aria2</g2>."
+   "text": "<g1>RPC aria2</g1>: програми, створені для aria2 (AriaNg, доповнення для браузерів, інструменти NAS, скрипти), надсилають свої завантаження до MDM за допомогою власних викликів JSON-RPC aria2: див. <g2>Використання MDM як RPC-сервера aria2</g2>."
   },
   "4809c370b5c131eb": {
    "source": "its picture: the one your file manager shows (Windows' thumbnail of a photo, a video, a PDF or a document, a program's own icon; on Linux your desktop's thumbnail, or one MDM makes of a photo or a video's frame), else its file type's large icon. Only a finished file has one;",
@@ -6022,6 +6022,10 @@
    "source": "Many sites hand out links that only work for a while, or only while you are signed in. Resuming then fails, because the old address no longer answers.",
    "text": "Багато сайтів надають посилання, які працюють лише певний час або лише коли ви ввійшли в обліковий запис. У такому разі відновити завантаження не вдається, бо стара адреса більше не відповідає."
   },
+  "4db18341411b5fbf": {
+   "source": "The button beside a video. Drag it anywhere along the player; it stays where you put it.",
+   "text": "Кнопка біля відео. Перетягніть її в будь-яке місце програвача; вона залишиться там, де ви її розмістили."
+  },
   "4db4decb0b5987fc": {
    "source": "Copied several links at once, a list or a whole forum post? Choose <g1>Tasks → Add batch download from clipboard</g1> (<g2>Ctrl+B</g2>, also in the tray icon's menu). MDM reads the clipboard then, and only then, and finds every download link in the text: <x3/>, <x4/>, <x5/> and magnet links, one per line or among other words, in Markdown (<x6/>) or between <x7/> and <x8/>. Each one is listed once in <g9>Link grabber</g9>, ticked and sorted into packages: pick a folder for each package, then <g10>Start</g10> or <g11>Add to queue</g11>. Downloads added together end with one <g12>Downloads complete</g12> summary. Magnet links are added as torrents with all their files once their files are known. <x13/>, <x14/> and <x15/> links count as the address wrapped in them, here and for a single copied link. A copied address with a number in its name, such as <x16/>, opens <g17>Batch download</g17> instead (below). If the clipboard holds no text, or no link, MDM says so.",
    "text": "Скопіювали кілька посилань одразу, список або цілий допис на форумі? Виберіть <g1>Завдання → Додати пакетне завантаження з буфера обміну</g1> (<g2>Ctrl+B</g2>, також у меню значка в треї). MDM читає буфер обміну тоді, і тільки тоді, і знаходить кожне посилання для завантаження в тексті: <x3/>, <x4/>, <x5/> та магнітні посилання, по одному на рядок або серед інших слів, у Markdown (<x6/>) або між <x7/> та <x8/>. Кожне з них один раз відображається в <g9>Захоплення посилань</g9>, позначене та відсортоване за пакетами: виберіть папку для кожного пакета, потім <g10>Запустити</g10> або <g11>Додати до черги</g11>. Завантаження, додані разом, завершуються одним підсумком <g12>Завантаження завершено</g12>. Магнітні посилання додаються як торренти з усіма їхніми файлами, як тільки їхні файли стають відомими. Посилання <x13/>, <x14/> та <x15/> вважаються адресою, обгорнутою в них, тут і для одного скопійованого посилання. Скопійована адреса з числом у назві, наприклад <x16/>, відкриває <g17>Пакетне завантаження</g17> замість цього (нижче). Якщо буфер обміну не містить тексту або посилання, MDM повідомляє про це."
@@ -6170,10 +6174,6 @@
    "source": "<g1>Add to queue</g1> adds the ticked links to the <g2>Main download queue</g2>, as the import always did, and <g3>Start</g3> starts the queue as well. An <x4/> file still brings each download's referrer and cookies. See <g5>Link grabber and archives</g5>.",
    "text": "<g1>Додати до черги</g1> додає позначені посилання до <g2>Основна черга завантажень</g2>, як це завжди робив імпорт, а <g3>Запустити</g3> також запускає чергу. Файл <x4/> все ще переносить реферер та файли cookie кожного завантаження. Дивіться <g5>Захоплення посилань та архіви</g5>."
   },
-  "503fb2098665fecb": {
-   "source": "Last updated 2026-11-29",
-   "text": "Останнє оновлення: 29.11.2026"
-  },
   "505a599d74a09b57": {
    "source": "The gallery gets one row in your download list. Its size grows as the pictures arrive, and its log says how many were saved.",
    "text": "Галерея отримує один рядок у вашому списку завантажень. Її розмір зростає в міру надходження зображень, а в журналі вказується, скільки було збережено."
@@ -6310,13 +6310,17 @@
    "source": "A scroll bar's thumb and arrows",
    "text": "Повзунок та стрілки смуги прокручування"
   },
+  "51d3ab91f98f9960": {
+   "source": "Last updated 2026-11-30",
+   "text": "Оновлено 30.11.2026"
+  },
   "51e27b7270cba82d": {
    "source": "What it shows",
    "text": "Що показує"
   },
   "51e700b030bffe93": {
    "source": "On a server without a window (<g1>Run MDM on a server</g1>), the same settings come from the environment: <x2/>, <x3/>, <x4/>, <x5/> and <x6/> (or <x7/>, <x8/>, <x9/>, <x10/>). Without <x11/>, MDM makes a secret (or keeps the one it made before) and writes it to the file <x12/> in its data folder, readable by that user only; at start it says where that file is, never the secret itself (a server's output often ends up in logs other people can read). In Docker, publish the port (<x13/>) and set <x14/>: the container's own address is a local network address.",
-   "text": "На сервері без вікна (<g1>Запустити MDM на сервері</g1>) ті самі налаштування надходять із середовища: <x2/>, <x3/>, <x4/>, <x5/> та <x6/> (або <x7/>, <x8/>, <x9/>, <x10/>). Без <x11/> MDM створює секрет (або зберігає той, що був створений раніше) і записує його у файл <x12/> у своїй папці даних, доступний лише цьому користувачеві; під час запуску він вказує, де знаходиться цей файл, але ніколи не сам секрет (вихідні дані сервера часто потрапляють у журнали, які можуть читати інші люди). У Docker опублікуйте порт (<x13/>) і встановіть <x14/>: власна адреса контейнера є адресою локальної мережі."
+   "text": "На сервері без вікна (<g1>Запустити MDM на сервері</g1>) ті самі налаштування надходять із середовища: <x2/>, <x3/>, <x4/>, <x5/> та <x6/> (або <x7/>, <x8/>, <x9/>, <x10/>). Без <x11/> MDM створює секрет (або зберігає той, що був створений раніше) і записує його у файл <x12/> у своїй папці даних, доступний лише цьому користувачеві; при запуску він повідомляє, де знаходиться цей файл, але ніколи сам секрет (вихідні дані сервера часто потрапляють у журнали, які можуть читати інші люди). У Docker опублікуйте порт (<x13/>) і встановіть <x14/>: власна адреса контейнера є адресою локальної мережі."
   },
   "51f9118b92c21123": {
    "source": "Crash reports: a freeze whose window had recovered by the time its dump was taken is reported as a freeze, not as a crash in MDM's own watchdog (<g1>#420</g1>).",
@@ -6400,7 +6404,7 @@
   },
   "5311f827c1bf3948": {
    "source": "<g1>The qualities follow it.</g1> Every line in the list is then in that language: a video line joins its picture with that language's sound and its size is theirs, and <g2>Audio only</g2> (as the site has it), <g3>MP3</g3>, <g4>Opus</g4> and <g5>FLAC</g5> take that language's sound. A video line whose file carries another language's sound (YouTube's 360p in one file) isn't offered for a dubbed language; without ffmpeg, which joins a picture and a sound, only the sound in that language is.",
-   "text": "<g1>Якість вказується після неї.</g1> Кожен рядок у списку тоді буде цією мовою: рядок відео поєднує зображення з аудіо цією мовою, і його розмір відповідає їм, а <g2>Лише аудіо</g2> (як на сайті), <g3>MP3</g3>, <g4>Opus</g4> та <g5>FLAC</g5> використовують аудіо цією мовою. Рядок відео, файл якого містить аудіо іншою мовою (YouTube 360p в одному файлі), не пропонується для дубльованої мови; без ffmpeg, який поєднує зображення та звук, доступний лише звук цією мовою."
+   "text": "<g1>Якість вказується після неї.</g1> Кожен рядок у списку тоді буде цією мовою: рядок відео поєднує зображення з аудіо цією мовою, і його розмір відповідає їм, а <g2>Лише аудіо</g2> (як це вказано на сайті), <g3>MP3</g3>, <g4>Opus</g4> та <g5>FLAC</g5> використовують аудіо цією мовою. Рядок відео, файл якого містить аудіо іншою мовою (наприклад, 360p на YouTube в одному файлі), не пропонується для дубльованої мови; без ffmpeg, який об'єднує зображення та звук, доступний лише звук цією мовою."
   },
   "531dcc0b52cbdb34": {
    "source": "JSON for scripts and programs",
@@ -6704,7 +6708,7 @@
   },
   "572a4cab2a31e7cd": {
    "source": ": the sender's SPAKE2 message (<x1/>, identities <x2/> / <x3/>), its own certificate's SHA-256 and its name. Paced and counted as a typed code (one try a second, five per address, twenty in all). Answered <x4/>: the receiver's message (<x5/>) and its proof, HMAC-SHA256 under the key of <x6/>, the role, both messages, the receiver's certificate's SHA-256 (as it serves it) and the sender's, each with its length.",
-   "text": ": повідомлення SPAKE2 відправника (<x1/>, ідентифікатори <x2/> / <x3/>), SHA-256 його власного сертифіката та його ім'я. Темп та підрахунок як для набраного коду (одна спроба на секунду, п'ять на адресу, двадцять загалом). Відповідь <x4/>: повідомлення отримувача (<x5/>) та його доказ, HMAC-SHA256 під ключем <x6/>, роль, обидва повідомлення, SHA-256 сертифіката отримувача (як він його надає) та відправника, кожен зі своєю довжиною."
+   "text": ": повідомлення SPAKE2 відправника (<x1/>, ідентифікатори <x2/> / <x3/>), SHA-256 його власного сертифіката та його ім'я. Темп та підрахунок, як для набраного коду (одна спроба на секунду, п'ять на адресу, двадцять загалом). Відповідь <x4/>: повідомлення отримувача (<x5/>) та його доказ, HMAC-SHA256 під ключем <x6/>, роль, обидва повідомлення, SHA-256 сертифіката отримувача (як він його надає) та відправника, кожен зі своєю довжиною."
   },
   "5730437f2b40d7c8": {
    "source": "You can also <g1>open the form yourself</g1>; it asks for the same details.",
@@ -6748,7 +6752,7 @@
   },
   "57df30288a29fe94": {
    "source": "Made possible by these amazing humans",
-   "text": "Ці дивовижні люди зробили це можливим"
+   "text": "Стало можливим завдяки цим чудовим людям"
   },
   "57e101e4403fd046": {
    "source": "Command",
@@ -6888,7 +6892,11 @@
   },
   "5978e35ad323bcc0": {
    "source": "It is off until you turn it on. Every call needs the secret, and a program that guesses wrong is slowed down. It answers only this computer unless you allow your local network, and web pages of other sites can't use it unless you say so, and even then only with the secret. Nothing it is sent ever runs a command, and its answers never show a download's cookies or headers.",
-   "text": "Він вимкнений, доки ви його не увімкнете. Кожен виклик потребує секрету, і програма, яка неправильно вгадає, сповільнюється. Він відповідає лише цьому комп'ютеру, якщо ви не дозволите свою локальну мережу, і веб-сторінки інших сайтів не можуть використовувати його, якщо ви не дозволите, і навіть тоді лише з секретом. Ніщо з того, що йому надсилається, ніколи не виконує команду, а його відповіді ніколи не показують файли cookie або заголовки завантаження."
+   "text": "Він вимкнений, доки ви його не увімкнете. Кожен виклик потребує секрету, а програма, яка вгадає неправильно, сповільнюється. Він відповідає лише цьому комп'ютеру, якщо ви не дозволите свою локальну мережу, і веб-сторінки інших сайтів не можуть використовувати його, якщо ви не дозволите, і навіть тоді лише з секретом. Ніщо, що йому надсилається, ніколи не виконує команду, а його відповіді ніколи не показують файли cookie або заголовки завантаження."
+  },
+  "597958441decae54": {
+   "source": "The windows are drawn with OpenGL (eframe's glow) or with the system's own graphics API through eframe's wgpu, with that one backend only: Direct3D 12 on Windows (the default there), Vulkan on Linux, Metal on macOS (choices there; OpenGL stays their default until real graphics cards have tried them, #206). View → Draw with picks one, from the next start. One code path does it on every system (<x1/>): when the chosen one can't start, the other one is tried, so the windows always open. A watched start with the system's API leaves a marker until its first frame is drawn: a start that ends before it (a crash inside the driver), one whose first frame doesn't come within 10 seconds (MDM then starts again with OpenGL), or a graphics card lost twice in 10 minutes is remembered with its reason, which the menu shows. A way that can't start within 10 minutes of a lost card isn't remembered: its driver may still be resetting (#1974: Direct3D 12 then finds only WARP), so the next start tries it again. With OpenGL, a window eframe can't paint (its context can't be made current on it, its frame can't be shown) is skipped and painted again 100 ms later; one whose paints keep failing for seconds is a lost device too (MDM starts again; twice in 10 minutes, OpenGL is remembered as failing on Windows). wgpu-core unwraps some of the driver's results instead of calling the device-lost callback (#2128: <x2/> on Direct3D 12's DXGI_ERROR_DEVICE_REMOVED): the panic hook (<x3/>) hands such a panic, from wgpu's own code, to the same loss handling (<x4/>), so it starts MDM again rather than end it with a report. On Windows, a freeze or a crash whose report shows the window's or the crashed thread inside OpenGL's driver is remembered too, by the crash report's window (<x5/>), from the stack's modules (#847, #1659). The fork's eframe tells MDM through its viewport hooks (<x6/>, #1448).",
+   "text": "Вікна малюються за допомогою OpenGL (eframe's glow) або власного графічного API системи через wgpu eframe, лише з одним бекендом: Direct3D 12 на Windows (там за замовчуванням), Vulkan на Linux, Metal на macOS (там є вибір; OpenGL залишається їхнім за замовчуванням, доки їх не спробують на реальних відеокартах, #206). Вигляд → Малювати за допомогою вибирає один, починаючи з наступного запуску. Один шлях коду робить це на кожній системі (<x1/>): коли обраний не може запуститися, спробується інший, тому вікна завжди відкриваються. Контрольований запуск з API системи залишає маркер до моменту відображення першого кадру: запуск, який завершується раніше (збій у драйвері), той, чий перший кадр не з'являється протягом 10 секунд (MDM тоді знову запускається з OpenGL), або відеокарта, втрачена двічі за 10 хвилин, запам'ятовується з причиною, яку показує меню. Спосіб, який не може запуститися протягом 10 хвилин після втрати карти, не запам'ятовується: його драйвер може все ще скидатися (#1974: Direct3D 12 тоді знаходить лише WARP), тому наступний запуск спробує його знову. З OpenGL вікно, яке eframe не може намалювати (його контекст не може бути поточним на ньому, його кадр не може бути показаний), пропускається і малюється знову через 100 мс; те, чиї малювання постійно не вдаються протягом секунд, також є втраченим пристроєм (MDM запускається знову; двічі за 10 хвилин, OpenGL запам'ятовується як такий, що не працює на Windows). wgpu-core розгортає деякі результати драйвера замість виклику зворотного виклику втрати пристрою (#2128: <x2/> на DXGI_ERROR_DEVICE_REMOVED Direct3D 12): перехоплювач паніки (<x3/>) передає таку паніку, з власного коду wgpu, до тієї ж обробки втрати (<x4/>), тому він знову запускає MDM, а не завершує його зі звітом. На Windows, зависання або збій, звіт про який показує вікно або потік, що збійнув, всередині драйвера OpenGL, також запам'ятовується вікном звіту про збій (<x5/>), за модулями стека (#847, #1659). Eframe форку повідомляє MDM через свої хуки вікна перегляду (<x6/>, #1448)."
   },
   "598886119cab837f": {
    "source": "<g1>A web page's address.</g1> Paste or copy the address of a page (<x2/>) and MDM reads the page and lists the links on it, as the browser's <g3>Download all links</g3> does, in a package named after the page. The page itself is left unticked. This works for addresses that came on their own (pasted, copied, typed, in a list), not for the links found on a page, so MDM never wanders off through a site. MDM reads only what the page itself holds: links a page's scripts add after it loads come only through the browser.",
@@ -7264,7 +7272,7 @@
   },
   "5e22e93501e285bc": {
    "source": "<x1/> on a download, or on a link shared to MDM, sends the address with its cookies, Referer and name through <x2/>.",
-   "text": "<x1/> під час завантаження або за посиланням, наданим MDM, надсилає адресу з її файлами cookie, Referer та ім'ям через <x2/>."
+   "text": "<x1/> під час завантаження або за посиланням, переданим до MDM, надсилає адресу з її файлами cookie, Referer та ім'ям через <x2/>."
   },
   "5e2b599e5502fd7a": {
    "source": "Release page and files on GitHub",
@@ -7328,7 +7336,7 @@
   },
   "5f333c4eb29d0711": {
    "source": "AriaNg shows MDM's list: what is downloading, waiting and paused, and what finished, failed or was removed. Pause, resume and remove work on MDM's downloads, and MDM's speed limit for all downloads and its main queue's downloads at once are AriaNg's <g1>Global Download Speed Limit</g1> and <g2>Max Concurrent Downloads</g2>. Its <g3>Aria2 Status</g3> page says the version is 1.37.0, and among the features, <g4>Mister Download Manager</g4> and its version.",
-   "text": "AriaNg показує список MDM: що завантажується, очікує та призупинено, а також що завершено, не вдалося або було видалено. Пауза, відновлення та видалення працюють із завантаженнями MDM, а обмеження швидкості MDM для всіх завантажень та завантажень його основної черги одночасно є <g1>Глобальним обмеженням швидкості завантаження</g1> та <g2>Максимальною кількістю одночасних завантажень</g2> AriaNg. На сторінці <g3>Стан Aria2</g3> вказано версію 1.37.0, а серед функцій — <g4>Mister Download Manager</g4> та його версія."
+   "text": "AriaNg показує список MDM: що завантажується, очікує та призупинено, а також що завершено, не вдалося або було видалено. Пауза, відновлення та видалення працюють із завантаженнями MDM, а обмеження швидкості MDM для всіх завантажень та завантажень його основної черги одночасно є <g1>Глобальним обмеженням швидкості завантаження</g1> та <g2>Максимальною кількістю одночасних завантажень</g2> AriaNg. Його сторінка <g3>Стан Aria2</g3> показує версію 1.37.0, а серед функцій — <g4>Mister Download Manager</g4> та його версію."
   },
   "5f3bc376c2f41291": {
    "source": "Tests and benchmarks",
@@ -7786,10 +7794,6 @@
    "source": "the programs: <x1/>, <x2/> (the browser helper), <x3/> and <x4/>;",
    "text": "програми: <x1/>, <x2/> (допоміжна програма для браузера), <x3/> та <x4/>;"
   },
-  "64cc24a1446a1da1": {
-   "source": "Point at a video and a small <g1>Download video</g1> button appears at its edge. It opens MDM's <g2>Download video from a page</g2> window with the qualities on offer (see <g3>video downloads</g3>). On many pages it finds the video before it plays, from the stream address the page wrote for its player. You can hide it on one video or one site, or turn it off in <g4>Options</g4>.",
-   "text": "Наведіть курсор на відео, і збоку з'явиться маленька кнопка <g1>Завантажити відео</g1>. Вона відкриває вікно <g2>Завантажити відео зі сторінки</g2> MDM з доступними якостями (див. <g3>завантаження відео</g3>). На багатьох сторінках вона знаходить відео до його відтворення, за адресою потоку, яку сторінка написала для свого плеєра. Ви можете приховати її на одному відео або на одному сайті, або вимкнути в <g4>Параметри</g4>."
-  },
   "64e4c03c8252a3bc": {
    "source": "<g1>Test archives when their download completes, up to 4 GB</g1> (on by default) — a ZIP, 7z or RAR archive (a split one once its last volume is in) is read back and every file in it checked before its download counts as done, with the 7-Zip named below (a ZIP without 7-Zip by MDM itself). A larger one isn't tested by itself, as a test reads the whole file: right-click → <g2>Test archive</g2> tests it. A damaged ZIP's damaged files are downloaded again; any other damaged archive is offered for <g3>Redownload</g3>. See <g4>Testing archives</g4>.",
    "text": "<g1>Перевіряти архіви після завершення завантаження, до 4 ГБ</g1> (увімкнено за замовчуванням) — архів ZIP, 7z або RAR (розділений архів після завантаження останнього тому) зчитується, і кожен файл у ньому перевіряється, перш ніж завантаження вважатиметься завершеним, за допомогою 7-Zip, зазначеного нижче (ZIP без 7-Zip перевіряється самим MDM). Більший архів не перевіряється автоматично, оскільки перевірка зчитує весь файл: клацніть правою кнопкою миші → <g2>Перевірити архів</g2>, щоб перевірити його. Пошкоджені файли пошкодженого ZIP-архіву завантажуються знову; будь-який інший пошкоджений архів пропонується для <g3>Перезавантажити</g3>. Дивіться <g4>Перевірка архівів</g4>."
@@ -7852,7 +7856,7 @@
   },
   "65d77274f66bcf3a": {
    "source": "A torrent stopped by one of these says so in its event log, and isn't shared again when MDM starts. Raise or turn off the limit to share it again. - <g1>Limit uploading for all torrents to</g1> — off by default. Caps what all your torrents together send to other peers, while they download and while they share. A torrent's own upload limit, in its progress window, applies on top of it. - <g2>Open magnet links and .torrent files with Mister Download Manager</g2> — Windows then opens magnet links in your browser and <x3/> files in Explorer with MDM. This is for your Windows account only. It also lists MDM in Windows' <g4>Settings → Apps → Default apps</g4> for <x5/> and <x6/>. A program already chosen there (or in <g7>Open with</g7>) stays first, because Windows lets only you change that choice: when you turn the setting on and Windows still opens them with another program, MDM says which and opens its own <g8>Default apps</g8> page, where you set <g9>MAGNET</g9> and <g10>.torrent</g10> to Mister Download Manager. Firefox can keep a choice of its own for magnet links: when <g11>magnet</g11> is listed in its <g12>Settings → General → Applications</g12>, set its action to Mister Download Manager (shown as the default once Windows has it) or to <g13>Always ask</g13>. The setup can turn it on for you. It also decides whether the browser add-on hands <x14/> downloads and plain clicks on <x15/> links to MDM: off, they stay with the browser for your own torrent program, even with <x16/> in <g17>Options → File types</g17> (right-click → <g18>Download with Mister Download Manager</g18> still sends them). It starts as you chose in the setup; a portable copy, or an MDM updated from an earlier version, starts with it on when your system already opens <x19/> files with this MDM (or you had ticked it), off otherwise. From then on it stays as you leave it. On Linux it makes MDM your desktop's default app for them; on macOS, their default app (Finder offers MDM in <g20>Open With</g20> for <x21/> files either way, and a double-click opens them in MDM when no other app is their default).",
-   "text": "Торент, зупинений одним із цих обмежень, зазначає це у своєму журналі подій і не поширюється знову під час запуску MDM. Збільште або вимкніть обмеження, щоб знову поширювати його. - <g1>Обмежити надсилання для всіх торентів до</g1> — вимкнено за замовчуванням. Обмежує загальний обсяг даних, які всі ваші торенти надсилають іншим учасникам під час завантаження та поширення. Власне обмеження завантаження торенту, встановлене у вікні його прогресу, застосовується додатково. - <g2>Відкривати magnet-посилання та файли .torrent за допомогою Mister Download Manager</g2> — тоді Windows відкриває magnet-посилання у вашому браузері та файли <x3/> в Провіднику за допомогою MDM. Це стосується лише вашого облікового запису Windows. Він також додає MDM до списку в <g4>Параметри → Програми → Програми за замовчуванням</g4> Windows для <x5/> та <x6/>. Програма, вже обрана там (або в <g7>Відкрити за допомогою</g7>), залишається першою, оскільки Windows дозволяє змінювати цей вибір лише вам: коли ви вмикаєте налаштування, а Windows все ще відкриває їх за допомогою іншої програми, MDM вказує, яка саме, і відкриває власну сторінку <g8>Програми за замовчуванням</g8>, де ви встановлюєте <g9>MAGNET</g9> та <g10>.torrent</g10> на Mister Download Manager. Firefox може зберігати власний вибір для magnet-посилань: коли <g11>magnet</g11> вказано в його <g12>Налаштування → Загальні → Програми</g12>, встановіть його дію на Mister Download Manager (відображається як типова, щойно Windows її має) або на <g13>Завжди запитувати</g13>. Програма встановлення може ввімкнути це для вас. Вона також вирішує, чи передаватиме розширення браузера завантаження <x14/> та прості кліки на посилання <x15/> до MDM: якщо вимкнено, вони залишаються в браузері для вашої власної торент-програми, навіть із <x16/> у <g17>Параметри → Типи файлів</g17> (правий клік → <g18>Завантажити за допомогою Mister Download Manager</g18> все ще надсилає їх). Він запускається так, як ви вибрали під час встановлення; портативна копія або MDM, оновлений з попередньої версії, запускається з увімкненим, якщо ваша система вже відкриває файли <x19/> за допомогою цього MDM (або ви його позначили), інакше — вимкненим. З цього моменту він залишається таким, яким ви його залишаєте. У Linux він робить MDM типовою програмою вашого робочого столу для них; у macOS — їхньою типовою програмою (Finder пропонує MDM у <g20>Відкрити за допомогою</g20> для файлів <x21/> у будь-якому випадку, а подвійний клік відкриває їх у MDM, якщо жодна інша програма не є їхньою типовою)."
+   "text": "Торент, зупинений одним із цих обмежень, зазначає це у своєму журналі подій і не поширюється знову під час запуску MDM. Збільште або вимкніть обмеження, щоб знову поширити його. - <g1>Обмежити надсилання для всіх торентів до</g1> — типово вимкнено. Обмежує те, що всі ваші торенти разом надсилають іншим учасникам, поки вони завантажують і поки вони поширюють. Власне обмеження надсилання торенту, у вікні його прогресу, застосовується поверх цього. - <g2>Відкривати магніт-посилання та файли .torrent за допомогою Mister Download Manager</g2> — тоді Windows відкриває магніт-посилання у вашому браузері та файли <x3/> у Провіднику за допомогою MDM. Це стосується лише вашого облікового запису Windows. Він також додає MDM до списку в <g4>Налаштування → Програми → Типові програми</g4> Windows для <x5/> та <x6/>. Програма, вже обрана там (або в <g7>Відкрити за допомогою</g7>), залишається першою, оскільки Windows дозволяє змінювати цей вибір лише вам: коли ви вмикаєте налаштування, а Windows все ще відкриває їх за допомогою іншої програми, MDM повідомляє, яка це програма, і відкриває власну сторінку <g8>Типові програми</g8>, де ви встановлюєте <g9>MAGNET</g9> та <g10>.torrent</g10> на Mister Download Manager. Firefox може зберігати власний вибір для магніт-посилань: коли <g11>magnet</g11> є у списку в <g12>Налаштування → Загальні → Програми</g12>, встановіть його дію на Mister Download Manager (відображається як типова, щойно Windows її має) або на <g13>Завжди запитувати</g13>. Програма встановлення може ввімкнути це для вас. Вона також вирішує, чи передаватиме розширення браузера завантаження <x14/> та прості кліки на посилання <x15/> до MDM: якщо вимкнено, вони залишаються в браузері для вашої власної торент-програми, навіть із <x16/> у <g17>Параметри → Типи файлів</g17> (правий клік → <g18>Завантажити за допомогою Mister Download Manager</g18> все ще надсилає їх). Вона запускається так, як ви вибрали під час встановлення; портативна копія або MDM, оновлений з попередньої версії, запускається з увімкненим, якщо ваша система вже відкриває файли <x19/> за допомогою цього MDM (або ви це позначили), інакше вимкнено. З цього моменту вона залишається такою, як ви її залишили. У Linux це робить MDM типовою програмою вашого робочого столу для них; у macOS — їхньою типовою програмою (Finder пропонує MDM у <g20>Відкрити за допомогою</g20> для файлів <x21/> у будь-якому випадку, і подвійний клік відкриває їх у MDM, якщо жодна інша програма не є їхньою типовою)."
   },
   "662e8cdda4078826": {
    "source": "32 MiB, one connection in three crawls at 128 KB/s",
@@ -8000,7 +8004,7 @@
   },
   "6825836dc67dd8b5": {
    "source": "Add-ons that send the browser's downloads to aria2 (such as Aria2 Explorer for Chrome and Edge) send them to MDM the same way: in the add-on's settings, set the RPC address to <x1/> and its secret to MDM's. An add-on calls from its own extension origin, so <g2>Let web pages use it</g2> isn't needed.",
-   "text": "Розширення, які надсилають завантаження браузера до aria2 (такі як Aria2 Explorer для Chrome та Edge), надсилають їх до MDM таким же чином: у налаштуваннях розширення встановіть RPC-адресу на <x1/>, а її секрет — на секрет MDM. Розширення викликає з власного джерела розширення, тому <g2>Дозволити веб-сторінкам використовувати його</g2> не потрібне."
+   "text": "Розширення, які надсилають завантаження браузера до aria2 (такі як Aria2 Explorer для Chrome та Edge), надсилають їх до MDM таким же чином: у налаштуваннях розширення встановіть адресу RPC на <x1/> та його секрет на секрет MDM. Розширення викликає зі свого власного джерела розширення, тому <g2>Дозволити вебсторінкам використовувати його</g2> не потрібне."
   },
   "6827e4a6218bda8d": {
    "source": "7z and RAR archives keep their files in blocks whose place in the file 7-Zip's test doesn't give, and a split archive's volumes are separate downloads: those are tested, and offered for <g1>Redownload</g1> when damaged, never repaired in part.",
@@ -8008,7 +8012,7 @@
   },
   "682b40df2ac84974": {
    "source": "<g1>What a pairing allows:</g1> another MDM paired this way may say what it is, add a download (with what its request needs) and hand over files, nothing else: it can't list, pause or remove your downloads. A phone's browser or the browser add-on keeps what it always had (list, add an address, pause, start, remove, queues) and can't hand over files.",
-   "text": "<g1>Що дозволяє підключення:</g1> інший MDM, підключений таким чином, може повідомити, що він є, додати завантаження (з тим, що потрібно для його запиту) та передати файли, нічого більше: він не може перелічувати, призупиняти або видаляти ваші завантаження. Браузер телефону або розширення браузера зберігає те, що завжди мав (список, додати адресу, призупинити, запустити, видалити, черги) і не може передавати файли."
+   "text": "<g1>Що дозволяє підключення:</g1> інший MDM, підключений таким чином, може повідомити, що він є, додати завантаження (з тим, що потрібно для його запиту) та передати файли, нічого більше: він не може переглядати, призупиняти або видаляти ваші завантаження. Браузер телефону або розширення браузера зберігає те, що він завжди мав (список, додати адресу, призупинити, запустити, видалити, черги) і не може передавати файли."
   },
   "684645667b5fa81d": {
    "source": "2. Save downloads to the stick",
@@ -8292,7 +8296,7 @@
   },
   "6c1c0e309b290a29": {
    "source": "<g1>The secret on disk</g1> is kept in the system's keychain (Windows Credential Manager, the Secret Service, the macOS keychain), as MDM's other passwords. A server without a window that made its own keeps it in <x2/> in its data folder, readable by its user only.",
-   "text": "<g1>Секрет на диску</g1> зберігається в системному сховищі ключів (Windows Credential Manager, Secret Service, macOS keychain), як і інші паролі MDM. Сервер без вікна, який створив свій власний, зберігає його в <x2/> у своїй папці даних, доступний лише його користувачеві."
+   "text": "<g1>Секрет на диску</g1> зберігається в системному сховищі ключів (Диспетчер облікових даних Windows, Secret Service, сховище ключів macOS), як і інші паролі MDM. Сервер без вікна, який створив свій власний, зберігає його в <x2/> у своїй папці даних, доступній лише для його користувача."
   },
   "6c26b27e293ab3fe": {
    "source": "The extension now reaches MDM from Ubuntu's Snap Firefox and from Brave Origin.",
@@ -8348,7 +8352,7 @@
   },
   "6caf92bc9bb6ec79": {
    "source": "The sender checks that proof with the certificate it saw on this connection: a wrong code or another certificate (a relay's) fails here, and it stops. Then <x1/> <x2/> with its own proof (role <x3/>); the receiver checks it the same way and answers <x4/>. The sender pins the certificate.",
-   "text": "Відправник перевіряє цей доказ за допомогою сертифіката, який він бачив під час цього з'єднання: неправильний код або інший сертифікат (ретранслятора) тут не проходить, і він зупиняється. Потім <x1/> <x2/> зі своїм власним доказом (роль <x3/>); отримувач перевіряє його таким же чином і відповідає <x4/>. Відправник закріплює сертифікат."
+   "text": "Відправник перевіряє цей доказ за сертифікатом, який він бачив при цьому з'єднанні: неправильний код або інший сертифікат (ретранслятора) тут не проходить, і він зупиняється. Потім <x1/> <x2/> зі своїм власним доказом (роль <x3/>); отримувач перевіряє його так само і відповідає <x4/>. Відправник закріплює сертифікат."
   },
   "6ce3230b372c3ecd": {
    "source": "If you'd rather install one yourself, any of them works; then look the video up again. If MDM still says so, the new program's folder isn't on the <x1/> MDM started with (Windows' installers add it for programs started after them): quit MDM (<g2>Tasks → Exit</g2>) and start it again.",
@@ -8556,7 +8560,7 @@
   },
   "6f2ce9cc1788a021": {
    "source": "Many programs know how to hand a download to aria2 over its JSON-RPC interface: AriaNg and other web front-ends, browser add-ons made to send downloads to…",
-   "text": "Багато програм знають, як передати завантаження до aria2 через його інтерфейс JSON-RPC: AriaNg та інші веб-інтерфейси, доповнення для браузерів, створені для надсилання завантажень до…"
+   "text": "Багато програм знають, як передати завантаження в aria2 через його інтерфейс JSON-RPC: AriaNg та інші веб-інтерфейси, розширення браузера, створені для надсилання завантажень до…"
   },
   "6f2f9063e93137cf": {
    "source": "<g1>Alt</g1> + an underlined letter",
@@ -8716,7 +8720,7 @@
   },
   "7100bc127f86e04a": {
    "source": "its secret (at least 16 characters); without it, MDM makes one and keeps it in <x1/> in the data folder, readable by that user only (never printed)",
-   "text": "його секрет (щонайменше 16 символів); без нього MDM створює його та зберігає у <x1/> в папці даних, доступній лише цьому користувачеві (ніколи не друкується)"
+   "text": "його секрет (щонайменше 16 символів); без нього MDM створює його та зберігає у <x1/> у папці даних, доступний лише цьому користувачеві (ніколи не друкується)"
   },
   "710eaa2a188af9f5": {
    "source": "Trackers, the DHT and other peers tell MDM where a torrent's peers are. MDM follows the same rule for them as for trackers: it only connects to a peer on the internet. An address on your own computer or your local network is left alone, whoever names it, so a list of peers can't point MDM at your router or another device at home.",
@@ -8868,7 +8872,7 @@
   },
   "73032f718f6d2a91": {
    "source": "A sheet rising from the bottom of the phone's screen (Add a link)",
-   "text": "Аркуш, що піднімається з нижньої частини екрана телефону (Додати посилання)"
+   "text": "Аркуш, що піднімається знизу екрана телефону (Додати посилання)"
   },
   "730e5c154fbc775c": {
    "source": "Select it and click <g1>Resume</g1>.",
@@ -9121,10 +9125,6 @@
   "7681f512a3afac99": {
    "source": "Download acceleration and crash-safe resume — Mister Download Manager",
    "text": "Прискорення завантаження та безпечне відновлення після збою — Mister Download Manager"
-  },
-  "7691b6b987bd0ca0": {
-   "source": "It stays out of the way: it shows only while you move the pointer over a video (or the player has the keyboard's focus; <g1>Tab</g1> then moves to the button), turns faint 1.5 seconds after the pointer stops, or a moment after it leaves the video, and goes 3 seconds later; faint, it is still there to find, and pointing at it brings it back whole. It never fades while its menu is open, and with the system's reduced motion it changes without the fade. It leaves out small videos and short muted loops (animated pictures, backgrounds). It doesn't cover the page's own buttons: when one lies under any part of its corner (a player's feedback or settings button, a thumbnail's watch-later button), it takes the next free corner and keeps it while the player shows and hides its buttons, so it stays put as you reach for it. Over a preview that plays while the pointer is on a thumbnail (YouTube's home page, a search, a channel), the page stops the preview as the pointer reaches the button; the button stays where it was while the pointer is on it, and a click downloads that preview's video. Playing or pausing the video doesn't bring it back. As installed (<g2>Button size: Automatic</g2> in Options, below), it is only its logo, its arrow and <g3>✕</g3> over a video in a feed (Facebook, X, LinkedIn, Instagram, Reddit, YouTube's home and the like) and over a small player, and the whole button, with its words, over a big player such as a watch page's; on a video under 360 pixels wide, or where its words wouldn't fit, it is always that round button. <g4>Full</g4> keeps its words wherever they fit; <g5>Compact</g5> makes it the round button on every video. In fullscreen it follows the video when the player allows it, and entering full screen leaves it out of the way until you move the pointer again.",
-   "text": "Вона не заважає: з'являється лише тоді, коли ви наводите вказівник на відео (або програвач має фокус клавіатури; <g1>Tab</g1> потім переміщує до кнопки), стає ледь помітною через 1,5 секунди після зупинки вказівника або через мить після того, як він залишає відео, і зникає через 3 секунди; ледь помітна, вона все ще там, щоб її знайти, і наведення на неї повертає її повністю. Вона ніколи не зникає, поки її меню відкрите, а зі зменшеним рухом системи вона змінюється без згасання. Вона не відображається на маленьких відео та коротких зациклених беззвучних роликах (анімовані зображення, фони). Вона не закриває власні кнопки сторінки: коли одна з них знаходиться під будь-якою частиною її кута (кнопка зворотного зв'язку або налаштувань програвача, кнопка «дивитися пізніше» мініатюри), вона займає наступний вільний кут і залишається там, поки програвач показує та приховує свої кнопки, тому вона залишається на місці, коли ви до неї тягнетеся. Над попереднім переглядом, який відтворюється, поки вказівник знаходиться на мініатюрі (домашня сторінка YouTube, пошук, канал), сторінка зупиняє попередній перегляд, коли вказівник досягає кнопки; кнопка залишається там, де була, поки вказівник знаходиться на ній, і натискання завантажує відео цього попереднього перегляду. Відтворення або призупинення відео не повертає її. Після встановлення (<g2>Розмір кнопки: Автоматично</g2> в Параметрах, нижче) це лише її логотип, стрілка та <g3>✕</g3> над відео у стрічці (Facebook, X, LinkedIn, Instagram, Reddit, домашня сторінка YouTube тощо) та над невеликим програвачем, а вся кнопка, зі словами, над великим програвачем, таким як сторінка перегляду; на відео шириною менше 360 пікселів або там, де її слова не помістилися б, це завжди кругла кнопка. <g4>Повний</g4> зберігає її слова скрізь, де вони поміщаються; <g5>Компактний</g5> робить її круглою кнопкою на кожному відео. У повноекранному режимі вона слідує за відео, коли програвач дозволяє це, і вхід у повноекранний режим залишає її осторонь, доки ви знову не перемістите вказівник."
   },
   "76996fdfd38c41df": {
    "source": "<g1>The browser.</g1> Right-click a page for <g2>Download all links with Mister Download Manager</g2>, or select part of it for <g3>Download selected links with Mister Download Manager</g3>. The page's referrer and cookies go with each link. Both also send the pictures located on the page (or in the selection), hidden at first (see <g4>Hide images located on this web page</g4> below).",
@@ -9480,7 +9480,7 @@
   },
   "7bbf03f5b17c81f6": {
    "source": "A <x1/> file or a plain click on a <x2/> link goes to MDM only while <g3>Tasks → Torrent settings → Open magnet links and .torrent files with Mister Download Manager</g3> is on. Off, the browser keeps it and opens it in your own torrent program; right-click → <g4>Download with Mister Download Manager</g4> sends it either way. See <g5>Torrents</g5>.",
-   "text": "Файл <x1/> або звичайне натискання на посилання <x2/> передається до MDM лише тоді, коли увімкнено <g3>Завдання → Налаштування торрентів → Відкривати magnet-посилання та .torrent-файли за допомогою Mister Download Manager</g3>. Якщо вимкнено, браузер залишає його собі та відкриває у вашій власній торрент-програмі; правий клік → <g4>Завантажити за допомогою Mister Download Manager</g4> надсилає його в будь-якому випадку. Дивіться <g5>Торренти</g5>."
+   "text": "Файл <x1/> або звичайне натискання на посилання <x2/> переходить до MDM лише тоді, коли увімкнено <g3>Завдання → Налаштування торрентів → Відкривати magnet-посилання та .torrent-файли за допомогою Mister Download Manager</g3>. Якщо вимкнено, браузер залишає його собі та відкриває у вашій власній торрент-програмі; правий клік → <g4>Завантажити за допомогою Mister Download Manager</g4> надсилає його в будь-якому випадку. Дивіться <g5>Торренти</g5>."
   },
   "7bbfd6a588b5c2c4": {
    "source": "Where a tooltip's text wraps",
@@ -9512,7 +9512,7 @@
   },
   "7c066710376cf26f": {
    "source": "<g1>A finished download</g1> goes as its file: handed over in pieces, so a connection that drops goes on where it stopped when you send it again, and checked at the end against its SHA-256. It lands in the category's folder there, under a name of its own (never over another file), and joins its list as finished, <g2>Received from</g2> this computer. It is marked as coming from the internet, naming the address it was downloaded from, as every download is (<g3>Options → Save to</g3>'s \"Mark downloaded files as coming from the internet\").",
-   "text": "<g1>Завершене завантаження</g1> передається як його файл: передається частинами, тому з'єднання, яке перервалося, продовжується з місця зупинки, коли ви надсилаєте його знову, і перевіряється в кінці за SHA-256. Воно потрапляє в папку категорії там, під власним ім'ям (ніколи не замінюючи інший файл), і приєднується до списку як завершене, <g2>Отримано від</g2> цього комп'ютера. Воно позначається як таке, що надійшло з інтернету, із зазначенням адреси, з якої воно було завантажено, як і кожне завантаження (Параметр «Позначати завантажені файли як такі, що надійшли з інтернету» в <g3>Параметри → Зберегти до</g3>)."
+   "text": "<g1>Завершене завантаження</g1> передається як його файл: частинами, тому з'єднання, що перервалося, продовжується з того місця, де воно зупинилося, коли ви надсилаєте його знову, і перевіряється в кінці за його SHA-256. Воно потрапляє в папку категорії там, під власним ім'ям (ніколи не перезаписуючи інший файл), і приєднується до його списку як завершене, <g2>Отримано від</g2> цього комп'ютера. Воно позначається як таке, що надійшло з інтернету, із зазначенням адреси, з якої воно було завантажено, як і кожне завантаження («Позначати завантажені файли як такі, що надійшли з інтернету» в <g3>Параметри → Зберегти до</g3>)."
   },
   "7c13b99aeb6bd7c5": {
    "source": "A playlist is listed whole, as its videos come in: the line above the list says how far it is (\"Listing the videos: 1,200 of 6,000\"). <g1>Stop listing</g1> keeps the ones listed so far, and <g2>List the rest</g2> carries on from there. If the site stops answering part-way (YouTube may, when it's asked too often), the window says after how many videos and why, and <g3>List the rest</g3> tries again from there.",
@@ -9525,10 +9525,6 @@
   "7c20476510c27bb9": {
    "source": "<g1></g1>Open (GPL-3.0)",
    "text": "<g1></g1>Відкритий (GPL-3.0)"
-  },
-  "7c262f198bfdda86": {
-   "source": "Point at a video on a web page and a small tab appears at its top corner: MDM's logo and a green <g1>Download video</g1> part, an arrow for its list and <g2>✕</g2> to hide it on this video. It follows Windows' light or dark mode. As it appears, MDM looks the video up (when MDM is running), and the button then names the best quality it found (<g3>1080p</g3>, <g4>4K</g4>). Click it and that quality downloads at once, with only its progress window; MDM's main window stays where it is (with <g5>Do not start downloading, only add files to the queue</g5> on in Options, it goes in the queue instead). Clicking while MDM is still looking works too: it takes the best quality as soon as it is known. A video that plays a plain file (not a stream) needs no look-up: the button shows its picture size and downloads the file itself. When nothing could be looked up (MDM wasn't running, yt-dlp isn't installed, the page is a playlist, or you send downloads to another MDM), a click opens the <g6>Download video from a page</g6> window, which says why and offers what to do.",
-   "text": "Наведіть вказівник на відео на вебсторінці, і в його верхньому куті з’явиться невелика вкладка: логотип MDM та зелена частина <g1>Завантажити відео</g1>, стрілка для його списку та <g2>✕</g2>, щоб приховати його для цього відео. Вона відповідає світлому або темному режиму Windows. Коли вона з’являється, MDM шукає відео (коли MDM запущено), і кнопка потім називає найкращу знайдену якість (<g3>1080p</g3>, <g4>4K</g4>). Натисніть її, і ця якість завантажиться одразу, лише з вікном прогресу; головне вікно MDM залишається на місці (якщо в параметрах увімкнено <g5>Не починати завантаження, лише додати файли до черги</g5>, воно замість цього додається до черги). Натискання, поки MDM ще шукає, також працює: воно бере найкращу якість, як тільки вона стає відомою. Відео, яке відтворює звичайний файл (не потік), не потребує пошуку: кнопка показує розмір зображення та завантажує сам файл. Якщо нічого не вдалося знайти (MDM не було запущено, yt-dlp не встановлено, сторінка є списком відтворення, або ви надсилаєте завантаження до іншого MDM), натискання відкриває вікно <g6>Завантажити відео зі сторінки</g6>, яке пояснює причину та пропонує, що робити."
   },
   "7c4ecfb6f966c30e": {
    "source": "Emerald",
@@ -9912,7 +9908,7 @@
   },
   "801d199d4b8fb9d1": {
    "source": "<g1>Google Docs, Sheets and Slides</g1> come as Word (<x2/>), Excel (<x3/>) and PowerPoint (<x4/>) files, Drawings as <x5/>; their size shows once they are looked up. <g6>Forms, shortcuts and Sites</g6> aren't files: they are left out, and the Source line says how many.",
-   "text": "<g1>Google Документи, Таблиці та Презентації</g1> надходять як файли Word (<x2/>), Excel (<x3/>) та PowerPoint (<x4/>), Малюнки як <x5/>; їхній розмір відображається після їхнього пошуку. <g6>Форми, ярлики та Сайти</g6> не є файлами: вони пропускаються, а рядок Джерело вказує їхню кількість."
+   "text": "<g1>Google Документи, Таблиці та Презентації</g1> надходять як файли Word (<x2/>), Excel (<x3/>) та PowerPoint (<x4/>), Малюнки як <x5/>; їхній розмір відображається після їхнього пошуку. <g6>Форми, ярлики та Сайти</g6> не є файлами: вони пропускаються, і рядок Джерело вказує їхню кількість."
   },
   "802bfd4bcc1b177c": {
    "source": "<g1>Your proxy</g1>, if you set one in <g2>Options → Proxy / Socks</g2>, and your network's proxy auto-config script, if you point MDM at one.",
@@ -9944,7 +9940,7 @@
   },
   "8089f42b5052e5f8": {
    "source": "A button's face on the phone",
-   "text": "Обличчя кнопки на телефоні"
+   "text": "Лицьова сторона кнопки на телефоні"
   },
   "808ac1f47da4b1bc": {
    "source": "A download's progress.",
@@ -10145,6 +10141,10 @@
   "82d6ded95ec8b5ce": {
    "source": "In <g1>Downloads → Speed Limiter → Settings...</g1>, tick <g2>Limit all downloads together to</g2> and type a speed in KBytes/sec. However many files are downloading, together they stay under it. It works on its own: there is nothing else to turn on. About two thirds of your connection's speed is a good start.",
    "text": "У <g1>Завантаження → Обмежувач швидкості → Налаштування...</g1> встановіть прапорець <g2>Обмежити всі завантаження разом до</g2> та введіть швидкість у КБ/с. Незалежно від кількості файлів, що завантажуються, їхня загальна швидкість залишатиметься нижчою за встановлену. Це працює самостійно: нічого іншого вмикати не потрібно. Приблизно дві третини швидкості вашого з'єднання — це гарний початок."
+  },
+  "830dbbb5f1e71ae2": {
+   "source": "Last updated 2026-11-30 · applies to the app, the browser extension and misterdownloadmanager.com",
+   "text": "Останнє оновлення 30.11.2026 · стосується програми, розширення для браузера та сайту misterdownloadmanager.com"
   },
   "830e6b2a6c422a1e": {
    "source": "The Download panels settings: the button on or off, its size, and the sites it never shows on",
@@ -10408,7 +10408,7 @@
   },
   "8665c8c8a77c6ae1": {
    "source": "For developers: the Send to device protocol",
-   "text": "Для розробників: протокол «Надіслати до пристрою»"
+   "text": "Для розробників: протокол «Надіслати на пристрій»"
   },
   "868240440e25a7a4": {
    "source": "<g1>Far more file types taken from the browser by default</g1> (<g2>#382</g2>): AI models and datasets (GGUF, SAFETENSORS, CKPT, PT, ONNX, PARQUET...), 3D and CAD (GLB, FBX, OBJ, STL, BLEND, STEP...), design and camera RAW files, ebooks, Office files, DAT, disk images and split archives. A list you never edited gains them; one you edited stays yours.",
@@ -10473,6 +10473,10 @@
   "872f2b25f5963081": {
    "source": "<g1><x2/><x3/></g1><g4>3 stars:</g4><g5><g6></g6></g5><g7><x8/></g7><g9>Yours</g9>",
    "text": "<g1><x2/><x3/></g1><g4>3 зірки:</g4><g5><g6></g6></g5><g7><x8/></g7><g9>Ваша</g9>"
+  },
+  "8737712c8c6ef5c4": {
+   "source": "Point at a video and a small <g1>Download video</g1> button appears just above it (or under it, when the page has no room above), so it never covers the picture. It opens MDM's <g2>Download video from a page</g2> window with the qualities on offer (see <g3>video downloads</g3>). On many pages it finds the video before it plays, from the stream address the page wrote for its player. It wears the page's own look, dark on a dark site and light on a light one, and switches when the site does. You can hide it on one video or one site, or turn it off in <g4>Options</g4>.",
+   "text": "Наведіть курсор на відео, і маленька кнопка <g1>Завантажити відео</g1> з’явиться прямо над ним (або під ним, якщо на сторінці немає місця зверху), щоб вона ніколи не закривала зображення. Вона відкриває вікно MDM <g2>Завантажити відео зі сторінки</g2> з доступними якостями (див. <g3>завантаження відео</g3>). На багатьох сторінках вона знаходить відео до того, як воно почне відтворюватися, за адресою потоку, яку сторінка написала для свого програвача. Вона має вигляд сторінки: темна на темному сайті та світла на світлому, і перемикається, коли це робить сайт. Ви можете приховати її на одному відео або одному сайті, або вимкнути в <g4>Параметри</g4>."
   },
   "874b7331989b01ca": {
    "source": "Can I bring my download list over from IDM? — Mister Download Manager",
@@ -10552,7 +10556,7 @@
   },
   "886265d0b60e8070": {
    "source": "<g1>How pairing proves who's who.</g1> The code is never sent over the network. Both MDMs run SPAKE2, a password-authenticated key exchange, over it: each side gets the same key only if it used the same code, and each proves it holds that key with a check over the whole exchange, which names the certificate the receiving MDM serves and the one the sending MDM saw. So someone else on the network who doesn't know the code gets one guess per try (and the tries are limited as for a typed code), and someone relaying between the two, with a certificate of its own, is found out: the check names the wrong certificate, and nothing is paired. Once paired, the sending MDM keeps the other's certificate and checks it on every connection: if it ever changes, nothing is sent and MDM says so; pair again only if you trust it. A device that moved to another address (a new DHCP lease) is found again on the network by itself, recognised by that certificate.",
-   "text": "<g1>Як підключення доводить, хто є хто.</g1> Код ніколи не надсилається через мережу. Обидва MDM запускають SPAKE2, обмін ключами, автентифікований паролем, через нього: кожна сторона отримує той самий ключ лише в тому випадку, якщо вона використовувала той самий код, і кожна доводить, що вона володіє цим ключем за допомогою перевірки всього обміну, яка називає сертифікат, який надає MDM-отримувач, і той, який бачив MDM-відправник. Таким чином, хтось інший у мережі, хто не знає коду, отримує одну спробу за раз (і кількість спроб обмежена, як для набраного коду), а той, хто ретранслює між двома, зі своїм власним сертифікатом, виявляється: перевірка називає неправильний сертифікат, і нічого не підключається. Після підключення MDM-відправник зберігає сертифікат іншого та перевіряє його при кожному з'єднанні: якщо він коли-небудь змінюється, нічого не надсилається, і MDM повідомляє про це; підключайтеся знову, лише якщо ви довіряєте йому. Пристрій, який перемістився на іншу адресу (нове DHCP-оренда), знову знаходить себе в мережі самостійно, розпізнаний за цим сертифікатом."
+   "text": "<g1>Як підключення доводить, хто є хто.</g1> Код ніколи не надсилається через мережу. Обидва MDM запускають SPAKE2, обмін ключами з автентифікацією за паролем, через нього: кожна сторона отримує той самий ключ лише якщо вона використала той самий код, і кожна доводить, що вона володіє цим ключем, за допомогою перевірки всього обміну, яка називає сертифікат, який надає MDM-отримувач, і той, який бачив MDM-відправник. Таким чином, хтось інший у мережі, хто не знає коду, отримує одну спробу за раз (і кількість спроб обмежена, як для набраного коду), а той, хто ретранслює між двома, зі своїм власним сертифікатом, виявляється: перевірка називає неправильний сертифікат, і нічого не підключається. Після підключення MDM-відправник зберігає сертифікат іншого і перевіряє його при кожному з'єднанні: якщо він коли-небудь змінюється, нічого не надсилається, і MDM повідомляє про це; підключайтеся знову лише якщо ви довіряєте йому. Пристрій, який перемістився на іншу адресу (нова оренда DHCP), знову знаходиться в мережі самостійно, розпізнаний за цим сертифікатом."
   },
   "887417a3d46d42f9": {
    "source": "The same list is in MDM under <g1>Help → Keyboard shortcuts</g1>, and the menus show each command's keys beside it. On a Mac, <g2>⌘</g2> (Command) takes the place of <g3>Ctrl</g3>: <g4>⌘N</g4> adds a download.",
@@ -10608,7 +10612,7 @@
   },
   "88f8884b56911ff7": {
    "source": "The segment bar's edge on the phone",
-   "text": "Край смуги сегментів на телефоні"
+   "text": "Край панелі сегментів на телефоні"
   },
   "890136b333792ffd": {
    "source": "The progress window's Status value",
@@ -10628,7 +10632,7 @@
   },
   "8920490294bbbe4c": {
    "source": "A download's folder, name, connections and speed limit; changing its connections takes effect at its next start, its speed limit at once.",
-   "text": "Папка, ім'я, з'єднання та обмеження швидкості завантаження; зміна з'єднань набуває чинності при наступному запуску, обмеження швидкості — негайно."
+   "text": "Папка завантаження, назва, з'єднання та обмеження швидкості; зміна з'єднань набуває чинності при наступному запуску, обмеження швидкості — негайно."
   },
   "894d2bebd4ddcc38": {
    "source": "Or tick <g1>Exit Mister Download Manager when done</g1>.",
@@ -11128,7 +11132,7 @@
   },
   "8fde967b5a46f048": {
    "source": "A go action's face (Start download, Add link): MDM's green",
-   "text": "Обличчя дії «виконати» (Запустити завантаження, Додати посилання): зелений MDM"
+   "text": "Лицьова сторона дії «виконати» (Запустити завантаження, Додати посилання): зелений колір MDM"
   },
   "8fe7cc9878663c27": {
    "source": "To watch a video while it downloads, tick <g1>Download in order</g1> (see <g2>Download in order</g2>).",
@@ -11156,7 +11160,7 @@
   },
   "904debe3867eee16": {
    "source": "When the video's sound comes in several languages, choose one in <g1>Sound</g1> (see <g2>The sound's language</g2>). Choose <g3>Subtitles</g3> if you want them (see below). <g4>Embed chapters</g4> is ticked: see <g5>Chapters</g5>. To keep only a stretch of it, tick <g6>Only a part</g6>: see <g7>Download only a part</g7>. For a sound alone, <g8>Put the video's thumbnail in the audio file as its cover</g8> is ticked: see <g9>A cover for the sound</g9>.",
-   "text": "Якщо звук відео доступний кількома мовами, виберіть одну в <g1>Звук</g1> (див. <g2>Мова звуку</g2>). Виберіть <g3>Субтитри</g3>, якщо вони потрібні (див. нижче). <g4>Вбудувати розділи</g4> позначено: див. <g5>Розділи</g5>. Щоб зберегти лише частину, позначте <g6>Лише частина</g6>: див. <g7>Завантажити лише частину</g7>. Для окремого звуку позначено <g8>Додати мініатюру відео до аудіофайлу як обкладинку</g8>: див. <g9>Обкладинка для звуку</g9>."
+   "text": "Коли звук відео доступний кількома мовами, виберіть одну в <g1>Звук</g1> (див. <g2>Мова звуку</g2>). Виберіть <g3>Субтитри</g3>, якщо вони потрібні (див. нижче). <g4>Вбудувати розділи</g4> позначено: див. <g5>Розділи</g5>. Щоб зберегти лише частину, позначте <g6>Лише частина</g6>: див. <g7>Завантажити лише частину</g7>. Для окремого звуку позначено <g8>Додати мініатюру відео до аудіофайлу як обкладинку</g8>: див. <g9>Обкладинка для звуку</g9>."
   },
   "906a0cbc955706d5": {
    "source": "Not yet",
@@ -11284,7 +11288,7 @@
   },
   "92055d4da1d101c5": {
    "source": "<x1/> people who sent a pull request, reported a problem or joined a conversation on GitHub. <g2>Meet them all</g2>",
-   "text": "<x1/> люди, які надіслали запит на злиття, повідомили про проблему або долучилися до обговорення на GitHub. <g2>Зустріньте їх усіх</g2>"
+   "text": "<x1/> людям, які надсилали запити на злиття, повідомляли про проблеми або долучалися до обговорень на GitHub. <g2>Зустріньте їх усіх</g2>"
   },
   "92078a4a178bf949": {
    "source": "A title bar MDM draws, while its window isn't the active one (transparent: as when active)",
@@ -11352,7 +11356,7 @@
   },
   "92e7e76684e53831": {
    "source": "A sound saved alone has no picture, so music players show an empty square. With <g1>Put the video's thumbnail in the audio file as its cover</g1> ticked in <g2>Download video</g2> (under <g3>Embed chapters</g3>), the picture the site shows for that video becomes the file's cover once it is saved.",
-   "text": "Збережений окремо звук не має зображення, тому музичні плеєри показують порожній квадрат. Якщо в <g2>Завантажити відео</g2> (під <g3>Вбудувати розділи</g3>) позначено <g1>Додати мініатюру відео до аудіофайлу як обкладинку</g1>, зображення, яке сайт показує для цього відео, стає обкладинкою файлу після його збереження."
+   "text": "Звук, збережений окремо, не має зображення, тому музичні плеєри показують порожній квадрат. Якщо в <g2>Завантажити відео</g2> (під <g3>Вбудувати розділи</g3>) позначено <g1>Додати мініатюру відео до аудіофайлу як обкладинку</g1>, зображення, яке сайт показує для цього відео, стає обкладинкою файлу після його збереження."
   },
   "92f5cb69284697ba": {
    "source": "The new address has to point at the same file. If it doesn't, MDM stops with <g1>the file changed on the server</g1>.",
@@ -11412,7 +11416,7 @@
   },
   "93662f671c411c39": {
    "source": "On the other device, turn on its remote control (as above) and choose <g1>Pair a device...</g1>: it shows a code.",
-   "text": "На іншому пристрої увімкніть його віддалене керування (як зазначено вище) та виберіть <g1>Підключити пристрій...</g1>: він покаже код."
+   "text": "На іншому пристрої увімкніть його віддалене керування (як описано вище) та виберіть <g1>Підключити пристрій...</g1>: він покаже код."
   },
   "93733437b7badc86": {
    "source": "Our benchmark: IDM 6.42 (licensed copy) and MDM on the same PC, downloading from a test server on that PC (loopback, no internet in between), in alternating runs; medians, Mann-Whitney p &lt; 0.001 · <g1>charts, report and raw data</g1>",
@@ -11440,7 +11444,7 @@
   },
   "93c1af55235224da": {
    "source": "The phone's accent: the chosen tab's bar, a chosen chip, a switch that is on",
-   "text": "Акцент телефону: панель обраної вкладки, обраний чип, увімкнений перемикач"
+   "text": "Акцент телефону: панель вибраної вкладки, вибраний чип, увімкнений перемикач"
   },
   "93c39d173fb1932a": {
    "source": "<g1>A click on a link to a file type MDM takes</g1> goes to MDM. A download the page starts by itself (a script, or a link with no file name in its address that the server answers with a file) stays with Safari: use right-click → <g2>Download with Mister Download Manager</g2> for those.",
@@ -11598,6 +11602,10 @@
    "source": "The proxy's password moves to the system's keychain: Windows Credential Manager, the keyring on Linux, the macOS keychain.",
    "text": "Пароль проксі переміщується до системного сховища ключів: Windows Credential Manager, сховище ключів у Linux, сховище ключів macOS."
   },
+  "95c236e7f6a2de15": {
+   "source": "Point at a video on a web page and a small tab appears just outside it, above its top right corner (top left in a right-to-left language), so it never covers the picture: MDM's logo and a green <g1>Download video</g1> part, an arrow for its list and <g2>✕</g2> to hide it on this video. It wears the page's own look: dark on a dark site and light on a light one, whatever the system's setting (from what the page declares, else the colour behind the video; the system's light or dark mode only when the page says nothing), and it switches with the site's own theme switch. Its menu follows it. As it appears, MDM looks the video up (when MDM is running), and the button then names the best quality it found (<g3>1080p</g3>, <g4>4K</g4>). Click it and that quality downloads at once, with only its progress window; MDM's main window stays where it is (with <g5>Do not start downloading, only add files to the queue</g5> on in Options, it goes in the queue instead). Clicking while MDM is still looking works too: it takes the best quality as soon as it is known. A video that plays a plain file (not a stream) needs no look-up: the button shows its picture size and downloads the file itself. When nothing could be looked up (MDM wasn't running, yt-dlp isn't installed, the page is a playlist, or you send downloads to another MDM), a click opens the <g6>Download video from a page</g6> window, which says why and offers what to do.",
+   "text": "Наведіть курсор на відео на вебсторінці, і невелика вкладка з'явиться поруч, над його верхнім правим кутом (верхнім лівим у мовах з письмом справа наліво), щоб вона ніколи не закривала зображення: логотип MDM та зелена частина <g1>Завантажити відео</g1>, стрілка для його списку та <g2>✕</g2>, щоб приховати її на цьому відео. Вона має вигляд сторінки: темна на темному сайті та світла на світлому, незалежно від системних налаштувань (від того, що оголошує сторінка, інакше колір за відео; світлий або темний режим системи лише тоді, коли сторінка нічого не вказує), і вона перемикається разом із темою сайту. Її меню слідує за нею. Коли вона з'являється, MDM шукає відео (коли MDM запущено), і кнопка потім називає найкращу якість, яку вона знайшла (<g3>1080p</g3>, <g4>4K</g4>). Натисніть її, і ця якість завантажиться відразу, лише з вікном прогресу; головне вікно MDM залишається на місці (якщо в Параметрах увімкнено <g5>Не починати завантаження, лише додати файли до черги</g5>, воно замість цього додається до черги). Натискання, поки MDM все ще шукає, також працює: воно бере найкращу якість, як тільки вона стає відомою. Відео, яке відтворює звичайний файл (не потік), не потребує пошуку: кнопка показує розмір зображення та завантажує сам файл. Якщо нічого не вдалося знайти (MDM не працював, yt-dlp не встановлено, сторінка є списком відтворення, або ви надсилаєте завантаження до іншого MDM), натискання відкриває вікно <g6>Завантажити відео зі сторінки</g6>, яке пояснює причину та пропонує, що робити."
+  },
   "95cd68fe730a5e09": {
    "source": "And on the other desktops it was checked on:",
    "text": "І на інших робочих столах, на яких він був перевірений:"
@@ -11712,7 +11720,7 @@
   },
   "96bd80fde39b1ea5": {
    "source": "<g1>The Play edition</g1> answers <x2/> and refuses YouTube's addresses at <x3/>, as the app's own gate does for addresses typed or shared on the phone; files handed over are what it receives instead.",
-   "text": "<g1>Видання Play</g1> відповідає <x2/> і відхиляє адреси YouTube за <x3/>, як це робить власний шлюз програми для адрес, введених або наданих на телефоні; передані файли — це те, що він отримує натомість."
+   "text": "<g1>Видання Play</g1> відповідає <x2/> і відхиляє адреси YouTube на <x3/>, як це робить власний шлюз програми для адрес, введених або переданих на телефон; натомість отримує передані файли."
   },
   "96ceaf273cda2fb2": {
    "source": "The official places to get it:",
@@ -12168,7 +12176,7 @@
   },
   "9c3e0236fc4eb7ef": {
    "source": "If the graphics card is reset while MDM runs (a driver update, or a driver that resets by itself, as some older Radeon cards' do with Direct3D 12), MDM starts again by itself. Lost twice in 10 minutes, it goes back to OpenGL, and <g1>View → Draw with</g1> says why. If the card isn't back yet when MDM starts again, that start draws another way (OpenGL, or WARP), and the next start tries the card again.",
-   "text": "Якщо графічна карта скидається під час роботи MDM (оновлення драйвера або драйвер, який скидається сам, як це роблять деякі старі карти Radeon з Direct3D 12), MDM запускається знову самостійно. Якщо це сталося двічі за 10 хвилин, програма повертається до OpenGL, а <g1>Вигляд → Малювати за допомогою</g1> пояснює причину. Якщо карта ще не відновилася, коли MDM запускається знову, цей запуск малює іншим способом (OpenGL або WARP), а наступний запуск знову спробує використати карту."
+   "text": "Якщо графічна карта скидається під час роботи MDM (оновлення драйвера або драйвер, який скидається сам, як це відбувається з деякими старими картами Radeon з Direct3D 12), MDM перезапускається сам. Якщо це сталося двічі за 10 хвилин, він повертається до OpenGL, а в <g1>Вигляд → Малювати за допомогою</g1> буде вказано причину. Якщо карта ще не відновилася, коли MDM перезапускається, цей запуск використовує інший спосіб малювання (OpenGL або WARP), а наступний запуск знову спробує використати карту."
   },
   "9c4861e08c9b1cf2": {
    "source": "Download manager command line and automation API",
@@ -12240,7 +12248,7 @@
   },
   "9d379caad2efbf52": {
    "source": "aria2's RPC for AriaNg and aria2's other programs: <x1/> (off by default, <g2>how</g2>)",
-   "text": "RPC aria2 для AriaNg та інших програм aria2: <x1/> (за замовчуванням вимкнено, <g2>як</g2>)"
+   "text": "RPC aria2 для AriaNg та інших програм aria2: <x1/> (вимкнено за замовчуванням, <g2>як</g2>)"
   },
   "9d58761b3eb880a9": {
    "source": "Luna",
@@ -12249,10 +12257,6 @@
   "9d5b2429780e94aa": {
    "source": "Latest",
    "text": "Остання версія"
-  },
-  "9d68b46f0b3fadeb": {
-   "source": "<g1>Move it</g1>: drag it by its dots to any spot over the video, to another corner or edge, or outside the player, above, under or beside it (for a site that covers its player or draws its own controls where the button would be); near an edge or outside, the edge and the spots it snaps to (the corners and the middle) show. Outside the player it stays inside on that edge when the window has no room there (a player at the top of the window, full screen). It stays where you put it on that site; the menu's <g2>Put the button back in its corner</g2> brings it back, and the add-on's popup has <g3>Settings → Download button over videos → Reset</g3> for every site (its filters too).",
-   "text": "<g1>Перемістити</g1>: перетягніть її за крапки в будь-яке місце над відео, в інший кут або край, або за межі програвача, над, під або поруч із ним (для сайту, який закриває свій програвач або малює власні елементи керування там, де мала б бути кнопка); біля краю або за його межами відображаються край і місця, до яких вона прив'язується (кути та середина). За межами програвача вона залишається всередині на цьому краю, коли у вікні немає місця (програвач у верхній частині вікна, повноекранний режим). Вона залишається там, де ви її розмістили на цьому сайті; <g2>Повернути кнопку на місце</g2> в меню повертає її, а спливаюче вікно доповнення має <g3>Налаштування → Кнопка завантаження над відео → Скинути</g3> для кожного сайту (також його фільтри)."
   },
   "9d98aff073986aca": {
    "source": "Options → Archives",
@@ -12276,7 +12280,7 @@
   },
   "9dc2267dbe05fb45": {
    "source": "<g1>The Google Play edition</g1> of the Android app doesn't download from YouTube, whoever sends the address: such an add is refused.",
-   "text": "<g1>Видання для Google Play</g1> програми для Android не завантажує з YouTube, хто б не надсилав адресу: таке додавання відхиляється."
+   "text": "<g1>Видання для Google Play</g1> програми для Android не завантажує з YouTube, незалежно від того, хто надсилає адресу: таке додавання відхиляється."
   },
   "9dd2cffc726c6f48": {
    "source": "Headless downloads with progress (<x1/>, <x2/>), videos, torrents and the automation API's commands: a library the app's program runs (<x3/>), and <x4/>, a small launcher that starts it with the same arguments, terminal and exit code",
@@ -12696,7 +12700,7 @@
   },
   "a2b068e202a6701d": {
    "source": "<g1>Only downloads</g1>: a paired device lists, adds, pauses, starts and removes downloads, hands over finished files (into the category's folder, under a name of their own, never over another file), and starts and stops queues. It can't change settings, open windows on the computer, or see folders (the list it gets has no paths).",
-   "text": "<g1>Лише завантаження</g1>: підключений пристрій перелічує, додає, призупиняє, запускає та видаляє завантаження, передає готові файли (у папку категорії, під власним ім'ям, ніколи не замінюючи інший файл), а також запускає та зупиняє черги. Він не може змінювати налаштування, відкривати вікна на комп'ютері або переглядати папки (список, який він отримує, не має шляхів)."
+   "text": "<g1>Лише завантаження</g1>: підключений пристрій перераховує, додає, призупиняє, запускає та видаляє завантаження, передає готові файли (у папку категорії, під власним ім'ям, ніколи не перезаписуючи інший файл), а також запускає та зупиняє черги. Він не може змінювати налаштування, відкривати вікна на комп'ютері або переглядати папки (список, який він отримує, не містить шляхів)."
   },
   "a2bc0741291e5a76": {
    "source": "A freeze report will say whether MDM's window ran all along (a loop), waited (on a lock, the disk or the network), or hardly ran at all. That last kind usually means a computer too busy to run MDM, most likely not a bug in MDM, and those reports share one signature so they find one issue instead of many. macOS doesn't measure this yet. The window's title will be in MDM's language too, and the report will keep its own lines in every language, left to right in Arabic and Persian.",
@@ -12924,7 +12928,7 @@
   },
   "a55b106a39cbd484": {
    "source": "<g1>Send to device</g1>: discovery only lists devices, sending needs a pairing, the paired device's certificate is pinned when paired, and only local network addresses (and this computer's) are paired with or sent to, never through a proxy.",
-   "text": "<g1>Надіслати до пристрою</g1>: виявлення лише перелічує пристрої, надсилання потребує підключення, сертифікат підключеного пристрою закріплюється при підключенні, і лише локальні мережеві адреси (та цього комп'ютера) підключаються або надсилаються, ніколи через проксі."
+   "text": "<g1>Надіслати на пристрій</g1>: виявлення лише перераховує пристрої, для надсилання потрібне підключення, сертифікат підключеного пристрою закріплюється при підключенні, і лише адреси локальної мережі (та цього комп'ютера) підключаються або надсилаються, ніколи через проксі."
   },
   "a55c59b0ebf8abf9": {
    "source": "<g1>Set file creation date as provided by the server</g1> — give finished files the date the server reports, not the date you downloaded them.",
@@ -13244,7 +13248,7 @@
   },
   "a9b057138b319d38": {
    "source": "While its remote control listens on a local network address, MDM announces itself there with DNS-SD (multicast DNS, the service <x1/>), with its name and an id that changes each time MDM starts, so the others can list it without anyone typing an address and nobody can follow it from one day to the next. Looking for devices goes on while <g2>Send to devices...</g2> is open, and stops a minute after; nothing about discovery listens on the network otherwise. <g3>Found on this network</g3> only lists: pairing still needs the code the device shows, and an announcement is never trusted for anything else. Some networks (guest Wi-Fi, some office networks) block multicast: type the address there (<g4>Options → Remote</g4> on the other device shows it).",
-   "text": "Поки його віддалене керування прослуховує локальну мережеву адресу, MDM оголошує себе там за допомогою DNS-SD (багатоадресний DNS, служба <x1/>), зі своїм ім'ям та ідентифікатором, який змінюється кожного разу, коли MDM запускається, щоб інші могли перелічити його без введення адреси, і ніхто не міг відстежувати його з дня на день. Пошук пристроїв триває, поки відкрито <g2>Надсилати завантаження до пристроїв...</g2>, і зупиняється через хвилину; інакше нічого, що стосується виявлення, не прослуховує мережу. <g3>Знайдено в цій мережі</g3> лише перелічує: підключення все ще потребує коду, який показує пристрій, і оголошення ніколи не довіряється для чогось іншого. Деякі мережі (гостьовий Wi-Fi, деякі офісні мережі) блокують багатоадресну розсилку: введіть адресу там (її показує <g4>Параметри → Віддалений</g4> на іншому пристрої)."
+   "text": "Поки його віддалене керування слухає на локальній мережевій адресі, MDM оголошує себе там за допомогою DNS-SD (багатоадресний DNS, служба <x1/>), зі своїм ім'ям та ідентифікатором, який змінюється кожного разу, коли MDM запускається, тому інші можуть перерахувати його без введення адреси, і ніхто не може відстежувати його з дня на день. Пошук пристроїв триває, поки відкрито <g2>Надіслати на пристрої...</g2>, і зупиняється через хвилину; інакше нічого, що стосується виявлення, не слухає в мережі. <g3>Знайдено в цій мережі</g3> лише перераховує: для підключення все ще потрібен код, який показує пристрій, і оголошення ніколи не довіряється для чогось іншого. Деякі мережі (гостьовий Wi-Fi, деякі офісні мережі) блокують багатоадресну розсилку: введіть адресу там (її показує <g4>Параметри → Віддалений</g4> на іншому пристрої)."
   },
   "a9b764a74de896a3": {
    "source": "Finding devices on the network",
@@ -13488,7 +13492,7 @@
   },
   "acadad6da6bd96cd": {
    "source": "<g1>Address</g1> — what to give programs: <x2/> (or <x3/> for a WebSocket). From another device, use this computer's local network address instead of <x4/>.",
-   "text": "<g1>Адреса</g1> — що давати програмам: <x2/> (або <x3/> для WebSocket). З іншого пристрою використовуйте локальну мережеву адресу цього комп'ютера замість <x4/>."
+   "text": "<g1>Адреса</g1> — що надавати програмам: <x2/> (або <x3/> для WebSocket). З іншого пристрою використовуйте адресу локальної мережі цього комп'ютера замість <x4/>."
   },
   "acb8437ecc383f9f": {
    "source": "Opens the checked package in your system's package installer, which asks for your password.",
@@ -13612,7 +13616,7 @@
   },
   "ae40cabff424dbc3": {
    "source": "<g1>Unpairing:</g1> select the device in <g2>Send to devices...</g2> and click <g3>Remove</g3>: it is unpaired on both sides (on the other one as soon as it answers). On the other device, removing this computer from its <g4>Paired devices</g4> does the same: the next send says it was unpaired, and it leaves the list.",
-   "text": "<g1>Відключення:</g1> виберіть пристрій у <g2>Надсилати завантаження до пристроїв...</g2> та натисніть <g3>Видалити</g3>: він відключається з обох сторін (на іншій – як тільки вона відповість). На іншому пристрої видалення цього комп'ютера зі списку <g4>Створено пару</g4> робить те саме: наступне надсилання повідомляє, що його було відключено, і він залишає список."
+   "text": "<g1>Відключення:</g1> виберіть пристрій у <g2>Надіслати на пристрої...</g2> та натисніть <g3>Видалити</g3>: він відключається з обох сторін (на іншій, як тільки вона відповість). На іншому пристрої видалення цього комп'ютера зі списку <g4>Створено пару</g4> робить те саме: наступне надсилання повідомляє, що його було відключено, і воно залишає список."
   },
   "ae55fbed6cc1702a": {
    "source": "<g1>docker/compose.yml</g1> does the same with Docker Compose.",
@@ -13828,11 +13832,11 @@
   },
   "b0e2b5364539b188": {
    "source": "<g1>Each file as a single Drive file.</g1> Every file downloads the way a Drive file's own link does (<g2>Google Drive links</g2>): from Google's own servers, through MDM's connections, speed limits and proxy, past the <g3>can't scan this file for viruses</g3> page as <g4>Download anyway</g4> does. When Drive refuses one (too many downloads lately, a sign-in needed, no access), that file says so in its row, and the others go on.",
-   "text": "<g1>Кожен файл як окремий файл Диска.</g1> Кожен файл завантажується так само, як і власне посилання на файл Диска (<g2>Посилання Google Диска</g2>): з власних серверів Google, через з'єднання MDM, обмеження швидкості та проксі, повз сторінку <g3>не вдалося перевірити цей файл на віруси</g3>, як це робить <g4>Завантажити все одно</g4>. Коли Диск відмовляє в одному (занадто багато завантажень останнім часом, потрібен вхід, немає доступу), цей файл вказує це у своєму рядку, а інші продовжують завантажуватися."
+   "text": "<g1>Кожен файл як окремий файл Диска.</g1> Кожен файл завантажується так само, як і власне посилання на файл Диска (<g2>Посилання Google Диска</g2>): з власних серверів Google, через з'єднання MDM, обмеження швидкості та проксі, повз сторінку <g3>не вдалося перевірити цей файл на віруси</g3>, як це робить <g4>Завантажити все одно</g4>. Коли Диск відмовляє одному (занадто багато завантажень останнім часом, потрібен вхід, немає доступу), цей файл повідомляє про це у своєму рядку, а інші продовжують завантажуватися."
   },
   "b0e63b6f1d0bd265": {
    "source": "Adds a <x1/> file (Base64), up to 10 MB.",
-   "text": "Додає файл <x1/> (Base64), до 10 МБ."
+   "text": "Додає <x1/> файл (Base64), до 10 МБ."
   },
   "b0e8647c1a1e033d": {
    "source": "Mister Download Manager answers aria2's JSON-RPC over HTTP and WebSocket, so AriaNg, aria2 browser add-ons, NAS tools and scripts can add, pause and remove its downloads. Off by default, with a secret.",
@@ -14236,7 +14240,7 @@
   },
   "b55250e8c160cdc9": {
    "source": "web pages of other sites may call it (AriaNg in a browser tab), with the secret",
-   "text": "вебсторінки інших сайтів можуть викликати його (AriaNg у вкладці браузера) із секретом"
+   "text": "вебсторінки інших сайтів можуть викликати його (AriaNg у вкладці браузера), із секретом"
   },
   "b554ac9fec63fa6a": {
    "source": "<g1><x2/></g1> — corner radii, border widths, font sizes and row heights, in pixels.",
@@ -14384,7 +14388,7 @@
   },
   "b764b9ffc7008f2e": {
    "source": "The list's <g1>Save To</g1> column shows the folder each download is saved in, so a file you sent somewhere else is easy to spot. Click its title, or choose <g2>View → Arrange files → By Save Path</g2>, to sort the list by folder. An optional <g3>Download duration</g3> column (hidden by default) shows how long each download was actively running (<x4/> or <x5/>, excluding pauses and torrent seeding) and sorts by clicking its title. Like every column, right-click any column title to show or hide it, and drag it where you want it. <g6>Columns...</g6> in that menu (or <g7>View → Customize URL List...</g7>) opens a window to choose them all and their order at once, from the keyboard too.",
-   "text": "Стовпець <g1>Зберегти до</g1> у списку показує папку, в яку зберігається кожне завантаження, тому файл, який ви надіслали в інше місце, легко помітити. Клацніть його заголовок або виберіть <g2>Вигляд → Упорядкувати файли → За шляхом збереження</g2>, щоб відсортувати список за папками. Додатковий стовпець <g3>Тривалість завантаження</g3> (за замовчуванням прихований) показує, як довго кожне завантаження було активно (<x4/> або <x5/>, без урахування пауз і роздачі торрентів) і сортує за клацанням його заголовка. Як і для будь-якого стовпця, клацніть правою кнопкою миші будь-який заголовок стовпця, щоб показати або приховати його, і перетягніть його туди, куди вам потрібно. <g6>Стовпці...</g6> у цьому меню (або <g7>Вигляд → Налаштувати список URL-адрес...</g7>) відкриває вікно для одночасного вибору всіх стовпців та їхнього порядку, також з клавіатури."
+   "text": "Стовпець <g1>Зберегти до</g1> у списку показує папку, в яку зберігається кожне завантаження, тому файл, який ви надіслали в інше місце, легко помітити. Клацніть його заголовок або виберіть <g2>Вигляд → Упорядкувати файли → За шляхом збереження</g2>, щоб відсортувати список за папками. Додатковий стовпець <g3>Тривалість завантаження</g3> (за замовчуванням прихований) показує, як довго кожне завантаження було активно (<x4/> або <x5/>, без урахування пауз та роздачі торрентів), і сортує за клацанням його заголовка. Як і будь-який стовпець, клацніть правою кнопкою миші будь-який заголовок стовпця, щоб показати або приховати його, і перетягніть його туди, куди вам потрібно. <g6>Стовпці...</g6> в цьому меню (або <g7>Вигляд → Налаштувати список URL-адрес...</g7>) відкриває вікно для вибору всіх стовпців та їхнього порядку одночасно, також з клавіатури."
   },
   "b774439cca0b2a3c": {
    "source": "Bullets, ticks and submenu arrows",
@@ -14504,7 +14508,7 @@
   },
   "b8eeaf0bdd2d28e3": {
    "source": "From then on, <g1>Send to ▸</g1> lists it.",
-   "text": "З цього моменту <g1>Надіслати до ▸</g1> відображає його в списку."
+   "text": "З цього моменту <g1>Надіслати ▸</g1> відображає його в списку."
   },
   "b8f02e407877374a": {
    "source": "The Android app's side comes next, on the same code: the phone runs this same remote control.",
@@ -14588,7 +14592,7 @@
   },
   "b9f84de12d133e4d": {
    "source": "<g1>Statuses.</g1> Downloading (and a torrent sharing) is <x2/>; waiting in a queue or added for later is <x3/>; stopped is <x4/>; then <x5/>, <x6/>, and <x7/>.",
-   "text": "<g1>Статуси.</g1> Завантажується (і торрент роздається) — це <x2/>; очікує в черзі або додано на потім — це <x3/>; зупинено — це <x4/>; потім <x5/>, <x6/> та <x7/>."
+   "text": "<g1>Статуси.</g1> Завантаження (і роздача торрента) — це <x2/>; очікування в черзі або додано для пізніше — це <x3/>; зупинено — це <x4/>; потім <x5/>, <x6/> та <x7/>."
   },
   "ba0da96d77379606": {
    "source": "All the ways to add a download →",
@@ -14596,7 +14600,7 @@
   },
   "ba3676819274a544": {
    "source": "Pauses a running download; a waiting one leaves its queue until it is resumed.",
-   "text": "Призупиняє активне завантаження; завантаження, що очікує, залишає чергу до відновлення."
+   "text": "Призупиняє поточне завантаження; те, що очікує, залишає свою чергу, доки його не буде відновлено."
   },
   "ba396576420ac8b0": {
    "source": "<g1>A Hugging Face model or dataset</g1>: <x2/> or <x3/>, the whole repository.",
@@ -14628,7 +14632,7 @@
   },
   "ba81b4e202405d61": {
    "source": "<g1>This computer only, unless you allow the network.</g1> It listens on <x2/>; with the local network allowed, on the remote control's local network addresses too, never on every address at once, so an adapter the internet reaches is never opened by surprise. Don't forward its port on your router: use a VPN to reach it from outside.",
-   "text": "<g1>Тільки цей комп’ютер, якщо ви не дозволите мережу.</g1> Він прослуховує <x2/>; якщо дозволено локальну мережу, то також на адресах локальної мережі віддаленого керування, ніколи на всіх адресах одночасно, тому адаптер, до якого має доступ інтернет, ніколи не відкривається несподівано. Не перенаправляйте його порт на вашому маршрутизаторі: використовуйте VPN для доступу до нього ззовні."
+   "text": "<g1>Лише цей комп’ютер, якщо ви не дозволите мережу.</g1> Він прослуховує <x2/>; якщо дозволено локальну мережу, то також на адресах локальної мережі віддаленого керування, ніколи на всіх адресах одночасно, тому адаптер, до якого має доступ інтернет, ніколи не відкривається несподівано. Не перенаправляйте його порт на своєму маршрутизаторі: використовуйте VPN для доступу до нього ззовні."
   },
   "ba81ef3a5c14665b": {
    "source": "<g1>Browser extension</g1>: each browser MDM found, with <g2>Add the extension</g2> for it, as in <g3>Browser integration</g3>. Left out when a browser's extension already reached MDM, or in a portable copy.",
@@ -15212,7 +15216,7 @@
   },
   "c2d3e34629589317": {
    "source": "<g1><g2>Use MDM as an aria2 RPC server</g2></g1> — AriaNg, browser add-ons made for aria2, NAS tools and scripts send their downloads to MDM over aria2's JSON-RPC.",
-   "text": "<g1><g2>Використовуйте MDM як RPC-сервер aria2</g2></g1> — AriaNg, розширення браузера для aria2, інструменти та скрипти NAS надсилають свої завантаження до MDM через JSON-RPC aria2."
+   "text": "<g1><g2>Використання MDM як сервера aria2 RPC</g2></g1> — AriaNg, доповнення для браузерів, створені для aria2, інструменти та скрипти NAS надсилають свої завантаження до MDM через JSON-RPC aria2."
   },
   "c2de271b4bf47c85": {
    "source": "Open a drop-down list",
@@ -15244,7 +15248,7 @@
   },
   "c342803b49de0d5e": {
    "source": "A folder icon's edge on the phone",
-   "text": "Край значка папки на телефоні"
+   "text": "Край піктограми папки на телефоні"
   },
   "c373806ec4894f52": {
    "source": "How Mister Download Manager's Windows programs are code-signed, who decides what gets signed, and what the app sends over the network.",
@@ -15320,7 +15324,7 @@
   },
   "c47e6653b3ca5f4b": {
    "source": "MDM's downloads and numbers, in aria2's shapes (<x1/> and the pages of <x2/> / <x3/> as aria2 takes them). <x4/> answers an empty list.",
-   "text": "Завантаження та числа MDM у форматах aria2 (<x1/> та сторінки <x2/> / <x3/>, як їх приймає aria2). <x4/> відповідає порожнім списком."
+   "text": "Завантаження та числа MDM у форматах aria2 (<x1/> та сторінки <x2/> / <x3/>, як їх приймає aria2). <x4/> повертає порожній список."
   },
   "c48962c07ea187bc": {
    "source": "The video helpers window: yt-dlp and ffmpeg, each with its version and Use another program...",
@@ -15440,7 +15444,7 @@
   },
   "c5ccdbe0fe1e70d0": {
    "source": "checked by its SHA-256 and placed: the list's answer (<x1/>); <x2/> <x3/>, <x4/> <x5/> (sent again from the start)",
-   "text": "перевірено за SHA-256 і розміщено: відповідь списку (<x1/>); <x2/> <x3/>, <x4/> <x5/> (надіслано знову з початку)"
+   "text": "перевірено за SHA-256 та розміщено: відповідь списку (<x1/>); <x2/> <x3/>, <x4/> <x5/> (надіслано знову з початку)"
   },
   "c5ddef5d4d228288": {
    "source": "Downloads are smaller: setup.exe 23 → 16 MB, AppImage 36 → 20 MB, .deb 27 → 17 MB.",
@@ -15520,7 +15524,7 @@
   },
   "c6f69c7ae8a4c1bc": {
    "source": "More and more videos come with their sound in several languages: the one they were made in, the original, and others dubbed (YouTube's dubbed and automatically dubbed tracks, for one). When the site names each track's language, <g1>Download video</g1> has a <g2>Sound</g2> list under <g3>File name</g3>, the original first and marked: <x4/>, then <x5/>, <x6/>... (each language in its own words, and in English when that differs). A video in one language has no such list and looks as before.",
-   "text": "Дедалі більше відео мають звукову доріжку кількома мовами: тією, якою вони були створені, оригінальною, та іншими дубльованими (наприклад, дубльовані та автоматично дубльовані доріжки YouTube). Коли сайт вказує мову кожної доріжки, у <g1>Завантажити відео</g1> з'являється список <g2>Звук</g2> під <g3>Ім'я файлу</g3>, де спочатку йде оригінальна, позначена: <x4/>, потім <x5/>, <x6/>... (кожна мова своєю назвою, а також англійською, якщо вона відрізняється). Відео однією мовою не має такого списку і виглядає як раніше."
+   "text": "Все більше відео мають звукову доріжку кількома мовами: тією, якою вони були створені, оригінальною, та іншими дубльованими (наприклад, дубльовані та автоматично дубльовані доріжки YouTube). Коли сайт вказує мову кожної доріжки, у вікні <g1>Завантажити відео</g1> з'являється список <g2>Звук</g2> під <g3>Ім'я файлу</g3>, де першою йде оригінальна, позначена: <x4/>, потім <x5/>, <x6/>... (кожна мова своєю назвою, а також англійською, якщо вона відрізняється). Відео однією мовою не має такого списку і виглядає як раніше."
   },
   "c6fd6136f623cd9a": {
    "source": "Yes, from web players<g1><g2>3</g2></g1>",
@@ -15657,6 +15661,10 @@
   "c8ba363cbc97f3b4": {
    "source": "The macOS builds are fresh and still experimental: we haven't tried them on a Mac ourselves yet, so you'd be among the first. Please <g1>tell us how it went</g1>, good or bad.",
    "text": "Збірки для macOS є новими та все ще експериментальними: ми ще не пробували їх на Mac самі, тому ви будете серед перших. Будь ласка, <g1>повідомте нам, як це пройшло</g1>, добре чи погано."
+  },
+  "c8d0975c4268fa20": {
+   "source": "It stays out of the way: it shows only while you move the pointer over a video (or the player has the keyboard's focus; <g1>Tab</g1> then moves to the button), turns faint 1.5 seconds after the pointer stops, or a moment after it leaves the video, and goes 3 seconds later; faint, it is still there to find, and pointing at it brings it back whole. It never fades while its menu is open, and with the system's reduced motion it changes without the fade. It leaves out small videos and short muted loops (animated pictures, backgrounds). Where there's no room above the player (a player at the top of the window) or the page has its own buttons or its header bar there, it goes just under the player's bottom corner instead; only where neither fits (full screen, a player filling the window) or both would cover the page's buttons (a thumbnail between rows of links) does it sit over the video, in its top corner. There it doesn't cover the page's own buttons either: when one lies under any part of that corner (a player's feedback or settings button, a thumbnail's watch-later button), it takes the next free corner and keeps it while the player shows and hides its buttons, so it stays put as you reach for it. Over a preview that plays while the pointer is on a thumbnail (YouTube's home page, a search, a channel), the page stops the preview as the pointer reaches the button; the button stays where it was while the pointer is on it, and a click downloads that preview's video. Playing or pausing the video doesn't bring it back. As installed (<g2>Button size: Automatic</g2> in Options, below), it is only its logo, its arrow and <g3>✕</g3> over a video in a feed (Facebook, X, LinkedIn, Instagram, Reddit, YouTube's home and the like) and over a small player, and the whole button, with its words, over a big player such as a watch page's; on a video under 360 pixels wide, or where its words wouldn't fit, it is always that round button. <g4>Full</g4> keeps its words wherever they fit; <g5>Compact</g5> makes it the round button on every video. In fullscreen it follows the video when the player allows it, and entering full screen leaves it out of the way until you move the pointer again.",
+   "text": "Вона не заважає: з'являється лише тоді, коли ви наводите курсор на відео (або плеєр має фокус клавіатури; <g1>Tab</g1> потім переміщує до кнопки), стає блідою через 1,5 секунди після зупинки курсору або через мить після того, як він залишає відео, і зникає через 3 секунди; бліда, вона все ще доступна для пошуку, і наведення на неї повертає її повністю. Вона ніколи не зникає, поки її меню відкрите, а зі зменшеним рухом системи вона змінюється без зникнення. Вона не з'являється на маленьких відео та коротких беззвучних циклах (анімовані зображення, фони). Якщо над плеєром немає місця (плеєр у верхній частині вікна) або сторінка має власні кнопки чи панель заголовка там, вона з'являється під нижнім кутом плеєра; лише якщо жоден варіант не підходить (повноекранний режим, плеєр заповнює вікно) або обидва закривають кнопки сторінки (мініатюра між рядами посилань), вона розташовується над відео, у його верхньому куті. Там вона також не закриває власні кнопки сторінки: коли одна з них знаходиться під будь-якою частиною цього кута (кнопка зворотного зв'язку або налаштувань плеєра, кнопка «дивитися пізніше» мініатюри), вона займає наступний вільний кут і залишається там, поки плеєр показує та приховує свої кнопки, тому вона залишається на місці, коли ви до неї тягнетеся. Над попереднім переглядом, який відтворюється, поки курсор знаходиться на мініатюрі (домашня сторінка YouTube, пошук, канал), сторінка зупиняє попередній перегляд, коли курсор досягає кнопки; кнопка залишається там, де була, поки курсор знаходиться на ній, і натискання завантажує відео цього попереднього перегляду. Відтворення або пауза відео не повертає її. Після встановлення (<g2>Розмір кнопки: Автоматично</g2> в Параметрах, нижче) це лише її логотип, стрілка та <g3>✕</g3> над відео у стрічці (Facebook, X, LinkedIn, Instagram, Reddit, домашня сторінка YouTube тощо) та над маленьким плеєром, а вся кнопка, зі словами, над великим плеєром, таким як сторінка перегляду; на відео шириною менше 360 пікселів, або де її слова не поміщаються, це завжди кругла кнопка. <g4>Повний</g4> зберігає її слова скрізь, де вони поміщаються; <g5>Компактний</g5> робить її круглою кнопкою на кожному відео. У повноекранному режимі вона слідує за відео, якщо плеєр це дозволяє, і вхід у повноекранний режим залишає її осторонь, доки ви знову не перемістите курсор."
   },
   "c8dea75326c8ffe6": {
    "source": "Report a problem",
@@ -15836,7 +15844,7 @@
   },
   "cb2839db4eae5f73": {
    "source": "A download added this way is like any other in MDM: it goes in its category (and its folder), shows in the list, follows the speed limits and the queues, and tells you when it's done. A magnet link or a <x1/> file becomes a torrent of the list.",
-   "text": "Завантаження, додане таким чином, є таким же, як і будь-яке інше в MDM: воно потрапляє до своєї категорії (і своєї папки), відображається у списку, дотримується обмежень швидкості та черг, і повідомляє вам, коли воно завершено. Магнітне посилання або файл <x1/> стає торрентом у списку."
+   "text": "Завантаження, додане таким чином, є таким же, як і будь-яке інше в MDM: воно потрапляє до своєї категорії (і своєї папки), відображається у списку, дотримується обмежень швидкості та черг, і повідомляє вам, коли воно завершено. Магнітне посилання або <x1/> файл стає торрентом у списку."
   },
   "cb288ec3e9d09fc0": {
    "source": "Show a new code to pair a phone or remote browser with the running app's remote control: its web addresses, pairing code and a QR code.",
@@ -15844,7 +15852,7 @@
   },
   "cb3fee6871e1183d": {
    "source": "<g1>0.5.2</g1> <g2>17.1 MB</g2>",
-   "text": "<g1>0.5.2</g1> <g2>17,1 МБ</g2>"
+   "text": "<g1>0.5.2</g1> <g2>17.1 МБ</g2>"
   },
   "cb4ebdffdae9d416": {
    "source": "<g1>The previous version stays</g1>, so you can go back to it. Older ones are removed.",
@@ -16190,10 +16198,6 @@
    "source": "A greyed toolbar label",
    "text": "Неактивна мітка панелі інструментів"
   },
-  "cfcdcc878c97ef73": {
-   "source": "Last updated 2026-11-29 · applies to the app, the browser extension and misterdownloadmanager.com",
-   "text": "Останнє оновлення 29.11.2026 · стосується програми, розширення браузера та misterdownloadmanager.com"
-  },
   "cfddefff24fc39b6": {
    "source": "Your debrid service accounts (Real-Debrid, AllDebrid, Premiumize, TorBox, Mega-Debrid; experimental): <g1>Add...</g1> signs in by code in the browser, with your user name and password, or with your API token or key; a link from a host the service supports is then downloaded through it. The list's order is the order accounts are asked. See <g2>Debrid service accounts</g2>.",
    "text": "Ваші облікові записи сервісів розблокування завантажень (Real-Debrid, AllDebrid, Premiumize, TorBox, Mega-Debrid; експериментально): <g1>Додати...</g1> вхід за допомогою коду в браузері, з вашим іменем користувача та паролем, або за допомогою токена чи ключа API; посилання з хоста, який підтримує сервіс, завантажується через нього. Порядок у списку — це порядок запитів до облікових записів. Дивіться <g2>Облікові записи сервісів розблокування завантажень</g2>."
@@ -16248,7 +16252,7 @@
   },
   "d0542a2ec6990953": {
    "source": "Turn it on in <g1>Options → Remote → aria2 RPC...</g1>, then give a program the address (<x2/>, aria2's own port) and the secret MDM made. It adds downloads, magnet links and <x3/> files, sees the list, pauses, resumes and removes, as it would with aria2. Over a WebSocket, MDM tells it when a download starts, pauses, finishes or fails.",
-   "text": "Увімкніть його в <g1>Параметри → Віддалений → aria2 RPC...</g1>, потім надайте програмі адресу (<x2/>, власний порт aria2) та секрет, створений MDM. Вона додає завантаження, магнітні посилання та <x3/> файли, переглядає список, призупиняє, відновлює та видаляє, як це було б з aria2. Через WebSocket MDM повідомляє, коли завантаження починається, призупиняється, завершується або не вдається."
+   "text": "Увімкніть це в <g1>Параметри → Віддалений → aria2 RPC...</g1>, потім надайте програмі адресу (<x2/>, власний порт aria2) та секрет, створений MDM. Вона додає завантаження, магнітні посилання та <x3/> файли, переглядає список, призупиняє, відновлює та видаляє, як це було б з aria2. Через WebSocket MDM повідомляє, коли завантаження починається, призупиняється, завершується або не вдається."
   },
   "d05c0cdc3c0e40ce": {
    "source": "A category chip that isn't chosen",
@@ -16272,7 +16276,7 @@
   },
   "d0ba446fb5b81e81": {
    "source": "<g1>One sound track per file.</g1> The file has the language chosen, never two.",
-   "text": "<g1>Одна звукова доріжка на файл.</g1> Файл містить обрану мову, ніколи дві."
+   "text": "<g1>Одна звукова доріжка на файл.</g1> Файл містить обрану мову, ніколи не дві."
   },
   "d0d09410613074ec": {
    "source": "Drag MDM to Applications and start it once. MDM's <g1>Add Mister Download Manager to your browser</g1> window lists Safari: <g2>How to Add</g2> shows the steps below.",
@@ -16380,7 +16384,7 @@
   },
   "d24bab9a841d229e": {
    "source": "<g1>The secret is full control of your downloads.</g1> Whoever has it can add downloads (to MDM's folders, or, for a program on this computer, any folder), pause and remove them, change the speed limit and how many run at once, and see every download in the list, with its address whole: a signed link's query (its token, its signature) included. Only downloads from a private window are never shown. Give it only to programs you trust, as you would a password, and make a new one (<g2>New secret</g2>) if one may have leaked.",
-   "text": "<g1>Секрет дає повний контроль над вашими завантаженнями.</g1> Той, хто його має, може додавати завантаження (до папок MDM або, для програми на цьому комп'ютері, до будь-якої папки), призупиняти та видаляти їх, змінювати обмеження швидкості та кількість одночасних завантажень, а також бачити кожне завантаження у списку з його повною адресою: включно із запитом підписаного посилання (його токеном, його підписом). Ніколи не відображаються лише завантаження з приватного вікна. Надавайте його лише програмам, яким ви довіряєте, як пароль, і створіть новий (<g2>Новий секрет</g2>), якщо попередній міг бути скомпрометований."
+   "text": "<g1>Секрет полягає в повному контролі над вашими завантаженнями.</g1> Той, хто його має, може додавати завантаження (до папок MDM або, для програми на цьому комп’ютері, до будь-якої папки), призупиняти та видаляти їх, змінювати обмеження швидкості та кількість одночасних завантажень, а також бачити кожне завантаження у списку з його повною адресою: включно із запитом підписаного посилання (його токеном, його підписом). Ніколи не відображаються лише завантаження з приватного вікна. Надавайте його лише програмам, яким ви довіряєте, як пароль, і створіть новий (<g2>Новий секрет</g2>), якщо попередній міг бути скомпрометований."
   },
   "d250be66b21be102": {
    "source": "The Chromium (MV3) and Firefox extension",
@@ -16604,7 +16608,7 @@
   },
   "d4d75f5e1f4e133d": {
    "source": "<g1>A secret on every call.</g1> Each call must carry the secret (<x2/>), each one inside <x3/> too; only <x4/> and <x5/>, which say nothing about you, don't need it. A wrong or missing secret is answered <x6/>, and no other secret in the same request is read (a batch or a multicall tries one secret, not hundreds). After a wrong one, nothing from that address is read for a second; a web page on this computer is counted apart, so a page that guesses slows only itself. All callers together get ten wrong secrets a second at most. A secret you type needs at least 16 characters.",
-   "text": "<g1>Секрет у кожному виклику.</g1> Кожен виклик повинен містити секрет (<x2/>), кожен у <x3/> також; лише <x4/> та <x5/>, які нічого не говорять про вас, не потребують його. На неправильний або відсутній секрет надходить відповідь <x6/>, і жоден інший секрет у тому ж запиті не читається (пакетний або багаторазовий виклик намагається використати один секрет, а не сотні). Після неправильного секрету нічого з цієї адреси не читається протягом секунди; веб-сторінка на цьому комп'ютері рахується окремо, тому сторінка, яка вгадує, уповільнює лише себе. Усі абоненти разом отримують не більше десяти неправильних секретів на секунду. Секрет, який ви вводите, повинен містити щонайменше 16 символів."
+   "text": "<g1>Секрет у кожному виклику.</g1> Кожен виклик повинен містити секрет (<x2/>), кожен також всередині <x3/>; лише <x4/> та <x5/>, які нічого не говорять про вас, не потребують його. На неправильний або відсутній секрет відповідає <x6/>, і жоден інший секрет у тому ж запиті не читається (пакетний або багаторазовий виклик намагається використати один секрет, а не сотні). Після неправильного секрету нічого з цієї адреси не читається протягом секунди; веб-сторінка на цьому комп’ютері рахується окремо, тому сторінка, яка вгадує, уповільнює лише себе. Усі абоненти разом отримують не більше десяти неправильних секретів на секунду. Секрет, який ви вводите, повинен містити щонайменше 16 символів."
   },
   "d4d9745a5bb19a52": {
    "source": "Link grabber and archive extraction",
@@ -16780,7 +16784,7 @@
   },
   "d6cafe4e7d5d0665": {
    "source": "Sending needs no remote control of its own: only the device that receives has its remote control on.",
-   "text": "Надсилання не потребує власного віддаленого керування: лише пристрій, який отримує, має увімкнене віддалене керування."
+   "text": "Для надсилання не потрібне власне віддалене керування: лише пристрій, який отримує, має увімкнене віддалене керування."
   },
   "d6cb845d0276e43c": {
    "source": "<g1>Address</g1> — for an unfinished download, you can paste a new address here. See <g2>Resume a broken download</g2>.",
@@ -16828,7 +16832,7 @@
   },
   "d7858a5af05c76c4": {
    "source": "<g1>Off by default.</g1> Nothing listens until you tick <g2>Answer aria2 RPC calls</g2>.",
-   "text": "<g1>За замовчуванням вимкнено.</g1> Нічого не прослуховується, доки ви не встановите прапорець <g2>Відповідати на виклики aria2 RPC</g2>."
+   "text": "<g1>Вимкнено за замовчуванням.</g1> Нічого не прослуховується, доки ви не встановите прапорець <g2>Відповідати на виклики aria2 RPC</g2>."
   },
   "d793ec1c1910f792": {
    "source": "2.2.1<g1>3 Nov 2026</g1>",
@@ -16960,7 +16964,7 @@
   },
   "d9da677103b0adea": {
    "source": "Many programs know how to hand a download to <g1>aria2</g1> over its JSON-RPC interface: AriaNg and other web front-ends, browser add-ons made to send downloads to aria2, NAS dashboards, scripts and userscripts. MDM answers the same calls, so all of them can send their downloads to MDM with no change on their side: give them MDM's address and secret instead of aria2's.",
-   "text": "Багато програм вміють передавати завантаження до <g1>aria2</g1> через його інтерфейс JSON-RPC: AriaNg та інші веб-інтерфейси, розширення для браузерів, створені для надсилання завантажень до aria2, панелі керування NAS, скрипти та користувацькі скрипти. MDM відповідає на ті самі виклики, тому всі вони можуть надсилати свої завантаження до MDM без змін зі свого боку: просто вкажіть їм адресу та секрет MDM замість aria2."
+   "text": "Багато програм вміють передавати завантаження до <g1>aria2</g1> через його інтерфейс JSON-RPC: AriaNg та інші вебоболонки, розширення браузерів, створені для надсилання завантажень до aria2, панелі керування NAS, скрипти та користувацькі скрипти. MDM відповідає на ті самі виклики, тому всі вони можуть надсилати свої завантаження до MDM без змін зі свого боку: надайте їм адресу та секрет MDM замість aria2."
   },
   "d9dcf7778d51f367": {
    "source": "<g1>Through a proxy</g1>, MDM only sees the proxy, so it says <g2>through a proxy</g2> (with the proxy's country when it knows it) instead of guessing the server's. A VPN that works at the system level can't be seen: the country is then the server's, but the time includes the VPN's detour.",
@@ -17048,7 +17052,7 @@
   },
   "dae88119e0bc8682": {
    "source": "Browser add-ons made for aria2",
-   "text": "Розширення для браузерів, створені для aria2"
+   "text": "Розширення браузера, створені для aria2"
   },
   "daf0900c44e24071": {
    "source": "Removes downloads from the list and keeps their files, or deletes the files too when asked. A running download must be paused first.",
@@ -17400,7 +17404,7 @@
   },
   "e0e96e96baa31e6a": {
    "source": "Clears finished, failed and removed downloads from aria2's view; MDM's list keeps the finished and failed ones.",
-   "text": "Видаляє завершені, невдалі та видалені завантаження з перегляду aria2; список MDM зберігає завершені та невдалі."
+   "text": "Очищає завершені, невдалі та видалені завантаження з перегляду aria2; список MDM зберігає завершені та невдалі."
   },
   "e0f4ab5df9c8188d": {
    "source": "A running queue starts its downloads in list order, a few at a time (four by default). When one fails, it moves to the end of the queue and is tried again 30 seconds later. The queue stops when nothing is left to download.",
@@ -17604,7 +17608,7 @@
   },
   "e36a7cf3aaf29b86": {
    "source": "<g1>A torrent</g1> goes as its magnet link.",
-   "text": "<g1>Торрент</g1> передається як його magnet-посилання."
+   "text": "<g1>Торрент</g1> передається як його магнітне посилання."
   },
   "e3742770bc9a9733": {
    "source": "Press and mentions — Mister Download Manager",
@@ -17648,7 +17652,7 @@
   },
   "e3e98d38d45f2e9e": {
    "source": "Every other option of aria2's own is accepted and left to MDM's settings; a name aria2 doesn't know is refused, as aria2 refuses it.",
-   "text": "Будь-який інший власний параметр aria2 приймається та залишається налаштуванням MDM; ім'я, яке aria2 не знає, відхиляється, як це робить aria2."
+   "text": "Будь-який інший власний параметр aria2 приймається та залишається налаштуванням MDM; невідоме ім'я aria2 відхиляється, як його відхиляє aria2."
   },
   "e3eba271b7c54f2e": {
    "source": "Options → Accounts",
@@ -17816,7 +17820,7 @@
   },
   "e5c29bf009a21046": {
    "source": "How long the download was active (<x1/> or <x2/>, paused time and torrent seeding excluded). Hidden by default; enable it from the column header menu or <g3>Columns...</g3>.",
-   "text": "Як довго завантаження було активним (<x1/> або <x2/>, час паузи та роздача торрента виключені). Приховано за замовчуванням; увімкніть його в меню заголовка стовпця або в <g3>Стовпці...</g3>."
+   "text": "Як довго завантаження було активним (<x1/> або <x2/>, час на паузі та роздача торрента виключені). Приховано за замовчуванням; увімкніть це з меню заголовка стовпця або <g3>Стовпці...</g3>."
   },
   "e5e7d99f0e0838f2": {
    "source": "#1 Rust repository of the day and of the week",
@@ -17860,7 +17864,7 @@
   },
   "e64a2b825759640a": {
    "source": "gives a folder with no file types. A category taken out of the list stays, because it is saved with the settings.",
-   "text": "дає папку без типів файлів. Категорія, вилучена зі списку, залишається, оскільки вона зберігається разом із налаштуваннями."
+   "text": "створює папку без типів файлів. Категорія, вилучена зі списку, залишається, оскільки вона зберігається разом із налаштуваннями."
   },
   "e655ba486d16b2e5": {
    "source": "When the browser can't hand a download to MDM, it keeps the download itself, so nothing is lost. The extension's toolbar button then shows a red <g1>!</g1>. Click it to see what's wrong, then <g2>How to fix it</g2> brings you to the matching section below.",
@@ -18100,7 +18104,7 @@
   },
   "e8e61534fd538b56": {
    "source": "Every colour role (201)",
-   "text": "Кожна роль кольору (201)"
+   "text": "Кожна колірна роль (201)"
   },
   "e8e7f7d2a428ada0": {
    "source": "(From the AppImage: <x1/>.) Already uninstalled? This removes the same files:",
@@ -18116,7 +18120,7 @@
   },
   "e90d69b94b1df2ce": {
    "source": "<g1>How</g1>: MDM brings the picture in with its own connections (your proxy and network adapter, as every download), from where the site says that video's picture is, nothing from anywhere else. ffmpeg puts it into the file as its cover (Opus files as the picture comment music players read in them), copying the sound as it is: nothing is encoded again. A WebP picture is made a JPEG first.",
-   "text": "<g1>Як</g1>: MDM завантажує зображення за допомогою власних з'єднань (ваш проксі та мережевий адаптер, як і для кожного завантаження), звідки сайт вказує розташування зображення цього відео, нічого з інших джерел. ffmpeg вставляє його у файл як обкладинку (файли Opus як коментар до зображення, який читають музичні плеєри), копіюючи звук як є: нічого не перекодовується. Зображення WebP спочатку перетворюється на JPEG."
+   "text": "<g1>Як</g1>: MDM завантажує зображення за допомогою власних з'єднань (ваш проксі та мережевий адаптер, як і для кожного завантаження), звідки сайт вказує, де знаходиться зображення цього відео, нічого з інших джерел. ffmpeg вставляє його у файл як обкладинку (файли Opus як коментар до зображення, який читають музичні плеєри), копіюючи звук як є: нічого не перекодовується. Зображення WebP спочатку перетворюється на JPEG."
   },
   "e90f73157a673f0e": {
    "source": "Right-click a download → Verify checksum...",
@@ -18144,7 +18148,7 @@
   },
   "e992759b8a09f5eb": {
    "source": "Text in the accent: the chosen tab, a row's Pause and Resume",
-   "text": "Текст в акценті: обрана вкладка, Пауза та Відновити рядка"
+   "text": "Текст в акценті: вибрана вкладка, Пауза та Відновити в рядку"
   },
   "e9a1262d1fa986ca": {
    "source": "<g1>Declaration of contents</g1><g2>As each one lists it · checked November 2026 · sources below</g2>",
@@ -18584,7 +18588,7 @@
   },
   "eeed8cd0967fa4ed": {
    "source": "It is ticked to begin with, and stays as you leave it for the next video. It applies to a playlist's sound too.",
-   "text": "Вона позначена спочатку і залишається такою, як ви її залишили для наступного відео. Це також стосується звуку зі списку відтворення."
+   "text": "За замовчуванням вона позначена і залишається такою, як ви її залишили для наступного відео. Це також стосується звуку зі списку відтворення."
   },
   "eef7cd8b9e89ab48": {
    "source": "<g1>The app icon on macOS</g1>: the Dock showed a small, blurry icon while MDM ran; it keeps the app's own now. Elsewhere windows take their icon from a large size (sharp at any scaling).",
@@ -18916,7 +18920,7 @@
   },
   "f2f1b3638374b330": {
    "source": "<g1>Folders:</g1> paste a shared folder's link (<x2/>) in <g3>Add URL</g3>, or right-click it in the browser and choose <g4>Download with Mister Download Manager</g4>, and Link grabber lists its files and its subfolders' to download into the same folders. See <g5>Google Drive folders</g5>.",
-   "text": "<g1>Папки:</g1> вставте посилання на спільну папку (<x2/>) у <g3>Додати URL</g3>, або клацніть її правою кнопкою миші в браузері та виберіть <g4>Завантажити за допомогою Mister Download Manager</g4>, і Захоплення посилань покаже її файли та файли її підпапок для завантаження в ті самі папки. Дивіться <g5>Папки Google Диска</g5>."
+   "text": "<g1>Папки:</g1> вставте посилання на спільну папку (<x2/>) у <g3>Додати URL</g3>, або клацніть правою кнопкою миші в браузері та виберіть <g4>Завантажити за допомогою Mister Download Manager</g4>, і Захоплення посилань відобразить її файли та файли її підпапок для завантаження в ті самі папки. Дивіться <g5>Папки Google Диска</g5>."
   },
   "f2f8796d887eb2e6": {
    "source": "A page with a PDF viewer of its own (its own page numbers, zoom and buttons, while the address bar keeps the page's address) reads the file itself and draws it. MDM leaves that file to the page: if MDM took it, the page would get nothing and say the document failed to load. To download such a file, open its address in a tab of its own, or use the page's own download button if it has one.",
@@ -19168,7 +19172,7 @@
   },
   "f6b7864ba24c1964": {
    "source": "In MDM, tick <g1>Answer aria2 RPC calls</g1> and <g2>Let web pages use it</g2>, and click <g3>OK</g3>.",
-   "text": "У MDM поставте галочки <g1>Відповідати на виклики aria2 RPC</g1> та <g2>Дозволити веб-сторінкам використовувати його</g2>, і натисніть <g3>OK</g3>."
+   "text": "У MDM поставте галочки <g1>Відповідати на виклики aria2 RPC</g1> та <g2>Дозволити вебсторінкам використовувати його</g2>, і натисніть <g3>OK</g3>."
   },
   "f6e7d3e76b5dcc8e": {
    "source": "What is sent:",
@@ -19324,7 +19328,7 @@
   },
   "f964b982777b32fc": {
    "source": "<g1>50 items a folder.</g1> Drive's page lists a folder's first 50 items, so a folder (or a subfolder) with more shows only 50 of them. The Source line says so when a folder shows 50; Drive's own <g2>Download</g2> on the folder gets all of it, as a zip, which the browser add-on hands to MDM.",
-   "text": "<g1>50 елементів у папці.</g1> Сторінка Диска перераховує перші 50 елементів папки, тому папка (або підпапка) з більшою кількістю показує лише 50 з них. Рядок Джерело вказує це, коли папка показує 50; власне <g2>Завантажити</g2> Диска для папки отримує все це як zip-архів, який додаток браузера передає MDM."
+   "text": "<g1>50 елементів у папці.</g1> Сторінка Диска виводить список перших 50 елементів папки, тому папка (або підпапка) з більшою кількістю показує лише 50 з них. Рядок Джерело повідомляє про це, коли папка показує 50; власна кнопка <g2>Завантажити</g2> Диска для папки отримує все це як zip-архів, який додаток браузера передає MDM."
   },
   "f968baf33894961a": {
    "source": "Models, datasets and releases",
@@ -19472,7 +19476,7 @@
   },
   "faae1866a4e797cf": {
    "source": "<g1>Also from the local network (Remote's Listen on)</g1> — off: only programs on this computer can call it (<x2/>). On: also the devices on your local network, on the addresses chosen in <g3>Options → Remote → Listen on</g3> (every private local network address, unless you chose one). Never on an address the internet reaches by itself.",
-   "text": "<g1>Також з локальної мережі (Слухати на віддаленому)</g1> — вимкнено: лише програми на цьому комп'ютері можуть викликати його (<x2/>). Увімкнено: також пристрої у вашій локальній мережі, за адресами, обраними в <g3>Параметри → Віддалений → Слухати на</g3> (кожна приватна адреса локальної мережі, якщо ви не обрали одну). Ніколи не на адресі, до якої інтернет має доступ сам по собі."
+   "text": "<g1>Також з локальної мережі (Віддалений → Слухати на)</g1> — вимкнено: лише програми на цьому комп'ютері можуть викликати його (<x2/>). Увімкнено: також пристрої у вашій локальній мережі, за адресами, обраними в <g3>Параметри → Віддалений → Слухати на</g3> (кожна приватна адреса локальної мережі, якщо ви не обрали одну). Ніколи не використовуйте адресу, до якої інтернет має доступ самостійно."
   },
   "fac6b9216d050977": {
    "source": "Grabbing the videos its browser extension finds on a page",
@@ -19504,7 +19508,7 @@
   },
   "fb0ef0c9f7ac6c6a": {
    "source": "MDM can also hand a download to another MDM on the same network, a phone's or another computer's, so it downloads there instead of here: right-click a download → <g1>Send to ▸</g1> and the device's name. <g2>Download File Info</g2> and <g3>Download video</g3> have a <g4>Send to</g4> button too.",
-   "text": "MDM також може передати завантаження іншому MDM у тій самій мережі, на телефон або інший комп'ютер, щоб воно завантажувалося там, а не тут: клацніть правою кнопкою миші на завантаженні → <g1>Надіслати до ▸</g1> та назву пристрою. <g2>Інформація про файл завантаження</g2> та <g3>Завантажити відео</g3> також мають кнопку <g4>Надіслати до</g4>."
+   "text": "MDM також може передати завантаження іншому MDM у тій самій мережі, на телефон або інший комп'ютер, щоб завантаження відбувалося там, а не тут: клацніть правою кнопкою миші на завантаженні → <g1>Надіслати ▸</g1> та назва пристрою. <g2>Інформація про файл завантаження</g2> та <g3>Завантажити відео</g3> також мають кнопку <g4>Надіслати на</g4>."
   },
   "fb1900915c99672a": {
    "source": "After a cut connection",
@@ -19592,7 +19596,7 @@
   },
   "fbbb9efba80ee4ad": {
    "source": "Takes a download off MDM's list, its file kept (a running one is stopped first). Its result stays, <x1/>, until cleared.",
-   "text": "Видаляє завантаження зі списку MDM, файл залишається (активне завантаження спочатку зупиняється). Його результат залишається <x1/> до очищення."
+   "text": "Видаляє завантаження зі списку MDM, зберігаючи його файл (поточне завантаження спочатку зупиняється). Його результат залишається <x1/> до очищення."
   },
   "fbc5c79e5fad811f": {
    "source": "<g1>VS Code</g1>: in <x2/>, or <g3>MCP: Add Server</g3> in the command palette:",
@@ -19656,7 +19660,7 @@
   },
   "fc9890b959e20442": {
    "source": "<g1>Nothing runs.</g1> aria2's options that run a command when a download starts or ends (<x2/> and the others) are accepted and never run; its options that write files (<x3/>, <x4/>) are ignored.",
-   "text": "<g1>Нічого не запускається.</g1> Параметри aria2, які запускають команду при початку або завершенні завантаження (<x2/> та інші), приймаються та ніколи не запускаються; його параметри, які записують файли (<x3/>, <x4/>), ігноруються."
+   "text": "<g1>Нічого не запускається.</g1> Параметри aria2, які запускають команду під час початку або завершення завантаження (<x2/> та інші), приймаються та ніколи не запускаються; його параметри, які записують файли (<x3/>, <x4/>), ігноруються."
   },
   "fc9bd77e8e929f1c": {
    "source": "Check <g1>Save to</g1> (the Video category's folder by default) and <g2>File name</g2>, which comes from the video's title. A long title is shortened, at the end of a word, so that the files saved beside the video while it downloads fit the system's limit on a path's length; a name you type is kept as you typed it.",
@@ -19772,7 +19776,7 @@
   },
   "fdb829271131d3dc": {
    "source": "A download's first request (<x1/>) follows redirects and the pages that lead on to a file by themselves (a waiting page's refresh). Sites whose links aren't the file's address have a module in <x2/> (Google Drive: <x3/>, its shared folders' pages read there and listed by <x4/>; MediaFire: <x5/>; Rapidgator: <x6/>; LuluStream: <x7/>): it turns the link into the file's address, reads the site's own pages (a confirmation form, a download button, an error page), names its refusals (<x8/>) and, where the file's addresses expire, the page that gives a fresh one (<x9/>, asked again when a connection meets an expired address, at most once per expiry and never again at once for an address it then refused; Rapidgator's page is the browser's tab the download came from, <x10/>), with pure functions tested without a network. A page whose file comes only once its form is sent back (LuluStream's quality page) says so with <x11/>: <x12/> posts that form's fields (<x13/>) with its next request only and reads the answer as a page; a site that answers with its form again is posted again after a short, growing pause (<x14/>), up to <x15/>, and then refuses in the site's name (<x16/>). The lab server plays such a site on its real host names for the end-to-end tests (<x17/>, <x18/>, <x19/>, <x20/>).",
-   "text": "Перший запит завантаження (<x1/>) слідує за перенаправленнями та сторінками, які самостійно ведуть до файлу (оновлення сторінки очікування). Сайти, чиї посилання не є адресою файлу, мають модуль у <x2/> (Google Drive: <x3/>, сторінки його спільних папок читаються там і перераховуються за допомогою <x4/>; MediaFire: <x5/>; Rapidgator: <x6/>; LuluStream: <x7/>): він перетворює посилання на адресу файлу, читає власні сторінки сайту (форму підтвердження, кнопку завантаження, сторінку помилки), називає його відмови (<x8/>) і, якщо адреси файлів закінчуються, сторінку, яка дає нову (<x9/>, запитується знову, коли з'єднання зустрічає прострочену адресу, не більше одного разу за термін дії і ніколи знову відразу для адреси, яку він потім відхилив; сторінка Rapidgator — це вкладка браузера, з якої надійшло завантаження, <x10/>), з чистими функціями, перевіреними без мережі. Сторінка, файл якої надходить лише після надсилання її форми (сторінка якості LuluStream), вказує на це за допомогою <x11/>: <x12/> надсилає поля цієї форми (<x13/>) лише зі своїм наступним запитом і читає відповідь як сторінку; сайт, який знову відповідає своєю формою, надсилається знову після короткої, зростаючої паузи (<x14/>), до <x15/>, а потім відмовляє від імені сайту (<x16/>). Лабораторний сервер відтворює такий сайт на своїх реальних іменах хостів для наскрізних тестів (<x17/>, <x18/>, <x19/>, <x20/>)."
+   "text": "Перший запит завантаження (<x1/>) переходить за перенаправленнями та сторінками, які самі ведуть до файлу (оновлення сторінки очікування). Сайти, чиї посилання не є адресою файлу, мають модуль у <x2/> (Google Drive: <x3/>, його сторінки спільних папок читаються там і перераховуються <x4/>; MediaFire: <x5/>; Rapidgator: <x6/>; LuluStream: <x7/>): він перетворює посилання на адресу файлу, читає власні сторінки сайту (форму підтвердження, кнопку завантаження, сторінку помилки), називає його відмови (<x8/>) і, якщо адреси файлів закінчуються, сторінку, яка дає нову (<x9/>, запитується знову, коли з'єднання зустрічає прострочену адресу, максимум один раз за термін дії і ніколи більше відразу для адреси, яку він потім відхилив; сторінка Rapidgator — це вкладка браузера, з якої надійшло завантаження, <x10/>), з чистими функціями, перевіреними без мережі. Сторінка, чий файл надходить лише після надсилання її форми (сторінка якості LuluStream), повідомляє про це за допомогою <x11/>: <x12/> надсилає поля цієї форми (<x13/>) лише з наступним запитом і читає відповідь як сторінку; сайт, який знову відповідає своєю формою, надсилається знову після короткої, зростаючої паузи (<x14/>), до <x15/>, а потім відмовляє від імені сайту (<x16/>). Лабораторний сервер відтворює такий сайт на своїх реальних іменах хостів для наскрізних тестів (<x17/>, <x18/>, <x19/>, <x20/>)."
   },
   "fdc70071f8979731": {
    "source": "Warnings",

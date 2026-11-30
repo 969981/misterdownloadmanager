@@ -82,6 +82,8 @@ Everything below ships together, in version 0.5.0.
 - ✅ Better translations in every language: each language has a style guide and the terms its
   reviewers settled, and every machine translation of the program and the website was reviewed
   again against them
+- ✅ The newest texts of the program and the website translated into every language (machine
+  translations, marked for review; a person's rows untouched)
 - ✅ Linux: browser integration reaches Brave Origin (and the Beta, Dev and Nightly versions of
   Brave, Chrome and Edge, and Vivaldi's snapshot); on macOS Brave is set up where it reads it,
   Chrome's folder. From the AppImage, the helper program the browsers start is copied out
@@ -2451,6 +2453,15 @@ Everything below ships together, in version 0.6.0, the next release.
 - ✅ Tests: the check that a restart at the same place waits for its old files no longer fails
   now and then on a busy computer: it took a resume state gone for its download's files all
   gone, and looked before the part file after it was; it now waits for the deletes to finish
+- ✅ The browser add-on's Download video button and its menu in the page's own look: dark on a
+  dark site and light on a light one, whatever the system's setting, switching with the site's
+  own theme switch ([#2168](https://github.com/anefzaoui/misterdownloadmanager/issues/2168), from
+  [#949](https://github.com/anefzaoui/misterdownloadmanager/discussions/949))
+- ✅ The browser add-on's Download video button outside the player by default, never over the
+  picture: just above the video's top end corner, under its bottom end when there's no room above
+  or the page's own controls or header are there, inside only where neither fits (full screen); a
+  spot chosen for a site stays, and **Put the button back in its corner** returns it outside
+  ([#2170](https://github.com/anefzaoui/misterdownloadmanager/issues/2170))
 
 ## Being worked on
 
@@ -2487,7 +2498,11 @@ These ship in a later version, when they're ready.
   the Browser page waits for the phone's browser); its release
   build and signing (in review: the Google Play edition's app bundle and the full edition's
   APKs for each processor, signed, their version code from git, checked as the stores read
-  them, and built unsigned in CI); then its releases. With it, Send to device from and to the phone
+  them, and built unsigned in CI); what the first closed test's start-check found (in review:
+  the screen coming back after Android starts it again, Add link's sheet above the keyboard,
+  MDM's folders made without asking, the downloads' progress kept in the app's storage, a
+  privacy policy link in the app, an emulator run on Android 16 in CI); then its releases. With
+  it, Send to device from and to the phone
   ([#2141](https://github.com/anefzaoui/misterdownloadmanager/issues/2141))
 
 ### Bugs being looked into
