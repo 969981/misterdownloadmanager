@@ -168,9 +168,9 @@ There are two ways, with the same result: GitHub's runners build it and the main
    finishing under its own name, and no crash. They are the release's own files, minified as
    published, signed in that job with a throwaway key it makes (a phone installs only a signed
    APK; the release key never comes there). Its screenshots and logs are the artifact
-   `android-release-smoke`. It adds about 3 minutes to the run (2 min 47 s in its first run, after the AAB and APKs;
-   the lab server it downloads from is built beside `libmdm.so`). A run whose smoke test failed can't
-   be signed: `sign-release.mjs` takes only a successful run.
+   `android-release-smoke`. It adds about 3 minutes to the run (2 min 47 s in its first run,
+   after the AAB and APKs; the lab server it downloads from is built beside `libmdm.so`). A run
+   whose smoke test failed can't be signed: `sign-release.mjs` takes only a successful run.
 2. On the maintainer's computer, with the same commit checked out:
 
    ```sh
