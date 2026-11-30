@@ -101,6 +101,10 @@ mod traypanel;
 #[cfg(any(target_os = "android", feature = "android-core"))]
 #[cfg_attr(not(target_os = "android"), allow(dead_code))]
 pub mod android;
+// The phone's browser (Android), what its screens ask of the app; built here for its tests.
+#[cfg(any(target_os = "android", feature = "android-core"))]
+#[cfg_attr(not(target_os = "android"), allow(dead_code))]
+pub mod phonebrowser;
 #[cfg(unix)]
 mod unix;
 mod update;

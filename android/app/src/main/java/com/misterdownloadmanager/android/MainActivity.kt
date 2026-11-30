@@ -36,6 +36,8 @@ class MainActivity : GameActivity() {
         super.onCreate(savedInstanceState)
         // The keystore, alarms, locks and the downloads' service, for the app (libmdm.so).
         Platform.init(this)
+        // The phone's browser's settings, which the app reads (Settings → Browser).
+        Browser.init(this)
         // A process that ended (the app relaunched, or ended by Android) left its downloads'
         // notifications behind: this one shows its own.
         Notices.clearRunning(this)
@@ -121,6 +123,21 @@ class MainActivity : GameActivity() {
                 nativeTestQueue(it)
                 return
             }
+        }
+        // The browser asked for before the app ran (BrowserActivity started first, after Android
+        // ended the process): it opens now.
+        if (intent?.getBooleanExtra(Browser.EXTRA_OPEN, false) == true) {
+            intent.removeExtra(Browser.EXTRA_OPEN)
+            Browser.open(this, intent.getStringExtra(Browser.EXTRA_URL))
+            return
+        }
+        // A web page's link tapped in another app, with MDM as the browser (no type: a file's
+        // link handed over with its type goes to Add link, below): it opens in MDM's browser.
+        if (intent?.action == Intent.ACTION_VIEW && intent.type == null &&
+            (intent.data?.scheme == "http" || intent.data?.scheme == "https")
+        ) {
+            Browser.open(this, intent.dataString)
+            return
         }
         val file = when (intent?.action) {
             // A content: address only (the manifest takes no file: one, another app's path).

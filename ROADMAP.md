@@ -2490,7 +2490,12 @@ These ship in a later version, when they're ready.
   phone's own design in MDM's colours (in review: the Downloads page with its summary, chips
   and bottom bar, Settings, Add a link as a sheet, a download's page with the segment bar,
   Download video's choices as rows, touch-sized everywhere, light and dark as the phone is;
-  the Browser page waits for the phone's browser); its release
+  the Browser page waits for the phone's browser); the phone's own browser (in review: tabs
+  in a grid or a list, private tabs, find in page, desktop site, history, the page's downloads
+  and videos handed to MDM, never YouTube in the Google Play edition, and an ad and tracker
+  blocker on by default, adblock-rust over EasyList and EasyPrivacy, with a shield per site,
+  [#2211](https://github.com/anefzaoui/misterdownloadmanager/issues/2211));
+  its release
   build and signing (in review: the Google Play edition's app bundle and the full edition's
   APKs for each processor, signed, their version code from git, checked as the stores read
   them, and built unsigned in CI); what the first closed test's start-check found (in review:

@@ -34,6 +34,11 @@ mod background {
         WAKE.1.notify_all();
     }
 
+    /// Whether the activity is in front.
+    pub fn in_front() -> bool {
+        VISIBLE.load(Ordering::SeqCst)
+    }
+
     pub fn start(app: Weak<Mutex<crate::app::App>>) {
         let spawned = std::thread::Builder::new()
             .name("background".into())
@@ -55,10 +60,16 @@ mod background {
             // The app ended (the activity destroyed): so does this.
             let Some(app) = app.upgrade() else { return };
             let mut app = super::lock(&app);
-            let busy = app.background_busy();
+            // The phone browser's downloads, added now: they start with the app in the
+            // background, as the browser said they did.
+            let mut quiet = super::take_quiet();
+            let busy = app.background_busy() || !quiet.is_empty();
             if busy {
                 super::take_stops(&mut app);
                 let mut out = ctx.run_pass(egui::RawInput::default(), |ctx| {
+                    for cmd in std::mem::take(&mut quiet) {
+                        app.handle_command(cmd, ctx);
+                    }
                     app.background_tick(ctx);
                 });
                 // Nothing is drawn from this context.
@@ -83,6 +94,13 @@ pub fn visible_changed(on: bool) {
         if on { "in front" } else { "in the background" }
     );
     background::visible(on);
+    if on {
+        // Downloads the browser handed over that the background runner hasn't added yet: the
+        // window's tick adds them now.
+        for cmd in take_quiet() {
+            hand(cmd);
+        }
+    }
 }
 
 /// What only the Android side can do, called from the core's threads.
@@ -132,6 +150,22 @@ pub trait Host: Send + Sync + 'static {
     /// Start the app again in a new process, this one ending (`Restart.kt`): its window's loop
     /// ended though nobody asked ([`run`]).
     fn restart(&self) {}
+    /// The phone's browser (`Browser.kt`, [`crate::phonebrowser`]): `op` is `open` (on screen,
+    /// `a` an address to open in a new tab), `get` / `set` (its setting `a`, set to `b`),
+    /// `updateLists`, `clearData` or `clearHistory`.
+    fn browser(
+        &self,
+        _op: &str,
+        _a: Option<&str>,
+        _b: Option<&str>,
+    ) -> Result<Option<String>, String> {
+        Err("no browser".into())
+    }
+}
+
+/// [`Host::browser`], for [`crate::phonebrowser`].
+pub fn browser_call(op: &str, a: Option<&str>, b: Option<&str>) -> Result<Option<String>, String> {
+    host().ok_or("no host")?.browser(op, a, b)
 }
 
 /// The clipboard's text ([`Host::clipboard`]), as lib.rs `clipboard_text` reads it elsewhere.
@@ -610,6 +644,37 @@ pub fn test_queue(urls: &str) {
         start_queue: true,
         ..Default::default()
     });
+}
+
+/// A command from the phone's browser (a download it caught, a video page) to the app, through
+/// the same gate as every link Android hands over ([`hand`]). A download that starts at once
+/// (`silent`, asked in the browser's own sheet) while MDM's screen is in the background is added
+/// by the background runner: the commands the window handles wait for the window, and the
+/// browser is in front.
+pub fn hand_command(cmd: mdm_ipc::Command) {
+    #[cfg(target_os = "android")]
+    if cmd.silent
+        && !background::in_front()
+        && cmd
+            .url
+            .as_deref()
+            .and_then(crate::edition::refused)
+            .is_none()
+    {
+        QUIET.lock().unwrap_or_else(|e| e.into_inner()).push(cmd);
+        background::visible(false);
+        return;
+    }
+    hand(cmd);
+}
+
+/// The browser's downloads waiting for the background runner ([`hand_command`]).
+#[cfg(target_os = "android")]
+static QUIET: std::sync::Mutex<Vec<mdm_ipc::Command>> = std::sync::Mutex::new(Vec::new());
+
+#[cfg(target_os = "android")]
+fn take_quiet() -> Vec<mdm_ipc::Command> {
+    std::mem::take(&mut *QUIET.lock().unwrap_or_else(|e| e.into_inner()))
 }
 
 fn hand_link(url: String) {

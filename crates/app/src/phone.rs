@@ -589,6 +589,15 @@ impl App {
                 }
             }
         } else if let Some(t) = nav_bar(ui, nav, tab) {
+            // The browser is a screen of its own (Android's, crates/app/src/phonebrowser.rs),
+            // opened over this one; the page under it stays as it was.
+            #[cfg(target_os = "android")]
+            if t == Tab::Browser {
+                crate::phonebrowser::open(None);
+            } else {
+                set_tab(&ctx, t);
+            }
+            #[cfg(not(target_os = "android"))]
             set_tab(&ctx, t);
         }
         // Back on another page than Downloads goes to Downloads (a menu over it closes first).

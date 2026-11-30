@@ -48,6 +48,9 @@ object Platform {
 
     private var listening = false
 
+    /** Whether MainActivity started the app in this process (the browser needs it running). */
+    fun ready(): Boolean = this::app.isInitialized
+
     fun init(activity: Activity) {
         app = activity.applicationContext
         this.activity = WeakReference(activity)
@@ -112,6 +115,8 @@ object Platform {
                 Restart.now(activity.get() ?: app, null)
                 "ok:"
             }
+            // The phone's browser (crates/app/src/phonebrowser.rs): open it, its settings.
+            "browser" -> Browser.call(activity.get() ?: app, a.orEmpty(), b, c)
             "toBack" -> activity.get()?.let {
                 it.runOnUiThread { it.moveTaskToBack(true) }
                 "ok:"
