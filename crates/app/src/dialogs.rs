@@ -1339,7 +1339,8 @@ impl AddUrl {
     /// tap above the sheet or Back cancels.
     fn phone(&mut self, ctx: &egui::Context) -> Outcome<NewUrl> {
         use crate::phonekit::{self as kit, Type};
-        let width = crate::app::phone::sheet_width(ctx);
+        // The screen's own width: these sheets are built from the phone's parts (not zoomed).
+        let width = ctx.content_rect().width();
         let (pad, w) = (16.0, width - 32.0);
         let error_h = if self.error.is_some() { 26.0 } else { 0.0 };
         let check_y = 88.0 + error_h;
@@ -3015,7 +3016,7 @@ impl FileInfo {
         open_zip: &mut bool,
     ) -> Outcome<Start> {
         use crate::app::phone::Ico;
-        let width = crate::app::phone::sheet_width(ctx);
+        let width = ctx.content_rect().width();
         let zip_state = self.zip_preview_state();
         let zip = matches!(zip_state, Some(Ok(())));
         // As tall as its contents were last frame (they grow with the font size).
