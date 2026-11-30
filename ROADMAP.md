@@ -2493,13 +2493,20 @@ These ship in a later version, when they're ready.
   the Browser page waits for the phone's browser); its release
   build and signing (in review: the Google Play edition's app bundle and the full edition's
   APKs for each processor, signed, their version code from git, checked as the stores read
-  them, and built unsigned in CI); what the first closed test's start-check found (in review:
+  them, and built unsigned in CI); faster Android builds (in review: a test build for a phone
+  in minutes, one edition and processor with no whole-program optimisation, and the release
+  built by GitHub's runners, each edition and processor in parallel, then signed by the
+  maintainer); what the first closed test's start-check found (in review:
   the screen coming back after Android starts it again, Add link's sheet above the keyboard,
   MDM's folders made without asking, the downloads' progress kept in the app's storage, a
   privacy policy link in the app, an emulator run on Android 16 in CI); a video chosen in
   Download video starting from its look-up instead of reading the page again, its stages
   (getting the video, merging, finishing) for the phone's rows to name, and the video tool's
   errors in plain words (in review); then its releases. With
+  privacy policy link in the app, an emulator run on Android 16 in CI); what the 0.6.0
+  preview's test pass found (in review: downloads going on when the app is swiped away from
+  Recents, nothing downloading before Start download, and Download later's queue panel
+  cancelled leaving a download running as it was); then its releases. With
   it, Send to device from and to the phone
   ([#2141](https://github.com/anefzaoui/misterdownloadmanager/issues/2141))
 
