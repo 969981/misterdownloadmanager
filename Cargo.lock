@@ -4979,6 +4979,7 @@ dependencies = [
  "tokio",
  "tokio-util",
  "url",
+ "winresource",
 ]
 
 [[package]]
@@ -5181,6 +5182,7 @@ dependencies = [
  "tempfile",
  "tokio",
  "url",
+ "winresource",
 ]
 
 [[package]]
@@ -5192,6 +5194,7 @@ dependencies = [
  "serde",
  "serde_json",
  "windows-sys 0.61.2",
+ "winresource",
 ]
 
 [[package]]
