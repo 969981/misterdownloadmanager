@@ -96,6 +96,16 @@ pub(crate) fn sheet_rise(ctx: &egui::Context, height: f32) {
     ctx.data_mut(|d| d.insert_temp(sheet_rise_key(), height));
 }
 
+fn sheet_native_key() -> egui::Id {
+    egui::Id::unique("phone-sheet-native")
+}
+
+/// The next [`sheet`] drawn is built from phonekit's parts, whose text follows the font size
+/// itself: it isn't drawn larger as a whole ([`legacy_zoom`]).
+pub(crate) fn sheet_native(ctx: &egui::Context) {
+    ctx.data_mut(|d| d.insert_temp(sheet_native_key(), true));
+}
+
 /// A window on a phone (a dialog, a download's progress): a page over the whole main window,
 /// as Android's apps show one, with its title in a top bar whose × closes it as the desktop
 /// window's × does; or a sheet rising from the bottom ([`sheet_rise`]). It isn't an egui
@@ -114,7 +124,10 @@ pub(crate) fn sheet<R>(
     // A desktop window's fixed layout: drawn larger by the font scale (`legacy_zoom`), in a
     // room as much smaller.
     let screen_room = ctx.content_rect();
-    let s = legacy_zoom();
+    let native = ctx
+        .data_mut(|d| d.remove_temp::<bool>(sheet_native_key()))
+        .is_some();
+    let s = if native { 1.0 } else { legacy_zoom() };
     let room = egui::Rect::from_min_size(screen_room.min, screen_room.size() / s);
     let zoom = egui::emath::TSTransform::new(screen_room.min.to_vec2() * (1.0 - s), s);
     let rise = ctx.data_mut(|d| d.remove_temp::<f32>(sheet_rise_key()));
@@ -241,19 +254,15 @@ fn rising_sheet<R>(
                 spread: 0,
                 color: egui::Color32::from_black_alpha(56),
             };
+            // Material's bottom sheet: 28 dp top corners, the container's face.
             let corners = egui::CornerRadius {
-                nw: 12,
-                ne: 12,
+                nw: 28,
+                ne: 28,
                 sw: 0,
                 se: 0,
             };
             p.add(shadow.as_shape(panel, corners));
-            p.rect_filled(panel, corners, colors().phone_sheet);
-            p.hline(
-                egui::Rangef::new(panel.min.x + 12.0, panel.max.x - 12.0),
-                panel.min.y + 0.5,
-                egui::Stroke::new(1.0, colors().phone_line),
-            );
+            p.rect_filled(panel, corners, crate::phonekit::tones().container);
             // The sheet takes the taps that miss its controls; for a screen reader it is a
             // window named by its title.
             let page = ui.interact(panel, id.with("page"), egui::Sense::click());
@@ -267,26 +276,24 @@ fn rising_sheet<R>(
                     egui::vec2(36.0, 4.0),
                 ),
                 2.0,
-                colors().phone_handle,
+                crate::phonekit::tones()
+                    .on_surface_variant
+                    .gamma_multiply(0.4),
             );
             if fits {
+                // The title, Material's Title Large, from the sheet's start.
                 let head_y = panel.min.y + 42.0;
-                logo(
+                let g = crate::phonekit::layout(
                     ui,
-                    egui::Rect::from_center_size(
-                        pos2(room.min.x + PAD + 13.0, head_y),
-                        egui::vec2(26.0, 26.0),
-                    ),
+                    title,
+                    crate::phonekit::Type::TitleLarge.font_capped(1.3),
+                    crate::phonekit::tones().on_surface,
+                    room.width() - 2.0 * 24.0,
+                    1,
                 );
-                let tx = room.min.x + PAD + 36.0;
-                let shown_title = elide(ui, title, font_bold(20.0), room.max.x - PAD - tx);
-                lead_text(
-                    ui,
-                    pos2(tx, head_y),
-                    &shown_title,
-                    font_bold(20.0),
-                    colors().phone_text,
-                );
+                let gh = g.size().y;
+                let x = crate::phonekit::start_x(room, 24.0);
+                crate::phonekit::draw_from_start(ui, g, x, head_y - gh / 2.0);
             }
             let below = egui::Rect::from_min_max(pos2(room.min.x, panel.min.y + head), room.max);
             let mut rest = ui.new_child(egui::UiBuilder::new().max_rect(below));
@@ -952,23 +959,16 @@ impl App {
             |ui, page| {
                 ui.painter()
                     .rect_filled(page, 0.0, crate::phonekit::tones().surface);
-                let s = legacy_zoom();
-                let summary = egui::Rect::from_min_size(
+                let summary_at = egui::Rect::from_min_size(
                     pos2(page.min.x + EDGE, page.min.y + 8.0),
-                    egui::vec2(page.width() - 2.0 * EDGE, SUMMARY_H * s),
+                    egui::vec2(page.width() - 2.0 * EDGE, 0.0),
                 );
+                let (summary_cmd, summary_h) = self.summary_card(ui, summary_at, queues);
                 let chips = egui::Rect::from_min_size(
-                    pos2(page.min.x, summary.max.y + 4.0),
+                    pos2(page.min.x, summary_at.min.y + summary_h + 4.0),
                     egui::vec2(page.width(), crate::phonekit::dp::TOUCH),
                 );
                 let card = egui::Rect::from_min_max(pos2(page.min.x, chips.max.y + 4.0), page.max);
-                let summary_cmd = zoomed(
-                    ui,
-                    egui::Id::unique(("phone-summary-zoom", queues)),
-                    summary,
-                    s,
-                    |ui, room| self.summary_card(ui, room, queues),
-                );
                 if let Some(c) = summary_cmd {
                     *chosen = Some((c, None));
                 }
@@ -1257,15 +1257,23 @@ impl App {
     /// together, Pause all (on the Queues page: Start or Stop the queue shown), a meter of
     /// the unfinished downloads together, and a line of how many run, how many are paused, how
     /// far they are and how long is left. The command its button asks for.
-    fn summary_card(&self, ui: &mut Ui, at: egui::Rect, queues: bool) -> Option<Cmd> {
-        let p = ui.painter().clone();
-        card(&p, winui::rect(at));
-        let live: Vec<&Item> = self.items.iter().filter(|i| i.live.is_some()).collect();
+    fn summary_card(&self, ui: &mut Ui, at: egui::Rect, queues: bool) -> (Option<Cmd>, f32) {
+        use crate::phonekit::{self as kit, Type};
+        let t = kit::tones();
+        // On the Queues page, the queue shown's downloads only.
+        let mine = |i: &&Item| !queues || self.in_view(self.view, i);
+        let live: Vec<&Item> = self
+            .items
+            .iter()
+            .filter(mine)
+            .filter(|i| i.live.is_some())
+            .collect();
         // From +0.0: an empty f64 sum is -0.0, shown "-0.000 KB/sec" while nothing runs.
         let speed = live.iter().map(|i| i.rate()).fold(0.0, |a, b| a + b);
         let unfinished: Vec<&Item> = self
             .items
             .iter()
+            .filter(mine)
             .filter(|i| i.status != model::Status::Complete)
             .collect();
         // Failed ones aren't paused: they are counted apart, as failed.
@@ -1285,38 +1293,10 @@ impl App {
             .iter()
             .filter_map(|i| i.size.map(|s| s.saturating_sub(i.downloaded)))
             .sum();
-        let x = at.min.x + 14.0;
-        // i18n: the phone's summary card: over the speed of every running download together
-        let label = crate::i18n::t("Transfer rate");
-        lead_text(
-            ui,
-            pos2(x, at.min.y + 20.0),
-            label,
-            font(13.0),
-            colors().phone_muted,
-        );
-        // The speed, its figure large and its unit beside it.
-        let rate = model::rate(speed);
-        let (figure, unit) = rate.rsplit_once(' ').unwrap_or((rate.as_str(), ""));
-        let big = font_bold(26.0);
-        let fw = p
-            .layout_no_wrap(figure.to_owned(), big.clone(), colors().phone_text)
-            .size()
-            .x;
-        let y = at.min.y + 44.0;
-        lead_text(ui, pos2(x, y), figure, big, colors().phone_text);
-        lead_text(
-            ui,
-            pos2(x + fw + 5.0, y + 3.0),
-            unit,
-            font(15.0),
-            colors().phone_muted,
-        );
         // The button: Pause all, or the queue's Start / Stop.
         let (label, go, enabled, cmd) = match self.view {
             View::Queue(q) if queues => {
-                let running = self.queues.get(q).is_some_and(|q| q.running);
-                if running {
+                if self.queues.get(q).is_some_and(|q| q.running) {
                     (
                         crate::i18n::tc("toolbar", "Stop Queue"),
                         false,
@@ -1340,39 +1320,7 @@ impl App {
                 Cmd::StopAll,
             ),
         };
-        let bw = (p
-            .layout_no_wrap(label.to_owned(), font(14.0), colors().phone_text)
-            .size()
-            .x
-            + 28.0)
-            .max(88.0);
-        let button_at = egui::Rect::from_min_size(
-            pos2(at.max.x - 14.0 - bw, at.min.y + 12.0),
-            egui::vec2(bw, 40.0),
-        );
-        let pressed = phone_button(
-            ui,
-            button_at,
-            egui::Id::unique(("phone-summary-button", label)),
-            label,
-            if go { Face::Go } else { Face::Standard },
-            enabled,
-            14.0,
-        )
-        .clicked();
-        // The meter of the unfinished downloads together.
-        let frac = if of > 0 {
-            (got as f64 / of as f64).clamp(0.0, 1.0) as f32
-        } else {
-            0.0
-        };
-        let shown =
-            ui.ctx()
-                .animate_value_with_time(egui::Id::unique("phone-summary-meter"), frac, 0.35);
-        let bar =
-            egui::Rect::from_min_size(pos2(x, at.min.y + 68.0), egui::vec2(at.width() - 28.0, 8.0));
-        meter(&p, winui::rect(bar), shown, colors().phone_meter);
-        // The line: how many run and are paused, how far, how long.
+        // The line: how many run and are paused or failed, how far, how long.
         let mut parts: Vec<String> = Vec::new();
         if !live.is_empty() {
             parts.push(crate::i18n::tn(
@@ -1421,22 +1369,121 @@ impl App {
                 "{n} downloads",
             ));
         }
-        let line = elide(ui, &parts.join(" · "), font(13.0), at.width() - 28.0);
-        lead_text(
+        let line_text = parts.join(" · ");
+        // Laid out first, from the phone's parts: the rate's figure large with its unit, the
+        // button at the end when they fit side by side, else under them; the meter; the line
+        // (two lines at most). The card is as tall as that.
+        let inner_w = at.width() - 32.0;
+        // i18n: the phone's summary card: over the speed of every running download together
+        let caption = crate::i18n::t("Transfer rate");
+        let rate = model::rate(speed);
+        let (figure, unit) = rate.rsplit_once(' ').unwrap_or((rate.as_str(), ""));
+        let cap_g = kit::layout(
             ui,
-            pos2(x, at.min.y + 92.0),
-            &line,
-            font(13.0),
-            colors().phone_muted,
+            caption,
+            Type::LabelMedium.font(),
+            t.on_surface_variant,
+            inner_w,
+            1,
         );
-        let speech = format!("{label}: {rate}. {line}");
+        let fig_g = kit::label_galley(
+            ui,
+            figure,
+            Type::HeadlineSmall.font(),
+            t.on_surface,
+            inner_w,
+        );
+        let unit_g = kit::label_galley(
+            ui,
+            unit,
+            Type::BodyMedium.font(),
+            t.on_surface_variant,
+            inner_w,
+        );
+        let bw = kit::button_width(ui, label).min(inner_w);
+        let figure_w = fig_g.size().x + 6.0 + unit_g.size().x;
+        let side_by_side = figure_w + 16.0 + bw <= inner_w;
+        let line_g = kit::layout(
+            ui,
+            &line_text,
+            Type::BodyMedium.font(),
+            t.on_surface_variant,
+            inner_w,
+            2,
+        );
+        let head_h = cap_g.size().y + fig_g.size().y;
+        let mut h = 16.0 + head_h.max(if side_by_side { 40.0 } else { 0.0 });
+        if !side_by_side {
+            h += 12.0 + 40.0;
+        }
+        h += 12.0 + 4.0 + 12.0 + line_g.size().y + 16.0;
+        let card_r = winui::rect(egui::Rect::from_min_size(at.min, egui::vec2(at.width(), h)));
+        ui.painter().rect_filled(card_r, 16.0, t.container);
+        let x = kit::start_x(card_r, 16.0);
+        let mut y = card_r.min.y + 16.0;
+        let ch = cap_g.size().y;
+        kit::draw_from_start(ui, cap_g, x, y);
+        y += ch;
+        let fh = fig_g.size().y;
+        let (fx, ux) = if crate::i18n::rtl() {
+            (
+                x - fig_g.size().x,
+                x - fig_g.size().x - 6.0 - unit_g.size().x,
+            )
+        } else {
+            (x, x + fig_g.size().x + 6.0)
+        };
+        let uh = unit_g.size().y;
+        ui.painter().galley(pos2(fx, y), fig_g, t.on_surface);
+        ui.painter()
+            .galley(pos2(ux, y + fh - uh - 3.0), unit_g, t.on_surface_variant);
+        let button_r = if side_by_side {
+            kit::from_end(kit::end_x(card_r, 16.0), card_r.min.y + 16.0, bw, 40.0)
+        } else {
+            y += fh + 12.0;
+            kit::from_start(x, y, bw, 40.0)
+        };
+        y = if side_by_side {
+            card_r.min.y + 16.0 + head_h.max(40.0)
+        } else {
+            y + 40.0
+        };
+        let pressed = kit::button(
+            ui,
+            button_r,
+            egui::Id::unique(("phone-summary-button", queues)),
+            label,
+            if go {
+                kit::Style::Go
+            } else {
+                kit::Style::Tonal
+            },
+            enabled,
+            false,
+        )
+        .clicked();
+        // The meter of the unfinished downloads together (real bytes only).
+        let frac = if of > 0 {
+            (got as f64 / of as f64).clamp(0.0, 1.0) as f32
+        } else {
+            0.0
+        };
+        let shown =
+            ui.ctx()
+                .animate_value_with_time(egui::Id::unique("phone-summary-meter"), frac, 0.35);
+        y += 12.0;
+        let bar = kit::from_start(x, y, inner_w, 4.0);
+        kit::progress(ui, bar, shown, t.primary, t.secondary_container);
+        y += 4.0 + 12.0;
+        kit::draw_from_start(ui, line_g, x, y);
+        let speech = format!("{caption}: {rate}. {line_text}");
         let r = ui.interact(
-            winui::rect(at),
+            card_r,
             egui::Id::unique("phone-summary"),
             egui::Sense::hover(),
         );
         winui::expose(&r, egui::Role::Label, &speech, true, None);
-        (pressed && enabled).then_some(cmd)
+        ((pressed && enabled).then_some(cmd), h)
     }
 
     /// The views as chips in the strip at English `at`, scrolled sideways by a finger: All, each
@@ -1590,9 +1637,6 @@ impl App {
                 .unwrap_or(false)
     }
 }
-
-/// The summary card's height ([`App::summary_card`]).
-const SUMMARY_H: f32 = 112.0;
 
 /// The Browser page in `page` while the phone's browser is being made: its top bar, and a word
 /// of what comes, and what works meanwhile (Share).
