@@ -23,8 +23,6 @@ pub const PHONE_WIDTH: f32 = 600.0;
 const BAR_H: f32 = crate::phonekit::dp::APP_BAR;
 /// The bottom bar's height: the four pages, each an icon in its indicator over its name.
 const NAV_H: f32 = crate::phonekit::dp::NAV;
-/// A row of the list: two lines of text and a progress bar, with room for a finger.
-const ROW_H: f32 = 78.0;
 /// A button a finger presses: Android's 48 dp touch target.
 const TOUCH: f32 = 48.0;
 /// The space around the bars' contents.
@@ -2224,9 +2222,6 @@ struct PhoneRow {
     /// Its type on its tile: the extension, "TOR" for a torrent.
     tile: String,
     tile_ink: egui::Color32,
-    /// Web or Torrent, and the chip's colour.
-    source: String,
-    source_fill: egui::Color32,
     /// How far it is while it isn't complete (the size known).
     progress: Option<f32>,
     /// Its line: what it is doing and its figures; the reason when it failed.
@@ -2361,8 +2356,6 @@ impl PhoneRow {
             name: crate::i18n::isolate(&it.file_name),
             tile,
             tile_ink,
-            source: crate::i18n::t(if torrent { "Torrent" } else { "Web" }).to_owned(),
-            source_fill: if torrent { c.chip_torrent } else { c.chip_web },
             progress: (state != RowState::Done)
                 .then(|| row.progress.map(|f| f.clamp(0.0, 1.0) as f32))
                 .flatten(),
@@ -2382,8 +2375,6 @@ impl PhoneRow {
             name: row.cells[0].clone(),
             tile: String::new(),
             tile_ink: colors().phone_muted,
-            source: crate::i18n::t(&row.cells[list::SOURCE]).to_owned(),
-            source_fill: colors().chip_web,
             progress: None,
             meta: row.cells[list::STATUS].clone(),
             state: RowState::Done,
@@ -2581,72 +2572,6 @@ pub(crate) fn kind_ink(name: &str) -> egui::Color32 {
     }
 }
 
-/// A folder's icon centred on `c` (screen), `size` pt: filled, with its edge.
-pub(crate) fn folder_icon(p: &egui::Painter, c: Pos2, size: f32) {
-    let s = size / 24.0;
-    let at = |pts: &[(f32, f32)]| -> Vec<Pos2> {
-        pts.iter()
-            .map(|(x, y)| c + egui::vec2((x - 12.0) * s, (y - 12.0) * s))
-            .collect()
-    };
-    // Filled in two convex parts (its tab, its body), then edged all round.
-    let tab = [(3.0, 7.0), (5.0, 5.0), (9.0, 5.0), (11.0, 7.0)];
-    let body = [
-        (3.0, 7.0),
-        (19.0, 7.0),
-        (21.0, 9.0),
-        (21.0, 17.0),
-        (19.0, 19.0),
-        (5.0, 19.0),
-        (3.0, 17.0),
-    ];
-    for part in [&tab[..], &body[..]] {
-        p.add(egui::Shape::convex_polygon(
-            at(part),
-            colors().phone_folder,
-            egui::Stroke::NONE,
-        ));
-    }
-    p.add(egui::Shape::closed_line(
-        at(&[
-            (3.0, 7.0),
-            (5.0, 5.0),
-            (9.0, 5.0),
-            (11.0, 7.0),
-            (19.0, 7.0),
-            (21.0, 9.0),
-            (21.0, 17.0),
-            (19.0, 19.0),
-            (5.0, 19.0),
-            (3.0, 17.0),
-        ]),
-        egui::Stroke::new(1.0, colors().phone_folder_edge),
-    ));
-}
-
-/// A file type's tile at `screen`: its extension in its kind's colour (a page when it has none).
-pub(crate) fn tile(ui: &Ui, screen: egui::Rect, text: &str, ink: egui::Color32) {
-    let p = ui.painter();
-    p.rect_filled(screen, 6.0, colors().phone_tile);
-    p.rect_stroke(
-        screen,
-        6.0,
-        egui::Stroke::new(1.0, colors().phone_line),
-        egui::StrokeKind::Inside,
-    );
-    if text.is_empty() {
-        icon(p, screen.center(), 22.0, Ico::File, ink, 1.8);
-    } else {
-        p.text(
-            screen.center(),
-            egui::Align2::CENTER_CENTER,
-            text,
-            font_bold(11.0),
-            ink,
-        );
-    }
-}
-
 /// A row's own button at `screen`: Pause while it runs, Resume when it can go on (both in the
 /// accent), its folder when it is done.
 fn row_button(ui: &Ui, screen: egui::Rect, state: RowState, name: &str, r: &egui::Response) {
@@ -2689,42 +2614,6 @@ fn row_button(ui: &Ui, screen: egui::Rect, state: RowState, name: &str, r: &egui
         true,
         None,
     );
-}
-
-/// Where a finger pressed `r` (at `screen`): a circle spreading from it while it is down, fading
-/// once let go, as Android's lists answer a touch.
-fn ripple(ui: &Ui, screen: egui::Rect, r: &egui::Response) {
-    let key = r.id.with("ripple");
-    let now = ui.input(|i| i.time);
-    let down = r.is_pointer_button_down_on();
-    let mut state = ui.data(|d| d.get_temp::<(Pos2, f64, Option<f64>)>(key));
-    if down {
-        if state.is_none_or(|(_, _, up)| up.is_some()) {
-            let at = ui
-                .input(|i| i.pointer.press_origin())
-                .unwrap_or(screen.center());
-            state = Some((at, now, None));
-        }
-    } else if let Some((at, start, None)) = state {
-        state = Some((at, start, Some(now)));
-    }
-    let Some((at, start, up)) = state else {
-        return;
-    };
-    let grow = ((now - start) / 0.35).min(1.0) as f32;
-    let fade = up.map_or(1.0, |u| 1.0 - ((now - u) / 0.25).min(1.0) as f32);
-    if fade <= 0.0 {
-        ui.data_mut(|d| d.remove::<(Pos2, f64, Option<f64>)>(key));
-        return;
-    }
-    ui.data_mut(|d| d.insert_temp(key, (at, start, up)));
-    let reach = screen.width().max(screen.height());
-    let eased = 1.0 - (1.0 - grow).powi(3);
-    let p = ui
-        .painter()
-        .with_clip_rect(screen.intersect(ui.clip_rect()));
-    p.circle_filled(at, reach * eased, colors().row_pressed.gamma_multiply(fade));
-    ui.ctx().request_repaint();
 }
 
 /// Selection mode's check circle at `screen`: filled with a tick when `on` (growing in), a ring

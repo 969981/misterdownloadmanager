@@ -1338,15 +1338,18 @@ impl AddUrl {
     /// name, size and Save to (Download File Info), a torrent's, a video page's... to theirs. A
     /// tap above the sheet or Back cancels.
     fn phone(&mut self, ctx: &egui::Context) -> Outcome<NewUrl> {
-        use crate::app::phone::{Face, phone_button};
+        use crate::phonekit::{self as kit, Type};
         let width = crate::app::phone::sheet_width(ctx);
         let (pad, w) = (16.0, width - 32.0);
         let error_h = if self.error.is_some() { 26.0 } else { 0.0 };
         let check_y = 88.0 + error_h;
-        let buttons_y = check_y + if self.auth { 176.0 } else { 40.0 };
-        let height = buttons_y + 50.0 + 16.0;
+        let row_h = (Type::BodyLarge.line() + 24.0).max(kit::dp::ROW_ONE);
+        let buttons_y = check_y + row_h + if self.auth { 140.0 } else { 8.0 };
+        let height = buttons_y + 48.0 + 12.0 + 48.0 + 16.0;
         crate::app::phone::sheet_rise(ctx, height);
-        let pal = crate::theme::colors();
+        // Built from the phone's parts, whose text follows the font size itself.
+        crate::app::phone::sheet_native(ctx);
+        let t = kit::tones();
         window(
             ctx,
             "add-url",
@@ -1381,24 +1384,26 @@ impl AddUrl {
                     return self.go_on();
                 }
                 if let Some(e) = &self.error {
-                    let e = crate::app::phone::elide(ui, e, crate::app::phone::font(13.0), w);
-                    crate::app::phone::lead_text(
-                        ui,
-                        o + vec2(pad, 88.0 + 6.0),
-                        &e,
-                        crate::app::phone::font(13.0),
-                        pal.error,
-                    );
+                    let g = kit::layout(ui, e, Type::BodySmall.font(), t.error, w - 16.0, 1);
+                    let x = kit::start_x(winui::rect(at(0.0, 0.0, width, 0.0)), pad + 16.0);
+                    kit::draw_from_start(ui, g, x, o.y + 88.0 + 2.0);
                 }
-                winui::checkbox(
-                    ui,
-                    o + vec2(pad, check_y + 6.0),
-                    &mut self.auth,
-                    "Use authorization",
-                    true,
-                );
+                // Use authorization: a switch row.
+                let mut row_ui =
+                    ui.new_child(egui::UiBuilder::new().max_rect(at(0.0, check_y, width, row_h)));
+                let auth = crate::chrome::plain(crate::i18n::t("Use authorization")).0;
+                if kit::row(
+                    &mut row_ui,
+                    egui::Id::unique(("add-url", "phone-auth")),
+                    &kit::Row::new(&auth).trailing(kit::Trailing::Switch(self.auth)),
+                )
+                .clicked()
+                {
+                    self.auth = !self.auth;
+                }
                 if self.auth {
-                    let mut y = check_y + 44.0;
+                    let pal = crate::theme::colors();
+                    let mut y = check_y + row_h + 8.0;
                     for (label, password) in [
                         // i18n: noun: the user name and password section
                         (crate::i18n::t("Login"), false),
@@ -1417,28 +1422,28 @@ impl AddUrl {
                             &mut self.login
                         };
                         winui::edit(ui, at(pad, y + 10.0, w, 40.0), text, true, password);
-                        y += 66.0;
+                        y += 62.0;
                     }
                 }
-                let half = (w - 10.0) / 2.0;
-                let cancel = phone_button(
+                // OK (go on), then Cancel: full width, a thumb's reach.
+                let ok = kit::button(
                     ui,
-                    at(pad, buttons_y, half, 50.0),
-                    egui::Id::unique(("add-url", "phone-cancel")),
-                    crate::i18n::t("Cancel"),
-                    Face::Standard,
-                    true,
-                    16.0,
-                )
-                .clicked();
-                let ok = phone_button(
-                    ui,
-                    at(pad + half + 10.0, buttons_y, half, 50.0),
+                    winui::rect(at(pad, buttons_y, w, 48.0)),
                     egui::Id::unique(("add-url", "phone-ok")),
                     crate::i18n::t("OK"),
-                    Face::Go,
+                    kit::Style::Go,
                     !self.address.trim().is_empty(),
-                    16.0,
+                    false,
+                )
+                .clicked();
+                let cancel = kit::button(
+                    ui,
+                    winui::rect(at(pad, buttons_y + 60.0, w, 48.0)),
+                    egui::Id::unique(("add-url", "phone-cancel")),
+                    crate::i18n::t("Cancel"),
+                    kit::Style::Outlined,
+                    true,
+                    false,
                 )
                 .clicked();
                 if cancel || winui::escape_pressed(ui) {
