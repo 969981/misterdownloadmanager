@@ -579,6 +579,10 @@
 #. message or event log entry in the main window
 #. event log entry: an RSS download rule added this torrent; {rule} is the rule's name, {feed} the feed's
 	Added by the RSS rule {rule} from {feed}	Added by the RSS rule {rule} from {feed}
+#. text in phonedl.rs
+#. the phone's message after downloads were put in a new queue; {queue} = its name
+#. {queue} = a queue name such as "Main queue" (keep the braces as they are)
+	Added to {queue}	Added to {queue}
 #. message or event log entry in the main window
 #. {source} = how the download was added, e.g. "from the browser" (keep the braces as they are)
 	Added {source}	Added {source}
@@ -753,7 +757,7 @@
 #. text in unix.rs
 #. the Scheduler, under "Wake the computer to run this queue" (Linux): the computer's one wake alarm is already set by something else
 	Another program has set the computer's wake alarm	Another program has set the computer's wake alarm
-#. text in phonesystem.rs
+#. text in phonedl.rs; text in phonesystem.rs
 #. the phone's dialog: another queue has this name
 	Another queue has this name	Another queue has this name
 #. text in the Options window; text in phoneoptions.rs
@@ -3408,7 +3412,7 @@
 #. text in a download's progress window
 #. column title: connection number (abbreviation of Number)
 	N.	N.
-#. text in the Link grabber window; text in phonesystem.rs; text in a download's Properties window; text in the Add torrent window
+#. message or event log entry in the main window; text in the Link grabber window; text in phonesystem.rs; text in a download's Properties window; text in the Add torrent window
 #. the phone's dialog: a queue's name
 #. a request header's name (X-Token), in its form on a phone
 #. column title: file name
@@ -3485,7 +3489,7 @@
 #. text in phonebrowser.rs
 #. the phone's browser: a command, a new private tab (no history, its own cookies)
 	New private tab	New private tab
-#. text in phonesystem.rs
+#. message or event log entry in the main window; text in phonesystem.rs
 	New queue	New queue
 #. text in rssdlg.rs
 #. RSS feeds window: the name a new download rule starts with
@@ -6219,7 +6223,7 @@
 #. text in the Batch download window
 #. why Batch download's OK is greyed
 	Type a letter in From and in To	Type a letter in From and in To
-#. text in phonesystem.rs
+#. text in phonedl.rs; text in phonesystem.rs
 #. the phone's dialog: a queue's name left empty
 	Type a name	Type a name
 #. text in the Batch download window
@@ -6534,6 +6538,9 @@
 	Video helpers	Video helpers
 #. text in the Download video window
 	Video lookups use yt-dlp (about 23 MB, checked against its signature).	Video lookups use yt-dlp (about 23 MB, checked against its signature).
+#. text in the Download video window
+#. the phone's Download video: yt-dlp is not installed yet; its size on a phone
+	Video lookups use yt-dlp (about 3 MB, checked against its signature).	Video lookups use yt-dlp (about 3 MB, checked against its signature).
 #. text in galleryphone.rs; text in videophone.rs
 #. the phone's Download video page (Google Play edition): the row's title over which yt-dlp the app has built in
 	Video tools	Video tools

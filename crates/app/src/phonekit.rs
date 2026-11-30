@@ -1118,16 +1118,26 @@ pub fn nav_bar(ui: &mut Ui, rect: Rect, id: Id, dests: &[Dest], chosen: usize) -
             t.on_surface_variant
         };
         icon(p, pill_c, dp::ICON, d.icon, ink, if on { 2.2 } else { 1.8 });
-        let g = label_galley(
-            ui,
-            d.label,
-            Type::LabelMedium.font_capped(1.3),
-            ink,
-            w - 4.0,
-        );
-        let gx = cell.center().x - g.size().x / 2.0;
+        // Its label whole (a long language at a large font: "Warteschlangen"): smaller, down
+        // to the font's own size, and on two lines if it still doesn't fit; never cut.
+        let room = w - 8.0;
+        let mut font = Type::LabelMedium.font_capped(1.3);
+        let wide = ui
+            .painter()
+            .layout_no_wrap(d.label.to_owned(), font.clone(), ink)
+            .size()
+            .x;
+        if wide > room {
+            let least = Type::LabelMedium.font_capped(1.0).size;
+            font.size = (font.size * room / wide).max(least);
+        }
+        let mut job = egui::text::LayoutJob::simple(d.label.to_owned(), font, ink, room);
+        job.wrap.max_rows = 2;
+        job.halign = egui::Align::Center;
+        let g = ui.painter().layout_job(job);
         let gy = pill_c.y + 16.0 + 4.0;
-        ui.painter().galley(pos2(gx, gy), g, ink);
+        ui.painter()
+            .galley_with_override_text_color(pos2(cell.center().x, gy), g, ink);
         crate::winui::expose(&resp, egui::Role::Tab, d.label, true, Some(on));
         if resp.clicked() && !on {
             picked = Some(k);
@@ -2278,6 +2288,15 @@ pub fn dialog(ctx: &egui::Context, id: Id, d: &mut Dialog) -> DialogOut {
                     if !*focused {
                         edit.request_focus();
                         *focused = true;
+                        // Its text chosen whole ("Queue # 3", a number): typing replaces it.
+                        if let Some(mut st) = egui::TextEdit::load_state(ui.ctx(), edit.id) {
+                            let all = egui::text::CCursorRange::two(
+                                egui::text::CCursor::new(0),
+                                egui::text::CCursor::new(text.chars().count()),
+                            );
+                            st.cursor.set_char_range(Some(all));
+                            st.store(ui.ctx(), edit.id);
+                        }
                     }
                     if *number && edit.has_focus() {
                         want_keyboard(Keyboard::Number);

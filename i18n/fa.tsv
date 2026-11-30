@@ -745,6 +745,11 @@
 #. event log entry: an RSS download rule added this torrent; {rule} is the rule's name, {feed} the feed's
 #, machine
 	Added by the RSS rule {rule} from {feed}	اضافه‌شده توسط قانون RSS {rule} از {feed}
+#. text in phonedl.rs
+#. the phone's message after downloads were put in a new queue; {queue} = its name
+#. {queue} = a queue name such as "Main queue" (keep the braces as they are)
+#, machine
+	Added to {queue}	به {queue} اضافه شد
 #. message or event log entry in the main window
 #. {source} = how the download was added, e.g. "from the browser" (keep the braces as they are)
 #, machine
@@ -974,7 +979,7 @@
 #. the Scheduler, under "Wake the computer to run this queue" (Linux): the computer's one wake alarm is already set by something else
 #, machine
 	Another program has set the computer's wake alarm	برنامه دیگری هشدار بیدارباش رایانه را تنظیم کرده است
-#. text in phonesystem.rs
+#. text in phonedl.rs; text in phonesystem.rs
 #. the phone's dialog: another queue has this name
 #, machine
 	Another queue has this name	صف دیگری این نام را دارد
@@ -4511,7 +4516,7 @@
 #. column title: connection number (abbreviation of Number)
 #, machine
 	N.	ش.
-#. text in the Link grabber window; text in phonesystem.rs; text in a download's Properties window; text in the Add torrent window
+#. message or event log entry in the main window; text in the Link grabber window; text in phonesystem.rs; text in a download's Properties window; text in the Add torrent window
 #. the phone's dialog: a queue's name
 #. a request header's name (X-Token), in its form on a phone
 #. column title: file name
@@ -4614,7 +4619,7 @@
 #. the phone's browser: a command, a new private tab (no history, its own cookies)
 #, machine
 	New private tab	برگه خصوصی جدید
-#. text in phonesystem.rs
+#. message or event log entry in the main window; text in phonesystem.rs
 #, machine
 	New queue	صف جدید
 #. text in rssdlg.rs
@@ -8270,7 +8275,7 @@
 #. why Batch download's OK is greyed
 #, machine
 	Type a letter in From and in To	یک حرف در از و در به تایپ کنید
-#. text in phonesystem.rs
+#. text in phonedl.rs; text in phonesystem.rs
 #. the phone's dialog: a queue's name left empty
 #, machine
 	Type a name	یک نام تایپ کنید

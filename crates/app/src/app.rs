@@ -1630,6 +1630,9 @@ pub struct App {
     phone_sort: Option<crate::phonekit::Dialog>,
     /// Create folder, opened by `/show create-folder` (its check and screenshots).
     phone_folder_ask: Option<dialogs::CreateFolder>,
+    /// Add to queue → Create new queue on a phone: its name's dialog, and the downloads the new
+    /// queue takes once named.
+    phone_new_queue: Option<(crate::phonekit::Dialog, Vec<u64>)>,
     /// Right-click → Torrent → Add trackers… (#39).
     add_trackers: Option<crate::torrentdlg::AddTrackers>,
     torrent_files: Option<crate::torrentfiles::TorrentFiles>,
@@ -2591,6 +2594,7 @@ impl App {
             phone_pick_sub: None,
             phone_sort: None,
             phone_folder_ask: None,
+            phone_new_queue: None,
             add_trackers: None,
             torrent_files: None,
             rss: Default::default(),
@@ -10692,6 +10696,21 @@ impl App {
                 self.phone_open(phone::PhonePage::System(Box::new(
                     phonesystem::SystemPage::Queue(phonesystem::QueuePage::new(&name)),
                 )));
+            }
+            // On a phone, for downloads (Add to queue → Create new queue): the new queue's name,
+            // then it takes them, where the person is (no jump to the Queues tab).
+            Cmd::NewQueue if phone::active(ctx) && !self.targets(target).is_empty() => {
+                let name = self.free_queue_name();
+                self.phone_new_queue = Some((
+                    crate::phonekit::Dialog::text(
+                        crate::i18n::t("New queue"),
+                        crate::i18n::t("Name"),
+                        &name,
+                        false,
+                        None,
+                    ),
+                    self.targets(target),
+                ));
             }
             Cmd::NewQueue if phone::active(ctx) => {
                 self.phone_pages.clear();

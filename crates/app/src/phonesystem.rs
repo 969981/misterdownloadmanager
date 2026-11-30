@@ -645,7 +645,7 @@ impl App {
     }
 
     /// A name no queue has, for a new one ("Queue # 3").
-    fn free_queue_name(&self) -> String {
+    pub(crate) fn free_queue_name(&self) -> String {
         (self.queues.len() + 1..)
             .map(|n| {
                 crate::i18n::fmt(
@@ -657,7 +657,7 @@ impl App {
             .unwrap_or_default()
     }
 
-    fn queue_name_taken(&self, name: &str) -> bool {
+    pub(crate) fn queue_name_taken(&self, name: &str) -> bool {
         let name = name.trim().to_lowercase();
         self.queues.iter().any(|q| {
             q.name.to_lowercase() == name || crate::i18n::t(&q.name).to_lowercase() == name
@@ -665,7 +665,7 @@ impl App {
     }
 
     /// The queues changed as `edit` says, applied as the Scheduler's Apply does.
-    fn edit_queues(&mut self, edit: impl FnOnce(&mut Vec<Queue>)) {
+    pub(crate) fn edit_queues(&mut self, edit: impl FnOnce(&mut Vec<Queue>)) {
         let mut queues = self.queues.clone();
         edit(&mut queues);
         // On a phone the start time wakes the app (an exact alarm), as "Wake the computer" does.

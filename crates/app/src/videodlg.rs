@@ -1855,9 +1855,18 @@ impl VideoDialog {
                 Tool::YtDlp,
                 // i18n: button: download and install the yt-dlp program
                 crate::i18n::mark("Install yt-dlp"),
-                crate::i18n::t(
-                    "Video lookups use yt-dlp (about 23 MB, checked against its signature).",
-                ),
+                // A phone downloads yt-dlp's Python zipapp (about 3 MB, run by the APK's Python);
+                // a computer its whole program.
+                if cfg!(target_os = "android") {
+                    // i18n: the phone's Download video: yt-dlp is not installed yet; its size on a phone
+                    crate::i18n::t(
+                        "Video lookups use yt-dlp (about 3 MB, checked against its signature).",
+                    )
+                } else {
+                    crate::i18n::t(
+                        "Video lookups use yt-dlp (about 23 MB, checked against its signature).",
+                    )
+                },
             )),
             // #1448, #1470, #1570: YouTube said yt-dlp had no JavaScript runtime, and MDM has a
             // Node.js of its own to offer for this system (looked up again once it is installed).

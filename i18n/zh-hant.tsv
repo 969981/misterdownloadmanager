@@ -754,6 +754,11 @@
 #. event log entry: an RSS download rule added this torrent; {rule} is the rule's name, {feed} the feed's
 #, machine
 	Added by the RSS rule {rule} from {feed}	由 {feed} 的 RSS 規則 {rule} 新增
+#. text in phonedl.rs
+#. the phone's message after downloads were put in a new queue; {queue} = its name
+#. {queue} = a queue name such as "Main queue" (keep the braces as they are)
+#, machine
+	Added to {queue}	已新增至 {queue}
 #. message or event log entry in the main window
 #. {source} = how the download was added, e.g. "from the browser" (keep the braces as they are)
 #, machine
@@ -987,7 +992,7 @@
 #. the Scheduler, under "Wake the computer to run this queue" (Linux): the computer's one wake alarm is already set by something else
 #, machine
 	Another program has set the computer's wake alarm	另一個程式已設定電腦的喚醒鬧鐘
-#. text in phonesystem.rs
+#. text in phonedl.rs; text in phonesystem.rs
 #. the phone's dialog: another queue has this name
 #, machine
 	Another queue has this name	另一個佇列已使用此名稱
@@ -4530,7 +4535,7 @@
 #. column title: connection number (abbreviation of Number)
 #, machine
 	N.	否
-#. text in the Link grabber window; text in phonesystem.rs; text in a download's Properties window; text in the Add torrent window
+#. message or event log entry in the main window; text in the Link grabber window; text in phonesystem.rs; text in a download's Properties window; text in the Add torrent window
 #. the phone's dialog: a queue's name
 #. a request header's name (X-Token), in its form on a phone
 #. column title: file name
@@ -4633,7 +4638,7 @@
 #. the phone's browser: a command, a new private tab (no history, its own cookies)
 #, machine
 	New private tab	新增無痕式分頁
-#. text in phonesystem.rs
+#. message or event log entry in the main window; text in phonesystem.rs
 #, machine
 	New queue	新增佇列
 #. text in rssdlg.rs
@@ -8286,7 +8291,7 @@
 #. why Batch download's OK is greyed
 #, machine
 	Type a letter in From and in To	在「從」和「到」中輸入字母
-#. text in phonesystem.rs
+#. text in phonedl.rs; text in phonesystem.rs
 #. the phone's dialog: a queue's name left empty
 #, machine
 	Type a name	輸入名稱
@@ -8707,6 +8712,10 @@
 #. text in the Download video window
 #, machine
 	Video lookups use yt-dlp (about 23 MB, checked against its signature).	視訊查詢使用 yt-dlp (約 23 MB，已根據其簽章檢查)。
+#. text in the Download video window
+#. the phone's Download video: yt-dlp is not installed yet; its size on a phone
+#, machine
+	Video lookups use yt-dlp (about 3 MB, checked against its signature).	影片查詢使用 yt-dlp (約 3 MB，已檢查簽章)。
 #. text in galleryphone.rs; text in videophone.rs
 #. the phone's Download video page (Google Play edition): the row's title over which yt-dlp the app has built in
 #, machine
