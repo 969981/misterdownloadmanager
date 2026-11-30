@@ -2246,7 +2246,14 @@ pub(crate) fn stage_of(it: &Item) -> Option<crate::phonekit::Stage> {
     if it.testing {
         return Some(Stage::Finishing);
     }
-    it.live.as_ref()?;
+    // A video: the stage its job names (yt-dlp's progress, `Item::stage`).
+    match it.stage()? {
+        model::Stage::InstallingTool => return Some(Stage::InstallingTools),
+        model::Stage::GettingVideo => return Some(Stage::GettingVideo),
+        model::Stage::Merging => return Some(Stage::Merging),
+        model::Stage::Finishing => return Some(Stage::Finishing),
+        model::Stage::Downloading => {}
+    }
     match it.snap.as_ref().map(|s| &s.state) {
         Some(State::Merging) => return Some(Stage::Merging),
         Some(State::Verifying | State::Completing) => return Some(Stage::Finishing),
