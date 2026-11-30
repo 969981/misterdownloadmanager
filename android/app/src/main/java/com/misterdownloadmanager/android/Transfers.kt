@@ -16,6 +16,7 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.os.Build
 import android.os.IBinder
+import android.os.SystemClock
 import android.util.Log
 import androidx.annotation.RequiresApi
 import androidx.core.app.NotificationCompat
@@ -265,10 +266,29 @@ object Notices {
     /** Notification ids: the downloads' ids above the ongoing one's. */
     private const val BASE = 1000
 
+    /**
+     * A finished, failed or damaged download's own id, apart from its running one: Android drops
+     * an app's notification *updates* past about five a second ("Shedding" in logcat), and with
+     * several downloads running their progress alone reaches that, so a "Download complete" posted
+     * as an update of the running notification could be lost (a queue's file finished with no
+     * notice). A new notification isn't shed.
+     */
+    private const val END_BASE = 2_000_000
+
+    /** A running download's progress is posted again at most this often (the same limit). */
+    private const val PROGRESS_EVERY_MS = 1_500L
+
+    private fun runId(download: Long) = BASE + (download % 1_000_000).toInt()
+
+    private fun endId(download: Long) = END_BASE + (download % 1_000_000).toInt()
+
     const val GROUP = "com.misterdownloadmanager.android.DOWNLOADS"
 
     /** The running downloads shown now, to take away those that stop. */
     private val shown = mutableSetOf<Int>()
+
+    /** When each running download's notification was last posted. */
+    private val posted = mutableMapOf<Int, Long>()
 
     fun openApp(context: Context): PendingIntent = PendingIntent.getActivity(
         context, 0,
@@ -296,6 +316,7 @@ object Notices {
             Log.w("mdm", "the downloads' notifications", e)
         }
         shown.clear()
+        posted.clear()
     }
 
     @Synchronized
@@ -305,17 +326,22 @@ object Notices {
         val open = openApp(context)
         // Downloads taken off the list: their notifications go.
         words.optJSONArray("gone")?.let { gone ->
-            for (i in 0 until gone.length()) manager.cancel(BASE + (gone.getLong(i) % 1_000_000).toInt())
+            for (i in 0 until gone.length()) {
+                manager.cancel(runId(gone.getLong(i)))
+                manager.cancel(endId(gone.getLong(i)))
+            }
         }
         // A finished archive found damaged: its "complete" says so instead.
         words.optJSONArray("damaged")?.let { damaged ->
             for (i in 0 until damaged.length()) {
                 val d = damaged.getJSONObject(i)
-                val id = BASE + (d.getLong("id") % 1_000_000).toInt()
+                val run = runId(d.getLong("id"))
                 // No longer a running one: the next update mustn't take it away as one.
-                shown.remove(id)
+                shown.remove(run)
+                posted.remove(run)
+                manager.cancel(run)
                 manager.notify(
-                    id,
+                    endId(d.getLong("id")),
                     NotificationCompat.Builder(context, Transfers.CHANNEL_DONE)
                         .setSmallIcon(R.drawable.ic_stat_download)
                         .setContentTitle(words.getString("damaged_title"))
@@ -331,8 +357,12 @@ object Notices {
         for (i in 0 until running.length()) {
             val d = running.getJSONObject(i)
             val download = d.getLong("id")
-            val id = BASE + (download % 1_000_000).toInt()
+            val id = runId(download)
             now += id
+            val at = SystemClock.elapsedRealtime()
+            val last = posted[id]
+            if (id in shown && last != null && at - last < PROGRESS_EVERY_MS) continue
+            posted[id] = at
             val percent = if (d.isNull("percent")) -1 else d.getInt("percent")
             val builder = NotificationCompat.Builder(context, Transfers.CHANNEL)
                 .setSmallIcon(R.drawable.ic_stat_download)
@@ -348,13 +378,17 @@ object Notices {
                 .addAction(0, words.getString("cancel"), StopReceiver.cancel(context, download, id))
             manager.notify(id, builder.build())
         }
-        for (gone in shown - now) manager.cancel(gone)
+        for (gone in shown - now) {
+            manager.cancel(gone)
+            posted.remove(gone)
+        }
         shown.clear()
         shown += now
         val done = words.getJSONArray("done")
         for (i in 0 until done.length()) {
             val d = done.getJSONObject(i)
-            val id = BASE + (d.getLong("id") % 1_000_000).toInt()
+            val id = endId(d.getLong("id"))
+            manager.cancel(runId(d.getLong("id")))
             val builder = NotificationCompat.Builder(context, Transfers.CHANNEL_DONE)
                 .setSmallIcon(R.drawable.ic_stat_download)
                 .setContentTitle(words.getString("complete"))
@@ -377,7 +411,8 @@ object Notices {
         words.optJSONArray("failed")?.let { failed ->
             for (i in 0 until failed.length()) {
                 val d = failed.getJSONObject(i)
-                val id = BASE + (d.getLong("id") % 1_000_000).toInt()
+                val id = endId(d.getLong("id"))
+                manager.cancel(runId(d.getLong("id")))
                 manager.notify(
                     id,
                     NotificationCompat.Builder(context, Transfers.CHANNEL_DONE)
@@ -396,7 +431,7 @@ object Notices {
             for (i in 0 until paused.length()) {
                 val d = paused.getJSONObject(i)
                 val download = d.getLong("id")
-                val id = BASE + (download % 1_000_000).toInt()
+                val id = runId(download)
                 val percent = if (d.isNull("percent")) -1 else d.getInt("percent")
                 val builder = NotificationCompat.Builder(context, Transfers.CHANNEL)
                     .setSmallIcon(R.drawable.ic_stat_download)

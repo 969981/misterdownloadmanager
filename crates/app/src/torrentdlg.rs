@@ -1969,11 +1969,10 @@ impl AddTrackers {
             .data_mut(|d| d.get_temp::<Form>(key))
             .unwrap_or_else(|| {
                 Form::new(
-                    crate::i18n::fmt(
+                    kit::no_colon(&crate::i18n::fmt(
                         crate::i18n::t("Trackers to add to {name}, one address a line:"),
                         &[("name", &crate::i18n::isolate(&self.name))],
-                    )
-                    .trim_end_matches([':', '：']),
+                    )),
                     vec![
                         FormField::new(crate::i18n::t("Tracker address"), "", Keyboard::Url)
                             .hint("udp://"),
