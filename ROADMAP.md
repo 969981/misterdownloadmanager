@@ -2504,6 +2504,13 @@ These ship in a later version, when they're ready.
   maintainer); what the first closed test's start-check found (in review:
   the screen coming back after Android starts it again, Add link's sheet above the keyboard,
   MDM's folders made without asking, the downloads' progress kept in the app's storage, a
+  privacy policy link in the app, an emulator run on Android 16 in CI); the phone's interface
+  rebuilt as a native Android app's, in three steps (in review: its shared parts first, as
+  Material 3 measures them: full-width rows a thumb can hit, top and bottom bars, sheets,
+  dialogs, a snackbar with Undo, and loaders that show only for a real wait; edge to edge
+  behind the system bars; text that follows Android's font size; a launch screen in the app's
+  own colours until its first frame; then Settings as pages of rows with a searchable language
+  list, then the Downloads screens); then its releases. With
   privacy policy link in the app, an emulator run on Android 16 in CI); a video chosen in
   Download video starting from its look-up instead of reading the page again, its stages
   (getting the video, merging, finishing) for the phone's rows to name, and the video tool's
