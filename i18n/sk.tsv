@@ -2387,7 +2387,7 @@
 #. Helpers: a newer version of a helper is being downloaded; {percent} = how far, a number
 #, machine
 	Downloading the update... {percent}%	Sťahuje sa aktualizácia... {percent}%
-#. message or event log entry in the main window; text in phonebrowser.rs
+#. message or event log entry in the main window; text in phonebrowser.rs; text in phonesystem.rs
 #. the phone's browser: a snackbar once a download was handed to MDM; {name} = the file name
 #. {name} = a file name (keep the braces as they are)
 #, machine
@@ -8210,7 +8210,7 @@
 #. a country's name (where a download's server is)
 #, machine
 	Trinidad and Tobago	Trinidad a Tobago
-#. text in a dialog box; text in phonebrowser.rs
+#. text in a dialog box; text in phonebrowser.rs; text in videophone.rs
 #. the phone's Add a link sheet: looks at the address again after it failed
 #. the phone's browser: a button, try loading the page again
 #, machine
@@ -9399,7 +9399,7 @@
 #. {name} = a file name (keep the braces as they are)
 #, machine
 	{name} is protected by a password:	{name} je chránený heslom:
-#. message or event log entry in the main window
+#. message or event log entry in the main window; text in phonesystem.rs
 #. the phone's message after a video was added for later; {name} = its file name
 #. {name} = a file name (keep the braces as they are)
 #, machine
@@ -9494,10 +9494,19 @@
 #. text in errors.rs
 #, machine
 	{problem} ({cause})	{problem} ({cause})
+#. text in the Download video window
+#. the phone's Download video page: a helper's download failed; {problem} = why, in plain words
+#, machine
+	{problem}. Check the phone's connection, then try again.	{problem}. Skontrolujte pripojenie telefónu a skúste to znova.
 #. text in errors.rs
 #. why a helper couldn't be downloaded ({problem}), then what to do about it ({advice}, whole sentences)
 #, machine
 	{problem}. {advice}	{problem}. {advice}
+#. text in phonedl.rs
+#. the phone's Add to queue list: a queue a finished download can't join; {queue} = its name
+#. {queue} = a queue name such as "Main queue" (keep the braces as they are)
+#, machine
+	{queue} (for unfinished downloads)	{queue} (pre nedokončené sťahovania)
 #. text in the download list (sizes, speeds, status)
 #. the progress window's Transfer rate row while the limit for all downloads together applies: {rate} is this download's speed now ("512.000 KB/sec"), {limit} the most all downloads together may take ("1024 KB/sec"). The row is narrow: keep it short
 #. {rate} = a speed such as "1.2 MB/sec" (keep the braces as they are)
