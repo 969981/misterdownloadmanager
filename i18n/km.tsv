@@ -106,6 +106,10 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 @plural	{n} download finished|{n} downloads finished	ការទាញយក {n} បានបញ្ចប់
+#. count in phonekit.rs
+#. {n} = a number (keep the braces as they are)
+#, machine
+@plural	{n} download paused|{n} downloads paused	{n} ការទាញយកបានផ្អាក
 #. count in preview.rs
 #. {n} = a number (keep the braces as they are)
 #, machine
@@ -119,8 +123,9 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 @plural	{n} entry was left out (a link, a name leading outside the folder, or a file in its way)|{n} entries were left out (links, names leading outside the folder, or files in their way)	{n} ធាតុត្រូវបានរំលង (តំណ ឈ្មោះដែលនាំទៅក្រៅថត ឬឯកសារដែលរារាំង)
-#. count in a dialog box
+#. count in a dialog box; count in phone.rs
 #. the summary of downloads added together; after "12 downloads finished": {n} of them failed
+#. the phone's summary card: how many downloads failed
 #. {n} = a number (keep the braces as they are)
 #, machine
 @plural	{n} failed|{n} failed	ការទាញយកចំនួន {n} បានបរាជ័យ
@@ -429,7 +434,11 @@
 #. why the thumbnail-as-cover checkbox is greyed in Download video: the choice is the site's sound in a WebM file, which can't hold a picture
 #, machine
 	A WebM file can't hold a cover: choose M4A, MP3, Opus or FLAC	ឯកសារ WebM មិនអាចផ្ទុកគម្របបានទេ៖ ជ្រើសរើស M4A, MP3, Opus ឬ FLAC
-#. window title in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phone.rs
+#. text in phonesettings.rs
+#. the phone's Settings: the page of the app's version, its policy and its links
+#, machine
+	About	អំពី
+#. window title in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	About Mister Download Manager	អំពី Mister Download Manager
 #. text in whereis.rs
@@ -659,10 +668,6 @@
 #. message or event log entry in the main window; text in standard windows
 #, machine
 	All files	ឯកសារទាំងអស់
-#. text in phone.rs
-#. the phone's Settings page: opens the whole Options window
-#, machine
-	All options	ជម្រើសទាំងអស់
 #. text in helpers.rs
 #, machine
 	All set: on a page with a video, use Tasks → Download video from a page.	រួចរាល់៖ នៅលើទំព័រដែលមានវីដេអូ សូមប្រើ កិច្ចការ → ទាញយកវីដេអូពីទំព័រ។
@@ -840,7 +845,7 @@
 #. Options page title: extracting downloaded archives, and Link grabber
 #, machine
 	Archives and Link grabber	បណ្ណសារ និងកម្មវិធីទាញយកតំណ
-#. text in a dialog box
+#. text in a dialog box; text in phonekit.rs
 #. {name} = a file name (keep the braces as they are)
 #, machine
 	Are you sure you want to delete "{name}" from Mister Download Manager list of downloads?	តើអ្នកពិតជាចង់លុប “{name}” ចេញពីបញ្ជីទាញយករបស់ Mister Download Manager មែនទេ?
@@ -935,7 +940,7 @@
 #. a country's name (where a download's server is)
 #, machine
 	Azerbaijan	អាស៊ែបៃហ្សង់
-#. text in phone.rs; button in setup.rs
+#. text in phone.rs; text in phonekit.rs; button in setup.rs
 #. button of the first start's setup window: the step before
 #, machine
 	Back	ថយក្រោយ
@@ -990,6 +995,10 @@
 #. button in the Click'n'Load window: refuse this site's links (remembered)
 #, machine
 	Block	ទប់ស្កាត់
+#. text in phone.rs
+#. the phone's Settings → Browser: the browser's ad blocker, on or off
+#, machine
+	Block ads	ទប់ស្កាត់ការផ្សាយពាណិជ្ជកម្ម
 #. text in the Add torrent window
 #. Torrent settings: the address of an IP blocklist (empty: none)
 #, machine
@@ -1036,7 +1045,7 @@
 #. the trailing ... means it opens a window: keep it
 #, machine
 	Browse...	រកមើល...
-#. text in the Options window; text in phone.rs
+#. text in the Options window; text in phone.rs; text in phonesettings.rs
 #. Site rules: column title: "Yes" when the rule asks the way a browser connects from the first request
 #. the phone's bottom bar: the page of the app's own web browser
 #, machine
@@ -1101,7 +1110,7 @@
 #. a country's name (where a download's server is)
 #, machine
 	Canada	កាណាដា
-#. button in the Batch download window; button in categories.rs; text in the Checksum window; button in a dialog box; text in a dialog box; button in extracting archives (a download's log, the Archive password window); button in the Find window; button in gallerydlg.rs; text in the Link grabber window; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in langpick.rs; button in the Options window; button in a download's progress window; text in a download's progress window; text in remote.rs; button in the Scheduler window; button in softgl.rs; button in the Add torrent window; button in traypanel.rs; text in the Download video window; text in zippreview.rs
+#. button in the Batch download window; button in categories.rs; text in the Checksum window; button in a dialog box; text in a dialog box; button in extracting archives (a download's log, the Archive password window); button in the Find window; button in gallerydlg.rs; text in the Link grabber window; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in langpick.rs; button in the Options window; text in phonekit.rs; button in a download's progress window; text in a download's progress window; text in remote.rs; button in the Scheduler window; button in softgl.rs; button in the Add torrent window; button in traypanel.rs; text in the Download video window; text in zippreview.rs
 #. button: stop downloading the update
 #, machine
 	Cancel	បោះបង់
@@ -1318,10 +1327,14 @@
 #. a country's name (where a download's server is)
 #, machine
 	Christmas Island	កោះគ្រីស្មាស
-#. button in the download list; button in the Options window
+#. button in the download list; button in the Options window; text in phonekit.rs
 #. verb: clears this filter
 #, machine
 	Clear	ជម្រះ
+#. text in phone.rs
+#. the phone's Settings → Browser: delete the browser's cookies, history and cache
+#, machine
+	Clear browsing data	សម្អាតទិន្នន័យរុករក
 #. text in cnl.rs
 #. notice: Click'n'Load couldn't start; {port} is 9666; JDownloader is another download manager that uses the same port
 #, machine
@@ -1342,7 +1355,7 @@
 #. text in the Options window
 #, machine
 	Clock:	នាឡិកា៖
-#. text in archtest.rs; text in the Checksum window; text in the main window (menus, toolbar, Categories pane); button in crashui.rs; button in a dialog box; button in extension.rs; button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in helpers.rs; button in the download list; button in the Options window; text in phone.rs; button in rssdlg.rs; button in setup.rs; button in torrentfiles.rs; text in traypanel.rs; text in standard windows
+#. text in archtest.rs; text in the Checksum window; text in the main window (menus, toolbar, Categories pane); button in crashui.rs; button in a dialog box; button in extension.rs; button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in helpers.rs; button in the download list; button in the Options window; text in phone.rs; text in phonekit.rs; button in rssdlg.rs; button in setup.rs; button in torrentfiles.rs; text in traypanel.rs; text in standard windows
 #. both verbs: Verify = check the file now; Close = close the window
 #. tooltip of the × that closes the Categories pane
 #. verb: closes this window
@@ -1424,11 +1437,11 @@
 #. text in extension.rs
 #, machine
 	Connected: downloads from your browser now come here.	បានភ្ជាប់៖ ការទាញយកពីកម្មវិធីរុករករបស់អ្នកឥឡូវមកទីនេះ។
-#. text in a download's progress window
+#. text in phonekit.rs; text in a download's progress window
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Connecting...	កំពុងភ្ជាប់...
-#. text in the Options window
+#. text in the Options window; text in phonesettings.rs
 #. tab title: connection settings
 #, machine
 	Connection	ការតភ្ជាប់
@@ -1456,8 +1469,7 @@
 #. page title in the Options window
 #, machine
 	Connections and Limits	ការតភ្ជាប់ និងដែនកំណត់
-#. text in phone.rs
-#. the phone's Settings page: how many connections a download opens
+#. text in phonekit.rs
 #, machine
 	Connections per download	ការតភ្ជាប់ក្នុងមួយការទាញយក
 #. text in the Options window
@@ -1603,6 +1615,10 @@
 #. a download's status, whole (the Status cell's tip): its archive's test found it damaged; "Redownload" is the right-click command
 #, machine
 	Damaged: its archive test found errors. Right-click → Redownload downloads it again	ខូច៖ ការពិនិត្យបណ្ណសារបានរកឃើញកំហុស។ ចុចស្តាំ → ទាញយកឡើងវិញ ដើម្បីទាញយកវាម្តងទៀត
+#. text in phonesettings.rs
+#. the phone's Settings → Look: the dark theme
+#, machine
+	Dark	ងងឹត
 #. text in the Options window
 #, machine
 	Date order:	លំដាប់កាលបរិច្ឆេទ៖
@@ -1637,7 +1653,7 @@
 #. text in the Options window
 #, machine
 	Default max. conn. number	ចំនួនតំណភ្ជាប់អតិបរមា​លំនាំដើម
-#. text in the main window's messages (deleting downloads' files); button in a dialog box; button in the Options window; button in rssdlg.rs; text in torrent downloads
+#. text in the main window's messages (deleting downloads' files); button in a dialog box; button in the Options window; text in phonekit.rs; button in rssdlg.rs; text in torrent downloads
 #. button: deletes the category
 #. verb: delete the item
 #, machine
@@ -1767,10 +1783,16 @@
 #. button: close the window (the device is paired)
 #, machine
 	Done	រួចរាល់
+#. item in the Categories tree in phonetorrent.rs
+#, machine
+	done	បានបញ្ចប់
 #. button in the Options window
 #. button (short): move the account down the list
 #, machine
 	Down	ចុះ
+#. item in the Categories tree in phonetorrent.rs
+#, machine
+	down	ចុះ
 #. button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in softgl.rs
 #, machine
 	Download	ទាញយក
@@ -1942,7 +1964,7 @@
 #. Helpers: a newer version of a helper is being downloaded; {percent} = how far, a number
 #, machine
 	Downloading the update... {percent}%	កំពុងទាញយកបច្ចុប្បន្នភាព... {percent}%
-#. text in the download list; text in the Options window; text in phone.rs
+#. text in the download list; text in the Options window; text in phone.rs; text in phonesettings.rs
 #. tab title: download settings
 #, machine
 	Downloads	ការទាញយក
@@ -2348,7 +2370,7 @@
 #. the trailing ... means it opens a window: keep it
 #, machine
 	Files...	ឯកសារ...
-#. button in the Find window; text in phone.rs
+#. button in the Find window; text in phone.rs; text in phonesettings.rs
 #. verb: button that starts the search
 #, machine
 	Find	ស្វែងរក
@@ -2393,7 +2415,8 @@
 #. label in the preview pane: when the download finished
 #, machine
 	Finished:	បានបញ្ចប់៖
-#. text in a download's progress window
+#. text in phonekit.rs; text in a download's progress window
+#. a download's stage on the phone after its last byte (checks, moving the file)
 #. a download's status: every byte is in, the file is being written out and given its name
 #. the trailing ... means it is still going on: keep it
 #, machine
@@ -2419,6 +2442,10 @@
 #. Options → Archives → Link grabber, one line with two boxes: an FTP folder or a web server's folder listing ("Index of") given to Link grabber is read with its subfolders: {depth} is a number box (how many levels of subfolders, 3 at first; 0 is the folder's own files only), {types} a text box (file types such as ISO ZIP; empty for every type)
 #, machine
 	Folders: {depth} levels deep, types: {types}	ថតឯកសារ៖ ជម្រៅ {depth} កម្រិត, ប្រភេទ៖ {types}
+#. text in phonesettings.rs
+#. the phone's Settings → Look: the theme that is light or dark as the phone is
+#, machine
+	Follow the phone	តាមទូរស័ព្ទ
 #. message or event log entry in the main window
 #. the kind of file View → Font → Choose a font file lists: TrueType and OpenType font files
 #, machine
@@ -2548,6 +2575,10 @@
 #. in Download video after "Only a part": {from} and {to} are boxes where times are typed (1:30, 1:02:03), drawn where they stand in the translation
 #, machine
 	from {from} to {to}	ពី {from} ដល់ {to}
+#. text in phonesettings.rs
+#. the phone's number dialogs: the numbers it takes, "1 to 32"
+#, machine
+	From {low} to {high}	ពី {low} ដល់ {high}
 #. text in the Batch download window
 #, machine
 	From:	ពី៖
@@ -2588,7 +2619,7 @@
 #. a country's name (where a download's server is)
 #, machine
 	Gambia	ហ្គាំប៊ី
-#. message or event log entry in the main window; text in the download list (sizes, speeds, status); text in the Options window; text in a download's progress window
+#. message or event log entry in the main window; text in the download list (sizes, speeds, status); text in the Options window; text in phonesettings.rs; text in a download's progress window
 #. category name: files of no particular kind
 #. tab title: general settings
 #. tab title: general information
@@ -2614,6 +2645,16 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 	Getting the file list from peers...  {n} s	កំពុងទទួលយកបញ្ជីឯកសារពីមិត្តរួម... {n} វិនាទី
+#. text in phonekit.rs
+#. a download's stage on the phone while a video page is read
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Getting the video...	កំពុងយកវីដេអូ...
+#. text in phonekit.rs
+#. a download's stage on the phone while a magnet link's torrent is asked of its peers
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Getting torrent info...	កំពុងយកព័ត៌មាន torrent...
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -2687,6 +2728,9 @@
 #. checkbox in a download's progress window; checkbox in the Scheduler window
 #, machine
 	Hang up modem when done	ផ្តាច់ម៉ូដឹមនៅពេលរួចរាល់
+#. item in the Categories tree in phonetorrent.rs
+#, machine
+	hash	ហាស
 #. text in extracting archives (a download's log, the Archive password window)
 #. in a download's log: HatchZip (a program's name) extracted the archive in place, removing it as it went
 #, machine
@@ -2703,7 +2747,7 @@
 #. a country's name (where a download's server is)
 #, machine
 	Heard Island and McDonald Islands	កោះ Heard និងកោះ McDonald
-#. button in the Options window; text in phone.rs
+#. button in the Options window
 #. noun: button that opens the help
 #, machine
 	Help	ជំនួយ
@@ -2747,7 +2791,8 @@
 #. text in the Options window
 #, machine
 	Hold Alt while clicking a link to let the browser download it instead of Mister Download Manager.	សង្កត់ Alt ខណៈពេលចុចលើតំណដើម្បីឱ្យកម្មវិធីរុករកទាញយកវាជំនួសឱ្យ Mister Download Manager។
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phone.rs
+#. the phone's Settings → Browser: the page a new tab opens
 #, machine
 	Home page	ទំព័រដើម
 #. text in countries.rs
@@ -2906,6 +2951,11 @@
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Installing the update...	កំពុងដំឡើងបច្ចុប្បន្នភាព...
+#. text in phonekit.rs
+#. a download's stage on the phone while the video tools are installed for its first video
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Installing the video tools...	កំពុងដំឡើងឧបករណ៍វីដេអូ...
 #. text in the Options window
 #. Options → Archives: where extracted files go
 #, machine
@@ -3142,7 +3192,7 @@
 #. a country's name (where a download's server is)
 #, machine
 	Kyrgyzstan	កៀហ្ស៊ីស៊ីស្ថាន
-#. text in langpick.rs; text in phone.rs; text in setup.rs
+#. text in langpick.rs; text in phonekit.rs; text in phonesettings.rs; text in setup.rs
 #. window title (the interface language)
 #, machine
 	Language	ភាសា
@@ -3216,6 +3266,10 @@
 #. a country's name (where a download's server is)
 #, machine
 	Liechtenstein	លីចតេនស្តាញ
+#. text in phonesettings.rs
+#. the phone's Settings → Look: the light theme
+#, machine
+	Light	ភ្លឺ
 #. checkbox in a dialog box
 #, machine
 	Limit all downloads together to	កំណត់ការទាញយកទាំងអស់រួមគ្នាត្រឹម
@@ -3305,8 +3359,7 @@
 #. noun: the user name and password section
 #, machine
 	Login	ចូល
-#. text in phone.rs
-#. the phone's Settings page: the theme
+#. text in phonesettings.rs
 #, machine
 	Look	រូបរាង
 #. checkbox in the Options window
@@ -3581,8 +3634,9 @@
 #. the list's Status column while a video's picture and sound are joined into one file (ffmpeg); {percent} how far, e.g. "45%". One short word: the column is narrow
 #, machine
 	Merging {percent}	កំពុងបញ្ចូល {percent}
-#. text in the download list (sizes, speeds, status)
+#. text in the download list (sizes, speeds, status); text in phonekit.rs
 #. a video's status while its picture and sound are joined into one file (ffmpeg)
+#. a download's stage on the phone while a video's sound and picture are joined
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Merging...	កំពុងបញ្ចូលគ្នា...
@@ -4011,7 +4065,7 @@
 #. title in the empty download list, when the column filters hide every download
 #, machine
 	No downloads match the filters	គ្មានការទាញយកណាមួយត្រូវគ្នានឹងតម្រងទេ
-#. message or event log entry in the main window
+#. message or event log entry in the main window; text in phone.rs
 #. title in the empty download list when there are no downloads at all
 #, machine
 	No downloads yet	មិនទាន់មានការទាញយកនៅឡើយទេ
@@ -4109,6 +4163,9 @@
 #. message or event log entry in the main window
 #, machine
 	No web addresses were found in {file}.	មិនមានអាសយដ្ឋានគេហទំព័រណាមួយត្រូវបានរកឃើញនៅក្នុង {file}។
+#. item in the Categories tree in phonetorrent.rs
+#, machine
+	no-trackers	គ្មាន-trackers
 #. text in helpers.rs
 #. helper name and what it does (Node.js and YouTube are names)
 #, machine
@@ -4233,6 +4290,10 @@
 #. message or event log entry in the main window
 #, machine
 	Nothing to download in {item}: drop links, a .torrent file, or a list of addresses (.txt, .ef2).	គ្មានអ្វីត្រូវទាញយកនៅក្នុង {item} ទេ៖ ទម្លាក់តំណ ឯកសារ .torrent ឬបញ្ជីអាសយដ្ឋាន (.txt, .ef2)។
+#. text in phonesettings.rs
+#. the phone's Settings: the page of the notifications' settings
+#, machine
+	Notifications	ការជូនដំណឹង
 #. text in the Scheduler window
 #, machine
 	November	វិច្ឆិកា
@@ -4282,7 +4343,7 @@
 #. Link grabber, a link's status: the server hasn't the file; {status} is the HTTP code (404)
 #, machine
 	Offline ({status})	ក្រៅបណ្ដាញ ({status})
-#. button in the Batch download window; button in categories.rs; text in the Checksum window; button in a dialog box; text in a dialog box; text in extracting archives (a download's log, the Archive password window); text in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in langpick.rs; button in the Options window; button in a download's Properties window; button in the Scheduler window; button in softgl.rs; button in the Add torrent window; text in zippreview.rs
+#. button in the Batch download window; button in categories.rs; text in the Checksum window; button in a dialog box; text in a dialog box; text in extracting archives (a download's log, the Archive password window); text in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in langpick.rs; button in the Options window; text in phonekit.rs; button in a download's Properties window; button in the Scheduler window; button in softgl.rs; button in the Add torrent window; text in zippreview.rs
 #, machine
 	OK	យល់ព្រម
 #. text in countries.rs
@@ -4446,7 +4507,7 @@
 #. the trailing ... means it opens a window: keep it
 #, machine
 	Open with...	បើកជាមួយ...
-#. message or event log entry in the main window; text in phone.rs; text in the tray icon's menu
+#. message or event log entry in the main window; text in the tray icon's menu
 #. plural noun: opens the Options window (settings)
 #, machine
 	Options	ជម្រើស
@@ -4607,6 +4668,9 @@
 #. tab title: the other computers sharing the torrent
 #, machine
 	Peers	អ្នកចែករំលែក
+#. item in the Categories tree in phonetorrent.rs
+#, machine
+	peers	ភៀរ
 #. text in the Add torrent window
 #. a magnet link's lookup, after 30 seconds: peers are known but none answered
 #, machine
@@ -4676,15 +4740,13 @@
 #, machine
 	Press keys...	ចុចគ្រាប់ចុច...
 #. button in a dialog box; text in a dialog box
-#. verb: Download File Info's button; for a ZIP, it lists the files inside it to pick those to download (#1775)
 #, machine
 	Preview	មើលជាមុន
 #. text in a dialog box
 #. tooltip of the greyed Preview button in Download File Info
 #, machine
 	Preview isn't available yet	ការមើលជាមុនមិនទាន់មាននៅឡើយទេ
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phone.rs
-#. About's link: the website's privacy policy (what MDM sends and keeps)
+#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Privacy policy	គោលការណ៍ឯកជនភាព
 #. message or event log entry in the main window
@@ -4921,6 +4983,7 @@
 #, machine
 	Rename	ប្តូរឈ្មោះ
 #. text in a dialog box
+#. a button on the phone's Add a link sheet: renames the file to download
 #, machine
 	Rename the file	ប្តូរឈ្មោះឯកសារ
 #. text in the Batch download window
@@ -4971,6 +5034,11 @@
 #. button: check for updates again
 #, machine
 	Retry	ព្យាយាមម្ដងទៀត
+#. text in phone.rs
+#. a failed download's own button in the phone's list; {name} its file's name
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	Retry {name}	ព្យាយាម {name} ម្ដងទៀត
 #. text in a download's progress window
 #. a connection's state: it failed and tries again, with the reason
 #. {error} = an error message (keep the braces as they are)
@@ -5066,10 +5134,9 @@
 #. {category} = a category name such as "Music" (keep the braces as they are)
 #, machine
 	Save every download in "{category}" category's folder	រក្សាទុកការទាញយកទាំងអស់នៅក្នុងថតប្រភេទ «{category}»
-#. text in a dialog box; text in gallerydlg.rs; text in the Options window; text in phone.rs; text in the Add torrent window; text in the Download video window
+#. text in a dialog box; text in gallerydlg.rs; text in the Options window; text in the Add torrent window; text in the Download video window
 #. the phone's Add a link sheet: where the file is saved
 #. tab title: where downloads are saved
-#. the phone's Settings page: the folder downloads are saved to
 #, machine
 	Save to	រក្សាទុកទៅ
 #. group box title in the Options window
@@ -5111,6 +5178,10 @@
 #. text in phone.rs
 #, machine
 	Search downloads	ស្វែងរកការទាញយក
+#. text in phone.rs
+#. the phone's Settings → Browser: the site that searches what is typed in the address bar
+#, machine
+	Search engine	ម៉ាស៊ីនស្វែងរក
 #. text in langpick.rs
 #, machine
 	Search:	ស្វែងរក៖
@@ -5208,6 +5279,9 @@
 #. how much was sent to other peers
 #, machine
 	Sent	បានផ្ញើ
+#. item in the Categories tree in phonetorrent.rs
+#, machine
+	sent	បានផ្ញើ
 #. text in the Scheduler window
 #, machine
 	September	ខែកញ្ញា
@@ -5271,6 +5345,10 @@
 #. a country's name (where a download's server is)
 #, machine
 	Seychelles	សីស្ហែល
+#. text in phone.rs
+#. the phone's empty list, under "No downloads yet"
+#, machine
+	Share a link to Mister Download Manager from any app, or copy it and tap Add link.	ចែករំលែកតំណទៅ Mister Download Manager ពីកម្មវិធីណាមួយ ឬចម្លងវាហើយចុច បន្ថែមតំណ។
 #. text in a download's progress window
 #. sent divided by received
 #, machine
@@ -5607,10 +5685,6 @@
 #. tab title: the tool that limits the download speed
 #, machine
 	Speed Limiter	កម្មវិធីកំណត់ល្បឿន
-#. text in phone.rs
-#. the phone's Settings page: the speed limiter's settings
-#, machine
-	Speed limiter	កំណត់ល្បឿន
 #. window title in a dialog box
 #, machine
 	Speed Limiter settings	ការកំណត់កម្មវិធីកំណត់ល្បឿន
@@ -5869,6 +5943,14 @@
 #. a country's name (where a download's server is)
 #, machine
 	Syria	ស៊ីរី
+#. text in langpick.rs; text in phonesettings.rs
+#. the language list's first row: follow the system's language, whichever system it is
+#, machine
+	System default	លំនាំដើមប្រព័ន្ធ
+#. text in langpick.rs
+#. the language list's first row: follow the system's language (Windows', macOS', Linux's or Android's), named after it
+#, machine
+	System default ({language})	លំនាំដើមប្រព័ន្ធ ({language})
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -6331,6 +6413,10 @@
 #, machine
 	the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to MDM	គេហទំព័របានផ្ញើទំព័របណ្ដាញជំនួសឱ្យឯកសារ (ទំព័ររង់ចាំ, captcha ឬការចូល): បើកតំណក្នុងកម្មវិធីរុករករបស់អ្នក, បញ្ចប់នៅទីនោះ, ហើយការទាញយកនឹងត្រឡប់មក MDM វិញ
 #. text in the Download video window
+#. the Download video window: the site's page came cut short or the connection dropped while yt-dlp read it (asked twice already)
+#, machine
+	The site stopped sending the page partway through. Check the connection and look the page up again in a moment.	គេហទំព័របានបញ្ឈប់ការផ្ញើទំព័រពាក់កណ្ដាលផ្លូវ។ ពិនិត្យមើលការតភ្ជាប់ហើយស្វែងរកទំព័រម្ដងទៀតក្នុងពេលបន្តិចទៀត។
+#. text in the Download video window
 #. the Download video window: the site asked for a sign-in although the browser's extension passed the page's cookies
 #, machine
 	The site wants you signed in, even with your browser's cookies for this page. Sign in to it in your browser, then try again.	គេហទំព័រនេះចង់ឱ្យអ្នកចូល ទោះបីជាមានខូគីរបស់កម្មវិធីរុករករបស់អ្នកសម្រាប់ទំព័រនេះក៏ដោយ។ សូមចូលទៅក្នុងកម្មវិធីរុករករបស់អ្នក រួចព្យាយាមម្ដងទៀត។
@@ -6658,6 +6744,10 @@
 #. why a download failed: the site's bot check (Cloudflare) lets browsers through, not programs. Alt+click: the link clicked with the Alt key held, which leaves the download to the browser
 #, machine
 	this site lets only browsers through; Alt+click the link	គេហទំព័រនេះអនុញ្ញាតតែកម្មវិធីរុករកប៉ុណ្ណោះ។ Alt+ចុចតំណ។
+#. text in the Download video window
+#. the Download video window on a phone: the site lets only signed-in viewers have this video, and MDM for Android can't use a browser's sign-in yet
+#, machine
+	This site lets only signed-in viewers have this video, and MDM can't use your sign-in to it on a phone yet.	គេហទំព័រនេះអនុញ្ញាតឱ្យតែអ្នកមើលដែលបានចូលប្រើវីដេអូនេះប៉ុណ្ណោះ ហើយ MDM មិនទាន់អាចប្រើការចូលរបស់អ្នកទៅវានៅលើទូរស័ព្ទបានទេ។
 #. text in a download's progress window
 #, machine
 	This system has no dial-up connections to hang up	ប្រព័ន្ធនេះគ្មានការតភ្ជាប់តាមទូរសព្ទដើម្បីព្យួរទេ
@@ -6801,17 +6891,15 @@
 #. title of the separate window listing a torrent's files
 #, machine
 	Torrent files	ឯកសារ Torrent
-#. message or event log entry in the main window; text in phone.rs; window title in the Add torrent window
-#. the phone's Settings page: opens the torrents' settings
+#. message or event log entry in the main window; window title in the Add torrent window
 #, machine
 	Torrent settings	ការកំណត់ Torrent
 #. text in torrent downloads
 #. an error: Torrent settings ask for the proxy, and Options → Proxy / Socks has no SOCKS5 one
 #, machine
 	Torrent settings say to use the proxy, but Proxy / Socks has no SOCKS5 proxy	ការកំណត់ Torrent និយាយថាត្រូវប្រើប្រូកស៊ី ប៉ុន្តែប្រូកស៊ី / Socks គ្មានប្រូកស៊ី SOCKS5 ទេ។
-#. text in the download list (sizes, speeds, status); text in phone.rs
+#. text in the download list (sizes, speeds, status); text in phonesettings.rs
 #. category name: torrent downloads (BitTorrent)
-#. the phone's Settings page: the group of the torrents' settings
 #, machine
 	Torrents	តូរ៉ង់
 #. text in torrent downloads
@@ -7012,6 +7100,10 @@
 #. Link grabber button (IDM's): untick every link
 #, machine
 	Uncheck all	មិនធីកទាំងអស់
+#. text in phone.rs; text in phonekit.rs
+#. the phone's message's button that undoes what was just done
+#, machine
+	Undo	មិនធ្វើវិញ
 #. item in the Categories tree in the main window; text in remote.rs
 #. adjective: the downloads that are not complete yet
 #. remote control page (on a phone): tab: downloads not finished yet
@@ -7055,6 +7147,9 @@
 #. button (short): move the account up the list (accounts are asked in the list's order)
 #, machine
 	Up	ឡើង
+#. item in the Categories tree in phonetorrent.rs
+#, machine
+	up	ឡើង
 #. text in helpers.rs
 #. Helpers: MDM's own copy of a helper is the newest version
 #, machine
@@ -7071,6 +7166,10 @@
 #. button: download and install the new version, then restart
 #, machine
 	Update now	អាប់ដេតឥឡូវ
+#. text in phone.rs
+#. the phone's Settings → Browser: fetch the ad blocker's lists again now
+#, machine
+	Update the block lists	ធ្វើបច្ចុប្បន្នភាពបញ្ជីទប់ស្កាត់
 #. text in helpers.rs
 #. Helpers: the Update button's name for a screen reader; {name} = the helper (yt-dlp, ffmpeg, gallery-dl, Node.js)
 #. {name} = a file name (keep the braces as they are)
@@ -7249,8 +7348,7 @@
 #. a download's status while the finished file is checked against its checksum; {percent} how much is checked, e.g. "45%"
 #, machine
 	Verifying... ({percent})	កំពុងផ្ទៀងផ្ទាត់... ({percent})
-#. text in phone.rs
-#. the phone's Settings page, under About: the app's version, "Version 0.6.0"
+#. text in phonesettings.rs
 #. {version} = a version number (keep the braces as they are)
 #, machine
 	Version {version}	កំណែ {version}
@@ -7279,7 +7377,7 @@
 #. text in the Download video window
 #, machine
 	Video lookups use yt-dlp (about 23 MB, checked against its signature).	ការស្វែងរកវីដេអូប្រើ yt-dlp (ប្រហែល 23 MB ពិនិត្យប្រឆាំងនឹងហត្ថលេខារបស់វា)។
-#. text in playlistdlg.rs
+#. text in phonesettings.rs; text in playlistdlg.rs
 #. what a screen reader calls the list of a playlist's videos
 #, machine
 	Videos	វីដេអូ
@@ -7291,10 +7389,6 @@
 #. a country's name (where a download's server is)
 #, machine
 	Vietnam	វៀតណាម
-#. text in phone.rs
-#. the phone's Settings page: the group of how the app looks
-#, machine
-	View	ទិដ្ឋភាព
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -7345,6 +7439,11 @@
 #. {time} = a time of day (keep the braces as they are)
 #, machine
 	Waiting for the device. The code works for {time}.	កំពុងរង់ចាំឧបករណ៍។ លេខកូដនេះដំណើរការសម្រាប់ {time}។
+#. text in phonekit.rs
+#. a download's stage on the phone while it waits for its queue
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Waiting for the queue...	កំពុងរង់ចាំជួរ...
 #. message or event log entry in the main window
 #, machine
 	Waiting: the download limit is reached (Scheduler)	កំពុងរង់ចាំ៖ ដែនកំណត់ទាញយកត្រូវបានឈានដល់ (កម្មវិធីកំណត់ពេល)
@@ -7424,12 +7523,6 @@
 #. after ticking "Open magnet links and .torrent files with Mister Download Manager", when Windows' Default apps keeps another app; {apps}: their names. "MAGNET" as Windows' Default apps lists it
 #, machine
 	Windows still opens magnet links or .torrent files with {apps}, chosen in Windows' Default apps, where only you can change it. Settings opens there now: pick Mister Download Manager for MAGNET and .torrent.	Windows នៅតែបើកតំណ magnet ឬឯកសារ .torrent ជាមួយ {apps} ដែលបានជ្រើសរើសក្នុងកម្មវិធីលំនាំដើមរបស់ Windows។ មានតែអ្នកទេដែលអាចប្តូរវាបាន។ ការកំណត់បានបើកនៅទីនោះហើយ៖ ជ្រើសរើស Mister Download Manager សម្រាប់ MAGNET និង .torrent។
-#. text in langpick.rs
-#, machine
-	Windows' language	ភាសារបស់ Windows
-#. text in langpick.rs
-#, machine
-	Windows' language ({language})	ភាសារបស់ Windows ({language})
 #. text in the Scheduler window
 #. the Scheduler, under "Wake the computer to run this queue" (Windows): its power option "Allow wake timers" is off
 #, machine
@@ -7884,6 +7977,16 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 	{n} (auto)	{n} (ស្វ័យប្រវត្តិ)
+#. text in phonesettings.rs
+#. the phone's Settings, under Connection: how many connections a download opens, "8 connections"
+#. {n} = a number (keep the braces as they are)
+#, machine
+	{n} connections per download	ការតភ្ជាប់ {n} ក្នុងមួយការទាញយក
+#. text in phone.rs
+#. the phone's message after Pause all, with Undo
+#. {n} = a number (keep the braces as they are)
+#, machine
+	{n} download paused	ការទាញយក {n} បានផ្អាក
 #. text in zippreview.rs
 #. Zip preview, under the list: {n} files of the ZIP aren't listed because MDM can't take them out on their own: encrypted ones, ones packed in a way MDM can't unpack from the server, links, or names that would leave their folder; the whole archive still downloads
 #. {n} = a number (keep the braces as they are)
@@ -8062,10 +8165,6 @@
 #. {s} = seconds (keep the braces as they are)
 #, machine
 	{s} sec	{s} វិនាទី
-#. text in phone.rs
-#. the phone's Settings page, under Look: the theme's name, then that it is light or dark as the phone is
-#, machine
-	{theme} · follows the phone's light or dark	{theme} · តាមពន្លឺ ឬងងឹតរបស់ទូរសព្ទ
 #. text in a dialog box
 #. the title of another window of a kind while the first is open (several Download File Info windows, one per link): {title} the window's own title, {n} its number, "Download File Info (2)"
 #. {n} = a number (keep the braces as they are)
@@ -9536,6 +9635,9 @@ menu	Find Next (F3)	ស្វែងរកបន្ទាប់ (F3)
 #. right-click → Torrent, a choice with a check mark (with Download in order): each file's first and last pieces first, which a video player needs to start
 #, machine
 menu	First and last pieces first	ដុំដំបូង និងចុងក្រោយមុនគេ
+#. menu command in phonetorrent.rs
+#, machine
+menu	Force recheck	បង្ខំឱ្យពិនិត្យឡើងវិញ
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #. the trailing ... means it opens a window: keep it
@@ -9899,18 +10001,18 @@ toolbar	Options	ជម្រើស
 #. toolbar toggle button: shows or hides the preview pane (the selected download's picture and details)
 #, machine
 toolbar	Preview	មើលជាមុន
-#. toolbar button in the main window; toolbar button in phone.rs
+#. toolbar button in the main window; toolbar button in phone.rs; toolbar button in phonetorrent.rs
 #. verb: continue the selected downloads
 #, machine
 toolbar	Resume	បន្ត
-#. toolbar button in the main window; toolbar button in phone.rs
+#. toolbar button in the main window
 #. noun: the tool that starts and stops queues on time
 #, machine
 toolbar	Scheduler	កម្មវិធីកំណត់ពេល
 #. toolbar button in the main window; toolbar button in phone.rs
 #, machine
 toolbar	Start Queue	ចាប់ផ្ដើមជួរ
-#. toolbar button in the main window; toolbar button in phone.rs
+#. toolbar button in the main window; toolbar button in phone.rs; toolbar button in phonetorrent.rs
 #. verb: stop the selected downloads
 #, machine
 toolbar	Stop	បញ្ឈប់

@@ -106,6 +106,10 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 @plural	{n} download finished|{n} downloads finished	{n} డౌన్‌లోడ్ పూర్తయింది|{n} డౌన్‌లోడ్‌లు పూర్తయ్యాయి
+#. count in phonekit.rs
+#. {n} = a number (keep the braces as they are)
+#, machine
+@plural	{n} download paused|{n} downloads paused	{n} డౌన్‌లోడ్ పాజ్ చేయబడింది|{n} డౌన్‌లోడ్‌లు పాజ్ చేయబడ్డాయి
 #. count in preview.rs
 #. {n} = a number (keep the braces as they are)
 #, machine
@@ -119,8 +123,9 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 @plural	{n} entry was left out (a link, a name leading outside the folder, or a file in its way)|{n} entries were left out (links, names leading outside the folder, or files in their way)	{n} ఎంట్రీ వదిలివేయబడింది (ఒక లింక్, ఫోల్డర్ వెలుపలికి దారితీసే పేరు లేదా దాని మార్గంలో ఉన్న ఫైల్)|{n} ఎంట్రీలు వదిలివేయబడ్డాయి (లింక్‌లు, ఫోల్డర్ వెలుపలికి దారితీసే పేర్లు లేదా వాటి మార్గంలో ఉన్న ఫైల్‌లు)
-#. count in a dialog box
+#. count in a dialog box; count in phone.rs
 #. the summary of downloads added together; after "12 downloads finished": {n} of them failed
+#. the phone's summary card: how many downloads failed
 #. {n} = a number (keep the braces as they are)
 #, machine
 @plural	{n} failed|{n} failed	{n} విఫలమైంది|{n} విఫలమయ్యాయి
@@ -429,7 +434,11 @@
 #. why the thumbnail-as-cover checkbox is greyed in Download video: the choice is the site's sound in a WebM file, which can't hold a picture
 #, machine
 	A WebM file can't hold a cover: choose M4A, MP3, Opus or FLAC	WebM ఫైల్‌లో కవర్‌ను ఉంచలేరు: M4A, MP3, Opus లేదా FLAC ఎంచుకోండి
-#. window title in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phone.rs
+#. text in phonesettings.rs
+#. the phone's Settings: the page of the app's version, its policy and its links
+#, machine
+	About	గురించి
+#. window title in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	About Mister Download Manager	Mister Download Manager గురించి
 #. text in whereis.rs
@@ -659,10 +668,6 @@
 #. message or event log entry in the main window; text in standard windows
 #, machine
 	All files	అన్ని ఫైల్‌లు
-#. text in phone.rs
-#. the phone's Settings page: opens the whole Options window
-#, machine
-	All options	అన్ని ఎంపికలు
 #. text in helpers.rs
 #, machine
 	All set: on a page with a video, use Tasks → Download video from a page.	అన్నీ సిద్ధంగా ఉన్నాయి: వీడియో ఉన్న పేజీలో, టాస్క్‌లు → పేజీ నుండి వీడియోను డౌన్‌లోడ్ చేయిని ఉపయోగించండి.
@@ -840,7 +845,7 @@
 #. Options page title: extracting downloaded archives, and Link grabber
 #, machine
 	Archives and Link grabber	ఆర్కైవ్‌లు మరియు లింక్ గ్రాబర్‌
-#. text in a dialog box
+#. text in a dialog box; text in phonekit.rs
 #. {name} = a file name (keep the braces as they are)
 #, machine
 	Are you sure you want to delete "{name}" from Mister Download Manager list of downloads?	Mister Download Manager డౌన్‌లోడ్‌ల జాబితా నుండి "{name}"ని తొలగించాలనుకుంటున్నారా?
@@ -935,7 +940,7 @@
 #. a country's name (where a download's server is)
 #, machine
 	Azerbaijan	అజర్‌బైజాన్
-#. text in phone.rs; button in setup.rs
+#. text in phone.rs; text in phonekit.rs; button in setup.rs
 #. button of the first start's setup window: the step before
 #, machine
 	Back	వెనుకకు
@@ -990,6 +995,10 @@
 #. button in the Click'n'Load window: refuse this site's links (remembered)
 #, machine
 	Block	బ్లాక్ చేయండి
+#. text in phone.rs
+#. the phone's Settings → Browser: the browser's ad blocker, on or off
+#, machine
+	Block ads	ప్రకటనలను బ్లాక్ చేయండి
 #. text in the Add torrent window
 #. Torrent settings: the address of an IP blocklist (empty: none)
 #, machine
@@ -1036,7 +1045,7 @@
 #. the trailing ... means it opens a window: keep it
 #, machine
 	Browse...	బ్రౌజ్ చేయండి...
-#. text in the Options window; text in phone.rs
+#. text in the Options window; text in phone.rs; text in phonesettings.rs
 #. Site rules: column title: "Yes" when the rule asks the way a browser connects from the first request
 #. the phone's bottom bar: the page of the app's own web browser
 #, machine
@@ -1101,7 +1110,7 @@
 #. a country's name (where a download's server is)
 #, machine
 	Canada	కెనడా
-#. button in the Batch download window; button in categories.rs; text in the Checksum window; button in a dialog box; text in a dialog box; button in extracting archives (a download's log, the Archive password window); button in the Find window; button in gallerydlg.rs; text in the Link grabber window; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in langpick.rs; button in the Options window; button in a download's progress window; text in a download's progress window; text in remote.rs; button in the Scheduler window; button in softgl.rs; button in the Add torrent window; button in traypanel.rs; text in the Download video window; text in zippreview.rs
+#. button in the Batch download window; button in categories.rs; text in the Checksum window; button in a dialog box; text in a dialog box; button in extracting archives (a download's log, the Archive password window); button in the Find window; button in gallerydlg.rs; text in the Link grabber window; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in langpick.rs; button in the Options window; text in phonekit.rs; button in a download's progress window; text in a download's progress window; text in remote.rs; button in the Scheduler window; button in softgl.rs; button in the Add torrent window; button in traypanel.rs; text in the Download video window; text in zippreview.rs
 #. button: stop downloading the update
 #, machine
 	Cancel	రద్దు చేయి
@@ -1318,10 +1327,14 @@
 #. a country's name (where a download's server is)
 #, machine
 	Christmas Island	క్రిస్మస్ దీవి
-#. button in the download list; button in the Options window
+#. button in the download list; button in the Options window; text in phonekit.rs
 #. verb: clears this filter
 #, machine
 	Clear	క్లియర్ చేయి
+#. text in phone.rs
+#. the phone's Settings → Browser: delete the browser's cookies, history and cache
+#, machine
+	Clear browsing data	బ్రౌజింగ్ డేటాను క్లియర్ చేయండి
 #. message or event log entry in the main window; window title in cnl.rs
 #. title of the notice when Click'n'Load couldn't start
 #. window title: a web page used Click'n'Load (a link site's button that sends its links to this program)
@@ -1347,7 +1360,7 @@
 #. text in the Options window
 #, machine
 	Clock:	గడియారం:
-#. text in archtest.rs; text in the Checksum window; text in the main window (menus, toolbar, Categories pane); button in crashui.rs; button in a dialog box; button in extension.rs; button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in helpers.rs; button in the download list; button in the Options window; text in phone.rs; button in rssdlg.rs; button in setup.rs; button in torrentfiles.rs; text in traypanel.rs; text in standard windows
+#. text in archtest.rs; text in the Checksum window; text in the main window (menus, toolbar, Categories pane); button in crashui.rs; button in a dialog box; button in extension.rs; button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in helpers.rs; button in the download list; button in the Options window; text in phone.rs; text in phonekit.rs; button in rssdlg.rs; button in setup.rs; button in torrentfiles.rs; text in traypanel.rs; text in standard windows
 #. both verbs: Verify = check the file now; Close = close the window
 #. tooltip of the × that closes the Categories pane
 #. verb: closes this window
@@ -1429,11 +1442,11 @@
 #. text in extension.rs
 #, machine
 	Connected: downloads from your browser now come here.	కనెక్ట్ చేయబడింది: మీ బ్రౌజర్ నుండి డౌన్‌లోడ్‌లు ఇప్పుడు ఇక్కడికి వస్తాయి.
-#. text in a download's progress window
+#. text in phonekit.rs; text in a download's progress window
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Connecting...	కనెక్ట్ చేస్తోంది...
-#. text in the Options window
+#. text in the Options window; text in phonesettings.rs
 #. tab title: connection settings
 #, machine
 	Connection	కనెక్షన్
@@ -1461,8 +1474,7 @@
 #. page title in the Options window
 #, machine
 	Connections and Limits	కనెక్షన్‌లు మరియు పరిమితులు
-#. text in phone.rs
-#. the phone's Settings page: how many connections a download opens
+#. text in phonekit.rs
 #, machine
 	Connections per download	డౌన్‌లోడ్‌కు కనెక్షన్‌లు
 #. text in the Options window
@@ -1608,6 +1620,10 @@
 #. a download's status, whole (the Status cell's tip): its archive's test found it damaged; "Redownload" is the right-click command
 #, machine
 	Damaged: its archive test found errors. Right-click → Redownload downloads it again	దెబ్బతిన్నది: దాని ఆర్కైవ్ పరీక్షలో లోపాలు కనుగొనబడ్డాయి. కుడి-క్లిక్ → మళ్ళీ డౌన్‌లోడ్ చేయండి
+#. text in phonesettings.rs
+#. the phone's Settings → Look: the dark theme
+#, machine
+	Dark	ముదురు
 #. text in the Options window
 #, machine
 	Date order:	తేదీ క్రమం:
@@ -1642,7 +1658,7 @@
 #. text in the Options window
 #, machine
 	Default max. conn. number	డిఫాల్ట్ గరిష్ఠ కనెక్షన్‌ల సంఖ్య
-#. text in the main window's messages (deleting downloads' files); button in a dialog box; button in the Options window; button in rssdlg.rs; text in torrent downloads
+#. text in the main window's messages (deleting downloads' files); button in a dialog box; button in the Options window; text in phonekit.rs; button in rssdlg.rs; text in torrent downloads
 #. button: deletes the category
 #. verb: delete the item
 #, machine
@@ -1772,10 +1788,16 @@
 #. button: close the window (the device is paired)
 #, machine
 	Done	పూర్తయింది
+#. item in the Categories tree in phonetorrent.rs
+#, machine
+	done	పూర్తయింది
 #. button in the Options window
 #. button (short): move the account down the list
 #, machine
 	Down	కిందకు
+#. item in the Categories tree in phonetorrent.rs
+#, machine
+	down	డౌన్
 #. button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in softgl.rs
 #, machine
 	Download	డౌన్‌లోడ్
@@ -1947,7 +1969,7 @@
 #. Helpers: a newer version of a helper is being downloaded; {percent} = how far, a number
 #, machine
 	Downloading the update... {percent}%	నవీకరణను డౌన్‌లోడ్ చేస్తోంది... {percent}%
-#. text in the download list; text in the Options window; text in phone.rs
+#. text in the download list; text in the Options window; text in phone.rs; text in phonesettings.rs
 #. tab title: download settings
 #, machine
 	Downloads	డౌన్‌లోడ్‌లు
@@ -2353,7 +2375,7 @@
 #. the trailing ... means it opens a window: keep it
 #, machine
 	Files...	ఫైల్‌లు...
-#. button in the Find window; text in phone.rs
+#. button in the Find window; text in phone.rs; text in phonesettings.rs
 #. verb: button that starts the search
 #, machine
 	Find	కనుగొను
@@ -2398,11 +2420,16 @@
 #. label in the preview pane: when the download finished
 #, machine
 	Finished:	పూర్తయింది:
-#. text in a download's progress window
+#. text in phonekit.rs; text in a download's progress window
+#. a download's stage on the phone after its last byte (checks, moving the file)
 #. a download's status: every byte is in, the file is being written out and given its name
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Finishing...	ముగిస్తోంది...
+#. text in the download list (sizes, speeds, status)
+#. a video download's status once every byte is in, during the video tool's last steps
+#, machine
+	Finishing…	ముగిస్తోంది…
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -2424,6 +2451,10 @@
 #. Options → Archives → Link grabber, one line with two boxes: an FTP folder or a web server's folder listing ("Index of") given to Link grabber is read with its subfolders: {depth} is a number box (how many levels of subfolders, 3 at first; 0 is the folder's own files only), {types} a text box (file types such as ISO ZIP; empty for every type)
 #, machine
 	Folders: {depth} levels deep, types: {types}	ఫోల్డర్‌లు: {depth} స్థాయిల లోతు, రకాలు: {types}
+#. text in phonesettings.rs
+#. the phone's Settings → Look: the theme that is light or dark as the phone is
+#, machine
+	Follow the phone	ఫోన్ సెట్టింగ్‌లను అనుసరించండి
 #. message or event log entry in the main window
 #. the kind of file View → Font → Choose a font file lists: TrueType and OpenType font files
 #, machine
@@ -2553,6 +2584,10 @@
 #. in Download video after "Only a part": {from} and {to} are boxes where times are typed (1:30, 1:02:03), drawn where they stand in the translation
 #, machine
 	from {from} to {to}	{from} నుండి {to} వరకు
+#. text in phonesettings.rs
+#. the phone's number dialogs: the numbers it takes, "1 to 32"
+#, machine
+	From {low} to {high}	{low} నుండి {high} వరకు
 #. text in the Batch download window
 #, machine
 	From:	నుండి:
@@ -2593,7 +2628,7 @@
 #. a country's name (where a download's server is)
 #, machine
 	Gambia	గాంబియా
-#. message or event log entry in the main window; text in the download list (sizes, speeds, status); text in the Options window; text in a download's progress window
+#. message or event log entry in the main window; text in the download list (sizes, speeds, status); text in the Options window; text in phonesettings.rs; text in a download's progress window
 #. category name: files of no particular kind
 #. tab title: general settings
 #. tab title: general information
@@ -2619,6 +2654,20 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 	Getting the file list from peers...  {n} s	పీర్‌ల నుండి ఫైల్ జాబితాను పొందుతోంది... {n} సె
+#. text in phonekit.rs
+#. a download's stage on the phone while a video page is read
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Getting the video...	వీడియోను పొందుతోంది...
+#. text in the download list (sizes, speeds, status)
+#. a video download's status while the video tool reads its page, before any byte comes
+#, machine
+	Getting the video…	వీడియోను పొందుతోంది…
+#. text in phonekit.rs
+#. a download's stage on the phone while a magnet link's torrent is asked of its peers
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Getting torrent info...	టొరెంట్ సమాచారాన్ని పొందుతోంది...
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -2692,6 +2741,9 @@
 #. checkbox in a download's progress window; checkbox in the Scheduler window
 #, machine
 	Hang up modem when done	పూర్తయినప్పుడు మోడెమ్‌ను డిస్‌కనెక్ట్ చేయి
+#. item in the Categories tree in phonetorrent.rs
+#, machine
+	hash	హాష్
 #. text in extracting archives (a download's log, the Archive password window)
 #. in a download's log: HatchZip (a program's name) extracted the archive in place, removing it as it went
 #, machine
@@ -2708,7 +2760,7 @@
 #. a country's name (where a download's server is)
 #, machine
 	Heard Island and McDonald Islands	హెర్డ్ ఐలాండ్ మరియు మెక్‌డొనాల్డ్ ఐలాండ్స్
-#. button in the Options window; text in phone.rs
+#. button in the Options window
 #. noun: button that opens the help
 #, machine
 	Help	సహాయం
@@ -2752,7 +2804,8 @@
 #. text in the Options window
 #, machine
 	Hold Alt while clicking a link to let the browser download it instead of Mister Download Manager.	Mister Download Managerకి బదులుగా బ్రౌజర్ లింక్‌ను డౌన్‌లోడ్ చేయడానికి, లింక్‌ను క్లిక్ చేస్తున్నప్పుడు Alt కీని నొక్కి ఉంచండి.
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phone.rs
+#. the phone's Settings → Browser: the page a new tab opens
 #, machine
 	Home page	హోమ్ పేజీ
 #. text in countries.rs
@@ -2911,6 +2964,15 @@
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Installing the update...	అప్‌డేట్‌ను ఇన్‌స్టాల్ చేస్తోంది...
+#. text in phonekit.rs
+#. a download's stage on the phone while the video tools are installed for its first video
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Installing the video tools...	వీడియో సాధనాలను ఇన్‌స్టాల్ చేస్తోంది...
+#. text in the download list (sizes, speeds, status)
+#. status while MDM downloads and checks the video tool (yt-dlp), once, on its first use
+#, machine
+	Installing the video tool…	వీడియో సాధనాన్ని ఇన్‌స్టాల్ చేస్తోంది…
 #. text in the Options window
 #. Options → Archives: where extracted files go
 #, machine
@@ -3147,7 +3209,7 @@
 #. a country's name (where a download's server is)
 #, machine
 	Kyrgyzstan	కిర్గిజిస్తాన్
-#. text in langpick.rs; text in phone.rs; text in setup.rs
+#. text in langpick.rs; text in phonekit.rs; text in phonesettings.rs; text in setup.rs
 #. window title (the interface language)
 #, machine
 	Language	భాష
@@ -3221,6 +3283,10 @@
 #. a country's name (where a download's server is)
 #, machine
 	Liechtenstein	లిచెన్‌స్టీన్
+#. text in phonesettings.rs
+#. the phone's Settings → Look: the light theme
+#, machine
+	Light	లేత
 #. checkbox in a dialog box
 #, machine
 	Limit all downloads together to	అన్ని డౌన్‌లోడ్‌లను కలిపి దీనికి పరిమితం చేయండి
@@ -3310,8 +3376,7 @@
 #. noun: the user name and password section
 #, machine
 	Login	లాగిన్
-#. text in phone.rs
-#. the phone's Settings page: the theme
+#. text in phonesettings.rs
 #, machine
 	Look	రూపం
 #. checkbox in the Options window
@@ -3586,8 +3651,9 @@
 #. the list's Status column while a video's picture and sound are joined into one file (ffmpeg); {percent} how far, e.g. "45%". One short word: the column is narrow
 #, machine
 	Merging {percent}	విలీనం చేస్తోంది {percent}
-#. text in the download list (sizes, speeds, status)
+#. text in the download list (sizes, speeds, status); text in phonekit.rs
 #. a video's status while its picture and sound are joined into one file (ffmpeg)
+#. a download's stage on the phone while a video's sound and picture are joined
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Merging...	విలీనం చేస్తోంది...
@@ -3595,6 +3661,10 @@
 #. a video's status while its picture and sound are joined into one file (ffmpeg); {percent} how far, e.g. "45%"
 #, machine
 	Merging... ({percent})	విలీనం చేస్తోంది... ({percent})
+#. text in the download list (sizes, speeds, status)
+#. a video download's status while its picture and sound are joined into one file
+#, machine
+	Merging…	విలీనం చేస్తోంది…
 #. text in softgl.rs
 #. the software renderer's window: the download or its check failed; {reason} = why, a sentence's part
 #, machine
@@ -4016,7 +4086,7 @@
 #. title in the empty download list, when the column filters hide every download
 #, machine
 	No downloads match the filters	ఫిల్టర్‌లకు సరిపోలే డౌన్‌లోడ్‌లు లేవు
-#. message or event log entry in the main window
+#. message or event log entry in the main window; text in phone.rs
 #. title in the empty download list when there are no downloads at all
 #, machine
 	No downloads yet	ఇంకా డౌన్‌లోడ్‌లు లేవు
@@ -4114,6 +4184,9 @@
 #. message or event log entry in the main window
 #, machine
 	No web addresses were found in {file}.	{file}లో వెబ్ చిరునామాలు కనుగొనబడలేదు.
+#. item in the Categories tree in phonetorrent.rs
+#, machine
+	no-trackers	ట్రాకర్లు లేవు
 #. text in helpers.rs
 #. helper name and what it does (Node.js and YouTube are names)
 #, machine
@@ -4238,6 +4311,10 @@
 #. message or event log entry in the main window
 #, machine
 	Nothing to download in {item}: drop links, a .torrent file, or a list of addresses (.txt, .ef2).	{item}లో డౌన్‌లోడ్ చేయడానికి ఏమీ లేదు: లింక్‌లు, .torrent ఫైల్ లేదా చిరునామాల జాబితాను (.txt, .ef2) ఇక్కడ వదలండి.
+#. text in phonesettings.rs
+#. the phone's Settings: the page of the notifications' settings
+#, machine
+	Notifications	నోటిఫికేషన్‌లు
 #. text in the Scheduler window
 #, machine
 	November	నవంబర్
@@ -4287,7 +4364,7 @@
 #. Link grabber, a link's status: the server hasn't the file; {status} is the HTTP code (404)
 #, machine
 	Offline ({status})	ఆఫ్‌లైన్ ({status})
-#. button in the Batch download window; button in categories.rs; text in the Checksum window; button in a dialog box; text in a dialog box; text in extracting archives (a download's log, the Archive password window); text in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in langpick.rs; button in the Options window; button in a download's Properties window; button in the Scheduler window; button in softgl.rs; button in the Add torrent window; text in zippreview.rs
+#. button in the Batch download window; button in categories.rs; text in the Checksum window; button in a dialog box; text in a dialog box; text in extracting archives (a download's log, the Archive password window); text in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in langpick.rs; button in the Options window; text in phonekit.rs; button in a download's Properties window; button in the Scheduler window; button in softgl.rs; button in the Add torrent window; text in zippreview.rs
 #, machine
 	OK	సరే
 #. text in countries.rs
@@ -4451,7 +4528,7 @@
 #. the trailing ... means it opens a window: keep it
 #, machine
 	Open with...	దీనితో తెరువు...
-#. message or event log entry in the main window; text in phone.rs; text in the tray icon's menu
+#. message or event log entry in the main window; text in the tray icon's menu
 #. plural noun: opens the Options window (settings)
 #, machine
 	Options	ఎంపికలు
@@ -4612,6 +4689,9 @@
 #. tab title: the other computers sharing the torrent
 #, machine
 	Peers	పీర్‌లు
+#. item in the Categories tree in phonetorrent.rs
+#, machine
+	peers	పీర్‌లు
 #. text in the Add torrent window
 #. a magnet link's lookup, after 30 seconds: peers are known but none answered
 #, machine
@@ -4681,15 +4761,13 @@
 #, machine
 	Press keys...	కీలను నొక్కండి...
 #. button in a dialog box; text in a dialog box
-#. verb: Download File Info's button; for a ZIP, it lists the files inside it to pick those to download (#1775)
 #, machine
 	Preview	ముందుగా చూడండి
 #. text in a dialog box
 #. tooltip of the greyed Preview button in Download File Info
 #, machine
 	Preview isn't available yet	ప్రివ్యూ ఇంకా అందుబాటులో లేదు
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phone.rs
-#. About's link: the website's privacy policy (what MDM sends and keeps)
+#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Privacy policy	గోప్యతా విధానం
 #. message or event log entry in the main window
@@ -4926,6 +5004,7 @@
 #, machine
 	Rename	పేరు మార్చు
 #. text in a dialog box
+#. a button on the phone's Add a link sheet: renames the file to download
 #, machine
 	Rename the file	ఫైల్‌ను పేరు మార్చండి
 #. text in the Batch download window
@@ -4976,6 +5055,11 @@
 #. button: check for updates again
 #, machine
 	Retry	మళ్లీ ప్రయత్నించండి
+#. text in phone.rs
+#. a failed download's own button in the phone's list; {name} its file's name
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	Retry {name}	{name}ని మళ్లీ ప్రయత్నించండి
 #. text in a download's progress window
 #. a connection's state: it failed and tries again, with the reason
 #. {error} = an error message (keep the braces as they are)
@@ -5071,10 +5155,9 @@
 #. {category} = a category name such as "Music" (keep the braces as they are)
 #, machine
 	Save every download in "{category}" category's folder	ప్రతి డౌన్‌లోడ్‌ను "{category}" వర్గం యొక్క ఫోల్డర్‌లో సేవ్ చేయండి
-#. text in a dialog box; text in gallerydlg.rs; text in the Options window; text in phone.rs; text in the Add torrent window; text in the Download video window
+#. text in a dialog box; text in gallerydlg.rs; text in the Options window; text in the Add torrent window; text in the Download video window
 #. the phone's Add a link sheet: where the file is saved
 #. tab title: where downloads are saved
-#. the phone's Settings page: the folder downloads are saved to
 #, machine
 	Save to	సేవ్ చేసే స్థలం
 #. group box title in the Options window
@@ -5116,6 +5199,10 @@
 #. text in phone.rs
 #, machine
 	Search downloads	డౌన్‌లోడ్‌లను శోధించండి
+#. text in phone.rs
+#. the phone's Settings → Browser: the site that searches what is typed in the address bar
+#, machine
+	Search engine	శోధన ఇంజిన్
 #. text in langpick.rs
 #, machine
 	Search:	శోధన:
@@ -5213,6 +5300,9 @@
 #. how much was sent to other peers
 #, machine
 	Sent	పంపినవి
+#. item in the Categories tree in phonetorrent.rs
+#, machine
+	sent	పంపబడింది
 #. text in the Scheduler window
 #, machine
 	September	సెప్టెంబర్
@@ -5276,6 +5366,10 @@
 #. a country's name (where a download's server is)
 #, machine
 	Seychelles	సీషెల్స్
+#. text in phone.rs
+#. the phone's empty list, under "No downloads yet"
+#, machine
+	Share a link to Mister Download Manager from any app, or copy it and tap Add link.	ఏదైనా యాప్ నుండి Mister Download Managerకి లింక్‌ను షేర్ చేయండి లేదా దాన్ని కాపీ చేసి లింక్‌ను జోడించు నొక్కండి.
 #. text in a download's progress window
 #. sent divided by received
 #, machine
@@ -5612,10 +5706,6 @@
 #. tab title: the tool that limits the download speed
 #, machine
 	Speed Limiter	స్పీడ్ లిమిటర్
-#. text in phone.rs
-#. the phone's Settings page: the speed limiter's settings
-#, machine
-	Speed limiter	వేగ పరిమితి
 #. window title in a dialog box
 #, machine
 	Speed Limiter settings	స్పీడ్ లిమిటర్ సెట్టింగ్‌లు
@@ -5874,6 +5964,14 @@
 #. a country's name (where a download's server is)
 #, machine
 	Syria	సిరియా
+#. text in langpick.rs; text in phonesettings.rs
+#. the language list's first row: follow the system's language, whichever system it is
+#, machine
+	System default	సిస్టమ్ డిఫాల్ట్
+#. text in langpick.rs
+#. the language list's first row: follow the system's language (Windows', macOS', Linux's or Android's), named after it
+#, machine
+	System default ({language})	సిస్టమ్ డిఫాల్ట్ ({language})
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -6336,6 +6434,10 @@
 #, machine
 	the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to MDM	సైట్ ఫైల్‌కు బదులుగా వెబ్ పేజీని పంపింది (వేచి ఉండే పేజీ, క్యాప్చా లేదా సైన్-ఇన్): మీ బ్రౌజర్‌లో లింక్‌ను తెరవండి, అక్కడ పూర్తి చేయండి, మరియు డౌన్‌లోడ్ MDMకి తిరిగి వస్తుంది
 #. text in the Download video window
+#. the Download video window: the site's page came cut short or the connection dropped while yt-dlp read it (asked twice already)
+#, machine
+	The site stopped sending the page partway through. Check the connection and look the page up again in a moment.	సైట్ పేజీని మధ్యలో పంపడం ఆపివేసింది. కనెక్షన్‌ను తనిఖీ చేయండి మరియు కొద్దిసేపటి తర్వాత పేజీని మళ్లీ చూడండి.
+#. text in the Download video window
 #. the Download video window: the site asked for a sign-in although the browser's extension passed the page's cookies
 #, machine
 	The site wants you signed in, even with your browser's cookies for this page. Sign in to it in your browser, then try again.	ఈ పేజీ కోసం మీ బ్రౌజర్ కుకీలతో కూడా, సైట్ మీరు సైన్ ఇన్ చేయాలని కోరుతోంది. మీ బ్రౌజర్‌లో సైన్ ఇన్ చేసి, మళ్లీ ప్రయత్నించండి.
@@ -6663,6 +6765,10 @@
 #. why a download failed: the site's bot check (Cloudflare) lets browsers through, not programs. Alt+click: the link clicked with the Alt key held, which leaves the download to the browser
 #, machine
 	this site lets only browsers through; Alt+click the link	ఈ సైట్ బ్రౌజర్‌లను మాత్రమే అనుమతిస్తుంది; లింక్‌ను Alt+క్లిక్ చేయండి
+#. text in the Download video window
+#. the Download video window on a phone: the site lets only signed-in viewers have this video, and MDM for Android can't use a browser's sign-in yet
+#, machine
+	This site lets only signed-in viewers have this video, and MDM can't use your sign-in to it on a phone yet.	ఈ సైట్‌లో సైన్ ఇన్ చేసిన వీక్షకులు మాత్రమే ఈ వీడియోను చూడగలరు. ఫోన్‌లో మీ సైన్-ఇన్‌ను MDM ఇంకా ఉపయోగించలేదు.
 #. text in a download's progress window
 #, machine
 	This system has no dial-up connections to hang up	ఈ సిస్టమ్‌లో హ్యాంగ్ అప్ చేయడానికి డయల్-అప్ కనెక్షన్‌లు లేవు
@@ -6806,17 +6912,15 @@
 #. title of the separate window listing a torrent's files
 #, machine
 	Torrent files	టోరెంట్ ఫైల్‌లు
-#. message or event log entry in the main window; text in phone.rs; window title in the Add torrent window
-#. the phone's Settings page: opens the torrents' settings
+#. message or event log entry in the main window; window title in the Add torrent window
 #, machine
 	Torrent settings	టోరెంట్ సెట్టింగ్‌లు
 #. text in torrent downloads
 #. an error: Torrent settings ask for the proxy, and Options → Proxy / Socks has no SOCKS5 one
 #, machine
 	Torrent settings say to use the proxy, but Proxy / Socks has no SOCKS5 proxy	టొరెంట్ సెట్టింగ్‌లు ప్రాక్సీని ఉపయోగించమని చెబుతున్నాయి, కానీ ప్రాక్సీ / సాక్స్‌లో SOCKS5 ప్రాక్సీ లేదు
-#. text in the download list (sizes, speeds, status); text in phone.rs
+#. text in the download list (sizes, speeds, status); text in phonesettings.rs
 #. category name: torrent downloads (BitTorrent)
-#. the phone's Settings page: the group of the torrents' settings
 #, machine
 	Torrents	టోరెంట్‌లు
 #. text in torrent downloads
@@ -7017,6 +7121,10 @@
 #. Link grabber button (IDM's): untick every link
 #, machine
 	Uncheck all	అన్నింటినీ ఎంపిక తీసివేయి
+#. text in phone.rs; text in phonekit.rs
+#. the phone's message's button that undoes what was just done
+#, machine
+	Undo	రద్దు చేయి
 #. item in the Categories tree in the main window; text in remote.rs
 #. adjective: the downloads that are not complete yet
 #. remote control page (on a phone): tab: downloads not finished yet
@@ -7060,6 +7168,9 @@
 #. button (short): move the account up the list (accounts are asked in the list's order)
 #, machine
 	Up	పైకి
+#. item in the Categories tree in phonetorrent.rs
+#, machine
+	up	అప్
 #. text in helpers.rs
 #. Helpers: MDM's own copy of a helper is the newest version
 #, machine
@@ -7076,6 +7187,10 @@
 #. button: download and install the new version, then restart
 #, machine
 	Update now	ఇప్పుడే అప్‌డేట్ చేయండి
+#. text in phone.rs
+#. the phone's Settings → Browser: fetch the ad blocker's lists again now
+#, machine
+	Update the block lists	బ్లాక్ జాబితాలను నవీకరించండి
 #. text in helpers.rs
 #. Helpers: the Update button's name for a screen reader; {name} = the helper (yt-dlp, ffmpeg, gallery-dl, Node.js)
 #. {name} = a file name (keep the braces as they are)
@@ -7262,8 +7377,7 @@
 #. a download's status while the finished file is checked against its checksum; {percent} how much is checked, e.g. "45%"
 #, machine
 	Verifying... ({percent})	ధృవీకరిస్తోంది... ({percent})
-#. text in phone.rs
-#. the phone's Settings page, under About: the app's version, "Version 0.6.0"
+#. text in phonesettings.rs
 #. {version} = a version number (keep the braces as they are)
 #, machine
 	Version {version}	వెర్షన్ {version}
@@ -7292,7 +7406,7 @@
 #. text in the Download video window
 #, machine
 	Video lookups use yt-dlp (about 23 MB, checked against its signature).	వీడియో లుకప్‌లు yt-dlpని ఉపయోగిస్తాయి (సుమారు 23 MB, దాని సంతకంతో తనిఖీ చేయబడింది).
-#. text in playlistdlg.rs
+#. text in phonesettings.rs; text in playlistdlg.rs
 #. what a screen reader calls the list of a playlist's videos
 #, machine
 	Videos	వీడియోలు
@@ -7304,10 +7418,6 @@
 #. a country's name (where a download's server is)
 #, machine
 	Vietnam	వియత్నాం
-#. text in phone.rs
-#. the phone's Settings page: the group of how the app looks
-#, machine
-	View	వీక్షణ
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -7358,6 +7468,11 @@
 #. {time} = a time of day (keep the braces as they are)
 #, machine
 	Waiting for the device. The code works for {time}.	పరికరం కోసం వేచి ఉంది. కోడ్ {time} వరకు పని చేస్తుంది.
+#. text in phonekit.rs
+#. a download's stage on the phone while it waits for its queue
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Waiting for the queue...	క్యూ కోసం వేచి ఉంది...
 #. message or event log entry in the main window
 #, machine
 	Waiting: the download limit is reached (Scheduler)	వేచి ఉంది: డౌన్‌లోడ్ పరిమితికి చేరుకుంది (షెడ్యూలర్)
@@ -7437,12 +7552,6 @@
 #. after ticking "Open magnet links and .torrent files with Mister Download Manager", when Windows' Default apps keeps another app; {apps}: their names. "MAGNET" as Windows' Default apps lists it
 #, machine
 	Windows still opens magnet links or .torrent files with {apps}, chosen in Windows' Default apps, where only you can change it. Settings opens there now: pick Mister Download Manager for MAGNET and .torrent.	Windows ఇప్పటికీ magnet లింక్‌లు లేదా .torrent ఫైల్‌లను {apps} తో తెరుస్తుంది, Windows యొక్క డిఫాల్ట్ యాప్‌లలో ఎంచుకోబడింది, అక్కడ మీరు మాత్రమే మార్చగలరు. సెట్టింగ్‌లు ఇప్పుడు అక్కడ తెరుచుకుంటాయి: MAGNET మరియు .torrent కోసం Mister Download Manager ను ఎంచుకోండి.
-#. text in langpick.rs
-#, machine
-	Windows' language	Windows భాష
-#. text in langpick.rs
-#, machine
-	Windows' language ({language})	Windows భాష ({language})
 #. text in the Scheduler window
 #. the Scheduler, under "Wake the computer to run this queue" (Windows): its power option "Allow wake timers" is off
 #, machine
@@ -7897,6 +8006,16 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 	{n} (auto)	{n} (స్వయంచాలకంగా)
+#. text in phonesettings.rs
+#. the phone's Settings, under Connection: how many connections a download opens, "8 connections"
+#. {n} = a number (keep the braces as they are)
+#, machine
+	{n} connections per download	ప్రతి డౌన్‌లోడ్‌కు {n} కనెక్షన్‌లు
+#. text in phone.rs
+#. the phone's message after Pause all, with Undo
+#. {n} = a number (keep the braces as they are)
+#, machine
+	{n} download paused	{n} డౌన్‌లోడ్ పాజ్ చేయబడింది
 #. text in zippreview.rs
 #. Zip preview, under the list: {n} files of the ZIP aren't listed because MDM can't take them out on their own: encrypted ones, ones packed in a way MDM can't unpack from the server, links, or names that would leave their folder; the whole archive still downloads
 #. {n} = a number (keep the braces as they are)
@@ -8075,10 +8194,6 @@
 #. {s} = seconds (keep the braces as they are)
 #, machine
 	{s} sec	{s} సెక
-#. text in phone.rs
-#. the phone's Settings page, under Look: the theme's name, then that it is light or dark as the phone is
-#, machine
-	{theme} · follows the phone's light or dark	{theme} · ఫోన్ లైట్ లేదా డార్క్ మోడ్‌ను అనుసరిస్తుంది
 #. text in a dialog box
 #. the title of another window of a kind while the first is open (several Download File Info windows, one per link): {title} the window's own title, {n} its number, "Download File Info (2)"
 #. {n} = a number (keep the braces as they are)
@@ -9558,6 +9673,9 @@ menu	Find Next (F3)	తదుపరి కనుగొనండి (F3)
 #. right-click → Torrent, a choice with a check mark (with Download in order): each file's first and last pieces first, which a video player needs to start
 #, machine
 menu	First and last pieces first	మొదటి మరియు చివరి భాగాలు ముందు
+#. menu command in phonetorrent.rs
+#, machine
+menu	Force recheck	మళ్లీ తనిఖీ చేయమని బలవంతం చేయి
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #. the trailing ... means it opens a window: keep it
@@ -9921,18 +10039,18 @@ toolbar	Options	ఎంపికలు
 #. toolbar toggle button: shows or hides the preview pane (the selected download's picture and details)
 #, machine
 toolbar	Preview	ప్రివ్యూ
-#. toolbar button in the main window; toolbar button in phone.rs
+#. toolbar button in the main window; toolbar button in phone.rs; toolbar button in phonetorrent.rs
 #. verb: continue the selected downloads
 #, machine
 toolbar	Resume	పునఃప్రారంభించు
-#. toolbar button in the main window; toolbar button in phone.rs
+#. toolbar button in the main window
 #. noun: the tool that starts and stops queues on time
 #, machine
 toolbar	Scheduler	షెడ్యూలర్
 #. toolbar button in the main window; toolbar button in phone.rs
 #, machine
 toolbar	Start Queue	క్యూను ప్రారంభించు
-#. toolbar button in the main window; toolbar button in phone.rs
+#. toolbar button in the main window; toolbar button in phone.rs; toolbar button in phonetorrent.rs
 #. verb: stop the selected downloads
 #, machine
 toolbar	Stop	ఆపు

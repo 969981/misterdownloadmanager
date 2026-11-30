@@ -106,6 +106,10 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 @plural	{n} download finished|{n} downloads finished	{n} preuzimanje je završeno|{n} preuzimanja su završena|{n} preuzimanja je završeno
+#. count in phonekit.rs
+#. {n} = a number (keep the braces as they are)
+#, machine
+@plural	{n} download paused|{n} downloads paused	{n} preuzimanje pauzirano|{n} preuzimanja pauzirana|{n} preuzimanja pauzirano
 #. count in preview.rs
 #. {n} = a number (keep the braces as they are)
 #, machine
@@ -119,8 +123,9 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 @plural	{n} entry was left out (a link, a name leading outside the folder, or a file in its way)|{n} entries were left out (links, names leading outside the folder, or files in their way)	{n} stavka je izostavljena (veza, naziv koji vodi izvan fascikle ili datoteka na putu)|{n} stavke su izostavljene (veze, nazivi koji vode izvan fascikle ili datoteke na putu)|{n} stavki je izostavljeno (veze, nazivi koji vode izvan fascikle ili datoteke na putu)
-#. count in a dialog box
+#. count in a dialog box; count in phone.rs
 #. the summary of downloads added together; after "12 downloads finished": {n} of them failed
+#. the phone's summary card: how many downloads failed
 #. {n} = a number (keep the braces as they are)
 #, machine
 @plural	{n} failed|{n} failed	{n} neuspelo|{n} neuspela|{n} neuspelih
@@ -429,7 +434,11 @@
 #. why the thumbnail-as-cover checkbox is greyed in Download video: the choice is the site's sound in a WebM file, which can't hold a picture
 #, machine
 	A WebM file can't hold a cover: choose M4A, MP3, Opus or FLAC	WebM datoteka ne može da sadrži omot: izaberite M4A, MP3, Opus ili FLAC
-#. window title in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phone.rs
+#. text in phonesettings.rs
+#. the phone's Settings: the page of the app's version, its policy and its links
+#, machine
+	About	O programu
+#. window title in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	About Mister Download Manager	O programu Mister Download Manager
 #. text in whereis.rs
@@ -659,10 +668,6 @@
 #. message or event log entry in the main window; text in standard windows
 #, machine
 	All files	Sve datoteke
-#. text in phone.rs
-#. the phone's Settings page: opens the whole Options window
-#, machine
-	All options	Sve opcije
 #. text in helpers.rs
 #, machine
 	All set: on a page with a video, use Tasks → Download video from a page.	Sve je spremno: na stranici sa video-zapisom koristite Zadaci → Preuzmi video-zapis sa stranice.
@@ -840,7 +845,7 @@
 #. Options page title: extracting downloaded archives, and Link grabber
 #, machine
 	Archives and Link grabber	Arhive i hvatač veza
-#. text in a dialog box
+#. text in a dialog box; text in phonekit.rs
 #. {name} = a file name (keep the braces as they are)
 #, machine
 	Are you sure you want to delete "{name}" from Mister Download Manager list of downloads?	Želite li zaista da izbrišete „{name}“ sa liste preuzimanja programa Mister Download Manager?
@@ -944,7 +949,7 @@
 #. a country's name (where a download's server is)
 #, machine
 	Azerbaijan	Azerbejdžan
-#. text in phone.rs; button in setup.rs
+#. text in phone.rs; text in phonekit.rs; button in setup.rs
 #. button of the first start's setup window: the step before
 #, machine
 	Back	Nazad
@@ -999,6 +1004,10 @@
 #. button in the Click'n'Load window: refuse this site's links (remembered)
 #, machine
 	Block	Blokiraj
+#. text in phone.rs
+#. the phone's Settings → Browser: the browser's ad blocker, on or off
+#, machine
+	Block ads	Blokiraj oglase
 #. text in the Add torrent window
 #. Torrent settings: the address of an IP blocklist (empty: none)
 #, machine
@@ -1045,7 +1054,7 @@
 #. the trailing ... means it opens a window: keep it
 #, machine
 	Browse...	Izaberite...
-#. text in the Options window; text in phone.rs
+#. text in the Options window; text in phone.rs; text in phonesettings.rs
 #. Site rules: column title: "Yes" when the rule asks the way a browser connects from the first request
 #. the phone's bottom bar: the page of the app's own web browser
 #, machine
@@ -1110,7 +1119,7 @@
 #. a country's name (where a download's server is)
 #, machine
 	Canada	Kanada
-#. button in the Batch download window; button in categories.rs; text in the Checksum window; button in a dialog box; text in a dialog box; button in extracting archives (a download's log, the Archive password window); button in the Find window; button in gallerydlg.rs; text in the Link grabber window; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in langpick.rs; button in the Options window; button in a download's progress window; text in a download's progress window; text in remote.rs; button in the Scheduler window; button in softgl.rs; button in the Add torrent window; button in traypanel.rs; text in the Download video window; text in zippreview.rs
+#. button in the Batch download window; button in categories.rs; text in the Checksum window; button in a dialog box; text in a dialog box; button in extracting archives (a download's log, the Archive password window); button in the Find window; button in gallerydlg.rs; text in the Link grabber window; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in langpick.rs; button in the Options window; text in phonekit.rs; button in a download's progress window; text in a download's progress window; text in remote.rs; button in the Scheduler window; button in softgl.rs; button in the Add torrent window; button in traypanel.rs; text in the Download video window; text in zippreview.rs
 #. button: stop downloading the update
 #, machine
 	Cancel	Otkaži
@@ -1327,10 +1336,14 @@
 #. a country's name (where a download's server is)
 #, machine
 	Christmas Island	Božićno ostrvo
-#. button in the download list; button in the Options window
+#. button in the download list; button in the Options window; text in phonekit.rs
 #. verb: clears this filter
 #, machine
 	Clear	Uklonite filter
+#. text in phone.rs
+#. the phone's Settings → Browser: delete the browser's cookies, history and cache
+#, machine
+	Clear browsing data	Obriši podatke pregledanja
 #. message or event log entry in the main window; window title in cnl.rs
 #. title of the notice when Click'n'Load couldn't start
 #. window title: a web page used Click'n'Load (a link site's button that sends its links to this program)
@@ -1356,7 +1369,7 @@
 #. text in the Options window
 #, machine
 	Clock:	Sat:
-#. text in archtest.rs; text in the Checksum window; text in the main window (menus, toolbar, Categories pane); button in crashui.rs; button in a dialog box; button in extension.rs; button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in helpers.rs; button in the download list; button in the Options window; text in phone.rs; button in rssdlg.rs; button in setup.rs; button in torrentfiles.rs; text in traypanel.rs; text in standard windows
+#. text in archtest.rs; text in the Checksum window; text in the main window (menus, toolbar, Categories pane); button in crashui.rs; button in a dialog box; button in extension.rs; button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in helpers.rs; button in the download list; button in the Options window; text in phone.rs; text in phonekit.rs; button in rssdlg.rs; button in setup.rs; button in torrentfiles.rs; text in traypanel.rs; text in standard windows
 #. both verbs: Verify = check the file now; Close = close the window
 #. tooltip of the × that closes the Categories pane
 #. verb: closes this window
@@ -1438,11 +1451,11 @@
 #. text in extension.rs
 #, machine
 	Connected: downloads from your browser now come here.	Povezano: preuzimanja iz pregledača sada dolaze ovde.
-#. text in a download's progress window
+#. text in phonekit.rs; text in a download's progress window
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Connecting...	Povezivanje...
-#. text in the Options window
+#. text in the Options window; text in phonesettings.rs
 #. tab title: connection settings
 #, machine
 	Connection	Veza
@@ -1470,8 +1483,7 @@
 #. page title in the Options window
 #, machine
 	Connections and Limits	Veze i ograničenja
-#. text in phone.rs
-#. the phone's Settings page: how many connections a download opens
+#. text in phonekit.rs
 #, machine
 	Connections per download	Veza po preuzimanju
 #. text in the Options window
@@ -1617,6 +1629,10 @@
 #. a download's status, whole (the Status cell's tip): its archive's test found it damaged; "Redownload" is the right-click command
 #, machine
 	Damaged: its archive test found errors. Right-click → Redownload downloads it again	Oštećeno: test arhive je otkrio greške. Desni klik → Ponovo preuzmite da biste je preuzeli ponovo
+#. text in phonesettings.rs
+#. the phone's Settings → Look: the dark theme
+#, machine
+	Dark	Tamna
 #. text in the Options window
 #, machine
 	Date order:	Redosled datuma:
@@ -1651,7 +1667,7 @@
 #. text in the Options window
 #, machine
 	Default max. conn. number	Podrazumevani maks. br. veza
-#. text in the main window's messages (deleting downloads' files); button in a dialog box; button in the Options window; button in rssdlg.rs; text in torrent downloads
+#. text in the main window's messages (deleting downloads' files); button in a dialog box; button in the Options window; text in phonekit.rs; button in rssdlg.rs; text in torrent downloads
 #. button: deletes the category
 #. verb: delete the item
 #, machine
@@ -1781,10 +1797,16 @@
 #. button: close the window (the device is paired)
 #, machine
 	Done	Završeno
+#. item in the Categories tree in phonetorrent.rs
+#, machine
+	done	završeno
 #. button in the Options window
 #. button (short): move the account down the list
 #, machine
 	Down	Dole
+#. item in the Categories tree in phonetorrent.rs
+#, machine
+	down	preuzeto
 #. button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in softgl.rs
 #, machine
 	Download	Preuzmite
@@ -1956,7 +1978,7 @@
 #. Helpers: a newer version of a helper is being downloaded; {percent} = how far, a number
 #, machine
 	Downloading the update... {percent}%	Preuzimanje ažuriranja... {percent}%
-#. text in the download list; text in the Options window; text in phone.rs
+#. text in the download list; text in the Options window; text in phone.rs; text in phonesettings.rs
 #. tab title: download settings
 #, machine
 	Downloads	Preuzimanja
@@ -2362,7 +2384,7 @@
 #. the trailing ... means it opens a window: keep it
 #, machine
 	Files...	Datoteke...
-#. button in the Find window; text in phone.rs
+#. button in the Find window; text in phone.rs; text in phonesettings.rs
 #. verb: button that starts the search
 #, machine
 	Find	Pronađi
@@ -2407,11 +2429,16 @@
 #. label in the preview pane: when the download finished
 #, machine
 	Finished:	Završeno:
-#. text in a download's progress window
+#. text in phonekit.rs; text in a download's progress window
+#. a download's stage on the phone after its last byte (checks, moving the file)
 #. a download's status: every byte is in, the file is being written out and given its name
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Finishing...	Završavanje...
+#. text in the download list (sizes, speeds, status)
+#. a video download's status once every byte is in, during the video tool's last steps
+#, machine
+	Finishing…	Završavanje…
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -2433,6 +2460,10 @@
 #. Options → Archives → Link grabber, one line with two boxes: an FTP folder or a web server's folder listing ("Index of") given to Link grabber is read with its subfolders: {depth} is a number box (how many levels of subfolders, 3 at first; 0 is the folder's own files only), {types} a text box (file types such as ISO ZIP; empty for every type)
 #, machine
 	Folders: {depth} levels deep, types: {types}	Fascikle: {depth} nivoa dubine, tipovi: {types}
+#. text in phonesettings.rs
+#. the phone's Settings → Look: the theme that is light or dark as the phone is
+#, machine
+	Follow the phone	Prati telefon
 #. message or event log entry in the main window
 #. the kind of file View → Font → Choose a font file lists: TrueType and OpenType font files
 #, machine
@@ -2562,6 +2593,10 @@
 #. in Download video after "Only a part": {from} and {to} are boxes where times are typed (1:30, 1:02:03), drawn where they stand in the translation
 #, machine
 	from {from} to {to}	od {from} do {to}
+#. text in phonesettings.rs
+#. the phone's number dialogs: the numbers it takes, "1 to 32"
+#, machine
+	From {low} to {high}	Od {low} do {high}
 #. text in the Batch download window
 #, machine
 	From:	Od:
@@ -2602,7 +2637,7 @@
 #. a country's name (where a download's server is)
 #, machine
 	Gambia	Gambija
-#. message or event log entry in the main window; text in the download list (sizes, speeds, status); text in the Options window; text in a download's progress window
+#. message or event log entry in the main window; text in the download list (sizes, speeds, status); text in the Options window; text in phonesettings.rs; text in a download's progress window
 #. category name: files of no particular kind
 #. tab title: general settings
 #. tab title: general information
@@ -2628,6 +2663,20 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 	Getting the file list from peers...  {n} s	Preuzimanje liste datoteka od vršnjaka... {n} s
+#. text in phonekit.rs
+#. a download's stage on the phone while a video page is read
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Getting the video...	Preuzimanje video zapisa...
+#. text in the download list (sizes, speeds, status)
+#. a video download's status while the video tool reads its page, before any byte comes
+#, machine
+	Getting the video…	Preuzimanje video zapisa…
+#. text in phonekit.rs
+#. a download's stage on the phone while a magnet link's torrent is asked of its peers
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Getting torrent info...	Preuzimanje informacija o torentu...
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -2701,6 +2750,9 @@
 #. checkbox in a download's progress window; checkbox in the Scheduler window
 #, machine
 	Hang up modem when done	Prekinite vezu modema kada se posao završi
+#. item in the Categories tree in phonetorrent.rs
+#, machine
+	hash	heš
 #. text in extracting archives (a download's log, the Archive password window)
 #. in a download's log: HatchZip (a program's name) extracted the archive in place, removing it as it went
 #, machine
@@ -2717,7 +2769,7 @@
 #. a country's name (where a download's server is)
 #, machine
 	Heard Island and McDonald Islands	Ostrvo Herd i ostrva Mekdonald
-#. button in the Options window; text in phone.rs
+#. button in the Options window
 #. noun: button that opens the help
 #, machine
 	Help	Pomoć
@@ -2761,7 +2813,8 @@
 #. text in the Options window
 #, machine
 	Hold Alt while clicking a link to let the browser download it instead of Mister Download Manager.	Držite Alt dok klikćete na vezu da bi je pregledač preuzeo umesto Mister Download Manager.
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phone.rs
+#. the phone's Settings → Browser: the page a new tab opens
 #, machine
 	Home page	Početna stranica
 #. text in countries.rs
@@ -2920,6 +2973,15 @@
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Installing the update...	Instaliranje ispravke...
+#. text in phonekit.rs
+#. a download's stage on the phone while the video tools are installed for its first video
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Installing the video tools...	Instaliranje alatki za video...
+#. text in the download list (sizes, speeds, status)
+#. status while MDM downloads and checks the video tool (yt-dlp), once, on its first use
+#, machine
+	Installing the video tool…	Instaliranje alatke za video…
 #. text in the Options window
 #. Options → Archives: where extracted files go
 #, machine
@@ -3156,7 +3218,7 @@
 #. a country's name (where a download's server is)
 #, machine
 	Kyrgyzstan	Kirgistan
-#. text in langpick.rs; text in phone.rs; text in setup.rs
+#. text in langpick.rs; text in phonekit.rs; text in phonesettings.rs; text in setup.rs
 #. window title (the interface language)
 #, machine
 	Language	Jezik
@@ -3230,6 +3292,10 @@
 #. a country's name (where a download's server is)
 #, machine
 	Liechtenstein	Lihtenštajn
+#. text in phonesettings.rs
+#. the phone's Settings → Look: the light theme
+#, machine
+	Light	Svetla
 #. checkbox in a dialog box
 #, machine
 	Limit all downloads together to	Ograniči sva preuzimanja zajedno na
@@ -3319,8 +3385,7 @@
 #. noun: the user name and password section
 #, machine
 	Login	Prijava
-#. text in phone.rs
-#. the phone's Settings page: the theme
+#. text in phonesettings.rs
 #, machine
 	Look	Izgled
 #. checkbox in the Options window
@@ -3595,8 +3660,9 @@
 #. the list's Status column while a video's picture and sound are joined into one file (ffmpeg); {percent} how far, e.g. "45%". One short word: the column is narrow
 #, machine
 	Merging {percent}	Spajanje {percent}
-#. text in the download list (sizes, speeds, status)
+#. text in the download list (sizes, speeds, status); text in phonekit.rs
 #. a video's status while its picture and sound are joined into one file (ffmpeg)
+#. a download's stage on the phone while a video's sound and picture are joined
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Merging...	Spajanje...
@@ -3604,6 +3670,10 @@
 #. a video's status while its picture and sound are joined into one file (ffmpeg); {percent} how far, e.g. "45%"
 #, machine
 	Merging... ({percent})	Spajanje... ({percent})
+#. text in the download list (sizes, speeds, status)
+#. a video download's status while its picture and sound are joined into one file
+#, machine
+	Merging…	Spajanje…
 #. text in softgl.rs
 #. the software renderer's window: the download or its check failed; {reason} = why, a sentence's part
 #, machine
@@ -4025,7 +4095,7 @@
 #. title in the empty download list, when the column filters hide every download
 #, machine
 	No downloads match the filters	Nema preuzimanja koja odgovaraju filterima
-#. message or event log entry in the main window
+#. message or event log entry in the main window; text in phone.rs
 #. title in the empty download list when there are no downloads at all
 #, machine
 	No downloads yet	Još nema preuzimanja
@@ -4123,6 +4193,9 @@
 #. message or event log entry in the main window
 #, machine
 	No web addresses were found in {file}.	Nijedna veb adresa nije pronađena u {file}.
+#. item in the Categories tree in phonetorrent.rs
+#, machine
+	no-trackers	bez-treka
 #. text in helpers.rs
 #. helper name and what it does (Node.js and YouTube are names)
 #, machine
@@ -4247,6 +4320,10 @@
 #. message or event log entry in the main window
 #, machine
 	Nothing to download in {item}: drop links, a .torrent file, or a list of addresses (.txt, .ef2).	Nema ničega za preuzimanje u {item}: prevucite veze, .torrent datoteku ili listu adresa (.txt, .ef2).
+#. text in phonesettings.rs
+#. the phone's Settings: the page of the notifications' settings
+#, machine
+	Notifications	Obaveštenja
 #. text in the Scheduler window
 #, machine
 	November	Novembar
@@ -4296,7 +4373,7 @@
 #. Link grabber, a link's status: the server hasn't the file; {status} is the HTTP code (404)
 #, machine
 	Offline ({status})	Van mreže ({status})
-#. button in the Batch download window; button in categories.rs; text in the Checksum window; button in a dialog box; text in a dialog box; text in extracting archives (a download's log, the Archive password window); text in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in langpick.rs; button in the Options window; button in a download's Properties window; button in the Scheduler window; button in softgl.rs; button in the Add torrent window; text in zippreview.rs
+#. button in the Batch download window; button in categories.rs; text in the Checksum window; button in a dialog box; text in a dialog box; text in extracting archives (a download's log, the Archive password window); text in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in langpick.rs; button in the Options window; text in phonekit.rs; button in a download's Properties window; button in the Scheduler window; button in softgl.rs; button in the Add torrent window; text in zippreview.rs
 #, machine
 	OK	U redu
 #. text in countries.rs
@@ -4460,7 +4537,7 @@
 #. the trailing ... means it opens a window: keep it
 #, machine
 	Open with...	Otvori pomoću...
-#. message or event log entry in the main window; text in phone.rs; text in the tray icon's menu
+#. message or event log entry in the main window; text in the tray icon's menu
 #. plural noun: opens the Options window (settings)
 #, machine
 	Options	Opcije
@@ -4621,6 +4698,9 @@
 #. tab title: the other computers sharing the torrent
 #, machine
 	Peers	Korisnici
+#. item in the Categories tree in phonetorrent.rs
+#, machine
+	peers	vršnjaci
 #. text in the Add torrent window
 #. a magnet link's lookup, after 30 seconds: peers are known but none answered
 #, machine
@@ -4690,15 +4770,13 @@
 #, machine
 	Press keys...	Pritisnite tastere...
 #. button in a dialog box; text in a dialog box
-#. verb: Download File Info's button; for a ZIP, it lists the files inside it to pick those to download (#1775)
 #, machine
 	Preview	Pregled
 #. text in a dialog box
 #. tooltip of the greyed Preview button in Download File Info
 #, machine
 	Preview isn't available yet	Pregled još nije dostupan
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phone.rs
-#. About's link: the website's privacy policy (what MDM sends and keeps)
+#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Privacy policy	Politika privatnosti
 #. message or event log entry in the main window
@@ -4935,6 +5013,7 @@
 #, machine
 	Rename	Preimenuj
 #. text in a dialog box
+#. a button on the phone's Add a link sheet: renames the file to download
 #, machine
 	Rename the file	Preimenuj datoteku
 #. text in the Batch download window
@@ -4985,6 +5064,11 @@
 #. button: check for updates again
 #, machine
 	Retry	Pokušaj ponovo
+#. text in phone.rs
+#. a failed download's own button in the phone's list; {name} its file's name
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	Retry {name}	Pokušaj ponovo {name}
 #. text in a download's progress window
 #. a connection's state: it failed and tries again, with the reason
 #. {error} = an error message (keep the braces as they are)
@@ -5084,10 +5168,9 @@
 #. {category} = a category name such as "Music" (keep the braces as they are)
 #, machine
 	Save every download in "{category}" category's folder	Sačuvaj svako preuzimanje u fasciklu kategorije „{category}“
-#. text in a dialog box; text in gallerydlg.rs; text in the Options window; text in phone.rs; text in the Add torrent window; text in the Download video window
+#. text in a dialog box; text in gallerydlg.rs; text in the Options window; text in the Add torrent window; text in the Download video window
 #. the phone's Add a link sheet: where the file is saved
 #. tab title: where downloads are saved
-#. the phone's Settings page: the folder downloads are saved to
 #, machine
 	Save to	Sačuvaj u
 #. group box title in the Options window
@@ -5129,6 +5212,10 @@
 #. text in phone.rs
 #, machine
 	Search downloads	Pretraži preuzimanja
+#. text in phone.rs
+#. the phone's Settings → Browser: the site that searches what is typed in the address bar
+#, machine
+	Search engine	Pretraživač
 #. text in langpick.rs
 #, machine
 	Search:	Pretraga:
@@ -5226,6 +5313,9 @@
 #. how much was sent to other peers
 #, machine
 	Sent	Poslato
+#. item in the Categories tree in phonetorrent.rs
+#, machine
+	sent	poslato
 #. text in the Scheduler window
 #, machine
 	September	Septembar
@@ -5289,6 +5379,10 @@
 #. a country's name (where a download's server is)
 #, machine
 	Seychelles	Sejšeli
+#. text in phone.rs
+#. the phone's empty list, under "No downloads yet"
+#, machine
+	Share a link to Mister Download Manager from any app, or copy it and tap Add link.	Podelite vezu ka Mister Download Manager iz bilo koje aplikacije ili je kopirajte i dodirnite Dodaj vezu.
 #. text in a download's progress window
 #. sent divided by received
 #, machine
@@ -5625,10 +5719,6 @@
 #. tab title: the tool that limits the download speed
 #, machine
 	Speed Limiter	Ograničenje brzine
-#. text in phone.rs
-#. the phone's Settings page: the speed limiter's settings
-#, machine
-	Speed limiter	Ograničenje brzine
 #. window title in a dialog box
 #, machine
 	Speed Limiter settings	Postavke ograničenja brzine
@@ -5887,6 +5977,14 @@
 #. a country's name (where a download's server is)
 #, machine
 	Syria	Sirija
+#. text in langpick.rs; text in phonesettings.rs
+#. the language list's first row: follow the system's language, whichever system it is
+#, machine
+	System default	Podrazumevano za sistem
+#. text in langpick.rs
+#. the language list's first row: follow the system's language (Windows', macOS', Linux's or Android's), named after it
+#, machine
+	System default ({language})	Podrazumevano za sistem ({language})
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -6349,6 +6447,10 @@
 #, machine
 	the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to MDM	sajt je poslao veb stranicu umesto datoteke (stranicu za čekanje, CAPTCHA ili prijavu): otvorite vezu u pregledaču, završite tamo i preuzimanje će se vratiti u MDM
 #. text in the Download video window
+#. the Download video window: the site's page came cut short or the connection dropped while yt-dlp read it (asked twice already)
+#, machine
+	The site stopped sending the page partway through. Check the connection and look the page up again in a moment.	Sajt je prestao da šalje stranicu na pola. Proverite vezu i ponovo potražite stranicu za trenutak.
+#. text in the Download video window
 #. the Download video window: the site asked for a sign-in although the browser's extension passed the page's cookies
 #, machine
 	The site wants you signed in, even with your browser's cookies for this page. Sign in to it in your browser, then try again.	Sajt zahteva da budete prijavljeni, čak i sa kolačićima vašeg pregledača za ovu stranicu. Prijavite se na sajt u svom pregledaču, pa pokušajte ponovo.
@@ -6676,6 +6778,10 @@
 #. why a download failed: the site's bot check (Cloudflare) lets browsers through, not programs. Alt+click: the link clicked with the Alt key held, which leaves the download to the browser
 #, machine
 	this site lets only browsers through; Alt+click the link	ovaj sajt propušta samo pregledače; Alt+kliknite na vezu
+#. text in the Download video window
+#. the Download video window on a phone: the site lets only signed-in viewers have this video, and MDM for Android can't use a browser's sign-in yet
+#, machine
+	This site lets only signed-in viewers have this video, and MDM can't use your sign-in to it on a phone yet.	Ovaj sajt dozvoljava samo prijavljenim korisnicima da vide ovaj video, a MDM još uvek ne može da koristi vašu prijavu na telefonu.
 #. text in a download's progress window
 #, machine
 	This system has no dial-up connections to hang up	Ovaj sistem nema dial-up veze za prekidanje
@@ -6819,17 +6925,15 @@
 #. title of the separate window listing a torrent's files
 #, machine
 	Torrent files	Torent datoteke
-#. message or event log entry in the main window; text in phone.rs; window title in the Add torrent window
-#. the phone's Settings page: opens the torrents' settings
+#. message or event log entry in the main window; window title in the Add torrent window
 #, machine
 	Torrent settings	Podešavanja torenta
 #. text in torrent downloads
 #. an error: Torrent settings ask for the proxy, and Options → Proxy / Socks has no SOCKS5 one
 #, machine
 	Torrent settings say to use the proxy, but Proxy / Socks has no SOCKS5 proxy	Podešavanja torenta kažu da se koristi proksi, ali Proksi / Socks nema SOCKS5 proksi
-#. text in the download list (sizes, speeds, status); text in phone.rs
+#. text in the download list (sizes, speeds, status); text in phonesettings.rs
 #. category name: torrent downloads (BitTorrent)
-#. the phone's Settings page: the group of the torrents' settings
 #, machine
 	Torrents	Torenti
 #. text in torrent downloads
@@ -7030,6 +7134,10 @@
 #. Link grabber button (IDM's): untick every link
 #, machine
 	Uncheck all	Opozovite izbor svih
+#. text in phone.rs; text in phonekit.rs
+#. the phone's message's button that undoes what was just done
+#, machine
+	Undo	Opozovi
 #. item in the Categories tree in the main window; text in remote.rs
 #. adjective: the downloads that are not complete yet
 #. remote control page (on a phone): tab: downloads not finished yet
@@ -7073,6 +7181,9 @@
 #. button (short): move the account up the list (accounts are asked in the list's order)
 #, machine
 	Up	Gore
+#. item in the Categories tree in phonetorrent.rs
+#, machine
+	up	otpremljeno
 #. text in helpers.rs
 #. Helpers: MDM's own copy of a helper is the newest version
 #, machine
@@ -7089,6 +7200,10 @@
 #. button: download and install the new version, then restart
 #, machine
 	Update now	Ažurirajte odmah
+#. text in phone.rs
+#. the phone's Settings → Browser: fetch the ad blocker's lists again now
+#, machine
+	Update the block lists	Ažuriraj liste blokiranja
 #. text in helpers.rs
 #. Helpers: the Update button's name for a screen reader; {name} = the helper (yt-dlp, ffmpeg, gallery-dl, Node.js)
 #. {name} = a file name (keep the braces as they are)
@@ -7275,8 +7390,7 @@
 #. a download's status while the finished file is checked against its checksum; {percent} how much is checked, e.g. "45%"
 #, machine
 	Verifying... ({percent})	Proveravanje... ({percent})
-#. text in phone.rs
-#. the phone's Settings page, under About: the app's version, "Version 0.6.0"
+#. text in phonesettings.rs
 #. {version} = a version number (keep the braces as they are)
 #, machine
 	Version {version}	Verzija {version}
@@ -7305,7 +7419,7 @@
 #. text in the Download video window
 #, machine
 	Video lookups use yt-dlp (about 23 MB, checked against its signature).	Pretraga video zapisa koristi yt-dlp (oko 23 MB, provereno u odnosu na njegov potpis).
-#. text in playlistdlg.rs
+#. text in phonesettings.rs; text in playlistdlg.rs
 #. what a screen reader calls the list of a playlist's videos
 #, machine
 	Videos	Video zapisi
@@ -7317,10 +7431,6 @@
 #. a country's name (where a download's server is)
 #, machine
 	Vietnam	Vijetnam
-#. text in phone.rs
-#. the phone's Settings page: the group of how the app looks
-#, machine
-	View	Prikaz
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -7371,6 +7481,11 @@
 #. {time} = a time of day (keep the braces as they are)
 #, machine
 	Waiting for the device. The code works for {time}.	Čeka se uređaj. Kôd važi {time}.
+#. text in phonekit.rs
+#. a download's stage on the phone while it waits for its queue
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Waiting for the queue...	Čekanje na red...
 #. message or event log entry in the main window
 #, machine
 	Waiting: the download limit is reached (Scheduler)	Čeka: dostignuto je ograničenje preuzimanja (raspoređivač)
@@ -7450,12 +7565,6 @@
 #. after ticking "Open magnet links and .torrent files with Mister Download Manager", when Windows' Default apps keeps another app; {apps}: their names. "MAGNET" as Windows' Default apps lists it
 #, machine
 	Windows still opens magnet links or .torrent files with {apps}, chosen in Windows' Default apps, where only you can change it. Settings opens there now: pick Mister Download Manager for MAGNET and .torrent.	Windows i dalje otvara magnet veze ili .torrent datoteke pomoću {apps}, izabranih u Windows podrazumevanim aplikacijama, gde samo vi to možete promeniti. Podešavanja se sada otvaraju tamo: izaberite Mister Download Manager za MAGNET i .torrent.
-#. text in langpick.rs
-#, machine
-	Windows' language	Jezik operativnog sistema Windows
-#. text in langpick.rs
-#, machine
-	Windows' language ({language})	Jezik operativnog sistema Windows ({language})
 #. text in the Scheduler window
 #. the Scheduler, under "Wake the computer to run this queue" (Windows): its power option "Allow wake timers" is off
 #, machine
@@ -7914,6 +8023,16 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 	{n} (auto)	{n} (auto)
+#. text in phonesettings.rs
+#. the phone's Settings, under Connection: how many connections a download opens, "8 connections"
+#. {n} = a number (keep the braces as they are)
+#, machine
+	{n} connections per download	{n} veza po preuzimanju
+#. text in phone.rs
+#. the phone's message after Pause all, with Undo
+#. {n} = a number (keep the braces as they are)
+#, machine
+	{n} download paused	{n} preuzimanje pauzirano
 #. text in zippreview.rs
 #. Zip preview, under the list: {n} files of the ZIP aren't listed because MDM can't take them out on their own: encrypted ones, ones packed in a way MDM can't unpack from the server, links, or names that would leave their folder; the whole archive still downloads
 #. {n} = a number (keep the braces as they are)
@@ -8092,10 +8211,6 @@
 #. {s} = seconds (keep the braces as they are)
 #, machine
 	{s} sec	{s} sek
-#. text in phone.rs
-#. the phone's Settings page, under Look: the theme's name, then that it is light or dark as the phone is
-#, machine
-	{theme} · follows the phone's light or dark	{theme} · prati svetlu ili tamnu temu telefona
 #. text in a dialog box
 #. the title of another window of a kind while the first is open (several Download File Info windows, one per link): {title} the window's own title, {n} its number, "Download File Info (2)"
 #. {n} = a number (keep the braces as they are)
@@ -9580,6 +9695,9 @@ menu	Find Next (F3)	Pronađite sledeće (F3)
 #. right-click → Torrent, a choice with a check mark (with Download in order): each file's first and last pieces first, which a video player needs to start
 #, machine
 menu	First and last pieces first	Prvi i poslednji delovi prvo
+#. menu command in phonetorrent.rs
+#, machine
+menu	Force recheck	Prisilna ponovna provera
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #. the trailing ... means it opens a window: keep it
@@ -9943,18 +10061,18 @@ toolbar	Options	Opcije
 #. toolbar toggle button: shows or hides the preview pane (the selected download's picture and details)
 #, machine
 toolbar	Preview	Pregled
-#. toolbar button in the main window; toolbar button in phone.rs
+#. toolbar button in the main window; toolbar button in phone.rs; toolbar button in phonetorrent.rs
 #. verb: continue the selected downloads
 #, machine
 toolbar	Resume	Nastavi
-#. toolbar button in the main window; toolbar button in phone.rs
+#. toolbar button in the main window
 #. noun: the tool that starts and stops queues on time
 #, machine
 toolbar	Scheduler	Planer
 #. toolbar button in the main window; toolbar button in phone.rs
 #, machine
 toolbar	Start Queue	Pokreni red čekanja
-#. toolbar button in the main window; toolbar button in phone.rs
+#. toolbar button in the main window; toolbar button in phone.rs; toolbar button in phonetorrent.rs
 #. verb: stop the selected downloads
 #, machine
 toolbar	Stop	Zaustavi

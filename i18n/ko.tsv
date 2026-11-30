@@ -106,6 +106,10 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 @plural	{n} download finished|{n} downloads finished	다운로드 {n}개 완료됨
+#. count in phonekit.rs
+#. {n} = a number (keep the braces as they are)
+#, machine
+@plural	{n} download paused|{n} downloads paused	{n}개 다운로드 일시 중지됨
 #. count in preview.rs
 #. {n} = a number (keep the braces as they are)
 #, machine
@@ -119,8 +123,9 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 @plural	{n} entry was left out (a link, a name leading outside the folder, or a file in its way)|{n} entries were left out (links, names leading outside the folder, or files in their way)	{n}개 항목이 제외되었습니다(링크, 폴더 밖으로 나가는 경로 또는 폴더를 막는 파일).
-#. count in a dialog box
+#. count in a dialog box; count in phone.rs
 #. the summary of downloads added together; after "12 downloads finished": {n} of them failed
+#. the phone's summary card: how many downloads failed
 #. {n} = a number (keep the braces as they are)
 #, machine
 @plural	{n} failed|{n} failed	{n}개 실패
@@ -429,7 +434,11 @@
 #. why the thumbnail-as-cover checkbox is greyed in Download video: the choice is the site's sound in a WebM file, which can't hold a picture
 #, machine
 	A WebM file can't hold a cover: choose M4A, MP3, Opus or FLAC	WebM 파일은 표지를 포함할 수 없습니다. M4A, MP3, Opus 또는 FLAC을 선택하세요.
-#. window title in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phone.rs
+#. text in phonesettings.rs
+#. the phone's Settings: the page of the app's version, its policy and its links
+#, machine
+	About	정보
+#. window title in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	About Mister Download Manager	Mister Download Manager 정보
 #. text in whereis.rs
@@ -659,10 +668,6 @@
 #. message or event log entry in the main window; text in standard windows
 #, machine
 	All files	모든 파일
-#. text in phone.rs
-#. the phone's Settings page: opens the whole Options window
-#, machine
-	All options	모든 옵션
 #. text in helpers.rs
 #, machine
 	All set: on a page with a video, use Tasks → Download video from a page.	모든 설정 완료: 비디오가 있는 페이지에서 작업 → 페이지에서 비디오 다운로드를 사용하세요.
@@ -840,7 +845,7 @@
 #. Options page title: extracting downloaded archives, and Link grabber
 #, machine
 	Archives and Link grabber	압축 파일 및 링크 그래버
-#. text in a dialog box
+#. text in a dialog box; text in phonekit.rs
 #. {name} = a file name (keep the braces as they are)
 #, machine
 	Are you sure you want to delete "{name}" from Mister Download Manager list of downloads?	Mister Download Manager 다운로드 목록에서 "{name}"을(를) 삭제하시겠습니까?
@@ -935,7 +940,7 @@
 #. a country's name (where a download's server is)
 #, machine
 	Azerbaijan	아제르바이잔
-#. text in phone.rs; button in setup.rs
+#. text in phone.rs; text in phonekit.rs; button in setup.rs
 #. button of the first start's setup window: the step before
 #, machine
 	Back	뒤로
@@ -990,6 +995,10 @@
 #. button in the Click'n'Load window: refuse this site's links (remembered)
 #, machine
 	Block	차단
+#. text in phone.rs
+#. the phone's Settings → Browser: the browser's ad blocker, on or off
+#, machine
+	Block ads	광고 차단
 #. text in the Add torrent window
 #. Torrent settings: the address of an IP blocklist (empty: none)
 #, machine
@@ -1036,7 +1045,7 @@
 #. the trailing ... means it opens a window: keep it
 #, machine
 	Browse...	찾아보기...
-#. text in the Options window; text in phone.rs
+#. text in the Options window; text in phone.rs; text in phonesettings.rs
 #. Site rules: column title: "Yes" when the rule asks the way a browser connects from the first request
 #. the phone's bottom bar: the page of the app's own web browser
 #, machine
@@ -1101,7 +1110,7 @@
 #. a country's name (where a download's server is)
 #, machine
 	Canada	캐나다
-#. button in the Batch download window; button in categories.rs; text in the Checksum window; button in a dialog box; text in a dialog box; button in extracting archives (a download's log, the Archive password window); button in the Find window; button in gallerydlg.rs; text in the Link grabber window; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in langpick.rs; button in the Options window; button in a download's progress window; text in a download's progress window; text in remote.rs; button in the Scheduler window; button in softgl.rs; button in the Add torrent window; button in traypanel.rs; text in the Download video window; text in zippreview.rs
+#. button in the Batch download window; button in categories.rs; text in the Checksum window; button in a dialog box; text in a dialog box; button in extracting archives (a download's log, the Archive password window); button in the Find window; button in gallerydlg.rs; text in the Link grabber window; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in langpick.rs; button in the Options window; text in phonekit.rs; button in a download's progress window; text in a download's progress window; text in remote.rs; button in the Scheduler window; button in softgl.rs; button in the Add torrent window; button in traypanel.rs; text in the Download video window; text in zippreview.rs
 #. button: stop downloading the update
 #, machine
 	Cancel	취소
@@ -1318,10 +1327,14 @@
 #. a country's name (where a download's server is)
 #, machine
 	Christmas Island	크리스마스섬
-#. button in the download list; button in the Options window
+#. button in the download list; button in the Options window; text in phonekit.rs
 #. verb: clears this filter
 #, machine
 	Clear	지우기
+#. text in phone.rs
+#. the phone's Settings → Browser: delete the browser's cookies, history and cache
+#, machine
+	Clear browsing data	인터넷 사용 기록 삭제
 #. message or event log entry in the main window; window title in cnl.rs
 #. title of the notice when Click'n'Load couldn't start
 #. window title: a web page used Click'n'Load (a link site's button that sends its links to this program)
@@ -1347,7 +1360,7 @@
 #. text in the Options window
 #, machine
 	Clock:	시계:
-#. text in archtest.rs; text in the Checksum window; text in the main window (menus, toolbar, Categories pane); button in crashui.rs; button in a dialog box; button in extension.rs; button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in helpers.rs; button in the download list; button in the Options window; text in phone.rs; button in rssdlg.rs; button in setup.rs; button in torrentfiles.rs; text in traypanel.rs; text in standard windows
+#. text in archtest.rs; text in the Checksum window; text in the main window (menus, toolbar, Categories pane); button in crashui.rs; button in a dialog box; button in extension.rs; button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in helpers.rs; button in the download list; button in the Options window; text in phone.rs; text in phonekit.rs; button in rssdlg.rs; button in setup.rs; button in torrentfiles.rs; text in traypanel.rs; text in standard windows
 #. both verbs: Verify = check the file now; Close = close the window
 #. tooltip of the × that closes the Categories pane
 #. verb: closes this window
@@ -1429,11 +1442,11 @@
 #. text in extension.rs
 #, machine
 	Connected: downloads from your browser now come here.	연결됨: 이제 브라우저에서 다운로드한 파일이 여기로 옵니다.
-#. text in a download's progress window
+#. text in phonekit.rs; text in a download's progress window
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Connecting...	연결 중...
-#. text in the Options window
+#. text in the Options window; text in phonesettings.rs
 #. tab title: connection settings
 #, machine
 	Connection	연결
@@ -1461,8 +1474,7 @@
 #. page title in the Options window
 #, machine
 	Connections and Limits	연결 및 제한
-#. text in phone.rs
-#. the phone's Settings page: how many connections a download opens
+#. text in phonekit.rs
 #, machine
 	Connections per download	다운로드당 연결 수
 #. text in the Options window
@@ -1608,6 +1620,10 @@
 #. a download's status, whole (the Status cell's tip): its archive's test found it damaged; "Redownload" is the right-click command
 #, machine
 	Damaged: its archive test found errors. Right-click → Redownload downloads it again	손상됨: 보관 파일 테스트에서 오류를 찾았습니다. 마우스 오른쪽 단추 클릭 → 다시 다운로드하여 다시 다운로드합니다.
+#. text in phonesettings.rs
+#. the phone's Settings → Look: the dark theme
+#, machine
+	Dark	어둡게
 #. text in the Options window
 #, machine
 	Date order:	날짜 순서:
@@ -1642,7 +1658,7 @@
 #. text in the Options window
 #, machine
 	Default max. conn. number	기본 최대 연결 수
-#. text in the main window's messages (deleting downloads' files); button in a dialog box; button in the Options window; button in rssdlg.rs; text in torrent downloads
+#. text in the main window's messages (deleting downloads' files); button in a dialog box; button in the Options window; text in phonekit.rs; button in rssdlg.rs; text in torrent downloads
 #. button: deletes the category
 #. verb: delete the item
 #, machine
@@ -1772,10 +1788,16 @@
 #. button: close the window (the device is paired)
 #, machine
 	Done	완료
+#. item in the Categories tree in phonetorrent.rs
+#, machine
+	done	완료됨
 #. button in the Options window
 #. button (short): move the account down the list
 #, machine
 	Down	아래로
+#. item in the Categories tree in phonetorrent.rs
+#, machine
+	down	다운로드 중
 #. button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in softgl.rs
 #, machine
 	Download	다운로드
@@ -1947,7 +1969,7 @@
 #. Helpers: a newer version of a helper is being downloaded; {percent} = how far, a number
 #, machine
 	Downloading the update... {percent}%	업데이트 다운로드 중... {percent}%
-#. text in the download list; text in the Options window; text in phone.rs
+#. text in the download list; text in the Options window; text in phone.rs; text in phonesettings.rs
 #. tab title: download settings
 #, machine
 	Downloads	다운로드
@@ -2353,7 +2375,7 @@
 #. the trailing ... means it opens a window: keep it
 #, machine
 	Files...	파일...
-#. button in the Find window; text in phone.rs
+#. button in the Find window; text in phone.rs; text in phonesettings.rs
 #. verb: button that starts the search
 #, machine
 	Find	찾기
@@ -2398,11 +2420,16 @@
 #. label in the preview pane: when the download finished
 #, machine
 	Finished:	완료됨:
-#. text in a download's progress window
+#. text in phonekit.rs; text in a download's progress window
+#. a download's stage on the phone after its last byte (checks, moving the file)
 #. a download's status: every byte is in, the file is being written out and given its name
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Finishing...	마무리 중...
+#. text in the download list (sizes, speeds, status)
+#. a video download's status once every byte is in, during the video tool's last steps
+#, machine
+	Finishing…	마무리 중…
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -2424,6 +2451,10 @@
 #. Options → Archives → Link grabber, one line with two boxes: an FTP folder or a web server's folder listing ("Index of") given to Link grabber is read with its subfolders: {depth} is a number box (how many levels of subfolders, 3 at first; 0 is the folder's own files only), {types} a text box (file types such as ISO ZIP; empty for every type)
 #, machine
 	Folders: {depth} levels deep, types: {types}	폴더: 하위 폴더 {depth}단계, 유형: {types}
+#. text in phonesettings.rs
+#. the phone's Settings → Look: the theme that is light or dark as the phone is
+#, machine
+	Follow the phone	휴대폰 설정 따르기
 #. message or event log entry in the main window
 #. the kind of file View → Font → Choose a font file lists: TrueType and OpenType font files
 #, machine
@@ -2553,6 +2584,10 @@
 #. in Download video after "Only a part": {from} and {to} are boxes where times are typed (1:30, 1:02:03), drawn where they stand in the translation
 #, machine
 	from {from} to {to}	{from}부터 {to}까지
+#. text in phonesettings.rs
+#. the phone's number dialogs: the numbers it takes, "1 to 32"
+#, machine
+	From {low} to {high}	{low}에서 {high}까지
 #. text in the Batch download window
 #, machine
 	From:	시작:
@@ -2593,7 +2628,7 @@
 #. a country's name (where a download's server is)
 #, machine
 	Gambia	감비아
-#. message or event log entry in the main window; text in the download list (sizes, speeds, status); text in the Options window; text in a download's progress window
+#. message or event log entry in the main window; text in the download list (sizes, speeds, status); text in the Options window; text in phonesettings.rs; text in a download's progress window
 #. category name: files of no particular kind
 #. tab title: general settings
 #. tab title: general information
@@ -2619,6 +2654,20 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 	Getting the file list from peers...  {n} s	피어에서 파일 목록 가져오는 중... {n}초
+#. text in phonekit.rs
+#. a download's stage on the phone while a video page is read
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Getting the video...	동영상 가져오는 중...
+#. text in the download list (sizes, speeds, status)
+#. a video download's status while the video tool reads its page, before any byte comes
+#, machine
+	Getting the video…	동영상 가져오는 중…
+#. text in phonekit.rs
+#. a download's stage on the phone while a magnet link's torrent is asked of its peers
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Getting torrent info...	토렌트 정보 가져오는 중...
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -2692,6 +2741,9 @@
 #. checkbox in a download's progress window; checkbox in the Scheduler window
 #, machine
 	Hang up modem when done	완료되면 모뎀 연결 끊기
+#. item in the Categories tree in phonetorrent.rs
+#, machine
+	hash	해시
 #. text in extracting archives (a download's log, the Archive password window)
 #. in a download's log: HatchZip (a program's name) extracted the archive in place, removing it as it went
 #, machine
@@ -2708,7 +2760,7 @@
 #. a country's name (where a download's server is)
 #, machine
 	Heard Island and McDonald Islands	허드 맥도널드 제도
-#. button in the Options window; text in phone.rs
+#. button in the Options window
 #. noun: button that opens the help
 #, machine
 	Help	도움말
@@ -2752,7 +2804,8 @@
 #. text in the Options window
 #, machine
 	Hold Alt while clicking a link to let the browser download it instead of Mister Download Manager.	Alt 키를 누른 채 링크를 클릭하면 Mister Download Manager 대신 브라우저가 다운로드합니다.
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phone.rs
+#. the phone's Settings → Browser: the page a new tab opens
 #, machine
 	Home page	홈 페이지
 #. text in countries.rs
@@ -2911,6 +2964,15 @@
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Installing the update...	업데이트 설치 중...
+#. text in phonekit.rs
+#. a download's stage on the phone while the video tools are installed for its first video
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Installing the video tools...	동영상 도구 설치 중...
+#. text in the download list (sizes, speeds, status)
+#. status while MDM downloads and checks the video tool (yt-dlp), once, on its first use
+#, machine
+	Installing the video tool…	동영상 도구 설치 중…
 #. text in the Options window
 #. Options → Archives: where extracted files go
 #, machine
@@ -3147,7 +3209,7 @@
 #. a country's name (where a download's server is)
 #, machine
 	Kyrgyzstan	키르기스스탄
-#. text in langpick.rs; text in phone.rs; text in setup.rs
+#. text in langpick.rs; text in phonekit.rs; text in phonesettings.rs; text in setup.rs
 #. window title (the interface language)
 #, machine
 	Language	언어
@@ -3221,6 +3283,10 @@
 #. a country's name (where a download's server is)
 #, machine
 	Liechtenstein	리히텐슈타인
+#. text in phonesettings.rs
+#. the phone's Settings → Look: the light theme
+#, machine
+	Light	밝게
 #. checkbox in a dialog box
 #, machine
 	Limit all downloads together to	모든 다운로드 제한
@@ -3310,8 +3376,7 @@
 #. noun: the user name and password section
 #, machine
 	Login	로그인
-#. text in phone.rs
-#. the phone's Settings page: the theme
+#. text in phonesettings.rs
 #, machine
 	Look	모양
 #. checkbox in the Options window
@@ -3586,8 +3651,9 @@
 #. the list's Status column while a video's picture and sound are joined into one file (ffmpeg); {percent} how far, e.g. "45%". One short word: the column is narrow
 #, machine
 	Merging {percent}	병합 중 {percent}
-#. text in the download list (sizes, speeds, status)
+#. text in the download list (sizes, speeds, status); text in phonekit.rs
 #. a video's status while its picture and sound are joined into one file (ffmpeg)
+#. a download's stage on the phone while a video's sound and picture are joined
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Merging...	병합 중...
@@ -3595,6 +3661,10 @@
 #. a video's status while its picture and sound are joined into one file (ffmpeg); {percent} how far, e.g. "45%"
 #, machine
 	Merging... ({percent})	병합 중... ({percent})
+#. text in the download list (sizes, speeds, status)
+#. a video download's status while its picture and sound are joined into one file
+#, machine
+	Merging…	병합 중…
 #. text in softgl.rs
 #. the software renderer's window: the download or its check failed; {reason} = why, a sentence's part
 #, machine
@@ -4016,7 +4086,7 @@
 #. title in the empty download list, when the column filters hide every download
 #, machine
 	No downloads match the filters	필터와 일치하는 다운로드가 없습니다.
-#. message or event log entry in the main window
+#. message or event log entry in the main window; text in phone.rs
 #. title in the empty download list when there are no downloads at all
 #, machine
 	No downloads yet	아직 다운로드가 없습니다.
@@ -4114,6 +4184,9 @@
 #. message or event log entry in the main window
 #, machine
 	No web addresses were found in {file}.	{file}에서 웹 주소를 찾을 수 없습니다.
+#. item in the Categories tree in phonetorrent.rs
+#, machine
+	no-trackers	트래커 없음
 #. text in helpers.rs
 #. helper name and what it does (Node.js and YouTube are names)
 #, machine
@@ -4238,6 +4311,10 @@
 #. message or event log entry in the main window
 #, machine
 	Nothing to download in {item}: drop links, a .torrent file, or a list of addresses (.txt, .ef2).	{item}에 다운로드할 항목이 없습니다. 링크, .torrent 파일 또는 주소 목록(.txt, .ef2)을 놓으세요.
+#. text in phonesettings.rs
+#. the phone's Settings: the page of the notifications' settings
+#, machine
+	Notifications	알림
 #. text in the Scheduler window
 #, machine
 	November	11월
@@ -4287,7 +4364,7 @@
 #. Link grabber, a link's status: the server hasn't the file; {status} is the HTTP code (404)
 #, machine
 	Offline ({status})	오프라인({status})
-#. button in the Batch download window; button in categories.rs; text in the Checksum window; button in a dialog box; text in a dialog box; text in extracting archives (a download's log, the Archive password window); text in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in langpick.rs; button in the Options window; button in a download's Properties window; button in the Scheduler window; button in softgl.rs; button in the Add torrent window; text in zippreview.rs
+#. button in the Batch download window; button in categories.rs; text in the Checksum window; button in a dialog box; text in a dialog box; text in extracting archives (a download's log, the Archive password window); text in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in langpick.rs; button in the Options window; text in phonekit.rs; button in a download's Properties window; button in the Scheduler window; button in softgl.rs; button in the Add torrent window; text in zippreview.rs
 #, machine
 	OK	확인
 #. text in countries.rs
@@ -4451,7 +4528,7 @@
 #. the trailing ... means it opens a window: keep it
 #, machine
 	Open with...	다른 이름으로 열기...
-#. message or event log entry in the main window; text in phone.rs; text in the tray icon's menu
+#. message or event log entry in the main window; text in the tray icon's menu
 #. plural noun: opens the Options window (settings)
 #, machine
 	Options	옵션
@@ -4612,6 +4689,9 @@
 #. tab title: the other computers sharing the torrent
 #, machine
 	Peers	피어
+#. item in the Categories tree in phonetorrent.rs
+#, machine
+	peers	피어
 #. text in the Add torrent window
 #. a magnet link's lookup, after 30 seconds: peers are known but none answered
 #, machine
@@ -4681,15 +4761,13 @@
 #, machine
 	Press keys...	키를 누르세요...
 #. button in a dialog box; text in a dialog box
-#. verb: Download File Info's button; for a ZIP, it lists the files inside it to pick those to download (#1775)
 #, machine
 	Preview	미리 보기
 #. text in a dialog box
 #. tooltip of the greyed Preview button in Download File Info
 #, machine
 	Preview isn't available yet	미리 보기를 아직 사용할 수 없습니다.
-#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phone.rs
-#. About's link: the website's privacy policy (what MDM sends and keeps)
+#. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Privacy policy	개인 정보 처리 방침
 #. message or event log entry in the main window
@@ -4926,6 +5004,7 @@
 #, machine
 	Rename	이름 바꾸기
 #. text in a dialog box
+#. a button on the phone's Add a link sheet: renames the file to download
 #, machine
 	Rename the file	파일 이름 바꾸기
 #. text in the Batch download window
@@ -4976,6 +5055,11 @@
 #. button: check for updates again
 #, machine
 	Retry	다시 시도
+#. text in phone.rs
+#. a failed download's own button in the phone's list; {name} its file's name
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	Retry {name}	{name} 다시 시도
 #. text in a download's progress window
 #. a connection's state: it failed and tries again, with the reason
 #. {error} = an error message (keep the braces as they are)
@@ -5071,10 +5155,9 @@
 #. {category} = a category name such as "Music" (keep the braces as they are)
 #, machine
 	Save every download in "{category}" category's folder	모든 다운로드를 "{category}" 카테고리 폴더에 저장
-#. text in a dialog box; text in gallerydlg.rs; text in the Options window; text in phone.rs; text in the Add torrent window; text in the Download video window
+#. text in a dialog box; text in gallerydlg.rs; text in the Options window; text in the Add torrent window; text in the Download video window
 #. the phone's Add a link sheet: where the file is saved
 #. tab title: where downloads are saved
-#. the phone's Settings page: the folder downloads are saved to
 #, machine
 	Save to	저장 위치
 #. group box title in the Options window
@@ -5116,6 +5199,10 @@
 #. text in phone.rs
 #, machine
 	Search downloads	다운로드 검색
+#. text in phone.rs
+#. the phone's Settings → Browser: the site that searches what is typed in the address bar
+#, machine
+	Search engine	검색 엔진
 #. text in langpick.rs
 #, machine
 	Search:	검색:
@@ -5213,6 +5300,9 @@
 #. how much was sent to other peers
 #, machine
 	Sent	전송됨
+#. item in the Categories tree in phonetorrent.rs
+#, machine
+	sent	보냄
 #. text in the Scheduler window
 #, machine
 	September	9월
@@ -5276,6 +5366,10 @@
 #. a country's name (where a download's server is)
 #, machine
 	Seychelles	세이셸
+#. text in phone.rs
+#. the phone's empty list, under "No downloads yet"
+#, machine
+	Share a link to Mister Download Manager from any app, or copy it and tap Add link.	다른 앱에서 Mister Download Manager 링크를 공유하거나, 링크를 복사하여 링크 추가를 탭하세요.
 #. text in a download's progress window
 #. sent divided by received
 #, machine
@@ -5612,10 +5706,6 @@
 #. tab title: the tool that limits the download speed
 #, machine
 	Speed Limiter	속도 제한
-#. text in phone.rs
-#. the phone's Settings page: the speed limiter's settings
-#, machine
-	Speed limiter	속도 제한
 #. window title in a dialog box
 #, machine
 	Speed Limiter settings	속도 제한 설정
@@ -5874,6 +5964,14 @@
 #. a country's name (where a download's server is)
 #, machine
 	Syria	시리아
+#. text in langpick.rs; text in phonesettings.rs
+#. the language list's first row: follow the system's language, whichever system it is
+#, machine
+	System default	시스템 기본값
+#. text in langpick.rs
+#. the language list's first row: follow the system's language (Windows', macOS', Linux's or Android's), named after it
+#, machine
+	System default ({language})	시스템 기본값({language})
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -6336,6 +6434,10 @@
 #, machine
 	the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to MDM	사이트에서 파일 대신 웹 페이지(대기 페이지, CAPTCHA 또는 로그인)를 보냈습니다. 브라우저에서 링크를 열고 완료하면 다운로드가 MDM으로 돌아옵니다.
 #. text in the Download video window
+#. the Download video window: the site's page came cut short or the connection dropped while yt-dlp read it (asked twice already)
+#, machine
+	The site stopped sending the page partway through. Check the connection and look the page up again in a moment.	사이트에서 페이지 전송을 중단했습니다. 연결을 확인하고 잠시 후 다시 페이지를 찾아보세요.
+#. text in the Download video window
 #. the Download video window: the site asked for a sign-in although the browser's extension passed the page's cookies
 #, machine
 	The site wants you signed in, even with your browser's cookies for this page. Sign in to it in your browser, then try again.	이 페이지에 대한 브라우저의 쿠키가 있어도 사이트에서 로그인해야 한다고 합니다. 브라우저에서 로그인한 다음 다시 시도하세요.
@@ -6663,6 +6765,10 @@
 #. why a download failed: the site's bot check (Cloudflare) lets browsers through, not programs. Alt+click: the link clicked with the Alt key held, which leaves the download to the browser
 #, machine
 	this site lets only browsers through; Alt+click the link	이 사이트는 브라우저만 허용합니다. Alt 키를 누른 채 링크를 클릭하세요.
+#. text in the Download video window
+#. the Download video window on a phone: the site lets only signed-in viewers have this video, and MDM for Android can't use a browser's sign-in yet
+#, machine
+	This site lets only signed-in viewers have this video, and MDM can't use your sign-in to it on a phone yet.	이 사이트는 로그인한 사용자만 이 동영상을 볼 수 있도록 허용하며, MDM은 아직 휴대폰에서 로그인 정보를 사용할 수 없습니다.
 #. text in a download's progress window
 #, machine
 	This system has no dial-up connections to hang up	이 시스템에는 끊을 전화 접속 연결이 없습니다.
@@ -6806,17 +6912,15 @@
 #. title of the separate window listing a torrent's files
 #, machine
 	Torrent files	토렌트 파일
-#. message or event log entry in the main window; text in phone.rs; window title in the Add torrent window
-#. the phone's Settings page: opens the torrents' settings
+#. message or event log entry in the main window; window title in the Add torrent window
 #, machine
 	Torrent settings	토렌트 설정
 #. text in torrent downloads
 #. an error: Torrent settings ask for the proxy, and Options → Proxy / Socks has no SOCKS5 one
 #, machine
 	Torrent settings say to use the proxy, but Proxy / Socks has no SOCKS5 proxy	토렌트 설정에서 프록시를 사용하도록 지정했지만, 프록시/Socks에 SOCKS5 프록시가 없습니다.
-#. text in the download list (sizes, speeds, status); text in phone.rs
+#. text in the download list (sizes, speeds, status); text in phonesettings.rs
 #. category name: torrent downloads (BitTorrent)
-#. the phone's Settings page: the group of the torrents' settings
 #, machine
 	Torrents	토렌트
 #. text in torrent downloads
@@ -7017,6 +7121,10 @@
 #. Link grabber button (IDM's): untick every link
 #, machine
 	Uncheck all	모두 선택 취소
+#. text in phone.rs; text in phonekit.rs
+#. the phone's message's button that undoes what was just done
+#, machine
+	Undo	실행 취소
 #. item in the Categories tree in the main window; text in remote.rs
 #. adjective: the downloads that are not complete yet
 #. remote control page (on a phone): tab: downloads not finished yet
@@ -7060,6 +7168,9 @@
 #. button (short): move the account up the list (accounts are asked in the list's order)
 #, machine
 	Up	위로
+#. item in the Categories tree in phonetorrent.rs
+#, machine
+	up	업로드 중
 #. text in helpers.rs
 #. Helpers: MDM's own copy of a helper is the newest version
 #, machine
@@ -7076,6 +7187,10 @@
 #. button: download and install the new version, then restart
 #, machine
 	Update now	지금 업데이트
+#. text in phone.rs
+#. the phone's Settings → Browser: fetch the ad blocker's lists again now
+#, machine
+	Update the block lists	차단 목록 업데이트
 #. text in helpers.rs
 #. Helpers: the Update button's name for a screen reader; {name} = the helper (yt-dlp, ffmpeg, gallery-dl, Node.js)
 #. {name} = a file name (keep the braces as they are)
@@ -7262,8 +7377,7 @@
 #. a download's status while the finished file is checked against its checksum; {percent} how much is checked, e.g. "45%"
 #, machine
 	Verifying... ({percent})	확인 중... ({percent})
-#. text in phone.rs
-#. the phone's Settings page, under About: the app's version, "Version 0.6.0"
+#. text in phonesettings.rs
 #. {version} = a version number (keep the braces as they are)
 #, machine
 	Version {version}	버전 {version}
@@ -7292,7 +7406,7 @@
 #. text in the Download video window
 #, machine
 	Video lookups use yt-dlp (about 23 MB, checked against its signature).	비디오 조회는 yt-dlp를 사용합니다(약 23MB, 서명 확인).
-#. text in playlistdlg.rs
+#. text in phonesettings.rs; text in playlistdlg.rs
 #. what a screen reader calls the list of a playlist's videos
 #, machine
 	Videos	동영상
@@ -7304,10 +7418,6 @@
 #. a country's name (where a download's server is)
 #, machine
 	Vietnam	베트남
-#. text in phone.rs
-#. the phone's Settings page: the group of how the app looks
-#, machine
-	View	보기
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -7358,6 +7468,11 @@
 #. {time} = a time of day (keep the braces as they are)
 #, machine
 	Waiting for the device. The code works for {time}.	장치를 기다리는 중입니다. 코드는 {time} 동안 유효합니다.
+#. text in phonekit.rs
+#. a download's stage on the phone while it waits for its queue
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Waiting for the queue...	대기열 기다리는 중...
 #. message or event log entry in the main window
 #, machine
 	Waiting: the download limit is reached (Scheduler)	대기 중: 다운로드 제한에 도달했습니다(스케줄러)
@@ -7437,12 +7552,6 @@
 #. after ticking "Open magnet links and .torrent files with Mister Download Manager", when Windows' Default apps keeps another app; {apps}: their names. "MAGNET" as Windows' Default apps lists it
 #, machine
 	Windows still opens magnet links or .torrent files with {apps}, chosen in Windows' Default apps, where only you can change it. Settings opens there now: pick Mister Download Manager for MAGNET and .torrent.	Windows는 여전히 Windows의 기본 앱에서 선택한 {apps}로 마그넷 링크 또는 .torrent 파일을 엽니다. 이는 사용자만 변경할 수 있습니다. 지금 설정이 열립니다. MAGNET 및 .torrent에 대해 Mister Download Manager을 선택하세요.
-#. text in langpick.rs
-#, machine
-	Windows' language	Windows 언어
-#. text in langpick.rs
-#, machine
-	Windows' language ({language})	Windows 언어({language})
 #. text in the Scheduler window
 #. the Scheduler, under "Wake the computer to run this queue" (Windows): its power option "Allow wake timers" is off
 #, machine
@@ -7897,6 +8006,16 @@
 #. {n} = a number (keep the braces as they are)
 #, machine
 	{n} (auto)	{n} (자동)
+#. text in phonesettings.rs
+#. the phone's Settings, under Connection: how many connections a download opens, "8 connections"
+#. {n} = a number (keep the braces as they are)
+#, machine
+	{n} connections per download	다운로드당 {n}개 연결
+#. text in phone.rs
+#. the phone's message after Pause all, with Undo
+#. {n} = a number (keep the braces as they are)
+#, machine
+	{n} download paused	{n}개 다운로드 일시 중지됨
 #. text in zippreview.rs
 #. Zip preview, under the list: {n} files of the ZIP aren't listed because MDM can't take them out on their own: encrypted ones, ones packed in a way MDM can't unpack from the server, links, or names that would leave their folder; the whole archive still downloads
 #. {n} = a number (keep the braces as they are)
@@ -8075,10 +8194,6 @@
 #. {s} = seconds (keep the braces as they are)
 #, machine
 	{s} sec	{s}초
-#. text in phone.rs
-#. the phone's Settings page, under Look: the theme's name, then that it is light or dark as the phone is
-#, machine
-	{theme} · follows the phone's light or dark	{theme} · 휴대폰의 밝기/어둡기 설정 따름
 #. text in a dialog box
 #. the title of another window of a kind while the first is open (several Download File Info windows, one per link): {title} the window's own title, {n} its number, "Download File Info (2)"
 #. {n} = a number (keep the braces as they are)
@@ -9553,6 +9668,9 @@ menu	Find Next (F3)	다음 찾기(F3)
 #. right-click → Torrent, a choice with a check mark (with Download in order): each file's first and last pieces first, which a video player needs to start
 #, machine
 menu	First and last pieces first	처음과 마지막 조각 먼저
+#. menu command in phonetorrent.rs
+#, machine
+menu	Force recheck	강제 재확인
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #. the trailing ... means it opens a window: keep it
@@ -9916,18 +10034,18 @@ toolbar	Options	옵션
 #. toolbar toggle button: shows or hides the preview pane (the selected download's picture and details)
 #, machine
 toolbar	Preview	미리 보기
-#. toolbar button in the main window; toolbar button in phone.rs
+#. toolbar button in the main window; toolbar button in phone.rs; toolbar button in phonetorrent.rs
 #. verb: continue the selected downloads
 #, machine
 toolbar	Resume	다시 시작
-#. toolbar button in the main window; toolbar button in phone.rs
+#. toolbar button in the main window
 #. noun: the tool that starts and stops queues on time
 #, machine
 toolbar	Scheduler	스케줄러
 #. toolbar button in the main window; toolbar button in phone.rs
 #, machine
 toolbar	Start Queue	대기열 시작
-#. toolbar button in the main window; toolbar button in phone.rs
+#. toolbar button in the main window; toolbar button in phone.rs; toolbar button in phonetorrent.rs
 #. verb: stop the selected downloads
 #, machine
 toolbar	Stop	중지
