@@ -2496,7 +2496,10 @@ These ship in a later version, when they're ready.
   them, and built unsigned in CI); what the first closed test's start-check found (in review:
   the screen coming back after Android starts it again, Add link's sheet above the keyboard,
   MDM's folders made without asking, the downloads' progress kept in the app's storage, a
-  privacy policy link in the app, an emulator run on Android 16 in CI); then its releases. With
+  privacy policy link in the app, an emulator run on Android 16 in CI); a video chosen in
+  Download video starting from its look-up instead of reading the page again, its stages
+  (getting the video, merging, finishing) for the phone's rows to name, and the video tool's
+  errors in plain words (in review); then its releases. With
   it, Send to device from and to the phone
   ([#2141](https://github.com/anefzaoui/misterdownloadmanager/issues/2141))
 

@@ -137,6 +137,9 @@ These changes come in version 0.6.0.
 
 ### Fixed
 
+- **A video chosen in Download video starts at once** ([#2201](https://github.com/anefzaoui/misterdownloadmanager/issues/2201)): the download now starts from the look-up the window just made, as one chosen from the browser's Download video button already did, instead of having yt-dlp read the page a second time while its row sat at 0 bytes (about 9 seconds on a phone's emulator, more on a phone).
+- **The video tool's errors in plain words** ([#2205](https://github.com/anefzaoui/misterdownloadmanager/issues/2205)): a page that came cut short (Instagram's "IncompleteRead") is read once more, and if it fails again Download video says so plainly; a site that wants a sign-in (Vimeo's "Use --cookies...") is said as such; and yt-dlp's "please report this issue" and command-line advice are left out of what's shown.
+
 - **Android: the app comes back when Android starts its screen again.** Android starts an app's
   screen again for some changes (a SIM registering, a system overlay installed, as on a phone just
   started); MDM's screen stayed black and Android said it wasn't responding. MDM now takes every
