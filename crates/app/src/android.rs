@@ -397,6 +397,8 @@ pub fn run(
     }));
     // The bottom bar's Browser opens the phone's browser (phonebrowser.rs, BrowserActivity).
     crate::app::phone::set_browser(Box::new(|url| crate::phonebrowser::open(url.as_deref())));
+    // Settings → Browser's rows read and change the browser's own settings.
+    crate::app::phone::set_browser_settings(Box::new(crate::phonebrowser::SettingsRows));
     // Links other apps hand over (Share, a link opened with MDM) reach the app from here on,
     // those that came before it started first.
     links_channel(Some((tx.clone(), wake.clone())));

@@ -29,6 +29,8 @@ object Browser {
     /** MainActivity: open the browser once the app runs (the browser was started before it). */
     const val EXTRA_OPEN = "com.misterdownloadmanager.android.OPEN_BROWSER"
     const val PRIVATE_PROFILE = "mdm-private"
+    /** BrowserActivity: open its settings page (`settings`), or that and the clear-data question (`clear`). */
+    const val EXTRA_SHOW = "com.misterdownloadmanager.android.BROWSER_SHOW"
 
     private lateinit var app: Context
     private lateinit var prefs: SharedPreferences
@@ -166,6 +168,13 @@ object Browser {
         "get" -> get(a.orEmpty())?.let { "ok:$it" } ?: "none"
         "set" -> {
             set(a.orEmpty(), b.orEmpty())
+            "ok:"
+        }
+        // Settings → Browser: the browser's own settings page (a = "clear": its clear-data question too).
+        "settings" -> {
+            val i = Intent(context, BrowserActivity::class.java).putExtra(EXTRA_SHOW, if (a == "clear") "clear" else "settings")
+            if (context !is android.app.Activity) i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            main.post { context.startActivity(i) }
             "ok:"
         }
         "updateLists" -> {

@@ -324,6 +324,126 @@ pub fn fetch_list(url: &str, to: &std::path::Path) -> Result<(), String> {
     std::fs::rename(&part, to).map_err(|e| e.to_string())
 }
 
+/// Settings → Browser's side of the phone's browser (`phone::set_browser_settings`): each row's
+/// state from the browser's own settings ([`setting`]), and a tap acting on them ([`set_setting`],
+/// [`act`]) or opening the browser's own page for what needs a choice or a confirmation.
+pub(crate) struct SettingsRows;
+
+impl SettingsRows {
+    /// The block lists as a sentence: why nothing is blocked yet, or when they were updated.
+    fn lists_line() -> String {
+        use crate::i18n::t;
+        let status = setting(Setting::ListsStatus).unwrap_or_default();
+        let waiting = t("Ad blocking starts once its lists have downloaded.");
+        match status.as_str() {
+            "ready" => {
+                let rules = setting(Setting::ListRules).unwrap_or_else(|| "0".into());
+                match setting(Setting::ListsUpdated)
+                    .and_then(|s| s.parse::<i64>().ok())
+                    .and_then(|s| chrono::DateTime::from_timestamp(s, 0))
+                {
+                    Some(at) => crate::i18n::fmt(
+                        t("Updated {when}, {n} rules"),
+                        &[
+                            (
+                                "when",
+                                &crate::model::when_text(
+                                    at.with_timezone(&chrono::Local).naive_local(),
+                                ),
+                            ),
+                            ("n", &crate::i18n::ltr(&rules)),
+                        ],
+                    ),
+                    None => t("With the EasyList and EasyPrivacy lists. Each site's shield turns it off for that site.").to_owned(),
+                }
+            }
+            "updating" => format!("{waiting} {}", t("Updating…")),
+            "failed" => format!(
+                "{waiting} {}",
+                t("The block lists couldn't be downloaded. They are tried again later.")
+            ),
+            _ => waiting.to_owned(),
+        }
+    }
+}
+
+impl crate::app::phone::BrowserSettings for SettingsRows {
+    fn state(
+        &self,
+        item: crate::app::phone::BrowserSetting,
+    ) -> crate::app::phone::BrowserSettingState {
+        use crate::app::phone::{BrowserSetting as Row, BrowserSettingState as State};
+        use crate::i18n::t;
+        match item {
+            Row::AdBlock => {
+                let on = setting(Setting::AdBlock).as_deref() != Some("0");
+                let ready = setting(Setting::ListsStatus).as_deref() == Some("ready");
+                State {
+                    on: Some(on),
+                    // Until the lists load, blocking waits for them: said under the switch.
+                    summary: Some(if on && !ready {
+                        Self::lists_line()
+                    } else {
+                        t("With the EasyList and EasyPrivacy lists. Each site's shield turns it off for that site.").to_owned()
+                    }),
+                }
+            }
+            Row::UpdateBlockLists => State {
+                on: None,
+                summary: Some(Self::lists_line()),
+            },
+            Row::ClearData => State {
+                on: None,
+                summary: Some(
+                    t("Signs you out of sites, and forgets the history and the open tabs' pages.")
+                        .to_owned(),
+                ),
+            },
+            Row::HomePage => State {
+                on: None,
+                summary: Some(match setting(Setting::Home).filter(|h| !h.is_empty()) {
+                    Some(home) => crate::i18n::ltr(&home),
+                    None => t("The search engine's page").to_owned(),
+                }),
+            },
+            Row::SearchEngine => {
+                let id = setting(Setting::Search).unwrap_or_default();
+                let name = ENGINES
+                    .iter()
+                    .find(|e| e.id == id)
+                    .unwrap_or(&ENGINES[0])
+                    .name;
+                State {
+                    on: None,
+                    summary: Some(name.to_owned()),
+                }
+            }
+        }
+    }
+
+    fn act(&self, item: crate::app::phone::BrowserSetting) {
+        use crate::app::phone::BrowserSetting as Row;
+        let done = match item {
+            Row::AdBlock => {
+                let on = setting(Setting::AdBlock).as_deref() != Some("0");
+                set_setting(Setting::AdBlock, if on { "0" } else { "1" })
+            }
+            Row::UpdateBlockLists => act(Action::UpdateLists),
+            // Asked first, in the browser's own settings page (a confirmation sheet over it).
+            Row::ClearData => {
+                crate::android::browser_call("settings", Some("clear"), None).map(|_| ())
+            }
+            // A choice: the browser's settings page, where the engines and the home page are.
+            Row::HomePage | Row::SearchEngine => {
+                crate::android::browser_call("settings", None, None).map(|_| ())
+            }
+        };
+        if let Err(e) = done {
+            tracing::warn!("Settings → Browser: {e}");
+        }
+    }
+}
+
 /// A page's address handed to MDM's Add link (the browser's menu, "Add to MDM").
 pub fn add_link(url: &str) {
     crate::android::links_given(url);
@@ -571,6 +691,28 @@ mod tests {
     fn a_page_made_download_is_refused_with_a_reason() {
         assert!(download(r#"{"url":"blob:https://example.com/1"}"#).is_err());
         assert!(download(r#"{"url":"data:text/plain,hi"}"#).is_err());
+    }
+
+    #[test]
+    fn settings_rows_without_the_browser_say_blocking_waits_for_its_lists() {
+        use crate::app::phone::{BrowserSetting, BrowserSettings};
+        // No Android side here: the defaults, as a first start shows them.
+        let rows = SettingsRows;
+        let ad = rows.state(BrowserSetting::AdBlock);
+        assert_eq!(ad.on, Some(true));
+        assert_eq!(
+            ad.summary.as_deref(),
+            Some("Ad blocking starts once its lists have downloaded.")
+        );
+        assert_eq!(
+            rows.state(BrowserSetting::SearchEngine).summary.as_deref(),
+            Some("DuckDuckGo")
+        );
+        assert_eq!(
+            rows.state(BrowserSetting::HomePage).summary.as_deref(),
+            Some("The search engine's page")
+        );
+        assert_eq!(rows.state(BrowserSetting::ClearData).on, None);
     }
 
     #[test]

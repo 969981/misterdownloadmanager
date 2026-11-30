@@ -135,11 +135,37 @@ class BrowserActivity : AppCompatActivity(), TabScreen {
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() = back()
         })
+        showAsked(intent)
+    }
+
+    /** Settings → Browser asked for the settings page (and the clear-data question). */
+    private fun showAsked(intent: Intent?) {
+        val what = intent?.getStringExtra(Browser.EXTRA_SHOW) ?: return
+        intent.removeExtra(Browser.EXTRA_SHOW)
+        if (overlays.none { it.tag == "settings" }) settingsPage()
+        if (what == "clear") confirmClear()
+    }
+
+    /** Cookies, site data and the history forgotten, once the person said so. */
+    private fun confirmClear() {
+        sheet { s ->
+            s.addView(k.label(tr("Clear cookies and site data"), 22f).apply { setPaddingRelative(k.dp(24), 0, k.dp(24), k.dp(8)) })
+            s.addView(k.label(tr("Signs you out of sites, and forgets the history and the open tabs' pages."), 14f, k.muted).apply { setPaddingRelative(k.dp(24), 0, k.dp(24), k.dp(16)) })
+            val buttons = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.END; setPaddingRelative(k.dp(24), 0, k.dp(24), 0) }
+            buttons.addView(pillButton(tr("Cancel"), k.grid, k.text) { (s.tag as? Dialog)?.dismiss() })
+            buttons.addView(pillButton(tr("OK"), k.accent, k.onAccent) {
+                (s.tag as? Dialog)?.dismiss()
+                Browser.clearData()
+                snackbar(tr("Cleared"), null, null)
+            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginStart = k.dp(8) })
+            s.addView(buttons, k.matchWrap())
+        }
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         intent.getStringExtra(Browser.EXTRA_URL)?.let { show(openTab(it, false, null)) }
+        showAsked(intent)
     }
 
     override fun onResume() {
@@ -757,8 +783,7 @@ class BrowserActivity : AppCompatActivity(), TabScreen {
             snackbar(tr("Cleared"), null, null)
         }, k.matchWrap())
         body.addView(k.row(Glyph.Kind.CLOSE, tr("Clear cookies and site data"), tr("Signs you out of sites, and forgets the history and the open tabs' pages.")) {
-            Browser.clearData()
-            snackbar(tr("Cleared"), null, null)
+            confirmClear()
         }, k.matchWrap())
         body.addView(k.label(tr("The block lists are EasyList and EasyPrivacy (easylist.to), downloaded by the app; the blocker is Brave's adblock-rust (MPL-2.0)."), 12f, k.muted).apply {
             setPaddingRelative(k.dp(16), k.dp(24), k.dp(16), 0)
