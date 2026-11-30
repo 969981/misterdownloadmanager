@@ -2439,6 +2439,9 @@
 #. text in playlistdlg.rs
 #. button in Download video for a channel: list its next videos
 	Load more	Load more
+#. text in torrentfiles.rs
+#. the trailing ... means it is still going on: keep it
+	Loading torrent files...	Loading torrent files...
 #. text in the Add torrent window
 #. where a magnet's peers came from: computers on your own network; {peers} = "3 peers"
 	Local network: {peers}	Local network: {peers}
@@ -5033,6 +5036,8 @@
 #. the kind of file the Open dialog lists
 #. title of the separate window listing a torrent's files
 	Torrent files	Torrent files
+#. text in torrentfiles.rs
+	Torrent files could not be read.	Torrent files could not be read.
 #. message or event log entry in the main window; text in phone.rs; window title in the Add torrent window
 #. the phone's Settings page: opens the torrents' settings
 	Torrent settings	Torrent settings
