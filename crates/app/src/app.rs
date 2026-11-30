@@ -1238,6 +1238,8 @@ enum Popup {
 pub(crate) mod phone;
 #[path = "phonesettings.rs"]
 pub(crate) mod phonesettings;
+#[path = "phonetorrent.rs"]
+pub(crate) mod phonetorrent;
 
 /// Hidden to the tray, the window's memory is given back 2 s after it hid (its last frames done),
 /// again 2 minutes after it hid (the clock's ticks page some back in, about 5 MB in the first
@@ -3733,6 +3735,21 @@ impl App {
                 self.phone_pages.push(phone::PhonePage::Parts(Box::new(
                     crate::phonekit::Parts::new().with(tab),
                 )));
+            }
+            // The phone's page of the first torrent in the list, on one of its tabs
+            // (`phone-torrent:peers`).
+            "phone-torrent" => {
+                if let Some(id) = self
+                    .items
+                    .iter()
+                    .find(|i| i.torrent.is_some())
+                    .map(|i| i.id)
+                {
+                    self.phone_pages.clear();
+                    self.phone_pages.push(phone::PhonePage::Torrent(
+                        phonetorrent::TorrentPage::new(id).on(tab),
+                    ));
+                }
             }
             // The phone's Settings on one of its pages (`phone-settings:torrents`), or its
             // language page (`phone-settings:language`).

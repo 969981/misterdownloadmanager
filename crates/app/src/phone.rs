@@ -489,6 +489,8 @@ pub(crate) enum PhonePage {
     Settings(super::phonesettings::SettingsPage),
     /// The languages, searchable (phonesettings.rs).
     Language(super::phonesettings::LanguagePage),
+    /// A torrent's tabs (phonetorrent.rs).
+    Torrent(super::phonetorrent::TorrentPage),
 }
 
 impl PhonePage {
@@ -498,6 +500,7 @@ impl PhonePage {
             PhonePage::Parts(_) => "parts".to_owned(),
             PhonePage::Settings(p) => format!("settings-{:?}", p.section),
             PhonePage::Language(_) => "language".to_owned(),
+            PhonePage::Torrent(p) => format!("torrent-{}", p.id),
         }
     }
 
@@ -506,7 +509,7 @@ impl PhonePage {
         match self {
             PhonePage::Parts(p) => p.back(),
             PhonePage::Settings(p) => p.back(),
-            PhonePage::Language(_) => false,
+            PhonePage::Language(_) | PhonePage::Torrent(_) => false,
         }
     }
 }
@@ -523,6 +526,7 @@ impl App {
             PhonePage::Parts(p) => p.show(ui, full),
             PhonePage::Settings(p) => self.phone_settings_page(ui, full, p),
             PhonePage::Language(p) => self.phone_language_page(ui, full, p),
+            PhonePage::Torrent(p) => self.phone_torrent_page(ui, full, p),
         };
         if !close {
             self.phone_pages.insert(depth, top);
@@ -1011,9 +1015,20 @@ impl App {
                         self.selection.apply(crate::selection::Pick::Only(i), &ids);
                         picking = true;
                     } else {
-                        // A tap opens it, as Android's lists do: a download that isn't done shows its
-                        // details (its progress page), a finished one opens its file.
-                        self.open_item(ids[i]);
+                        // A tap opens it, as Android's lists do: a torrent its page of tabs, a
+                        // download that isn't done its details (its progress page), a finished
+                        // one its file.
+                        let torrent = self
+                            .items
+                            .iter()
+                            .any(|it| it.id == ids[i] && it.torrent.is_some());
+                        if torrent {
+                            self.phone_pages.push(PhonePage::Torrent(
+                                super::phonetorrent::TorrentPage::new(ids[i]),
+                            ));
+                        } else {
+                            self.open_item(ids[i]);
+                        }
                     }
                 }
                 if let Some((i, at)) = touch.menu {

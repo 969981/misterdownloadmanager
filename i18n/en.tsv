@@ -1328,9 +1328,13 @@
 #. text in the Options window; text in a download's progress window
 #. button: close the window (the device is paired)
 	Done	Done
+#. item in the Categories tree in phonetorrent.rs
+	done	done
 #. button in the Options window
 #. button (short): move the account down the list
 	Down	Down
+#. item in the Categories tree in phonetorrent.rs
+	down	down
 #. button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in softgl.rs
 	Download	Download
 #. message or event log entry in the main window
@@ -2019,6 +2023,8 @@
 	Haiti	Haiti
 #. checkbox in a download's progress window; checkbox in the Scheduler window
 	Hang up modem when done	Hang up modem when done
+#. item in the Categories tree in phonetorrent.rs
+	hash	hash
 #. text in extracting archives (a download's log, the Archive password window)
 #. in a download's log: HatchZip (a program's name) extracted the archive in place, removing it as it went
 	HatchZip extracted it in place: the archive was removed as its files came out	HatchZip extracted it in place: the archive was removed as its files came out
@@ -3075,6 +3081,8 @@
 	No video this can download on that page	No video this can download on that page
 #. message or event log entry in the main window
 	No web addresses were found in {file}.	No web addresses were found in {file}.
+#. item in the Categories tree in phonetorrent.rs
+	no-trackers	no-trackers
 #. text in helpers.rs
 #. helper name and what it does (Node.js and YouTube are names)
 	Node.js: unlocks YouTube's qualities	Node.js: unlocks YouTube's qualities
@@ -3442,6 +3450,8 @@
 #. text in a download's progress window
 #. tab title: the other computers sharing the torrent
 	Peers	Peers
+#. item in the Categories tree in phonetorrent.rs
+	peers	peers
 #. text in the Add torrent window
 #. a magnet link's lookup, after 30 seconds: peers are known but none answered
 	Peers were found, but none answered yet. A firewall or a VPN may be blocking the connections.	Peers were found, but none answered yet. A firewall or a VPN may be blocking the connections.
@@ -3894,6 +3904,8 @@
 #. column title: how much went to the peer
 #. how much was sent to other peers
 	Sent	Sent
+#. item in the Categories tree in phonetorrent.rs
+	sent	sent
 #. text in the Scheduler window
 	September	September
 #. text in countries.rs
@@ -5274,6 +5286,8 @@
 #. button in the Options window
 #. button (short): move the account up the list (accounts are asked in the list's order)
 	Up	Up
+#. item in the Categories tree in phonetorrent.rs
+	up	up
 #. text in helpers.rs
 #. Helpers: MDM's own copy of a helper is the newest version
 	Up to date	Up to date
@@ -7180,6 +7194,8 @@ menu	Find Next (F3)	Find Next (F3)
 #. menu command in the main window
 #. right-click → Torrent, a choice with a check mark (with Download in order): each file's first and last pieces first, which a video player needs to start
 menu	First and last pieces first	First and last pieces first
+#. menu command in phonetorrent.rs
+menu	Force recheck	Force recheck
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #. the trailing ... means it opens a window: keep it
@@ -7453,7 +7469,7 @@ toolbar	Options	Options
 #. toolbar button in the main window
 #. toolbar toggle button: shows or hides the preview pane (the selected download's picture and details)
 toolbar	Preview	Preview
-#. toolbar button in the main window; toolbar button in phone.rs
+#. toolbar button in the main window; toolbar button in phone.rs; toolbar button in phonetorrent.rs
 #. verb: continue the selected downloads
 toolbar	Resume	Resume
 #. toolbar button in the main window
@@ -7461,7 +7477,7 @@ toolbar	Resume	Resume
 toolbar	Scheduler	Scheduler
 #. toolbar button in the main window; toolbar button in phone.rs
 toolbar	Start Queue	Start Queue
-#. toolbar button in the main window; toolbar button in phone.rs
+#. toolbar button in the main window; toolbar button in phone.rs; toolbar button in phonetorrent.rs
 #. verb: stop the selected downloads
 toolbar	Stop	Stop
 #. toolbar button in the main window
