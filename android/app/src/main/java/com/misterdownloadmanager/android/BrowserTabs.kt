@@ -249,6 +249,16 @@ class BrowserTab(val private: Boolean, var url: String, var title: String = "") 
         w.webViewClient = Client(this)
         w.webChromeClient = Chrome(this)
         w.setDownloadListener { address, ua, disposition, mime, length ->
+            // A download never becomes the tab's page: its address may have taken the address
+            // bar (onPageStarted), so the tab goes back to the page still shown (the WebView's
+            // last committed one), which a later "More qualities" and the bar must use.
+            val shown = w.url
+            if (!shown.isNullOrEmpty() && shown != address && (url == address || page == address)) {
+                url = shown
+                page = shown
+                loading = false
+                screen?.tabChanged(this)
+            }
             screen?.download(this, address, ua, disposition, mime, length)
         }
         w.setOnLongClickListener {
