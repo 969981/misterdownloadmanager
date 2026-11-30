@@ -2503,7 +2503,8 @@ These ship in a later version, when they're ready.
   behind the system bars; text that follows Android's font size; a launch screen in the app's
   own colours until its first frame; then Settings as pages of rows with a searchable language
   list, choices as dialogs and menus as sheets, the colours following the theme; then the
-  Downloads screens); then its releases. With
+  Downloads list with honest stages, failed rows with Retry, and a torrent's tabs); then its
+  releases. With
   it, Send to device from and to the phone
   ([#2141](https://github.com/anefzaoui/misterdownloadmanager/issues/2141))
 
