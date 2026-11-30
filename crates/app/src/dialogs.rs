@@ -1551,6 +1551,9 @@ fn phone_address_box(
             .align(egui::Align2::LEFT_CENTER)
             .id(egui::Id::unique((format!("{key}-url"), "phone"))),
     );
+    if edit.has_focus() {
+        kit::want_keyboard(kit::Keyboard::Url);
+    }
     let mut changed = edit.changed();
     let mut pasted = false;
     let paste_key = egui::Id::unique((format!("{key}-paste"), "ask"));
@@ -3006,7 +3009,7 @@ impl FileInfo {
         nth: Nth,
         open_zip: &mut bool,
     ) -> Outcome<Start> {
-        use crate::app::phone::{Face, Ico, phone_button};
+        use crate::app::phone::Ico;
         let width = crate::app::phone::sheet_width(ctx);
         let zip_state = self.zip_preview_state();
         let zip = matches!(zip_state, Some(Ok(())));
@@ -3019,7 +3022,6 @@ impl FileInfo {
         crate::app::phone::sheet_native(ctx);
         let own = |base: &str| nth.id(base);
         let blocked = self.start_blocked(ctx);
-        let pal = crate::theme::colors();
         window_nth(
             ctx,
             FILE_INFO,

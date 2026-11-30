@@ -458,6 +458,7 @@ pub fn run(
                 interrupted: take_interrupted(),
                 applied: 1.0,
                 frames: 0,
+                keyboard: None,
             }))
         }),
     );
@@ -914,6 +915,8 @@ struct OnAndroid {
     applied: f32,
     /// Frames drawn so far (the launch screen goes after the second, [`first_frame`]).
     frames: u32,
+    /// The soft keyboard's kind last told to the activity (phonekit's `Keyboard`).
+    keyboard: Option<crate::phonekit::Keyboard>,
 }
 
 /// The app, waited for if the background runner is ticking it.
@@ -1099,6 +1102,7 @@ impl OnAndroid {
             if std::mem::take(&mut self.typing) {
                 activity.hide_soft_input(false);
             }
+            self.keyboard = None;
             if !self.typed.is_empty() {
                 self.typed.clear();
                 activity.set_text_input_state(TextInputState {
@@ -1110,6 +1114,25 @@ impl OnAndroid {
             return;
         }
         self.typing = true;
+        // The keyboard the box wants (phonekit): numbers, an address, or text; told to the
+        // activity when it changes.
+        let kind = crate::phonekit::take_keyboard();
+        if self.keyboard != Some(kind) {
+            use egui_winit::winit::platform::android::activity::input::{
+                ImeOptions, InputType, TextInputAction,
+            };
+            let input = match kind {
+                crate::phonekit::Keyboard::Number => {
+                    InputType::TYPE_CLASS_NUMBER | InputType::TYPE_NUMBER_FLAG_DECIMAL
+                }
+                crate::phonekit::Keyboard::Url => {
+                    InputType::TYPE_CLASS_TEXT | InputType::TYPE_TEXT_VARIATION_URI
+                }
+                crate::phonekit::Keyboard::Text => InputType::TYPE_CLASS_TEXT,
+            };
+            activity.set_ime_editor_info(input, TextInputAction::Done, ImeOptions::empty());
+            self.keyboard = Some(kind);
+        }
         let now = activity.text_input_state().text;
         if now == self.typed {
             return;

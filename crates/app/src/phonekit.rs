@@ -80,6 +80,33 @@ pub fn set_text_scale(scale: f32) {
     TEXT_SCALE.store(s.to_bits(), Ordering::Relaxed);
 }
 
+/// The keyboard the text box that has the keys wants: Android's soft keyboard is asked for it
+/// (`android.rs`), a number's digits, an address's slash and dot.
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Default)]
+pub enum Keyboard {
+    #[default]
+    Text,
+    Number,
+    Url,
+}
+
+static KEYBOARD: AtomicU32 = AtomicU32::new(0);
+
+/// The box with the keys wants `k` (said each frame it has them).
+pub fn want_keyboard(k: Keyboard) {
+    KEYBOARD.store(k as u32, Ordering::Relaxed);
+}
+
+/// The keyboard wanted since it was last taken, and back to Text for the next frame.
+#[cfg_attr(not(target_os = "android"), allow(dead_code))]
+pub fn take_keyboard() -> Keyboard {
+    match KEYBOARD.swap(0, Ordering::Relaxed) {
+        1 => Keyboard::Number,
+        2 => Keyboard::Url,
+        _ => Keyboard::Text,
+    }
+}
+
 /// Whether animations are off (Android's "Remove animations": its animator scale 0): the
 /// shimmer and the bars' motion stand still, transitions are instant.
 static REDUCED_MOTION: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
@@ -1645,6 +1672,9 @@ pub fn dialog(ctx: &egui::Context, id: Id, d: &mut Dialog) -> DialogOut {
                     if !*focused {
                         edit.request_focus();
                         *focused = true;
+                    }
+                    if *number && edit.has_focus() {
+                        want_keyboard(Keyboard::Number);
                     }
                     if *number {
                         text.retain(|c| c.is_ascii_digit() || c == '.' || c == ',');
