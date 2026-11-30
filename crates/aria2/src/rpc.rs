@@ -585,7 +585,11 @@ impl<'a> Calls<'a> {
         }
         // MDM downloads from the first address; the others name the same file.
         let uri = uris.swap_remove(0);
-        let magnet = uri.len() >= 7 && uri[..7].eq_ignore_ascii_case("magnet:");
+        // Bytes, not a str slice: byte 7 may fall inside a multi-byte character (the fuzzer's find).
+        let magnet = uri
+            .as_bytes()
+            .get(..7)
+            .is_some_and(|b| b.eq_ignore_ascii_case(b"magnet:"));
         if !magnet {
             match url::Url::parse(&uri) {
                 Ok(u) if matches!(u.scheme(), "http" | "https" | "ftp" | "ftps") => {}
@@ -1105,6 +1109,27 @@ mod tests {
         // Deep nesting is refused before it is read, not a crash.
         let deep = format!("{}{}", "[".repeat(10_000), "]".repeat(10_000));
         assert_eq!(rpc(&app, &deep)["error"]["code"], INVALID_REQUEST);
+    }
+
+    #[test]
+    fn add_uri_with_a_multibyte_character_near_the_start_is_refused_not_a_panic() {
+        // The fuzzer's find: byte 7 inside "€" made the magnet check slice mid-character.
+        let app = App::default();
+        for uri in [
+            "ab\u{20ac}\u{20ac}x",
+            "magnet\u{20ac}",
+            "\u{20ac}\u{20ac}\u{20ac}",
+        ] {
+            let r = call(&app, "aria2.addUri", json!([[uri]]));
+            assert!(r["error"].is_object(), "{uri}: {r}");
+        }
+        // A real magnet in any case still passes the check.
+        let r = call(
+            &app,
+            "aria2.addUri",
+            json!([["MAGNET:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567"]]),
+        );
+        assert!(r["result"].is_string(), "{r}");
     }
 
     #[test]
