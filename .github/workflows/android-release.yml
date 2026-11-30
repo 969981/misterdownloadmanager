@@ -321,9 +321,10 @@ jobs:
             -alias throwaway -keyalg RSA -keysize 2048 -validity 2 -dname "CN=MDM CI throwaway" -noprompt
           tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
           echo "build-tools: $tools"
-          full=$(ls "$RUNNER_TEMP"/release/MisterDownloadManager-*-android-x86_64.apk)
-          aab=$(ls "$RUNNER_TEMP"/release/MisterDownloadManager-*-android-play.aab)
-          # The full edition's APK as it was built (aligned, 16 KB pages), signed.
+          full=$(ls "$RUNNER_TEMP"/release/MisterDownloadManager-*-android-x86_64*.apk)
+          aab=$(ls "$RUNNER_TEMP"/release/MisterDownloadManager-*-android-play*.aab)
+          # The full edition's APK as it was built (aligned, 16 KB pages), signed. (Unsigned, the
+          # release's files are named ...-unsigned.apk and ...-unsigned.aab.)
           if ! "$tools/zipalign" -c -P 16 4 "$full" > /dev/null; then
             echo "::warning::$(basename "$full") isn't aligned for 16 KB pages: aligned here before signing"
             "$tools/zipalign" -f -P 16 4 "$full" "$RUNNER_TEMP/full-aligned.apk"
