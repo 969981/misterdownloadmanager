@@ -203,8 +203,8 @@ browser: Android offers MDM for web links (a link with no type; a file's link ha
 its type still goes to Add link). What it does for a user: [docs/android-browser.md](../docs/android-browser.md).
 
 - **Why an activity of its own:** Android's WebView in a second activity over the app's, in the
-  same task, with its chrome in Android's own views in MDM's colours (the design tokens when the
-  build has them, `@color/mdm_*`, else `palette.rs`'s `phone.*` roles). A WebView laid over the
+  same task, with its chrome in Android's own views in MDM's colours (the phone's design tokens,
+  `@color/mdm_*`, as the rest of the phone's screens). A WebView laid over the
   GameActivity's surface would fight it for input, the keyboard and the window's insets, and
   egui can't draw inside a WebView. The tabs outlive the activity (`BrowserTabs`): when MDM's
   own screen comes in front, or Android makes the screen again, the next one takes the same

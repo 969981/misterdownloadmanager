@@ -22,37 +22,32 @@ import android.widget.LinearLayout
 import android.widget.TextView
 
 /**
- * The browser's look: MDM's phone colours and sizes. The colours are read from the app's design
- * tokens when the build has them (`@color/mdm_*`, tools/android/phone-tokens.py), else they are
- * the theme's phone roles (crates/app/src/palette.rs `phone.*`), light or dark as the phone is.
+ * The browser's look: MDM's phone colours and sizes, the app's design tokens (`@color/mdm_*`,
+ * tools/android/phone-tokens.py), light or dark as the phone is.
  */
 class Tokens(val context: Context) {
     val dark = (context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
         Configuration.UI_MODE_NIGHT_YES
 
-    private fun color(token: String, light: Int, night: Int): Int {
-        val id = context.resources.getIdentifier(token, "color", context.packageName)
-        return if (id != 0) context.getColor(id) else if (dark) night else light
-    }
+    private fun c(id: Int) = context.getColor(id)
 
-    // The design tokens (res/values/mdm_tokens.xml and colors.xml, written by
-    // tools/android/phone-tokens.py from phonekit.rs and palette.rs); the values after each name
-    // are the same tokens', for a build without the files.
-    val window = color("mdm_page", 0xFFFFFFFF.toInt(), 0xFF0C1A33.toInt())
-    val surface = color("mdm_surface", 0xFFFFFFFF.toInt(), 0xFF0C1A33.toInt())
-    val sheet = color("mdm_container", 0xFFF5F5F5.toInt(), 0xFF1B2941.toInt())
-    val line = color("mdm_outline_variant", 0xFFDCDCDC.toInt(), 0xFF2A3D63.toInt())
-    val grid = color("mdm_container_high", 0xFFE5E5E5.toInt(), 0xFF2B3850.toInt())
-    val text = color("mdm_on_surface", 0xFF1A1A1A.toInt(), 0xFFF2F5FB.toInt())
-    val muted = color("mdm_on_surface_variant", 0xFF5F5F5F.toInt(), 0xFFB7C3DA.toInt())
-    val accent = color("mdm_primary", 0xFF0078D4.toInt(), 0xFF60CDFF.toInt())
-    val accentText = color("mdm_primary_text", 0xFF0067C0.toInt(), 0xFF60CDFF.toInt())
-    val onAccent = color("mdm_on_primary", 0xFFFFFFFF.toInt(), 0xFF000000.toInt())
-    val field = color("mdm_container", 0xFFF5F5F5.toInt(), 0xFF1B2941.toInt())
-    val go = color("mdm_go", 0xFF57CC5A.toInt(), 0xFF57CC5A.toInt())
-    val onGo = color("mdm_on_go", 0xFF08200B.toInt(), 0xFF08200B.toInt())
-    val warn = color("mdm_error", 0xFFC42B1C.toInt(), 0xFFFF9999.toInt())
-    val handle = color("mdm_outline", 0xFF868686.toInt(), 0xFFB7C3DA.toInt())
+    // The design tokens (res/values/mdm_tokens.xml and colors.xml, values-night for dark),
+    // written by tools/android/phone-tokens.py from phonekit.rs and palette.rs.
+    val window = c(R.color.mdm_page)
+    val surface = c(R.color.mdm_surface)
+    val sheet = c(R.color.mdm_container)
+    val line = c(R.color.mdm_outline_variant)
+    val grid = c(R.color.mdm_container_high)
+    val text = c(R.color.mdm_on_surface)
+    val muted = c(R.color.mdm_on_surface_variant)
+    val accent = c(R.color.mdm_primary)
+    val accentText = c(R.color.mdm_primary_text)
+    val onAccent = c(R.color.mdm_on_primary)
+    val field = c(R.color.mdm_container)
+    val go = c(R.color.mdm_go)
+    val onGo = c(R.color.mdm_on_go)
+    val warn = c(R.color.mdm_error)
+    val handle = c(R.color.mdm_outline)
 
     fun dp(v: Float): Int = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, context.resources.displayMetrics).toInt()
     fun dp(v: Int): Int = dp(v.toFloat())
