@@ -137,6 +137,8 @@ These changes come in version 0.6.0.
 
 ### Fixed
 
+- **Android (the coming app): a first video look-up starts sooner** ([#2201](https://github.com/anefzaoui/misterdownloadmanager/issues/2201)): a moment after the app starts, it runs the video tool once in the background, so the first look-up doesn't also pay for its start (Python and yt-dlp read from the phone's storage for the first time).
+
 - **Android: the app comes back when Android starts its screen again.** Android starts an app's
   screen again for some changes (a SIM registering, a system overlay installed, as on a phone just
   started); MDM's screen stayed black and Android said it wasn't responding. MDM now takes every
