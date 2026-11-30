@@ -1021,7 +1021,7 @@ fn tool_snapshot(p: mdm_tools::video::Progress, url: &Url) -> mdm_engine::Snapsh
 
 /// What a running download does now, for the line under it (#2201): the stages its figures
 /// alone don't tell. The phone's rows and the notifications name them ([`Stage::label`]).
-// Read by the phone's rows, which are being rebuilt (#2201's UI hook): until they show it.
+// Read by the phone's rows (phone.rs `stage_of`); not every stage is made by every job yet.
 #[allow(dead_code)]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Stage {
@@ -1059,7 +1059,6 @@ impl Stage {
 }
 
 impl Job {
-    #[allow(dead_code)]
     /// What it does now ([`Stage`]): a video's stage from yt-dlp's progress; any other download
     /// downloads.
     pub fn stage(&self) -> Stage {
@@ -1497,8 +1496,8 @@ impl PrivateMark {
 }
 
 impl Item {
-    /// What it does now while it runs ([`Stage`], #2201); None while it doesn't run.
-    #[allow(dead_code)]
+    /// What it does now while it runs ([`Stage`], #2201); None while it doesn't run. The phone's
+    /// rows name it (`phone::stage_of`).
     pub fn stage(&self) -> Option<Stage> {
         self.live.as_ref().map(|l| l.dl.stage())
     }

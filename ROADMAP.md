@@ -2514,11 +2514,17 @@ These ship in a later version, when they're ready.
   privacy policy link in the app, an emulator run on Android 16 in CI); a video chosen in
   Download video starting from its look-up instead of reading the page again, its stages
   (getting the video, merging, finishing) for the phone's rows to name, and the video tool's
-  errors in plain words (in review); then its releases. With
-  privacy policy link in the app, an emulator run on Android 16 in CI); what the 0.6.0
-  preview's test pass found (in review: downloads going on when the app is swiped away from
-  Recents, nothing downloading before Start download, and Download later's queue panel
-  cancelled leaving a download running as it was); then its releases. With
+  errors in plain words (in review); what the 0.6.0 preview's test pass found (in review:
+  downloads going on when the app is swiped away from Recents, nothing downloading before Start
+  download, and Download later's queue panel cancelled leaving a download running as it was);
+  the phone's interface rebuilt as a native Android app's, in three steps (in review: its shared
+  parts first, as Material 3 measures them: full-width rows a thumb can hit, top and bottom
+  bars, sheets, dialogs, a snackbar with Undo, and loaders that show only for a real wait; edge
+  to edge behind the system bars; text that follows Android's font size; a launch screen in the
+  app's own colours until its first frame; then Settings as pages of rows with a searchable
+  language list, choices as dialogs and menus as sheets, the colours following the theme; then
+  the Downloads list with honest stages, failed rows with Retry, and a torrent's tabs); then its
+  releases. With
   it, Send to device from and to the phone
   ([#2141](https://github.com/anefzaoui/misterdownloadmanager/issues/2141))
 
