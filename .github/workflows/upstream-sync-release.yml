@@ -1,0 +1,131 @@
+name: Sync upstream and mirror release
+
+on:
+  schedule:
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+  push:
+    branches: [android-rb-downloads]
+    paths: ['.github/workflows/upstream-sync-release.yml']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: upstream-sync-release
+  cancel-in-progress: false
+
+env:
+  UPSTREAM: anefzaoui/misterdownloadmanager
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  sync:
+    if: github.repository == '969981/misterdownloadmanager' && github.ref == 'refs/heads/android-rb-downloads'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          fetch-depth: 0
+      - name: Synchronize source branches without force
+        shell: bash
+        run: |
+          set -euo pipefail
+          git remote add upstream "https://github.com/$UPSTREAM.git"
+          git fetch --no-tags upstream '+refs/heads/main:refs/remotes/upstream/main' '+refs/heads/android-rb-downloads:refs/remotes/upstream/android-rb-downloads'
+          git fetch --no-tags origin '+refs/heads/main:refs/remotes/origin/main' '+refs/heads/android-rb-downloads:refs/remotes/origin/android-rb-downloads'
+          if git merge-base --is-ancestor origin/main upstream/main; then
+            git push origin refs/remotes/upstream/main:refs/heads/main
+          elif ! git merge-base --is-ancestor upstream/main origin/main; then
+            echo "::error::main has diverged from upstream; manual reconciliation required."
+            exit 1
+          else
+            echo "main contains local commits; retaining them."
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -B mirror-control origin/android-rb-downloads
+          git merge --no-edit upstream/android-rb-downloads
+          git push origin HEAD:refs/heads/android-rb-downloads
+      - name: Resolve official stable release and exact source tag
+        id: release
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh api "repos/$UPSTREAM/releases/latest" > "$RUNNER_TEMP/upstream-release.json"
+          jq -e '.draft == false and .prerelease == false and (.assets | length > 0)' "$RUNNER_TEMP/upstream-release.json" >/dev/null
+          tag=$(jq -er '.tag_name' "$RUNNER_TEMP/upstream-release.json")
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::error::Unexpected stable release tag"; exit 1; }
+          git fetch --no-tags upstream "refs/tags/$tag:refs/tags/upstream-mirror/$tag"
+          want=$(git rev-parse "refs/tags/upstream-mirror/$tag")
+          have=$(git ls-remote --refs origin "refs/tags/$tag" | cut -f1)
+          if [[ -z "$have" ]]; then
+            git push origin "refs/tags/upstream-mirror/$tag:refs/tags/$tag"
+          elif [[ "$have" != "$want" ]]; then
+            echo "::error::Existing tag differs from upstream; refusing to overwrite."
+            exit 1
+          fi
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - name: Mirror original release assets
+        shell: bash
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          set -euo pipefail
+          meta="$RUNNER_TEMP/upstream-release.json"
+          marker="Mirrored from https://github.com/$UPSTREAM/releases/tag/$TAG"
+          current="$RUNNER_TEMP/local-release.json"
+          expected=$(jq -c '[.assets[] | {name,size}] | sort_by(.name)' "$meta")
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json isDraft,body,assets > "$current"; then
+            if [[ "$(jq -r '.isDraft' "$current")" == false ]]; then
+              actual=$(jq -c '[.assets[] | {name,size}] | sort_by(.name)' "$current")
+              [[ "$actual" == "$expected" ]] || { echo "::error::Existing published release differs from upstream; not overwriting."; exit 1; }
+              echo "Release $TAG already published with matching asset inventory."
+              exit 0
+            fi
+            jq -e --arg marker "$marker" '.body | startswith($marker)' "$current" >/dev/null || { echo "::error::Existing draft is not managed by this mirror."; exit 1; }
+          fi
+          dir=$(mktemp -d)
+          gh release download "$TAG" --repo "$UPSTREAM" --pattern '*' --dir "$dir"
+          python3 - "$meta" "$dir" <<'PY'
+          import hashlib, json, pathlib, sys
+          meta = json.loads(pathlib.Path(sys.argv[1]).read_text())
+          root = pathlib.Path(sys.argv[2])
+          assets = meta["assets"]
+          names = {a["name"] for a in assets}
+          if len(names) != len(assets) or {p.name for p in root.iterdir()} != names:
+              raise SystemExit("Asset inventory mismatch")
+          for asset in assets:
+              name = asset["name"]
+              if pathlib.Path(name).name != name or name in {".", ".."}:
+                  raise SystemExit("Invalid asset name")
+              path = root / name
+              if not path.is_file() or path.stat().st_size != asset["size"]:
+                  raise SystemExit(f"Asset size mismatch: {name}")
+              digest = asset.get("digest")
+              if digest:
+                  with path.open("rb") as handle:
+                      actual = "sha256:" + hashlib.file_digest(handle, "sha256").hexdigest()
+                  if actual != digest:
+                      raise SystemExit(f"Asset digest mismatch: {name}")
+          print(f"Verified {len(assets)} original release assets")
+          PY
+          if [[ -f "$dir/SHA256SUMS.txt" ]]; then
+            (cd "$dir" && sha256sum --check --strict SHA256SUMS.txt)
+          fi
+          notes="$RUNNER_TEMP/mirror-notes.md"
+          {
+            printf '%s\n\n' "$marker"
+            printf '%s\n\n' 'Unofficial mirror; original upstream binaries and signatures are preserved without rebuilding.'
+            jq -r '.body // ""' "$meta"
+          } > "$notes"
+          title=$(jq -r '.name // .tag_name' "$meta")
+          if [[ ! -s "$current" ]] || ! jq -e '.isDraft == true' "$current" >/dev/null 2>&1; then
+            gh release create "$TAG" --repo "$GITHUB_REPOSITORY" --verify-tag --draft --title "$title" --notes-file "$notes"
+          fi
+          gh release upload "$TAG" "$dir"/* --repo "$GITHUB_REPOSITORY" --clobber
+          actual=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json assets --jq '[.assets[] | {name,size}] | sort_by(.name)' | jq -c .)
+          [[ "$actual" == "$expected" ]] || { echo "::error::Uploaded assets do not match upstream inventory; retaining draft."; exit 1; }
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --latest --title "$title" --notes-file "$notes"
+          echo "Published official upstream assets as mirror of $TAG" >> "$GITHUB_STEP_SUMMARY"
