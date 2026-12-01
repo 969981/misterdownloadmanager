@@ -7256,6 +7256,7 @@ impl App {
         // kept as typed (#1102). The folder is read beside the window (`video_place`): the row
         // shows the name as given until then, and a start waits for it.
         let dest = mdm_engine::naming::stem_guess(&folder, &name, add.named);
+        let external_subs = add.context.external_subs.clone();
         let id = self.push_item(
             add.page,
             dest,
@@ -7271,6 +7272,7 @@ impl App {
             item.video = Some(model::VideoSpec {
                 selector: add.selector,
                 subs: add.subs,
+                external_subs,
                 parts: Vec::new(),
                 named: add.named,
                 chapter_files: Vec::new(),
@@ -7341,6 +7343,7 @@ impl App {
         if menu_needs_window(cmd, self.headless) {
             return VideoLookupAnswer::of(lookup::USE_WINDOW);
         }
+        self.lookups.set_sub_pref(self.settings.video_subs.clone());
         let now = Instant::now();
         if let Some(ask) = &cmd.video_lookup {
             let Some(tool) = mdm_tools::tools_dir()
@@ -7424,6 +7427,7 @@ impl App {
                 item.video = Some(model::VideoSpec {
                     selector: add.selector.clone(),
                     subs: Default::default(),
+                    external_subs: Vec::new(),
                     parts: Vec::new(),
                     named: false,
                     chapter_files: Vec::new(),
@@ -7544,6 +7548,7 @@ impl App {
             item.size,
             &crate::videodlg::from_item(item),
             &spec.subs,
+            spec.external_subs.clone(),
             preloaded,
             engine,
             Some(mark_hook(&item.url, item.context.referer.as_deref())),
@@ -17309,6 +17314,7 @@ mod same_name_tests {
         video.video = Some(crate::model::VideoSpec {
             selector: "b".into(),
             subs: Default::default(),
+            external_subs: Vec::new(),
             parts: Vec::new(),
             named: false,
             chapter_files: Vec::new(),
@@ -17650,6 +17656,7 @@ mod duplicate_tests {
         item.video = Some(model::VideoSpec {
             selector: SELECTOR.into(),
             subs: Default::default(),
+            external_subs: Vec::new(),
             parts: Vec::new(),
             named: false,
             chapter_files: Vec::new(),
@@ -17680,6 +17687,7 @@ mod duplicate_tests {
         item.video = Some(model::VideoSpec {
             selector: SELECTOR.into(),
             subs: Default::default(),
+            external_subs: Vec::new(),
             parts: Vec::new(),
             named: false,
             chapter_files: Vec::new(),
@@ -17799,6 +17807,7 @@ mod duplicate_tests {
         item.video = Some(model::VideoSpec {
             selector: SELECTOR.into(),
             subs: Default::default(),
+            external_subs: Vec::new(),
             parts: Vec::new(),
             named: false,
             chapter_files: Vec::new(),
@@ -17877,6 +17886,7 @@ mod duplicate_tests {
         item.video = Some(model::VideoSpec {
             selector: SELECTOR.into(),
             subs: Default::default(),
+            external_subs: Vec::new(),
             parts: Vec::new(),
             named: false,
             chapter_files: Vec::new(),
@@ -18048,6 +18058,7 @@ mod duplicate_tests {
         i.video = Some(model::VideoSpec {
             selector: SELECTOR.into(),
             subs: Default::default(),
+            external_subs: Vec::new(),
             parts: Vec::new(),
             named: false,
             chapter_files: Vec::new(),
@@ -19625,6 +19636,7 @@ mod start_disk_tests {
         video.video = Some(model::VideoSpec {
             selector: "b".into(),
             subs: Default::default(),
+            external_subs: Vec::new(),
             parts: Vec::new(),
             named: false,
             chapter_files: Vec::new(),
@@ -19741,6 +19753,7 @@ mod start_disk_tests {
         gone.video = Some(model::VideoSpec {
             selector: pick("x").selector,
             subs: Default::default(),
+            external_subs: Vec::new(),
             parts: Vec::new(),
             named: false,
             chapter_files: Vec::new(),
@@ -21407,6 +21420,7 @@ mod delete_tests {
         item.video = Some(crate::model::VideoSpec {
             selector: "best".into(),
             subs: Default::default(),
+            external_subs: Vec::new(),
             parts: Vec::new(),
             named: false,
             chapter_files: vec![chapter_1.clone()],
@@ -21543,6 +21557,7 @@ mod move_unfinished_tests {
         video.video = Some(model::VideoSpec {
             selector: "b".into(),
             subs: Default::default(),
+            external_subs: Vec::new(),
             parts: Vec::new(),
             named: false,
             chapter_files: Vec::new(),
